@@ -15,7 +15,7 @@ describe "single sign-on secret" do
     let(:actor) { create(:admin) }
 
     it "links to the secret page from the settings page" do
-      get("/settings/community")
+      get("/settings/edit")
       expect(response).to have_http_status(:ok)
       expect(response.body).to include(sso_secret_path)
     end

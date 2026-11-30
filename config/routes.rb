@@ -376,16 +376,14 @@ Rails.application.routes.draw do
 
   resources :uploads, only: :create
 
-  # Community settings, for community admins. The SSO route must come before settings/:type,
-  # which would otherwise match it.
-  scope module: :communities do
+  # Community settings, for community admins.
+  scope module: :app_settings do
+    resource :settings, only: %i[edit update]
+
     # The community's single sign-on secret, linked from the community settings page.
     resource :sso_secret, path: "settings/sso", only: :show do
       put :reset
     end
-
-    get "settings/:type", to: "settings#edit", as: :settings
-    patch "settings/:type", to: "settings#update"
   end
 
   namespace :admin do
@@ -406,9 +404,9 @@ Rails.application.routes.draw do
       end
     end
 
-    # Legacy: community settings were here until they moved to /settings (they're for community admins,
-    # not operators). Kept so old links and bookmarks still work.
-    get "settings/:type", to: redirect("/settings/%{type}", status: 301), as: :legacy_settings
+    # Legacy: community settings were here until they moved to /settings/edit (they're for community
+    # admins, not operators). :type was always "community". Kept so old links and bookmarks still work.
+    get "settings/:type", to: redirect("/settings/edit", status: 301), as: :legacy_settings
 
     # Operator dashboard for domains (apex domain; spans all clusters).
     resources :domains, only: %i[index show] do

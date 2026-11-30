@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module Communities
+module AppSettings
   class SettingsController < ApplicationController
     def edit
       @community = current_community
@@ -15,7 +15,7 @@ module Communities
       @community.settings
       if @community.update(settings_params)
         flash[:success] = t("common.settings_updated")
-        redirect_to(settings_path(type: params[:type]))
+        redirect_to(edit_settings_path)
       else
         render(:edit)
       end

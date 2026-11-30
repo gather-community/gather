@@ -10,14 +10,14 @@ describe "community settings" do
     sign_in(actor)
   end
 
-  it "permanently redirects the legacy /admin/settings URL" do
+  it "permanently redirects the legacy /admin/settings/community URL" do
     get("/admin/settings/community")
     expect(response).to have_http_status(:moved_permanently)
-    expect(response).to redirect_to("/settings/community")
+    expect(response).to redirect_to("/settings/edit")
   end
 
   it "shows settings at the new URL" do
-    get("/settings/community")
+    get("/settings/edit")
     expect(response).to have_http_status(:ok)
   end
 end

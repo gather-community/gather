@@ -379,6 +379,16 @@ Rails.application.routes.draw do
 
   resources :uploads, only: :create
 
+  # Community settings, for community admins.
+  scope module: :app_settings do
+    resource :settings, only: %i[edit update]
+
+    # The community's single sign-on secret, linked from the community settings page.
+    resource :sso_secret, path: "settings/sso", only: :show do
+      put :reset
+    end
+  end
+
   namespace :admin do
     # Operator pages (apex domain; span all clusters). /admin redirects to the first one the user can see.
     get "/", to: "home#show", as: :home
@@ -397,8 +407,9 @@ Rails.application.routes.draw do
       end
     end
 
-    get "settings/:type", to: "settings#edit", as: :settings
-    patch "settings/:type", to: "settings#update"
+    # Legacy: community settings were here until they moved to /settings/edit (they're for community
+    # admins, not operators). :type was always "community". Kept so old links and bookmarks still work.
+    get "settings/:type", to: redirect("/settings/edit", status: 301), as: :legacy_settings
 
     # Operator dashboard for domains (apex domain; spans all clusters).
     resources :domains, only: %i[index show] do

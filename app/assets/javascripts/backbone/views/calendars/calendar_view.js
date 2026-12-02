@@ -72,6 +72,11 @@ Gather.Views.Calendars.CalendarView = Backbone.View.extend({
   },
 
   initCalendar() {
+    // data-events-ready is "true" once fetched events have been drawn and given their keyboard
+    // stops. Specs wait for it: keys pressed before then can land on events that FullCalendar is
+    // about to redraw, which loses focus.
+    this._eventsFetchDone = false;
+    this.calendar.attr("data-events-ready", "false");
     this.calendar.fullCalendar({
       defaultView:
         this.URL_PARAMS_TO_VIEW_TYPES[
@@ -260,6 +265,9 @@ Gather.Views.Calendars.CalendarView = Backbone.View.extend({
     this.applyFullCalendarEventA11y();
     this.updateCalendarLiveRegion();
     this.$el.trigger("viewRender"); // Notify other views
+    if (this._eventsFetchDone) {
+      this.calendar.attr("data-events-ready", "true");
+    }
   },
 
   updateCalendarLiveRegion(options) {
@@ -1286,6 +1294,11 @@ Gather.Views.Calendars.CalendarView = Backbone.View.extend({
 
   onLoading(isLoading) {
     Gather.loadingIndicator.toggle(isLoading);
+    // loading(false) fires before the fetched events are drawn, so onViewRender marks them ready.
+    this._eventsFetchDone = !isLoading;
+    if (isLoading) {
+      this.calendar.attr("data-events-ready", "false");
+    }
   },
 
   onEventChange(event, _, revertFunc) {

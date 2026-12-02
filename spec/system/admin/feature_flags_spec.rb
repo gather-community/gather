@@ -3,7 +3,8 @@
 require "rails_helper"
 
 describe "admin feature flags dashboard" do
-  let!(:actor) { create(:super_admin) }
+  # Fixed name and email so a random Faker name can't match the user searches below.
+  let!(:actor) { create(:super_admin, first_name: "Ada", last_name: "Admin", email: "ada@admin.test") }
   let!(:messaging) { create(:feature_flag, name: "messaging", interface: "basic", status: false) }
   let!(:gdrive) { create(:feature_flag, name: "gdrive", interface: "basic", status: true) }
   let!(:jane) { create(:user, first_name: "Jane", last_name: "Doe", email: "jane@example.com") }

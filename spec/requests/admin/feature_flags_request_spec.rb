@@ -5,7 +5,8 @@ require "rails_helper"
 # The browser flows are in spec/system/admin/feature_flags_spec.rb. This covers the JSON search
 # endpoint's matching rules and the authorization checks.
 describe "admin feature flags request" do
-  let!(:actor) { create(:super_admin) }
+  # Fixed name and email so a random Faker name ("Chung Smith") can't match the searches below.
+  let!(:actor) { create(:super_admin, first_name: "Ada", last_name: "Admin", email: "ada@admin.test") }
   let!(:flag) { create(:feature_flag, name: "messaging", interface: "user") }
   let!(:jane) { create(:user, first_name: "Jane", last_name: "Doe", email: "jane@example.com") }
   let!(:janet) { create(:user, first_name: "Janet", last_name: "Smith", email: "jsmith@example.com") }

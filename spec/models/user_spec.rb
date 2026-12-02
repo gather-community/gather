@@ -86,16 +86,18 @@ describe User do
       ]
     end
 
-    it "matches partial first_name" do
-      expect(User.matching("don")).to contain_exactly(users[0])
+    it "matches the start of the first name, not the middle" do
+      expect(User.matching("Gor")).to contain_exactly(users[0])
+      expect(User.matching("don")).to be_empty
     end
 
     it "matches full first_name" do
       expect(User.matching("gordon")).to contain_exactly(users[0])
     end
 
-    it "matches partial last_name" do
+    it "matches the start of the last name, not the middle" do
       expect(User.matching("Dru")).to contain_exactly(users[0], users[1])
+      expect(User.matching("ruck")).to be_empty
     end
 
     it "matches full last_name" do
@@ -106,6 +108,24 @@ describe User do
       expect(User.matching("Gordon Druck")).to contain_exactly(users[0])
     end
 
+    it "requires every word to start a word of the name, in any order" do
+      expect(User.matching("go dr")).to contain_exactly(users[0])
+      expect(User.matching("dr go")).to contain_exactly(users[0])
+      expect(User.matching("go zo")).to be_empty
+    end
+
+    it "matches with or without accents, like the work shift search" do
+      zoe = create(:user, first_name: "Zoë", last_name: "Lefèvre")
+      expect(User.matching("zoe lef")).to contain_exactly(zoe)
+      expect(User.matching("Zoë")).to contain_exactly(zoe)
+    end
+
+    it "treats hyphens as word breaks" do
+      hyphenated = create(:user, first_name: "Ana", last_name: "Nader-Jenkins")
+      expect(User.matching("jen")).to contain_exactly(hyphenated)
+      expect(User.matching("Nader-Jen")).to contain_exactly(hyphenated)
+    end
+
     it "matches exact unit number with suffix with or without -, or exact unit number" do
       expect(User.matching("10")).to be_empty
       expect(User.matching("99B")).to contain_exactly(users[0])
@@ -113,7 +133,7 @@ describe User do
       expect(User.matching("99")).to contain_exactly(users[0], users[1], users[2], users[3])
       expect(User.matching("99X")).to contain_exactly(users[2], users[3])
       expect(User.matching("99-X")).to contain_exactly(users[2], users[3])
-      expect(User.matching("x")).to contain_exactly(users[1], users[5])
+      expect(User.matching("x")).to contain_exactly(users[5]) # Not Soox, since x is mid-word
     end
   end
 
@@ -214,6 +234,27 @@ describe User do
     context "with no data" do
       it "should not error" do
         expect(User.new).to be_invalid
+      end
+    end
+
+    describe "locale" do
+      it "starts as the community's default language" do
+        community = create(:community, settings: {locale: "nb"})
+        user = create(:user, household: create(:household, community: community), locale: nil)
+        expect(user.locale).to eq("nb")
+      end
+
+      it "keeps a language that was given" do
+        expect(create(:user, locale: "fr-CA").locale).to eq("fr-CA")
+      end
+
+      it "can't be blank or a language Gather isn't available in" do
+        user = create(:user)
+        user.locale = ""
+        expect(user).to be_invalid
+        user.locale = "xx"
+        expect(user).to be_invalid
+        expect(user.errors[:locale]).to be_present
       end
     end
 
@@ -430,7 +471,9 @@ describe User do
 
         context "with email taken in other cluster" do
           let(:other_cmty) { with_tenant(create(:cluster)) { create(:community) } }
-          let!(:other_user) { create(:user, community: other_cmty, email: "a@b.com") }
+          let!(:other_user) do
+            with_tenant(other_cmty.cluster) { create(:user, community: other_cmty, email: "a@b.com") }
+          end
           let(:email) { "a@b.com" }
 
           it do

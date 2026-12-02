@@ -21,6 +21,45 @@ describe GDrive::PermissionSyncJob do
     let!(:item) { create(:gdrive_item, gdrive_config: config, external_id: "0AGH_tsBj1z-0Uk9PVA") }
     let!(:user) { create(:user, google_email: "example@gmail.com") }
 
+    describe "deletion refused because the permission is inherited" do
+      let!(:permission) do
+        create(:gdrive_synced_permission, item: item, user: user, access_level: "reader",
+          external_id: "06089445466754982616", inherited_access_level: inherited_access_level)
+      end
+      let(:error) do
+        Google::Apis::ClientError.new("cannotDeletePermission: The authenticated user cannot delete " \
+          "the permission. If the permission is inherited, limited access must be leveraged.")
+      end
+
+      before do
+        permission.access_level = nil
+        allow_any_instance_of(GDrive::Wrapper).to receive(:delete_permission).and_raise(error)
+      end
+
+      def perform
+        TestPermissionSyncJob.perform_now(cluster_id: Defaults.cluster.id,
+          community_id: Defaults.community.id, permission: permission)
+      end
+
+      context "when we know it's inherited" do
+        let(:inherited_access_level) { "reader" }
+
+        it "drops the local record without raising" do
+          expect { perform }.not_to raise_error
+          expect(GDrive::SyncedPermission.exists?(permission.id)).to be(false)
+        end
+      end
+
+      context "when it isn't known to be inherited" do
+        let(:inherited_access_level) { nil }
+
+        it "raises" do
+          expect { perform }.to raise_error(Google::Apis::ClientError, /cannotDeletePermission/)
+          expect(GDrive::SyncedPermission.exists?(permission.id)).to be(true)
+        end
+      end
+    end
+
     describe "creation failure" do
       context "due to item not found" do
         let!(:item) { create(:gdrive_item, gdrive_config: config, external_id: "nonexistent") }
@@ -141,6 +180,60 @@ describe GDrive::PermissionSyncJob do
           end
         end
       end
+    end
+  end
+
+  describe "applying several changes" do
+    include ActiveJob::TestHelper
+
+    let!(:config) { create(:gdrive_config, org_user_id: "drive.admin@example.com") }
+    let!(:token) { create(:gdrive_token, gdrive_config: config, google_user_id: "drive.admin@example.com") }
+    let!(:item) { create(:gdrive_item, gdrive_config: config, external_id: "0AGH_tsBj1z-0Uk9PVA") }
+    let!(:user_a) { create(:user, google_email: "a@example.com") }
+    let!(:user_b) { create(:user, google_email: "b@example.com") }
+
+    # Neither user is in a group with access, so the sync removes both permissions, a's first.
+    let!(:perm_a) do
+      create(:gdrive_synced_permission, item: item, user: user_a, access_level: "writer",
+        external_id: "permA")
+    end
+    let!(:perm_b) do
+      create(:gdrive_synced_permission, item: item, user: user_b, access_level: "writer",
+        external_id: "permB")
+    end
+
+    def perform
+      GDrive::ItemPermissionSyncJob.perform_now(cluster_id: Defaults.cluster.id,
+        community_id: Defaults.community.id, item_id: item.id)
+    end
+
+    it "reports a failing permission and carries on with the rest" do
+      error = Google::Apis::ClientError.new("someUnexpectedReason: Google said no")
+      allow_any_instance_of(GDrive::Wrapper).to receive(:delete_permission) do |_wrapper, _item, perm_id, **|
+        raise error if perm_id == "permA"
+      end
+      expect(Gather::ErrorReporter.instance).to receive(:report)
+        .with(error, data: hash_including(item_id: item.id, user_id: user_a.id))
+
+      perform
+
+      expect(GDrive::SyncedPermission.exists?(perm_a.id)).to be(true)
+      expect(GDrive::SyncedPermission.exists?(perm_b.id)).to be(false)
+    end
+
+    it "still stops on a rate limit error so the job is retried" do
+      allow_any_instance_of(GDrive::Wrapper).to receive(:delete_permission)
+        .and_raise(GDrive::Wrapper::RateLimitError, "rate limit exceeded")
+
+      expect { perform }.to have_enqueued_job(GDrive::ItemPermissionSyncJob)
+      expect(GDrive::SyncedPermission.where(id: [perm_a.id, perm_b.id]).count).to eq(2)
+    end
+
+    it "is retried when it can't get its lock" do
+      allow(User).to receive(:with_advisory_lock!)
+        .and_raise(WithAdvisoryLock::FailedToAcquireLock, "gdrive-permission-sync-all-users-cmty-1")
+
+      expect { perform }.to have_enqueued_job(GDrive::ItemPermissionSyncJob)
     end
   end
 end

@@ -20,23 +20,26 @@ class AuthMailer < Devise::Mailer
   # Adds the notification settings footer, like ApplicationMailer.
   layout "mailer"
 
+  # Each email goes to the user it's about, so it's in their locale.
+
   def reset_password_instructions(user, token, opts = {})
     return if user.fake?
     set_notification_preferences_url(user)
-    super(user.decorate, token, opts)
+    in_locale_of(user) { super(user.decorate, token, opts) }
   end
 
   def cant_reset_password(user)
     return if user.fake?
     set_notification_preferences_url(user)
     @user = user.decorate
-    mail(to: @user)
+    # Devise::Mailer doesn't turn users into addresses like ApplicationMailer#mail does.
+    in_locale_of(user) { mail(to: @user.email) }
   end
 
   def confirmation_instructions(user, token, opts = {})
     return if user.fake?
     set_notification_preferences_url(user)
-    super(user.decorate, token, opts)
+    in_locale_of(user) { super(user.decorate, token, opts) }
   end
 
   def sign_in_invitation(user, token)
@@ -45,7 +48,24 @@ class AuthMailer < Devise::Mailer
     @user = user.decorate
     @token = token
     @expiry_days = (Devise.reset_password_within / 1.day).to_i
-    mail(to: @user.email, subject: default_i18n_subject)
+    in_locale_of(user) { mail(to: @user.email, subject: default_i18n_subject) }
+  end
+
+  # Sent to the member's main email whenever the Google account they sign in with changes, since that's
+  # a change to how someone can get into their account.
+  def google_id_changed(user, old_google_email)
+    return if user.fake? || user.email.blank?
+    set_notification_preferences_url(user)
+    @user = user.decorate
+    @old_google_email = old_google_email
+    in_locale_of(user) { mail(to: @user.email, subject: default_i18n_subject) }
+  end
+
+  def google_id_cleared(user)
+    return if user.fake? || user.email.blank?
+    set_notification_preferences_url(user)
+    @user = user.decorate
+    in_locale_of(user) { mail(to: @user.email, subject: default_i18n_subject) }
   end
 
   private

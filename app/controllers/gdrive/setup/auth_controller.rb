@@ -9,7 +9,11 @@ require "net/http"
 module GDrive
   module Setup
     class AuthController < ApplicationController
-      USERINFO_URL = "https://www.googleapis.com/oauth2/v2/userinfo?access_token="
+      USERINFO_URL = "https://www.googleapis.com/oauth2/v2/userinfo"
+
+      # Raised when Google won't tell us which account the new token belongs to.
+      class UserinfoError < StandardError
+      end
 
       before_action -> { nav_context(:wiki, :gdrive, :setup, :auth) }
 
@@ -45,9 +49,15 @@ module GDrive
           end
           wrapper.store_credentials(credentials)
           flash[:success] = t("gdrive.authenticated")
-        rescue Signet::AuthorizationError => error
+        rescue Signet::AuthorizationError, UserinfoError => error
           error_code = SecureRandom.base58(8)
-          Rails.logger.error("AuthorizationError in gdrive auth callback", message: error.to_s, community_id: current_community.id, error_code: error_code)
+          Rails.logger.error("#{error.class.name} in gdrive auth callback", message: error.to_s,
+            community_id: current_community.id, error_code: error_code)
+          # A bad client ID or secret is the community's to fix, but a failed userinfo request is unexpected.
+          if error.is_a?(UserinfoError)
+            Gather::ErrorReporter.instance.report(error,
+              data: {community_id: current_community.id, error_code: error_code})
+          end
           flash[:error] = t("gdrive.connection_problem", code: error_code)
         end
         redirect_to(gdrive_home_url)
@@ -70,12 +80,22 @@ module GDrive
       end
 
       def set_current_community_from_callback_state
+        # Google always sends a JSON state with the community ID. Requests without one come from bots
+        # probing the URL. This runs before authentication, so nothing else has turned them away yet.
+        community_id = callback_state_community_id
+        return render_not_found if community_id.nil?
         @callback_state, = Google::Auth::WebUserAuthorizer.extract_callback_state(request)
-        community_id = JSON.parse(params[:state])["community_id"]
         self.current_community = Community.find(community_id)
         # We don't call validate_callback_state here because it will fail if the user has
         # cancelled the oauth request. We check for that in the main callback method body and then
         # we call validate right after. The purpose of this before_action is just to set the current_community.
+      end
+
+      def callback_state_community_id
+        state = JSON.parse(params[:state].to_s)
+        state["community_id"] if state.is_a?(Hash)
+      rescue JSON::ParserError
+        nil
       end
 
       def fetch_credentials_from_callback_request(wrapper, request)
@@ -87,10 +107,13 @@ module GDrive
         )
       end
 
+      # Sends the token in a header rather than the URL, so it can't end up in logs along the way.
       def fetch_email_of_authenticated_account(credentials)
-        uri = URI("#{USERINFO_URL}#{credentials.access_token}")
-        res = Net::HTTP.get_response(uri)
-        authenticated_google_id = JSON.parse(res.body)["email"]
+        uri = URI(USERINFO_URL)
+        auth_header = "Bearer #{credentials.access_token}" # rubocop:disable Gather/HardCodedString -- HTTP auth scheme
+        res = Net::HTTP.get_response(uri, {"Authorization" => auth_header})
+        raise UserinfoError, "Userinfo request failed with status #{res.code}" unless res.is_a?(Net::HTTPSuccess)
+        JSON.parse(res.body)["email"]
       end
     end
   end

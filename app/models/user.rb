@@ -34,6 +34,7 @@
 #  last_name              :string           not null
 #  last_sign_in_at        :datetime
 #  last_sign_in_ip        :inet
+#  locale                 :string(10)       not null
 #  medical                :text
 #  mobile_phone           :string
 #  notification_prefs     :jsonb            not null
@@ -84,6 +85,7 @@ class User < ApplicationRecord
   include Deactivatable
   include SemicolonDisallowable
   include CustomFields
+  include UserSearchConfig
 
   ROLES = %i[super_admin cluster_admin admin biller photographer calendar_coordinator
     meals_coordinator wikiist work_coordinator new_community_approver].freeze
@@ -168,16 +170,19 @@ class User < ApplicationRecord
   scope :by_name_adults_first, -> { order(arel_table[:child].eq(true)).by_name }
   scope :inactive_last, -> { order(arel_table[:deactivated_at].not_eq(nil)) }
   scope :including_communities, -> { includes(household: :community) }
-  scope :by_community_and_name, -> { including_communities.order("communities.name").by_name }
+  scope :by_community_and_name, -> { including_communities.alpha_order(communities: :name).by_name }
   scope :by_birthday, lambda {
     order(Arel.sql(%i[month day year].map { |d| "EXTRACT(#{d} FROM birthdate)" }.join(", ")))
   }
   scope :active_or_assigned_to, lambda { |meal|
     where(arel_table[:deactivated_at].eq(nil).or(arel_table[:id].in(meal.assignments.map(&:user_id))))
   }
+  # Matches the start of each word of the name (see ApplicationRecord.matching_word_starts), or an exact
+  # unit number, with or without its suffix.
   scope :matching, lambda { |q|
-    joins(:household)
-      .where("(first_name || ' ' || last_name) ILIKE ?", "%#{q}%")
+    by_name = joins(:household).matching_word_starts("users.first_name || ' ' || users.last_name", q)
+    q = sanitize_sql_like(q.to_s.strip) # The unit number matches are exact, so % and _ are literal.
+    by_name
       .or( # Exact unit num without suffix
         joins(:household)
           .where("unit_num::varchar ILIKE ?", q)
@@ -221,7 +226,7 @@ class User < ApplicationRecord
   delegate :country_code, to: :community, allow_nil: true
 
   normalize_attributes :email, :google_email, :paypal_email, with: :email
-  normalize_attributes :first_name, :last_name, :preferred_contact
+  normalize_attributes :first_name, :last_name, :preferred_contact, :locale
 
   handle_phone_types :mobile, :home, :work # In order of general preference
 
@@ -232,6 +237,8 @@ class User < ApplicationRecord
   validates :google_email, format: Devise.email_regexp, uniqueness: true,
     unless: ->(u) { u.google_email.blank? }
   validates :first_name, presence: true
+  # The language for this person's email and calendar feeds. See Gather::Locales.for_user.
+  validates :locale, inclusion: {in: ->(_) { Gather::Locales.available.map(&:to_s) }}
   validates :last_name, presence: true
   validates :up_guardianships, presence: true, if: :child?
   validates :password, presence: true, if: :password_required?
@@ -255,6 +262,9 @@ class User < ApplicationRecord
   accepts_nested_attributes_for :up_guardianships, reject_if: :all_blank, allow_destroy: true
 
   before_validation :normalize
+  # Also before_create, for the few places that save without validating.
+  before_validation :assign_default_locale, on: :create
+  before_create :assign_default_locale
 
   # This is needed for remembering users across sessions because users don't always have passwords.
   before_create { self.remember_token ||= UniqueTokenGenerator.generate(self.class, :remember_token) }
@@ -308,6 +318,29 @@ class User < ApplicationRecord
     self.provider = "google_oauth2"
     self.uid = auth.uid
     save(validate: false)
+  end
+
+  # Links the user to a different Google account, from a successful Google sign-in.
+  # Skips validations, like update_for_oauth!, so an unrelated problem elsewhere on an old record can't
+  # block it. The unique index on google_email still stops two users sharing an account; callers check
+  # for that first so they can say so.
+  def change_google_id!(auth)
+    self.google_email = auth.info[:email]
+    self.provider = "google_oauth2"
+    self.uid = auth.uid
+    save!(validate: false)
+  end
+
+  def clear_google_id!
+    self.google_email = nil
+    self.provider = nil
+    self.uid = nil
+    save!(validate: false)
+  end
+
+  # Whether a user other than this one is linked to the given Google account, in any cluster.
+  def google_id_taken?(google_email)
+    ActsAsTenant.without_tenant { User.where.not(id: id).exists?(google_email: google_email) }
   end
 
   def name
@@ -436,6 +469,11 @@ class User < ApplicationRecord
   end
 
   private
+
+  # New people start with their community's default language and can change it on their profile.
+  def assign_default_locale
+    self.locale ||= Gather::Locales.community_default(household&.community).to_s
+  end
 
   def normalize
     unless child?

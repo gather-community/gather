@@ -33,6 +33,7 @@ module Meals
     include Wisper.model
     include TimeCalculable
     include Statusable
+    include MealSearchConfig
 
     DEFAULT_TIME = 18.hours + 15.minutes
     DEFAULT_CAPACITY = 64
@@ -91,13 +92,19 @@ module Meals
       rel = rel.joins(:role).merge(Meals::Role.head_cook) if head_cook_only
       where("? IN (#{rel.to_sql})", user)
     }
+    # Matches the start of each word of the title or of a worker's name
+    # (see ApplicationRecord.matching_word_starts).
+    scope :matching, lambda { |q|
+      worked_by_match = Meals::Assignment.joins(:user)
+        .matching_word_starts("users.first_name || ' ' || users.last_name", q).select(:meal_id)
+      matching_word_starts("meals.title", q).or(where(id: worked_by_match))
+    }
     scope :attended_by, ->(household) { joins(:signups).where(meal_signups: {household_id: household.id}) }
 
     accepts_nested_attributes_for :signups, allow_destroy: true, reject_if: lambda { |a|
       a["id"].blank? && a["parts_attributes"].values.all? { |v| v["count"] == "0" }
     }
-    accepts_nested_attributes_for :cost,
-      reject_if: ->(a) { a.all? { |k, v| k == "reimbursee_id" || v.blank? } }
+    accepts_nested_attributes_for :cost, reject_if: :new_cost_without_amounts?
     accepts_nested_attributes_for :assignments, reject_if: ->(h) { h["user_id"].blank? }, allow_destroy: true
 
     delegate :cluster, to: :community
@@ -279,6 +286,12 @@ module Meals
 
     def main_form_or_import?
       %w[main import].include?(source_form)
+    end
+
+    def new_cost_without_amounts?(attributes)
+      new_cost = attributes["id"].blank?
+      no_amounts = attributes["ingredient_cost"].blank? && attributes["pantry_cost"].blank?
+      new_cost && no_amounts
     end
   end
 end

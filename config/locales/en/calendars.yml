@@ -1,18 +1,13 @@
 en:
   calendars:
-    exports:
-      jobs:
-        summary_with_suffix:
-          start: "%{base} (Start)"
-          end: "%{base} (End)"
     all_day: "All Day"
     # Names of the built-in system calendars and legacy export feeds.
-    your_meals: "Meals You're Attending"
+    my_meals: "My Meals"
     all_meals: "All Meals"
     community_meals: "%{community} Meals"
     community_events: "%{community} Events"
-    your_events: "Your Events"
-    your_jobs: "Your Jobs"
+    my_events: "My Events"
+    my_jobs: "My Jobs"
     # Names of calendar export feeds, shown in the subscriber's calendar app.
     feed_names:
       all: "All %{community} Calendars"
@@ -96,6 +91,9 @@ en:
         one: "%{count} event this month"
         other: "%{count} events this month"
       month_calendar: "Month calendar"
+      month_label: "%{view}. Use arrow keys to navigate"
+      label_with_event_instructions: "%{label}. %{instructions}"
+      event_navigation_instructions: "Tab reviews events in the current view or leaves the calendar when there are none. Alt+Down reviews events for the focused date or time. Escape returns from an event to its calendar location"
       day_calendar: "Day calendar"
       week_calendar: "Week calendar"
       # %{view} is day_calendar or week_calendar; %{slots} is half_hour_slots or minute_slots.
@@ -122,8 +120,8 @@ en:
         export: "Export"
         create_event: "Create Event"
         permalink: "Permalink"
-        show_early: "Show Early Morning"
-        hide_early: "Hide Early Morning"
+        show_early: "Show early morning hours"
+        hide_early: "Hide early morning hours"
         create_confirm_title: "Create Event?"
         cancel: "Cancel"
         ok: "OK"

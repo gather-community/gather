@@ -66,16 +66,22 @@ describe "signups", js: true do
         fill_in_lens(:search, "fruct")
         expect_jobs(jobs[1])
 
+        # Matches the start of any word, like the people search, but not the middle of one.
+        fill_in_lens(:search, "coord")
+        expect_jobs(jobs[1])
+        fill_in_lens(:search, "rdinator")
+        expect_jobs
+
         clear_lenses
         expect_jobs(*jobs[0..3])
 
         select_lens(:shift, "Open Jobs")
         expect_jobs(*jobs[1..3])
 
-        select_lens(:shift, "Your Jobs")
+        select_lens(:shift, "My Jobs")
         expect_jobs(*jobs[1..2])
 
-        select_lens(:shift, "Your Household")
+        select_lens(:shift, "My Household")
         expect_jobs(*jobs[0..2])
 
         select_lens(:shift, "Not Preassigned")

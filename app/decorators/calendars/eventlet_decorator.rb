@@ -48,11 +48,14 @@ module Calendars
     # with the series' dates (#dates_clause), so until-rules and count rules read the same. The time is
     # included because for a rescheduled occurrence the Date/Time row shows the moved time, not the
     # series time.
-    def recurrence_description
+    #
+    # Pass include_time: false to leave out the time, e.g. for a search result that shows only dates.
+    def recurrence_description(include_time: true)
       return nil unless series_event.recurring?
       rule = series_event.schedule.rrules.first
       base = shorten_day_of_month(without_end(rule).to_s)
-      [base, anchor_day_phrase(rule), time_phrase, dates_clause].reject(&:blank?).join(" ")
+      time = include_time ? time_phrase : nil
+      [base, anchor_day_phrase(rule), time, dates_clause].reject(&:blank?).join(" ")
     end
 
     private
@@ -99,7 +102,8 @@ module Calendars
     # Every choice is styled as a delete, even when a series question follows, since each is labeled
     # "Delete…".
     def calendar_delete_prompt(calendar_scopes)
-      others = series_event.eventlets.reject { |e| e.calendar_id == calendar.id }.map(&:calendar_name).sort
+      others = series_event.eventlets.reject { |e| e.calendar_id == calendar.id }.map(&:calendar_name)
+      others = Gather::Collation.sort(others)
       items = [h.content_tag(:li, t("calendars.eventlet_deletion.prompts.calendar.selected_html",
         name: h.content_tag(:strong, calendar.name)))] +
         others.map { |name| h.content_tag(:li, name) }

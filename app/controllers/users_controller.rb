@@ -3,6 +3,7 @@
 class UsersController < ApplicationController
   include Destructible
   include Lensable
+  include UserSelectJson
 
   helper_method :sample_user
 
@@ -45,9 +46,7 @@ class UsersController < ApplicationController
           extra_data: extra_data).resolve
         @users = @users.matching(params[:search])
         @users = @users.in_community(params[:community_id]) if params[:community_id]
-        @users = @users.page(params[:page]).per(20)
-        render(json: @users.decorate, meta: {more: @users.next_page.present?}, root: "results",
-          each_serializer: UserSerializer, hide_inactive_in_name: true)
+        render_user_select_json(@users)
       end
 
       format.csv do
@@ -172,6 +171,16 @@ class UsersController < ApplicationController
     @user.update!(unconfirmed_email: nil, confirmation_token: nil)
     flash[:success] = t("users.email_change_canceled")
     redirect_to(user_path(@user))
+  end
+
+  # Admins can't set someone's Google ID (only the member can, via Google sign-in), but they can remove it.
+  def clear_google_id
+    @user = User.find(params[:id])
+    authorize(@user)
+    @user.clear_google_id!
+    AuthMailer.google_id_cleared(@user).deliver_later
+    flash[:success] = t("users.google_id_cleared")
+    redirect_to(edit_user_path(@user))
   end
 
   def impersonate

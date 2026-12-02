@@ -212,8 +212,8 @@ module Work
       @shifts =
         case lenses[:shift].value
         when "open" then @shifts.open
-        when "you" then @shifts.with_user(@choosee)
-        when "yourhh" then @shifts.with_user(@choosee.household.users)
+        when "mine" then @shifts.with_user(@choosee)
+        when "myhh" then @shifts.with_user(@choosee.household.users)
         when "notpre" then @shifts.with_non_preassigned_or_empty_slots
         else lenses[:shift].requester_id ? @shifts.from_requester(lenses[:shift].requester_id) : @shifts
         end
@@ -221,23 +221,10 @@ module Work
 
     def apply_search_lens
       return if lenses[:search].blank?
-      search = Work::Shift.search(
-        query: {
-          multi_match: {
-            fields: Work::Shift.indexed_fields,
-            query: lenses[:search].value,
-            type: :cross_fields,
-            operator: :and
-          }
-        },
-        # We set size to 10k because we don't need to worry about restricting the result set here.
-        # It's restricted for us by the other scoping stuff.
-        # TODO: This is a big problem because it doesn't scale. We need to change the above lens application
-        # stuff to use the search fields, at least for period and community
-        size: 10_000
+      @shifts = @shifts.merge(
+        Work::Shift.text_search(lenses[:search].value, community_id: current_community.id,
+          period_id: @period&.id).records.records
       )
-
-      @shifts = @shifts.merge(search.records.records)
     end
 
     def apply_date_range_lens

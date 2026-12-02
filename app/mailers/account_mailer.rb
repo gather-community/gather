@@ -2,10 +2,12 @@
 
 # Sends emails related to billing/accounts.
 class AccountMailer < ApplicationMailer
-  # Required, so it goes to the whole household on one message.
+  # Billing::StatementJob sends each household member their own message with `.with(recipient:)`.
+  # Without one, the whole household gets one message in the default locale.
   def statement_notice(statement)
     load_statement_vars(statement)
-    mail(to: @household, reply_to: biller_emails, subject: default_i18n_subject(community: community.name))
+    mail(to: params&.dig(:recipient) || @household, reply_to: biller_emails,
+      subject: default_i18n_subject(community: community.name))
   end
 
   # Configurable, so it goes to one recipient. See Billing::StatementReminderJob.

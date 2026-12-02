@@ -113,7 +113,7 @@ group :development, :test do
   gem "standard", "~> 1.53"
   gem "thin", "~> 2.0"
   gem "vcr", "~> 6.4"
-  gem "webmock", "~> 3.36"
+  gem "webmock", "~> 3.42"
 
   # Great for debugging i18n paths. Uncomment temporarily when neeeded.
   # Adds a lot of junk to the log when not needed, so only uncomment if needed.

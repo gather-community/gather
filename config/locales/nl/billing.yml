@@ -14,12 +14,13 @@ nl:
   transaction_codes:
     meal: "Maaltijd" # MT
     dues: "Contributie" # MT
+    payout: "Uitbetaling" # MT
     payment: "Betaling" # MT
     reimb: "Vergoeding" # MT
     othcrd: "Ander tegoed" # MT
     othchg: "Andere afschrijving" # MT
     late: "Boete voor late betaling" # MT
-    initbal: "Beginsaldo" # MT
+    initcrd: "Beginsaldo" # MT
 
   accounts:
     updated: "Rekening bijgewerkt." # MT
@@ -159,6 +160,10 @@ nl:
       statement_balance: "Saldo afschrift" # MT
 
   transactions:
+    core_fields:
+      # Headings over the two columns of transaction types on the transaction and template forms.
+      charges: "Afschrijvingen" # MT
+      credits: "Tegoeden" # MT
     added: "Transactie toegevoegd." # MT
     not_added: "De transactie is niet toegevoegd. Je kunt haar hieronder bewerken en het opnieuw proberen, of hieronder op “Annuleren” klikken om terug te gaan naar de rekeningenpagina." # MT
     form:

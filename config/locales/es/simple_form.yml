@@ -104,7 +104,7 @@ es:
       billing_transaction:
         incurred_on: "Esta fecha aparecerá como fecha del movimiento en los estados de cuenta. La fecha de hoy también se guardará con el movimiento." # MT
         description: "La descripción se mostrará a la persona en el estado de cuenta. Una descripción detallada puede ayudar a resolver discrepancias más adelante." # MT
-        code_html: "<i class='fa fa-arrow-up'></i> Aumenta lo que se debe &nbsp;&nbsp;&nbsp; <i class='fa fa-arrow-down'></i> Disminuye lo que se debe" # MT
+        code: "Los cargos aumentan lo que debe el hogar. Los abonos lo reducen." # MT
         value: "El importe debe ser positivo. El tipo de movimiento (arriba) determina si aumenta o disminuye la cuenta." # MT
       billing_template:
         member_type_ids: "Elige los tipos de miembro a los que se aplica esta plantilla." # MT
@@ -230,6 +230,17 @@ es:
         active:
           active_only: "Solo cuentas activas" # MT
           all: "Todas las cuentas" # MT
+      # Transaction type labels on the transaction and template forms. Statements and lists use the
+      # shorter transaction_codes.* labels.
+      billing_transaction:
+        code:
+          meal: "Cargo por comida" # MT
+          dues: "Cargo por cuotas de socio" # MT
+          payout: "Desembolso al miembro" # MT
+          othchg: "Otro cargo" # MT
+          payment: "Pago a la comunidad" # MT
+          reimb: "Abono por reembolso de comida" # MT
+          othcrd: "Otro abono" # MT
       communities_signup:
         status:
           all: "Todas" # MT

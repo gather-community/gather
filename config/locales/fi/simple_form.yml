@@ -110,7 +110,7 @@ fi:
       billing_transaction:
         incurred_on: "Tämä päivämäärä näkyy tiliotteilla tapahtuman päivämääränä. Myös tämän päivän päivämäärä tallennetaan tapahtuman yhteyteen." # MT
         description: "Kuvaus näytetään käyttäjälle tiliotteella. Tarkka kuvaus voi auttaa selvittämään epäselvyyksiä myöhemmin." # MT
-        code_html: "<i class='fa fa-arrow-up'></i> Kasvattaa käyttäjän velkaa &nbsp;&nbsp;&nbsp; <i class='fa fa-arrow-down'></i> Pienentää käyttäjän velkaa" # MT
+        code: "Veloitukset kasvattavat kotitalouden velkaa. Hyvitykset pienentävät sitä." # MT
         value: "Summan täytyy olla positiivinen. Tapahtuman tyyppi (yllä) määrää, kasvattaako vai pienentääkö summa tiliä." # MT
       billing_template:
         member_type_ids: "Valitse jäsentyypit, joita tämä pohja koskee." # MT
@@ -236,6 +236,17 @@ fi:
         active:
           active_only: "Näytä vain aktiiviset" # MT
           all: "Näytä kaikki" # MT
+      # Transaction type labels on the transaction and template forms. Statements and lists use the
+      # shorter transaction_codes.* labels.
+      billing_transaction:
+        code:
+          meal: "Ateriaveloitus" # MT
+          dues: "Jäsenmaksuveloitus" # MT
+          payout: "Ulosmaksu jäsenelle" # MT
+          othchg: "Muu veloitus" # MT
+          payment: "Maksu yhteisölle" # MT
+          reimb: "Ateriakulukorvauksen hyvitys" # MT
+          othcrd: "Muu hyvitys" # MT
       communities_signup:
         status:
           all: "Kaikki" # MT

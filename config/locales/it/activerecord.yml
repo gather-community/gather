@@ -420,6 +420,7 @@ it:
           attributes:
             user_id:
               role_not_in_formula: "Il ruolo «%{role}» non corrisponde alla formula selezionata" # MT
+              already_assigned: "Questa persona è già iscritta come «%{role}» per questo pasto" # MT
         calendars/event:
           attributes:
             starts_at:

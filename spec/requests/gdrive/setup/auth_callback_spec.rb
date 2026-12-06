@@ -6,7 +6,7 @@ describe "gdrive auth callback" do
   include_context "gdrive"
 
   let(:actor) { create(:admin) }
-  let(:redirect_url) { "http://default.gatherdev.org:31337/gdrive" }
+  let(:redirect_url) { "http://default.gatherdev.org:#{Settings.url.port}/gdrive" }
   let(:callback_payload) do
     {
       "state" => "{\"community_id\":#{Defaults.community.id}," \

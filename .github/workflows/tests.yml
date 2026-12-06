@@ -89,7 +89,7 @@ jobs:
       - name: Setup test database
         run: |
           cp config/database.yml.ci config/database.yml
-          bin/rails db:setup
+          bin/rails "parallel:setup[2]"
       - name: Configure sysctl limits (for elasticsearch)
         run: |
           sudo swapoff -a
@@ -107,7 +107,9 @@ jobs:
           export DISPLAY=:99
           chromedriver --url-base=/wd/hub &
       - name: RSpec Tests
-        run: bundle exec rspec --format RSpec::Github::Formatter --format documentation
+        run: >-
+          bundle exec parallel_rspec -n 2 --serialize-stdout --combine-stderr
+          -o "--format RSpec::Github::Formatter --format documentation"
       - name: Archive test artifacts
         uses: actions/upload-artifact@v4
         if: success() || failure()

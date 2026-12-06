@@ -115,6 +115,7 @@ RSpec.configure do |config|
   end
 
   Capybara.always_include_port = true
+  Capybara.default_max_wait_time = 5
   Capybara.server_port = Settings.url.port
   Capybara.app_host = "http://#{Settings.url.host}"
 

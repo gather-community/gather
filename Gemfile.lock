@@ -522,6 +522,8 @@ GEM
     os (1.1.4)
     ostruct (0.6.3)
     parallel (1.28.0)
+    parallel_tests (5.9.0)
+      parallel
     parser (3.3.13.0)
       ast (~> 2.4.1)
       racc
@@ -887,6 +889,7 @@ DEPENDENCIES
   net-http
   omniauth-google-oauth2 (~> 1.2)
   omniauth-rails_csrf_protection (~> 2.0)
+  parallel_tests (~> 5.9)
   pg (~> 1.7)
   phony_rails (~> 0.12)
   pry (~> 0.14)

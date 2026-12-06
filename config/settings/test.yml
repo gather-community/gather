@@ -1,7 +1,7 @@
 url:
   host: gatherdev.org
   protocol: http
-  port: 31337
+  port: <%= 31337 + ENV["TEST_ENV_NUMBER"].to_i %>
 
 oauth:
   google:

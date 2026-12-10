@@ -61,6 +61,7 @@ NOT_SEARCHABLE_MODELS = [
   "Meals::Signup",
   "Meals::SignupPart",
   "Meals::Type",
+  "Meals::UserRestriction",
   "Messaging::Account",
   "Messaging::Transaction",
   "People::Guardianship",

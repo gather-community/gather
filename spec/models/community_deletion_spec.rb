@@ -130,6 +130,7 @@ describe Community, :without_tenant do
       create(:meal)
       create(:meal_message)
       create(:restriction)
+      create(:meal_user_restriction)
       create(:meal_role)
       create(:meal_role_reminder)
       create(:meal_role_reminder_delivery)

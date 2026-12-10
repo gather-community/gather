@@ -64,8 +64,8 @@ gem "rolify", "~> 6.0"
 # image_processing 2.0 made the variant processor a soft dependency; we use the :vips
 # processor (see config/application.rb), so ruby-vips must be declared explicitly.
 gem "ruby-vips", "~> 2.0"
-gem "sentry-ruby", "~> 5.4"
-gem "sentry-rails", "~> 5.4"
+gem "sentry-ruby", "~> 7.3"
+gem "sentry-rails", "~> 7.3"
 gem "sassc-rails", "~> 2.1"
 gem "serviceworker-rails", "~> 0.7"
 gem "simple_form", "~> 5.0"

@@ -4,9 +4,9 @@ source "https://rubygems.org"
 
 gem "active_model_serializers", "~> 0.10.16"
 gem "acts_as_list", "~> 1.2"
-gem "acts_as_tenant", "~> 2.2"
+gem "acts_as_tenant", "~> 2.3"
 gem "attribute_normalizer", "~> 1.2"
-gem "aws-sdk-s3", "~> 1.245", require: false
+gem "aws-sdk-s3", "~> 1.247", require: false
 gem "babosa", "~> 2.1"
 gem "bootsnap", "~> 1.26"
 gem "bootstrap-kaminari-views", "~> 0.0"
@@ -32,14 +32,14 @@ gem "exception_notification", "~> 5.0"
 gem "factory_bot_rails", "~> 6.5"
 gem "faker", "~> 3.8"
 gem "font-awesome-sass", "~> 6.7"
-gem "google-apis-drive_v3", "~> 0.89"
+gem "google-apis-drive_v3", "~> 0.91"
 gem "googleauth", "~> 1.17"
 gem "hcaptcha", "~> 7.1"
 gem "hirb", "~> 0.7"
 gem "i18n-js", "~> 4.2"
 gem "icalendar", "~> 2.13"
-gem "ice_cube", "~> 0.16"
-gem "image_processing", "~> 2.2"
+gem "ice_cube", "~> 0.18"
+gem "image_processing", "~> 2.3"
 gem "inline_svg", "~> 1.8"
 gem "jquery-rails", "~> 4.6"
 gem "jsbundling-rails", "~> 1.3"
@@ -64,8 +64,8 @@ gem "rolify", "~> 6.0"
 # image_processing 2.0 made the variant processor a soft dependency; we use the :vips
 # processor (see config/application.rb), so ruby-vips must be declared explicitly.
 gem "ruby-vips", "~> 2.0"
-gem "sentry-ruby", "~> 5.4"
-gem "sentry-rails", "~> 5.4"
+gem "sentry-ruby", "~> 7.3"
+gem "sentry-rails", "~> 7.3"
 gem "sassc-rails", "~> 2.1"
 gem "serviceworker-rails", "~> 0.7"
 gem "simple_form", "~> 5.0"
@@ -113,7 +113,7 @@ group :development, :test do
   gem "standard", "~> 1.53"
   gem "thin", "~> 2.0"
   gem "vcr", "~> 6.4"
-  gem "webmock", "~> 3.42"
+  gem "webmock", "~> 4.0"
 
   # Great for debugging i18n paths. Uncomment temporarily when neeeded.
   # Adds a lot of junk to the log when not needed, so only uncomment if needed.
@@ -128,7 +128,7 @@ group :test do
   gem "rspec-github", require: false
 end
 
-gem "stripe", "~> 20.1"
+gem "stripe", "~> 21.1"
 
 # GSM-7/UCS-2 encoding detection and SMS segment counting, for pricing outbound SMS.
 gem "smstools", "~> 0.2"

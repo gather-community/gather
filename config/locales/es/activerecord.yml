@@ -418,6 +418,7 @@ es:
           attributes:
             user_id:
               role_not_in_formula: "El rol «%{role}» no corresponde a la fórmula seleccionada" # MT
+              already_assigned: "Esta persona ya está apuntada como «%{role}» en esta comida" # MT
         calendars/event:
           attributes:
             starts_at:

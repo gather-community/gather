@@ -421,6 +421,7 @@ fi:
           attributes:
             user_id:
               role_not_in_formula: "Rooli ”%{role}” ei vastaa valittua hinnoittelukaavaa" # MT
+              already_assigned: "Tämä henkilö on jo ilmoittautunut tähän ateriaan roolissa ”%{role}”" # MT
         calendars/event:
           attributes:
             starts_at:

@@ -20,7 +20,7 @@ fr:
     error_notification:
       default_message: "Veuillez corriger les problèmes ci-dessous :" # MT
       field_errors:
-        one: "Il y a 1 erreur dans le formulaire ci-dessous." # MT
+        one: "Il y a %{count} erreur dans le formulaire ci-dessous." # MT
         other: "Il y a %{count} erreurs dans le formulaire ci-dessous." # MT
     labels:
       communities_signup:
@@ -104,7 +104,7 @@ fr:
       billing_transaction:
         incurred_on: "Cette date s'affichera comme date de la transaction sur les relevés. La date du jour sera aussi enregistrée avec la transaction." # MT
         description: "La description sera montrée à la personne sur le relevé. Une description détaillée peut aider à régler d'éventuels écarts plus tard." # MT
-        code_html: "<i class='fa fa-arrow-up'></i> Augmente le montant dû &nbsp;&nbsp;&nbsp; <i class='fa fa-arrow-down'></i> Diminue le montant dû" # MT
+        code: "Les frais augmentent ce que doit le foyer. Les crédits le diminuent." # MT
         value: "Le montant doit être positif. Le type de transaction (ci-dessus) détermine s'il augmente ou diminue le compte." # MT
       billing_template:
         member_type_ids: "Choisissez le ou les types de membre auxquels ce modèle s'applique." # MT
@@ -169,7 +169,6 @@ fr:
         joined_on: "Date approximative de votre arrivée dans la communauté" # MT
         job_choosing_proxy_id: "Une personne extérieure à votre foyer qui peut s'inscrire aux tâches à votre place. Les membres du foyer le peuvent déjà par défaut." # MT
         email: "L'adresse e-mail à laquelle vous préférez être contacté. Aussi utilisée pour la connexion avec mot de passe." # MT
-        google_email: "L'adresse e-mail liée au compte Google utilisé pour la connexion. Elle n'est pas affichée dans l'annuaire. Demandez à un <a href='/roles'>administrateur</a> si vous devez la changer." # MT
         paypal_email: "L'adresse e-mail de votre compte PayPal. Utilisée pour les remboursements des cuisiniers. Laissez vide pour utiliser votre adresse e-mail principale ci-dessus." # MT
         full_access: "Les enfants sans accès complet ne peuvent pas se connecter à Gather, mais figurent dans l'annuaire. Les enfants avec accès complet comptent comme des adultes pour la facturation." # MT
         certify_13_or_older: "Les enfants doivent avoir 13 ans ou plus pour se connecter à Gather." # MT
@@ -231,6 +230,17 @@ fr:
         active:
           active_only: "Comptes actifs seulement" # MT
           all: "Tous les comptes" # MT
+      # Transaction type labels on the transaction and template forms. Statements and lists use the
+      # shorter transaction_codes.* labels.
+      billing_transaction:
+        code:
+          meal: "Frais de repas" # MT
+          dues: "Frais de cotisation" # MT
+          payout: "Versement au membre" # MT
+          othchg: "Autres frais" # MT
+          payment: "Paiement à la communauté" # MT
+          reimb: "Crédit de remboursement de repas" # MT
+          othcrd: "Autre crédit" # MT
       communities_signup:
         status:
           all: "Toutes" # MT

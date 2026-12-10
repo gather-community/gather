@@ -102,7 +102,7 @@ en:
       billing_transaction:
         incurred_on: "This date will show as the trasaction date on statements. Today's date will also be saved with the transaction."
         description: "Description will be shown to the user on the statement. A detailed description can help resolve discrepancies in the future."
-        code_html: "<i class='fa fa-arrow-up'></i> Increases amount user owes &nbsp;&nbsp;&nbsp; <i class='fa fa-arrow-down'></i> Decreases amount user owes"
+        code: "Charges increase what the household owes. Credits decrease it."
         value: "Amount must be positive. The transaction type (above) determines whether the amount increases or decreases the account."
       billing_template:
         member_type_ids: "Select the member type(s) this template applies to."
@@ -167,7 +167,6 @@ en:
         joined_on: "Approximate date when you joined the community"
         job_choosing_proxy_id: "Someone outside your household who can sign up for jobs on your behalf. Household members can already do this by default."
         email: "The email address at which you'd prefer to be contacted. Also used for signing in with a password."
-        google_email: "The email address tied to the Google account used for sign-in. Not displayed in the directory. Ask an <a href='/roles'>admin</a> if you need this changed."
         paypal_email: "The email address on your PayPal account. Used for cook reimbursements. Leave blank to use your main email address shown above."
         full_access: "Children without full access can't sign in to Gather but appear in the directory. Children with full access count as adults for billing purposes."
         certify_13_or_older: "Children must be 13 years or older to sign in to Gather."
@@ -229,6 +228,17 @@ en:
         active:
           active_only: "Show Active Only"
           all: "Show All"
+      # Transaction type labels on the transaction and template forms. Statements and lists use the
+      # shorter transaction_codes.* labels.
+      billing_transaction:
+        code:
+          meal: "Meal charge"
+          dues: "Membership dues charge"
+          payout: "Payout to user"
+          othchg: "Other charge"
+          payment: "Payment to community"
+          reimb: "Meal reimbursement credit"
+          othcrd: "Other credit"
       communities_signup:
         status:
           all: "All"

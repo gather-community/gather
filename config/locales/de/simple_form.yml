@@ -104,7 +104,7 @@ de:
       billing_transaction:
         incurred_on: "Dieses Datum erscheint auf den Kontoauszügen als Buchungsdatum. Das heutige Datum wird ebenfalls mit der Buchung gespeichert." # MT
         description: "Die Beschreibung erscheint auf dem Kontoauszug. Eine genaue Beschreibung hilft, spätere Unstimmigkeiten zu klären." # MT
-        code_html: "<i class='fa fa-arrow-up'></i> Erhöht den geschuldeten Betrag &nbsp;&nbsp;&nbsp; <i class='fa fa-arrow-down'></i> Verringert den geschuldeten Betrag" # MT
+        code: "Belastungen erhöhen, was der Haushalt schuldet. Gutschriften verringern es." # MT
         value: "Der Betrag muss positiv sein. Die Buchungsart (oben) bestimmt, ob der Betrag das Konto erhöht oder verringert." # MT
       billing_template:
         member_type_ids: "Wähle die Mitgliedsart(en), für die diese Vorlage gilt." # MT
@@ -169,7 +169,6 @@ de:
         joined_on: "Ungefähres Datum, an dem du der Gemeinschaft beigetreten bist" # MT
         job_choosing_proxy_id: "Jemand außerhalb deines Haushalts, der sich für dich für Aufgaben anmelden darf. Mitglieder deines Haushalts dürfen das sowieso." # MT
         email: "Die E-Mail-Adresse, unter der du am liebsten erreichbar bist. Wird auch für die Anmeldung mit Passwort verwendet." # MT
-        google_email: "Die E-Mail-Adresse des Google-Kontos, mit dem du dich anmeldest. Wird nicht im Verzeichnis angezeigt. Wende dich an einen <a href='/roles'>Admin</a>, wenn sie geändert werden muss." # MT
         paypal_email: "Die E-Mail-Adresse deines PayPal-Kontos. Wird für Rückerstattungen an die Küchenleitung verwendet. Leer lassen, um die Haupt-E-Mail-Adresse oben zu verwenden." # MT
         full_access: "Kinder ohne vollen Zugang können sich nicht bei Gather anmelden, erscheinen aber im Verzeichnis. Kinder mit vollem Zugang zählen bei der Abrechnung als Erwachsene." # MT
         certify_13_or_older: "Kinder müssen mindestens 13 Jahre alt sein, um sich bei Gather anzumelden." # MT
@@ -231,6 +230,17 @@ de:
         active:
           active_only: "Nur aktive anzeigen" # MT
           all: "Alle anzeigen" # MT
+      # Transaction type labels on the transaction and template forms. Statements and lists use the
+      # shorter transaction_codes.* labels.
+      billing_transaction:
+        code:
+          meal: "Mahlzeit-Belastung" # MT
+          dues: "Belastung Mitgliedsbeitrag" # MT
+          payout: "Auszahlung an Mitglied" # MT
+          othchg: "Sonstige Belastung" # MT
+          payment: "Zahlung an die Gemeinschaft" # MT
+          reimb: "Gutschrift Mahlzeit-Rückerstattung" # MT
+          othcrd: "Sonstige Gutschrift" # MT
       communities_signup:
         status:
           all: "Alle" # MT

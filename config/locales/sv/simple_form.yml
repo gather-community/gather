@@ -104,7 +104,7 @@ sv:
       billing_transaction:
         incurred_on: "Det här datumet visas som transaktionsdatum på kontoutdragen. Dagens datum sparas också med transaktionen." # MT
         description: "Beskrivningen visas på kontoutdraget. En utförlig beskrivning kan hjälpa till att reda ut oklarheter senare." # MT
-        code_html: "<i class='fa fa-arrow-up'></i> Ökar beloppet som är skyldigt &nbsp;&nbsp;&nbsp; <i class='fa fa-arrow-down'></i> Minskar beloppet som är skyldigt" # MT
+        code: "Debiteringar ökar det hushållet är skyldigt. Krediteringar minskar det." # MT
         value: "Beloppet måste vara positivt. Transaktionstypen (ovan) avgör om beloppet ökar eller minskar kontot." # MT
       billing_template:
         member_type_ids: "Välj de medlemstyper som mallen gäller för." # MT
@@ -169,7 +169,6 @@ sv:
         joined_on: "Ungefärligt datum när du kom med i gemenskapen" # MT
         job_choosing_proxy_id: "Någon utanför ditt hushåll som kan anmäla sig till uppgifter åt dig. Medlemmar i ditt hushåll kan redan göra det." # MT
         email: "Den e-postadress du helst vill bli kontaktad på. Används också för att logga in med lösenord." # MT
-        google_email: "E-postadressen till det Google-konto du loggar in med. Visas inte i medlemsförteckningen. Fråga en <a href='/roles'>administratör</a> om den behöver ändras." # MT
         paypal_email: "E-postadressen till ditt PayPal-konto. Används för ersättning till kockar. Lämna tomt för att använda din vanliga e-postadress ovan." # MT
         full_access: "Barn utan full åtkomst kan inte logga in i Gather men syns i medlemsförteckningen. Barn med full åtkomst räknas som vuxna vid fakturering." # MT
         certify_13_or_older: "Barn måste vara minst 13 år för att logga in i Gather." # MT
@@ -231,6 +230,17 @@ sv:
         active:
           active_only: "Visa bara aktiva" # MT
           all: "Visa alla" # MT
+      # Transaction type labels on the transaction and template forms. Statements and lists use the
+      # shorter transaction_codes.* labels.
+      billing_transaction:
+        code:
+          meal: "Måltidsdebitering" # MT
+          dues: "Debitering av medlemsavgift" # MT
+          payout: "Utbetalning till medlem" # MT
+          othchg: "Övrig debitering" # MT
+          payment: "Betalning till gemenskapen" # MT
+          reimb: "Kreditering av måltidsersättning" # MT
+          othcrd: "Övrig kreditering" # MT
       communities_signup:
         status:
           all: "Alla" # MT

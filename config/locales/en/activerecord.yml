@@ -410,6 +410,7 @@ en:
           attributes:
             user_id:
               role_not_in_formula: "Role '%{role}' does not match the selected formula"
+              already_assigned: "This person is already signed up for %{role} for this meal"
         calendars/event:
           attributes:
             starts_at:

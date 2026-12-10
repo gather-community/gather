@@ -157,24 +157,53 @@ describe "event calendar", js: true do
       expect(page).to have_css(".fc-header-toolbar h2", text: time2_my)
     end
 
+    %w[week day].each do |view|
+      scenario "early morning hours toggle retains focus and exposes state in #{view} view" do
+        visit(calendar_events_path(calendar1, view: view))
+        expect(page).to have_css(".fc-agenda#{view.capitalize}-view")
+
+        button = find_button("Show early morning hours")
+        expect(button["aria-expanded"]).to eq("false")
+        expect(button["aria-controls"]).to eq("calendar")
+        page.execute_script("arguments[0].focus()", button)
+        button.send_keys(:enter)
+        expect(page).to have_css(".early[aria-expanded=true]", text: "Hide early morning hours")
+        expect(page).to have_css(".fc-time-grid .fc-slats tr[data-time='00:00:00']")
+        expect(page.evaluate_script("document.activeElement.id")).to eq("early-hours-toggle")
+
+        find_button("Hide early morning hours").send_keys(:space)
+        expect(page).to have_css(".early[aria-expanded=false]", text: "Show early morning hours")
+        expect(page).to have_no_css(".fc-time-grid .fc-slats tr[data-time='00:00:00']")
+        expect(page.evaluate_script("document.activeElement.id")).to eq("early-hours-toggle")
+
+        # Repeated activation keeps the same native button and focus.
+        find_button("Show early morning hours").send_keys(:space)
+        expect(page).to have_css(".early[aria-expanded=true]", text: "Hide early morning hours")
+        expect(page.evaluate_script("document.activeElement.id")).to eq("early-hours-toggle")
+        find_button("Hide early morning hours").send_keys(:enter)
+        expect(page).to have_css(".early[aria-expanded=false]", text: "Show early morning hours")
+        expect(page.evaluate_script("document.activeElement.id")).to eq("early-hours-toggle")
+      end
+    end
+
     scenario "early morning toggle updates URL and carries through sidebar links" do
       visit(calendar_events_path(calendar1))
       expect(page).to have_css(".fc-agendaWeek-button.fc-state-active")
 
-      find("#show-early").click
+      find("#early-hours-toggle").click
       expect(page).to have_current_path(/[?&]early=true/)
 
       # Toggling off removes the param.
-      find("#hide-early").click
+      find("#early-hours-toggle").click
       expect(current_url).not_to match(/[?&]early=/)
 
       # Sidebar links carry the early param to the destination calendar.
-      find("#show-early").click
+      find("#early-hours-toggle").click
       expect(page).to have_current_path(/[?&]early=true/)
       click_link("Bar Room")
       expect(page).to have_css(".fc-agendaWeek-button.fc-state-active") # calendar loaded
       expect(current_url).to match(/[?&]early=true/)
-      expect(page).to have_css("#hide-early", visible: true) # early morning is active
+      expect(page).to have_css(".early[aria-expanded=true]", text: "Hide early morning hours")
     end
 
     scenario "back button restores previous calendar position" do
@@ -296,16 +325,19 @@ describe "event calendar", js: true do
       visit(calendar_events_path(calendar))
 
       expect(page).to have_css(".fc-agendaWeek-view .fc-time-grid")
+      wait_for_calendar_events
       find(".fc-agendaWeek-button").send_keys(:enter)
       expect_active_gridcell(".fc-agendaWeek-view .fc-day[data-date][tabindex='0']")
 
       find(".fc-agendaDay-button").send_keys(:enter)
       expect(page).to have_css(".fc-agendaDay-view .fc-time-grid")
       expect_active_gridcell(".fc-agendaDay-view .fc-day[data-date][tabindex='0']")
+      wait_for_calendar_events
 
       find(".fc-month-button").send_keys(:enter)
       expect(page).to have_css(".fc-month-view .fc-bg .fc-day[data-date]")
       expect_active_gridcell(".fc-month-view .fc-day[data-date][tabindex='0']")
+      wait_for_calendar_events
 
       find(".fc-agendaWeek-button").send_keys(:enter)
       expect(page).to have_css(".fc-agendaWeek-view .fc-time-grid")
@@ -320,6 +352,7 @@ describe "event calendar", js: true do
       create(:event, calendar: calendar, name: "Second Wednesday Event", all_day: true,
         starts_at: date.next_day.in_time_zone, ends_at: date.next_day.end_of_day)
       visit(calendar_events_path(calendar, view: "week", date: date.to_fs(:no_time)))
+      wait_for_calendar_events("First Wednesday Event", "Second Wednesday Event")
 
       find(".fc-agendaWeek-button").send_keys(:enter)
       expect_active_gridcell(".fc-agendaWeek-view .fc-day-grid .fc-bg .fc-day[data-date][tabindex='0']")
@@ -425,7 +458,10 @@ describe "event calendar", js: true do
         starts_at: event_date.in_time_zone, ends_at: event_date.end_of_day)
 
       visit(calendar_events_path(calendar))
+      wait_for_calendar_events
       find(".fc-month-button").click
+      expect(page).to have_css(".fc-month-view")
+      wait_for_calendar_events("Board Social")
 
       empty_cell = month_day_cell_selector(Time.zone.today)
       page.execute_script("document.querySelector(#{empty_cell.to_json}).focus()")
@@ -459,6 +495,7 @@ describe "event calendar", js: true do
         starts_at: starts_at + 15.minutes, ends_at: starts_at + 75.minutes)
 
       visit(calendar_events_path(calendar))
+      wait_for_calendar_events("First Meeting", "Second Meeting")
 
       slot_selector =
         ".fc-agendaWeek-view .fc-gather-time-slot" \
@@ -509,6 +546,7 @@ describe "event calendar", js: true do
         starts_at: event_date.in_time_zone, ends_at: (event_date + 10.days).end_of_day)
 
       visit(calendar_events_path(calendar, view: "month", date: event_date.to_fs(:no_time)))
+      wait_for_calendar_events("Holiday", "Long Retreat")
 
       holiday_label = find(".fc-event", text: "Holiday")["aria-label"]
       expect(holiday_label).to include("All-day event on #{accessible_date(event_date)}")
@@ -550,6 +588,7 @@ describe "event calendar", js: true do
       create(:event, calendar: calendar, name: "Izzy", all_day: true,
         starts_at: date.next_day.in_time_zone, ends_at: date.next_day.end_of_day)
       visit(calendar_events_path(calendar, view: "month", date: date.to_fs(:no_time)))
+      wait_for_calendar_events("Bertie", "Lou", "Third", "Izzy")
 
       cell = month_day_cell_selector(date)
       page.execute_script("document.querySelector(#{cell.to_json}).focus()")
@@ -589,6 +628,7 @@ describe "event calendar", js: true do
       create(:event, calendar: calendar, name: "CONFERENCE", all_day: true,
         starts_at: date.next_day.in_time_zone, ends_at: (date + 4.days).end_of_day)
       visit(calendar_events_path(calendar, view: "week", date: date.to_fs(:no_time)))
+      wait_for_calendar_events("TEST", "Test 2", "Tuesday all-day", "CONFERENCE")
 
       cell = ".fc-agendaWeek-view .fc-day-grid .fc-bg .fc-day[data-date='#{date.to_fs(:no_time)}']"
       conference_cell =
@@ -634,6 +674,7 @@ describe "event calendar", js: true do
       create(:event, calendar: calendar, name: "CONFERENCE", all_day: true,
         starts_at: date.next_day.in_time_zone, ends_at: (date + 4.days).end_of_day)
       visit(calendar_events_path(calendar, view: "week", date: date.to_fs(:no_time)))
+      wait_for_calendar_events("TEST", "Test 2", "Tuesday all-day", "CONFERENCE")
 
       cell = ".fc-agendaWeek-view .fc-day-grid .fc-bg .fc-day[data-date='#{date.to_fs(:no_time)}']"
       page.execute_script("document.querySelector(#{cell.to_json}).focus()")
@@ -654,6 +695,7 @@ describe "event calendar", js: true do
       create(:event, calendar: calendar, name: "24 hr Progressive Dinner",
         starts_at: date.in_time_zone + 6.hours, ends_at: date.next_day.in_time_zone + 7.hours)
       visit(calendar_events_path(calendar, view: "week", date: date.to_fs(:no_time)))
+      wait_for_calendar_events("24 hr Progressive Dinner")
 
       ["06:00:00", "00:00:00"].each do |time|
         find(".early").click if time == "00:00:00"
@@ -688,6 +730,7 @@ describe "event calendar", js: true do
 
     scenario "supports keyboard navigation and labels for day and week time slots" do
       visit(calendar_events_path(calendar))
+      wait_for_calendar_events
 
       today = Time.zone.today
       today_date = today.to_fs(:no_time)
@@ -838,7 +881,7 @@ describe "event calendar", js: true do
       find(day_all_day_selector).send_keys(:arrow_down)
       expect_active_gridcell("#{day_first_slot_selector}[tabindex='0']")
 
-      find("#show-early").click
+      find("#early-hours-toggle").click
       midnight_slot_selector =
         ".fc-agendaDay-view .fc-gather-time-slot[data-date='#{today_date}'][data-time='00:00:00']"
       expect(page).to have_css(".fc-agendaDay-view .fc-divider[aria-hidden='true']", visible: false)
@@ -1105,6 +1148,13 @@ describe "event calendar", js: true do
     path = cur_calendar_id ? "/calendars/#{cur_calendar_id}/events" : "/calendars/events"
     permalink_url = "#{path}?view=month&date=#{time2_ymd}"
     expect(page).to have_css(%(a#permalink[href="#{permalink_url}"]))
+  end
+
+  # Waits until the event feed has loaded and each named event has its keyboard stop. Keys pressed
+  # sooner race the feed: when it lands, FullCalendar redraws the events and focus on them is lost.
+  def wait_for_calendar_events(*names)
+    expect(page).to have_css("#calendar[data-events-ready='true']")
+    names.each { |name| expect(page).to have_css(".fc-event[data-fc-a11y-primary='true']", text: name) }
   end
 
   def expect_active_gridcell(selector)

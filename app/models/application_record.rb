@@ -40,10 +40,6 @@ class ApplicationRecord < ActiveRecord::Base
     words.reduce(all) { |rel, word| rel.where(Gather::WordMatch.condition(expression, word)) }
   end
 
-  def self.txn_id
-    connection.execute("SELECT txid_current()").to_a[0]["txid_current"]
-  end
-
   def self.test_mock?
     false
   end

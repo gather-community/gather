@@ -110,7 +110,7 @@ nl:
       billing_transaction:
         incurred_on: "Deze datum staat als transactiedatum op afschriften. De datum van vandaag wordt ook bij de transactie opgeslagen." # MT
         description: "De omschrijving staat voor de gebruiker op het afschrift. Een duidelijke omschrijving helpt later om verschillen op te lossen." # MT
-        code_html: "<i class='fa fa-arrow-up'></i> Verhoogt het bedrag dat de gebruiker verschuldigd is &nbsp;&nbsp;&nbsp; <i class='fa fa-arrow-down'></i> Verlaagt het bedrag dat de gebruiker verschuldigd is" # MT
+        code: "Afschrijvingen verhogen wat het huishouden verschuldigd is. Tegoeden verlagen het." # MT
         value: "Het bedrag moet positief zijn. Het transactietype (hierboven) bepaalt of het bedrag het saldo van de rekening verhoogt of verlaagt." # MT
       billing_template:
         member_type_ids: "Kies het lidtype of de lidtypes waarvoor dit sjabloon geldt." # MT
@@ -175,7 +175,6 @@ nl:
         joined_on: "Ongeveer de datum waarop je bij de gemeenschap kwam" # MT
         job_choosing_proxy_id: "Iemand buiten je huishouden die namens jou kan aanmelden voor taken. Leden van je huishouden kunnen dit standaard al." # MT
         email: "Het e-mailadres waarop je het liefst benaderd wordt. Wordt ook gebruikt om met een wachtwoord in te loggen." # MT
-        google_email: "Het e-mailadres van het Google-account waarmee je inlogt. Wordt niet in de ledenlijst getoond. Vraag een <a href='/roles'>beheerder</a> als dit moet worden gewijzigd." # MT
         paypal_email: "Het e-mailadres van je PayPal-account. Wordt gebruikt voor vergoedingen aan koks. Laat leeg om je hoofde-mailadres hierboven te gebruiken." # MT
         full_access: "Kinderen zonder volledige toegang kunnen niet bij Gather inloggen, maar staan wel in de ledenlijst. Kinderen met volledige toegang tellen voor de facturatie als volwassenen." # MT
         certify_13_or_older: "Kinderen moeten 13 jaar of ouder zijn om bij Gather in te loggen." # MT
@@ -237,6 +236,17 @@ nl:
         active:
           active_only: "Alleen actieve tonen" # MT
           all: "Alles tonen" # MT
+      # Transaction type labels on the transaction and template forms. Statements and lists use the
+      # shorter transaction_codes.* labels.
+      billing_transaction:
+        code:
+          meal: "Maaltijdafschrijving" # MT
+          dues: "Afschrijving contributie" # MT
+          payout: "Uitbetaling aan lid" # MT
+          othchg: "Andere afschrijving" # MT
+          payment: "Betaling aan de gemeenschap" # MT
+          reimb: "Tegoed maaltijdvergoeding" # MT
+          othcrd: "Ander tegoed" # MT
       communities_signup:
         status:
           all: "Alle" # MT

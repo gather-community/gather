@@ -115,5 +115,88 @@ describe Meals::Assignment do
         end
       end
     end
+
+    describe "double signups" do
+      let(:formula) { create(:meal_formula, :with_two_roles) }
+      let(:asst_role) { formula.roles.detect { |r| r.title == "Assistant Cook" } }
+      let(:user) { create(:user) }
+      let(:other_user) { create(:user) }
+      let!(:meal) { create(:meal, formula: formula, asst_cooks: [user]) }
+
+      context "when role doesn't allow double signups" do
+        it "rejects a second assignment for the same person and role" do
+          assignment = build(:meal_assignment, meal: Meals::Meal.find(meal.id), role: asst_role, user: user)
+          expect(assignment).to have_errors(user_id: /already signed up for Assistant Cook/)
+        end
+
+        it "allows the same person in a different role" do
+          assignment = build(:meal_assignment, meal: Meals::Meal.find(meal.id), role: formula.head_cook_role,
+            user: user)
+          expect(assignment).not_to have_errors(user_id: /already signed up/)
+        end
+
+        it "allows a different person in the same role" do
+          assignment = build(:meal_assignment, meal: Meals::Meal.find(meal.id), role: asst_role,
+            user: other_user)
+          expect(assignment).to be_valid
+        end
+
+        it "rejects changing an assignment to a person already in that role" do
+          other = create(:meal_assignment, meal: meal, role: asst_role, user: other_user)
+          other.user = user
+          expect(other).to have_errors(user_id: /already signed up/)
+        end
+
+        it "rejects duplicates submitted together through the meal's nested attributes" do
+          meal = Meals::Meal.find(self.meal.id)
+          meal.assign_attributes(assignments_attributes: [
+            {role_id: asst_role.id, user_id: other_user.id},
+            {role_id: asst_role.id, user_id: other_user.id}
+          ])
+          expect(meal.save).to be(false)
+          new_assignments = meal.assignments.select(&:new_record?)
+          expect(new_assignments[0].errors[:user_id]).to be_empty
+          expect(new_assignments[1].errors[:user_id]).to contain_exactly(/already signed up/)
+        end
+
+        it "puts the error on the new assignment, not the saved one" do
+          meal = Meals::Meal.find(self.meal.id)
+          meal.assign_attributes(assignments_attributes: [{role_id: asst_role.id, user_id: user.id}])
+          expect(meal.save).to be(false)
+          saved, unsaved = meal.assignments.select { |a| a.role_id == asst_role.id }.partition(&:persisted?)
+          expect(saved[0].errors[:user_id]).to be_empty
+          expect(unsaved[0].errors[:user_id]).to contain_exactly(/already signed up/)
+        end
+
+        it "allows replacing a person by removing the old assignment in the same save" do
+          meal = Meals::Meal.find(self.meal.id)
+          old = meal.assignments.detect { |a| a.role_id == asst_role.id }
+          meal.assign_attributes(assignments_attributes: [
+            {id: old.id, _destroy: "1"},
+            {role_id: asst_role.id, user_id: user.id}
+          ])
+          expect(meal.save).to be(true)
+          expect(meal.reload.assignments.where(role: asst_role).pluck(:user_id)).to eq([user.id])
+        end
+
+        it "doesn't block editing a meal that already has duplicates" do
+          dupe = build(:meal_assignment, meal: meal, role: asst_role, user: user)
+          dupe.save!(validate: false)
+          meal = Meals::Meal.find(self.meal.id)
+          meal.assignments.each { |a| a.cook_menu_reminder_count += 1 }
+          meal.capacity = 50
+          expect(meal.save).to be(true)
+        end
+      end
+
+      context "when role allows double signups" do
+        before { asst_role.update!(double_signups_allowed: true) }
+
+        it "allows a second assignment for the same person and role" do
+          assignment = build(:meal_assignment, meal: Meals::Meal.find(meal.id), role: asst_role, user: user)
+          expect(assignment).to be_valid
+        end
+      end
+    end
   end
 end

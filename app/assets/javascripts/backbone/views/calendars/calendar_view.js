@@ -40,7 +40,7 @@ Gather.Views.Calendars.CalendarView = Backbone.View.extend({
     this._calendarLiveRegionText = null;
     this._renderedEventDateKeys = {};
     this._renderedEventRangesByKey = {};
-    this.showAppropriateEarlyLink();
+    this.updateEarlyHoursButton();
     this.initCalendar();
   },
 
@@ -72,6 +72,11 @@ Gather.Views.Calendars.CalendarView = Backbone.View.extend({
   },
 
   initCalendar() {
+    // data-events-ready is "true" once fetched events have been drawn and given their keyboard
+    // stops. Specs wait for it: keys pressed before then can land on events that FullCalendar is
+    // about to redraw, which loses focus.
+    this._eventsFetchDone = false;
+    this.calendar.attr("data-events-ready", "false");
     this.calendar.fullCalendar({
       defaultView:
         this.URL_PARAMS_TO_VIEW_TYPES[
@@ -260,6 +265,9 @@ Gather.Views.Calendars.CalendarView = Backbone.View.extend({
     this.applyFullCalendarEventA11y();
     this.updateCalendarLiveRegion();
     this.$el.trigger("viewRender"); // Notify other views
+    if (this._eventsFetchDone) {
+      this.calendar.attr("data-events-ready", "true");
+    }
   },
 
   updateCalendarLiveRegion(options) {
@@ -1286,6 +1294,11 @@ Gather.Views.Calendars.CalendarView = Backbone.View.extend({
 
   onLoading(isLoading) {
     Gather.loadingIndicator.toggle(isLoading);
+    // loading(false) fires before the fetched events are drawn, so onViewRender marks them ready.
+    this._eventsFetchDone = !isLoading;
+    if (isLoading) {
+      this.calendar.attr("data-events-ready", "false");
+    }
   },
 
   onEventChange(event, _, revertFunc) {
@@ -2018,7 +2031,7 @@ Gather.Views.Calendars.CalendarView = Backbone.View.extend({
   showHideEarly(e) {
     e.preventDefault();
     this.viewParams.earlyMorning = !this.viewParams.earlyMorning;
-    this.showAppropriateEarlyLink();
+    this.updateEarlyHoursButton();
     this.calendar.fullCalendar("option", "minTime", this.minTime());
     // Explicitly rebuild a11y slots and notify the link manager; minTime changes don't
     // always re-fire eventAfterAllRender since FullCalendar may skip that pipeline.
@@ -2031,13 +2044,11 @@ Gather.Views.Calendars.CalendarView = Backbone.View.extend({
     this.$el.trigger("viewRender");
   },
 
-  showAppropriateEarlyLink() {
-    this.$("#hide-early").css({
-      display: this.viewParams.earlyMorning ? "inline" : "none",
-    });
-    this.$("#show-early").css({
-      display: this.viewParams.earlyMorning ? "none" : "inline",
-    });
+  updateEarlyHoursButton() {
+    const button = this.$("#early-hours-toggle");
+    const expanded = !!this.viewParams.earlyMorning;
+    button.attr("aria-expanded", String(expanded));
+    button.text(button.data(expanded ? "hide-label" : "show-label"));
   },
 
 });

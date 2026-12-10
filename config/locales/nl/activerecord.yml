@@ -421,6 +421,7 @@ nl:
           attributes:
             user_id:
               role_not_in_formula: "De rol “%{role}” past niet bij de gekozen formule" # MT
+              already_assigned: "Deze persoon staat al ingeschreven als “%{role}” voor deze maaltijd" # MT
         calendars/event:
           attributes:
             starts_at:

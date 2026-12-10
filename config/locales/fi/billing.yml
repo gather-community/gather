@@ -14,12 +14,13 @@ fi:
   transaction_codes:
     meal: "Ateria" # MT
     dues: "Jäsenmaksu" # MT
+    payout: "Ulosmaksu" # MT
     payment: "Maksu" # MT
     reimb: "Kulukorvaus" # MT
     othcrd: "Muu hyvitys" # MT
     othchg: "Muu veloitus" # MT
     late: "Viivästysmaksu" # MT
-    initbal: "Alkusaldo" # MT
+    initcrd: "Alkusaldo" # MT
 
   accounts:
     updated: "Tili päivitetty." # MT
@@ -159,6 +160,10 @@ fi:
       statement_balance: "Tiliotteen saldo" # MT
 
   transactions:
+    core_fields:
+      # Headings over the two columns of transaction types on the transaction and template forms.
+      charges: "Veloitukset" # MT
+      credits: "Hyvitykset" # MT
     added: "Tapahtuma lisätty." # MT
     not_added: "Tapahtumaa ei lisätty. Voit muokata sitä alla ja yrittää uudelleen tai palata tilisivulle valitsemalla alta ”Peruuta”." # MT
     form:

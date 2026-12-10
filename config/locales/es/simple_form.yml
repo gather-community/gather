@@ -104,7 +104,7 @@ es:
       billing_transaction:
         incurred_on: "Esta fecha aparecerá como fecha del movimiento en los estados de cuenta. La fecha de hoy también se guardará con el movimiento." # MT
         description: "La descripción se mostrará a la persona en el estado de cuenta. Una descripción detallada puede ayudar a resolver discrepancias más adelante." # MT
-        code_html: "<i class='fa fa-arrow-up'></i> Aumenta lo que se debe &nbsp;&nbsp;&nbsp; <i class='fa fa-arrow-down'></i> Disminuye lo que se debe" # MT
+        code: "Los cargos aumentan lo que debe el hogar. Los abonos lo reducen." # MT
         value: "El importe debe ser positivo. El tipo de movimiento (arriba) determina si aumenta o disminuye la cuenta." # MT
       billing_template:
         member_type_ids: "Elige los tipos de miembro a los que se aplica esta plantilla." # MT
@@ -169,7 +169,6 @@ es:
         joined_on: "Fecha aproximada en la que llegaste a la comunidad" # MT
         job_choosing_proxy_id: "Alguien de fuera de tu hogar que puede inscribirse en tareas en tu nombre. Los miembros de tu hogar ya pueden hacerlo por defecto." # MT
         email: "La dirección de correo en la que prefieres que te contacten. También se usa para iniciar sesión con contraseña." # MT
-        google_email: "La dirección de correo vinculada a la cuenta de Google con la que inicias sesión. No se muestra en el directorio. Pide a un <a href='/roles'>administrador</a> que la cambie si lo necesitas." # MT
         paypal_email: "La dirección de correo de tu cuenta de PayPal. Se usa para los reembolsos de los cocineros. Déjalo en blanco para usar tu dirección de correo principal de arriba." # MT
         full_access: "Los niños sin acceso completo no pueden iniciar sesión en Gather, pero aparecen en el directorio. Los niños con acceso completo cuentan como adultos a efectos de facturación." # MT
         certify_13_or_older: "Los niños deben tener 13 años o más para iniciar sesión en Gather." # MT
@@ -231,6 +230,17 @@ es:
         active:
           active_only: "Solo cuentas activas" # MT
           all: "Todas las cuentas" # MT
+      # Transaction type labels on the transaction and template forms. Statements and lists use the
+      # shorter transaction_codes.* labels.
+      billing_transaction:
+        code:
+          meal: "Cargo por comida" # MT
+          dues: "Cargo por cuotas de socio" # MT
+          payout: "Desembolso al miembro" # MT
+          othchg: "Otro cargo" # MT
+          payment: "Pago a la comunidad" # MT
+          reimb: "Abono por reembolso de comida" # MT
+          othcrd: "Otro abono" # MT
       communities_signup:
         status:
           all: "Todas" # MT

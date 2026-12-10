@@ -110,7 +110,7 @@ it:
       billing_transaction:
         incurred_on: "Questa data comparirà come data del movimento negli estratti conto. Con il movimento verrà salvata anche la data di oggi." # MT
         description: "La descrizione verrà mostrata all'utente nell'estratto conto. Una descrizione dettagliata può aiutare a risolvere eventuali discrepanze in futuro." # MT
-        code_html: "<i class='fa fa-arrow-up'></i> Aumenta l'importo dovuto dall'utente &nbsp;&nbsp;&nbsp; <i class='fa fa-arrow-down'></i> Diminuisce l'importo dovuto dall'utente" # MT
+        code: "Gli addebiti aumentano quanto deve il nucleo. Gli accrediti lo riducono." # MT
         value: "L'importo deve essere positivo. Il tipo di movimento (sopra) determina se l'importo aumenta o diminuisce il conto." # MT
       billing_template:
         member_type_ids: "Seleziona i tipi di membro a cui si applica questo modello." # MT
@@ -175,7 +175,6 @@ it:
         joined_on: "Data approssimativa in cui sei entrato nella comunità" # MT
         job_choosing_proxy_id: "Una persona esterna al tuo nucleo che può iscriversi agli incarichi per conto tuo. I membri del nucleo possono già farlo." # MT
         email: "L'indirizzo email a cui preferisci essere contattato. Serve anche per accedere con la password." # MT
-        google_email: "L'indirizzo email legato all'account Google usato per accedere. Non compare nella rubrica. Chiedi a un <a href='/roles'>amministratore</a> se devi cambiarlo." # MT
         paypal_email: "L'indirizzo email del tuo conto PayPal. Serve per i rimborsi ai cuochi. Lascia vuoto per usare l'indirizzo email principale indicato sopra." # MT
         full_access: "I bambini senza accesso completo non possono accedere a Gather ma compaiono nella rubrica. I bambini con accesso completo contano come adulti ai fini della fatturazione." # MT
         certify_13_or_older: "I bambini devono avere almeno 13 anni per accedere a Gather." # MT
@@ -237,6 +236,17 @@ it:
         active:
           active_only: "Mostra solo attivi" # MT
           all: "Mostra tutti" # MT
+      # Transaction type labels on the transaction and template forms. Statements and lists use the
+      # shorter transaction_codes.* labels.
+      billing_transaction:
+        code:
+          meal: "Addebito pasto" # MT
+          dues: "Addebito quote associative" # MT
+          payout: "Erogazione al membro" # MT
+          othchg: "Altro addebito" # MT
+          payment: "Pagamento alla comunità" # MT
+          reimb: "Accredito rimborso pasto" # MT
+          othcrd: "Altro accredito" # MT
       communities_signup:
         status:
           all: "Tutte" # MT

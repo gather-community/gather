@@ -149,10 +149,11 @@ class User < ApplicationRecord
   has_many :group_memberships, class_name: "Groups::Membership", inverse_of: :user, dependent: :destroy
   has_one :group_mailman_user, class_name: "Groups::Mailman::User", inverse_of: :user, dependent: :destroy,
     autosave: false
-  # Dietary restrictions chosen on the person's profile. Rows go when either side is deleted (FK cascade).
+  # Dietary restrictions chosen on the person's profile.
   # Includes deactivated restrictions, which are kept but not shown; see active_meal_restrictions.
-  has_and_belongs_to_many :meal_restrictions, class_name: "Meals::Restriction",
-    join_table: :meal_restrictions_users, association_foreign_key: :meal_restriction_id
+  has_many :meal_user_restrictions, class_name: "Meals::UserRestriction", inverse_of: :user,
+    dependent: :destroy
+  has_many :meal_restrictions, through: :meal_user_restrictions, source: :restriction
   has_many :meal_assignments, class_name: "Meals::Assignment", inverse_of: :user, dependent: :destroy
   has_many :meal_costs, class_name: "Meals::Cost", foreign_key: :reimbursee_id,
     inverse_of: :reimbursee, dependent: :nullify

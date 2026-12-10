@@ -18,6 +18,8 @@ module Meals
     acts_as_tenant :cluster
 
     belongs_to :community, inverse_of: :restrictions
+    has_many :user_restrictions, class_name: "Meals::UserRestriction", inverse_of: :restriction,
+      dependent: :destroy
 
     scope :active, -> { where(deactivated: false) }
 

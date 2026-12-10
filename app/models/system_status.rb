@@ -6,9 +6,15 @@ class SystemStatus
   SERVICES = %i[app database redis elasticsearch backups mail].freeze
 
   # How old the most recently received test mail can be before mail is reported down (and we
-  # get paged). Normal operation keeps it around 10 minutes. An hour rides out brief delays at
-  # our mail relay without paging, while a real outage is still caught the same evening.
-  MAIL_MAX_AGE = 60.minutes
+  # get paged). Normal operation keeps it around 10 minutes. Four hours rides out delays at our
+  # mail relays, which have held mail for up to three hours and then delivered all of it.
+  MAIL_MAX_AGE = 4.hours
+
+  # Mail is never reported down overnight, so nobody gets paged in the middle of the night.
+  # A problem that is still there in the morning is reported when quiet hours end.
+  MAIL_QUIET_HOURS_ZONE = "America/New_York" # rubocop:disable Gather/HardCodedString -- tz identifier
+  MAIL_QUIET_HOURS_START = 22 # 10pm
+  MAIL_QUIET_HOURS_END = 8 # 8am
 
   def ok?
     statuses.values.all?
@@ -84,11 +90,19 @@ class SystemStatus
 
       # If mail is sent at t, the next job picks it up at t + 5 mins and sends a new mail
       # So if things are working normally, the max age should be 10 mins give or take
-      # We wait well beyond that before raising the alarm (see MAIL_MAX_AGE)
-      ago < MAIL_MAX_AGE
+      # We wait well beyond that before raising the alarm (see MAIL_MAX_AGE), and never raise it
+      # during quiet hours.
+      ago < MAIL_MAX_AGE || mail_quiet_hours?
     else
       Rails.logger.info("MAIL-UPTIME-LINE No mail recieved")
       false
     end
+  end
+
+  private
+
+  def mail_quiet_hours?
+    hour = Time.current.in_time_zone(MAIL_QUIET_HOURS_ZONE).hour
+    hour >= MAIL_QUIET_HOURS_START || hour < MAIL_QUIET_HOURS_END
   end
 end

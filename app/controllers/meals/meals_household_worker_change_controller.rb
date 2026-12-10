@@ -9,8 +9,8 @@ module Meals
       authorize(@meal)
       @worker_change_notifier = WorkerChangeNotifier.new(current_user, @meal)
       @meal.assign_attributes(meal_params)
-      @meal.save
-      render_form
+      saved = @meal.save
+      render_form(expand: !saved)
     end
 
     protected
@@ -27,9 +27,9 @@ module Meals
       params.require(:meals_meal).permit(permitted)
     end
 
-    def render_form
+    def render_form(expand:)
       @household_workers = Meals::HouseholdWorkersPresenter.new(@meal, current_user.household)
-      @expand_help_out_form = false
+      @expand_help_out_form = expand
       render(partial: "meals/meals/household_worker_form")
     end
   end

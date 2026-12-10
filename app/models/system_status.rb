@@ -5,6 +5,11 @@ class SystemStatus
   BACKUP_TIMES_FILE = "/var/log/latest-backup-times"
   SERVICES = %i[app database redis elasticsearch backups mail].freeze
 
+  # How old the most recently received test mail can be before mail is reported down (and we
+  # get paged). Normal operation keeps it around 10 minutes. An hour rides out brief delays at
+  # our mail relay without paging, while a real outage is still caught the same evening.
+  MAIL_MAX_AGE = 60.minutes
+
   def ok?
     statuses.values.all?
   end
@@ -79,8 +84,8 @@ class SystemStatus
 
       # If mail is sent at t, the next job picks it up at t + 5 mins and sends a new mail
       # So if things are working normally, the max age should be 10 mins give or take
-      # So if it is more than 20 mins, we raise the alarm
-      ago < 20 * 60
+      # We wait well beyond that before raising the alarm (see MAIL_MAX_AGE)
+      ago < MAIL_MAX_AGE
     else
       Rails.logger.info("MAIL-UPTIME-LINE No mail recieved")
       false

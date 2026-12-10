@@ -420,6 +420,7 @@ sv:
           attributes:
             user_id:
               role_not_in_formula: "Rollen ”%{role}” passar inte den valda formeln" # MT
+              already_assigned: "Den här personen är redan anmäld som ”%{role}” för den här måltiden" # MT
         calendars/event:
           attributes:
             starts_at:

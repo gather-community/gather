@@ -17,6 +17,7 @@ module Stripe
       # Persist the raw payload for debugging before doing any processing. Then emit a greppable line
       # tying this webhook to a community; the full payload lives in the DB by webhook_id.
       WebhookEvent.record!(event, JSON.parse(payload))
+      return head(:unprocessable_entity) unless api_release_matches?(event)
       log_webhook_arrival(event)
 
       handle_event(event)
@@ -31,6 +32,27 @@ module Stripe
     end
 
     private
+
+    # A webhook payload is shaped by the API version set on the endpoint in the Stripe dashboard, not by
+    # the version our requests use (see config/initializers/stripe.rb). When the two drift apart, field
+    # lookups such as InvoiceFields.subscription_id come back nil and the event is silently dropped, so
+    # we refuse it loudly instead. Stripe retries a refused event for up to three days, so nothing is
+    # lost once the endpoint is fixed.
+    #
+    # Only the release name (the part after the date, e.g. "endive") has to match. Stripe makes breaking
+    # changes only at a new release; the monthly versions within one only add fields.
+    def api_release_matches?(event)
+      return true if api_release(event.api_version) == api_release(::Stripe.api_version)
+      Gather::ErrorReporter.instance.report(
+        RuntimeError.new("Stripe webhook API version doesn't match the pinned version"),
+        data: {event_id: event.id, event_api_version: event.api_version, pinned: ::Stripe.api_version}
+      )
+      false
+    end
+
+    def api_release(version)
+      version.to_s.split(".", 2).second
+    end
 
     def handle_event(event)
       object = event.data.object

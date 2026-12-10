@@ -104,7 +104,7 @@ sv:
       billing_transaction:
         incurred_on: "Det här datumet visas som transaktionsdatum på kontoutdragen. Dagens datum sparas också med transaktionen." # MT
         description: "Beskrivningen visas på kontoutdraget. En utförlig beskrivning kan hjälpa till att reda ut oklarheter senare." # MT
-        code_html: "<i class='fa fa-arrow-up'></i> Ökar beloppet som är skyldigt &nbsp;&nbsp;&nbsp; <i class='fa fa-arrow-down'></i> Minskar beloppet som är skyldigt" # MT
+        code: "Debiteringar ökar det hushållet är skyldigt. Krediteringar minskar det." # MT
         value: "Beloppet måste vara positivt. Transaktionstypen (ovan) avgör om beloppet ökar eller minskar kontot." # MT
       billing_template:
         member_type_ids: "Välj de medlemstyper som mallen gäller för." # MT
@@ -230,6 +230,17 @@ sv:
         active:
           active_only: "Visa bara aktiva" # MT
           all: "Visa alla" # MT
+      # Transaction type labels on the transaction and template forms. Statements and lists use the
+      # shorter transaction_codes.* labels.
+      billing_transaction:
+        code:
+          meal: "Måltidsdebitering" # MT
+          dues: "Debitering av medlemsavgift" # MT
+          payout: "Utbetalning till medlem" # MT
+          othchg: "Övrig debitering" # MT
+          payment: "Betalning till gemenskapen" # MT
+          reimb: "Kreditering av måltidsersättning" # MT
+          othcrd: "Övrig kreditering" # MT
       communities_signup:
         status:
           all: "Alla" # MT

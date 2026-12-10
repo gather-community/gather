@@ -485,6 +485,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_24_220000) do
     t.string "status", limit: 16, default: "new", null: false
     t.string "token", null: false
     t.datetime "updated_at", null: false
+    t.datetime "expired_at"
     t.index ["cluster_id"], name: "index_gdrive_migration_requests_on_cluster_id"
     t.index ["file_drop_drive_id"], name: "index_gdrive_migration_requests_on_file_drop_drive_id", unique: true
     t.index ["operation_id", "google_email"], name: "index_migration_requests_on_operation_id_and_google_email", unique: true

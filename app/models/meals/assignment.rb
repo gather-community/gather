@@ -39,6 +39,7 @@ module Meals
     delegate :community, to: :meal
 
     validate :role_matches_formula
+    validate :no_double_signups
 
     def empty?
       user_id.blank?
@@ -85,6 +86,49 @@ module Meals
 
     def shift_time_offset(start_or_end)
       community.settings.meals.default_shift_times[start_or_end][role].minutes
+    end
+
+    def no_double_signups
+      return unless check_for_double_signup?
+      errors.add(:user_id, :already_assigned, role: role.title) if duplicates_earlier_assignment?
+    end
+
+    def check_for_double_signup?
+      complete_and_live? && !role.double_signups_allowed? && slot_changed?
+    end
+
+    # Syncs from a work shift are skipped because the shift enforces the same rule.
+    def complete_and_live?
+      user_id.present? && role.present? && meal.present? && !syncing? && !marked_for_destruction?
+    end
+
+    def slot_changed?
+      new_record? || will_save_change_to_user_id? || will_save_change_to_role_id?
+    end
+
+    def duplicates_earlier_assignment?
+      earlier_duplicate_in_memory? || duplicate_in_database?
+    end
+
+    def earlier_duplicate_in_memory?
+      loaded = meal.assignments.target
+      own_index = loaded.index { |a| a.equal?(self) } || loaded.size
+      loaded.each_with_index.any? { |other, index| earlier_duplicate?(other, index < own_index) }
+    end
+
+    def earlier_duplicate?(other, comes_before)
+      return false if other.equal?(self) || other.marked_for_destruction? || !same_slot?(other)
+      other.persisted? || (new_record? && comes_before)
+    end
+
+    def duplicate_in_database?
+      ids_in_memory = meal.assignments.target.map(&:id) << id
+      self.class.where(meal_id: meal_id, role_id: role_id, user_id: user_id)
+        .where.not(id: ids_in_memory.compact).exists?
+    end
+
+    def same_slot?(other)
+      other.user_id == user_id && other.role_id == role_id
     end
 
     def role_matches_formula

@@ -420,6 +420,7 @@ de:
           attributes:
             user_id:
               role_not_in_formula: "Die Rolle „%{role}“ passt nicht zur gewählten Preisformel" # MT
+              already_assigned: "Diese Person ist für diese Mahlzeit schon als „%{role}“ eingetragen" # MT
         calendars/event:
           attributes:
             starts_at:

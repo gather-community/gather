@@ -14,12 +14,13 @@ de:
   transaction_codes:
     meal: "Mahlzeit" # MT
     dues: "Mitgliedsbeitrag" # MT
+    payout: "Auszahlung" # MT
     payment: "Zahlung" # MT
     reimb: "Rückerstattung" # MT
     othcrd: "Sonstige Gutschrift" # MT
     othchg: "Sonstige Belastung" # MT
     late: "Säumnisgebühr" # MT
-    initbal: "Anfangssaldo" # MT
+    initcrd: "Anfangssaldo" # MT
 
   accounts:
     updated: "Konto aktualisiert." # MT
@@ -159,6 +160,10 @@ de:
       statement_balance: "Saldo laut Kontoauszug" # MT
 
   transactions:
+    core_fields:
+      # Headings over the two columns of transaction types on the transaction and template forms.
+      charges: "Belastungen" # MT
+      credits: "Gutschriften" # MT
     added: "Buchung hinzugefügt." # MT
     not_added: "Die Buchung wurde nicht hinzugefügt. Du kannst sie unten bearbeiten und es noch einmal versuchen, oder unten auf „Abbrechen“ klicken, um zur Kontenseite zurückzukehren." # MT
     form:

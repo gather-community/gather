@@ -110,7 +110,7 @@ nl:
       billing_transaction:
         incurred_on: "Deze datum staat als transactiedatum op afschriften. De datum van vandaag wordt ook bij de transactie opgeslagen." # MT
         description: "De omschrijving staat voor de gebruiker op het afschrift. Een duidelijke omschrijving helpt later om verschillen op te lossen." # MT
-        code_html: "<i class='fa fa-arrow-up'></i> Verhoogt het bedrag dat de gebruiker verschuldigd is &nbsp;&nbsp;&nbsp; <i class='fa fa-arrow-down'></i> Verlaagt het bedrag dat de gebruiker verschuldigd is" # MT
+        code: "Afschrijvingen verhogen wat het huishouden verschuldigd is. Tegoeden verlagen het." # MT
         value: "Het bedrag moet positief zijn. Het transactietype (hierboven) bepaalt of het bedrag het saldo van de rekening verhoogt of verlaagt." # MT
       billing_template:
         member_type_ids: "Kies het lidtype of de lidtypes waarvoor dit sjabloon geldt." # MT
@@ -236,6 +236,17 @@ nl:
         active:
           active_only: "Alleen actieve tonen" # MT
           all: "Alles tonen" # MT
+      # Transaction type labels on the transaction and template forms. Statements and lists use the
+      # shorter transaction_codes.* labels.
+      billing_transaction:
+        code:
+          meal: "Maaltijdafschrijving" # MT
+          dues: "Afschrijving contributie" # MT
+          payout: "Uitbetaling aan lid" # MT
+          othchg: "Andere afschrijving" # MT
+          payment: "Betaling aan de gemeenschap" # MT
+          reimb: "Tegoed maaltijdvergoeding" # MT
+          othcrd: "Ander tegoed" # MT
       communities_signup:
         status:
           all: "Alle" # MT

@@ -104,7 +104,7 @@ de:
       billing_transaction:
         incurred_on: "Dieses Datum erscheint auf den Kontoauszügen als Buchungsdatum. Das heutige Datum wird ebenfalls mit der Buchung gespeichert." # MT
         description: "Die Beschreibung erscheint auf dem Kontoauszug. Eine genaue Beschreibung hilft, spätere Unstimmigkeiten zu klären." # MT
-        code_html: "<i class='fa fa-arrow-up'></i> Erhöht den geschuldeten Betrag &nbsp;&nbsp;&nbsp; <i class='fa fa-arrow-down'></i> Verringert den geschuldeten Betrag" # MT
+        code: "Belastungen erhöhen, was der Haushalt schuldet. Gutschriften verringern es." # MT
         value: "Der Betrag muss positiv sein. Die Buchungsart (oben) bestimmt, ob der Betrag das Konto erhöht oder verringert." # MT
       billing_template:
         member_type_ids: "Wähle die Mitgliedsart(en), für die diese Vorlage gilt." # MT
@@ -230,6 +230,17 @@ de:
         active:
           active_only: "Nur aktive anzeigen" # MT
           all: "Alle anzeigen" # MT
+      # Transaction type labels on the transaction and template forms. Statements and lists use the
+      # shorter transaction_codes.* labels.
+      billing_transaction:
+        code:
+          meal: "Mahlzeit-Belastung" # MT
+          dues: "Belastung Mitgliedsbeitrag" # MT
+          payout: "Auszahlung an Mitglied" # MT
+          othchg: "Sonstige Belastung" # MT
+          payment: "Zahlung an die Gemeinschaft" # MT
+          reimb: "Gutschrift Mahlzeit-Rückerstattung" # MT
+          othcrd: "Sonstige Gutschrift" # MT
       communities_signup:
         status:
           all: "Alle" # MT

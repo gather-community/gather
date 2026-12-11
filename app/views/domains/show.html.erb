@@ -9,7 +9,7 @@
   <% if multi_community? %>
     <tr>
       <td><%= t(".communities") %></td>
-      <td><%= domain.communities.map(&:name).join(", ") %></td>
+      <td><%= domain.community_names %></td>
     </tr>
   <% end %>
   <tr>

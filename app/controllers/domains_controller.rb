@@ -5,7 +5,7 @@ class DomainsController < ApplicationController
 
   before_action -> { nav_context(:groups, :domains) }
   helper_method :sample_domain
-  decorates_assigned :domain
+  decorates_assigned :domain, :domains
 
   def index
     authorize(sample_domain)

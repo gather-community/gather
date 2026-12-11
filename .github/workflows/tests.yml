@@ -3,6 +3,9 @@ name: RSpec & JS Tests
 on:
   push:
   pull_request:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/develop' && github.ref != 'refs/heads/master' }}
 jobs:
   tests:
     name: Tests
@@ -89,7 +92,7 @@ jobs:
       - name: Setup test database
         run: |
           cp config/database.yml.ci config/database.yml
-          bin/rails db:setup
+          bin/rails "parallel:setup[2]"
       - name: Configure sysctl limits (for elasticsearch)
         run: |
           sudo swapoff -a
@@ -106,8 +109,17 @@ jobs:
         run: |
           export DISPLAY=:99
           chromedriver --url-base=/wd/hub &
+      - name: Spec runtime cache
+        uses: actions/cache@v4
+        with:
+          path: tmp/parallel_runtime_rspec.log
+          key: spec-runtimes-${{ github.run_id }}
+          restore-keys: spec-runtimes-
       - name: RSpec Tests
-        run: bundle exec rspec --format RSpec::Github::Formatter --format documentation
+        run: >-
+          bundle exec parallel_rspec -n 2 --serialize-stdout --combine-stderr
+          -o "--format RSpec::Github::Formatter --format documentation
+          --format ParallelTests::RSpec::RuntimeLogger --out tmp/parallel_runtime_rspec.log"
       - name: Archive test artifacts
         uses: actions/upload-artifact@v4
         if: success() || failure()

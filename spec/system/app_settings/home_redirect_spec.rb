@@ -99,7 +99,7 @@ describe "home redirect" do
         scenario "user visits root with meals default home page set" do
           visit "/"
           expect(page).to have_title("Meals")
-          expect(current_url).to eq("http://#{home_cmty.slug}.gatherdev.org:31337/meals")
+          expect(current_url).to eq("http://#{home_cmty.slug}.gatherdev.org:#{Settings.url.port}/meals")
         end
       end
 
@@ -109,7 +109,7 @@ describe "home redirect" do
         scenario "user visits root with directory default home page set" do
           visit "/"
           expect(page).to have_title("Directory")
-          expect(current_url).to eq("http://#{home_cmty.slug}.gatherdev.org:31337/users")
+          expect(current_url).to eq("http://#{home_cmty.slug}.gatherdev.org:#{Settings.url.port}/users")
         end
       end
 
@@ -119,7 +119,8 @@ describe "home redirect" do
         scenario "user visits root with calendars default home page set" do
           visit "/"
           expect(page).to have_title("Events & Reservations")
-          expect(current_url).to eq("http://#{home_cmty.slug}.gatherdev.org:31337/calendars/events")
+          expect(current_url)
+            .to eq("http://#{home_cmty.slug}.gatherdev.org:#{Settings.url.port}/calendars/events")
         end
       end
 
@@ -131,7 +132,7 @@ describe "home redirect" do
           expect(page).to have_title("Wiki")
 
           # Wiki index redirects again to home.
-          expect(current_url).to eq("http://#{home_cmty.slug}.gatherdev.org:31337/wiki/home")
+          expect(current_url).to eq("http://#{home_cmty.slug}.gatherdev.org:#{Settings.url.port}/wiki/home")
         end
       end
     end

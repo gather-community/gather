@@ -92,7 +92,6 @@ module Wiki
     private
 
     def prepare_search_lens
-      return unless FeatureFlag.lookup("search").on?(current_user)
       prepare_lenses({search: {form_action: search_path, hidden_params: {types: "wiki_page"}}})
     end
 

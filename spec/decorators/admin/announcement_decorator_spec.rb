@@ -9,8 +9,8 @@ describe Admin::AnnouncementDecorator do
     it "gives each status its own color" do
       expect(Admin::Announcement.statuses.keys.map(&:to_sym))
         .to match_array(described_class::STATUS_LABEL_CLASSES.keys)
-      html = build(:admin_announcement, sender: sender, status: :sent_email_only).decorate.status_label
-      expect(html).to include("label label-warning").and include("Sent email only")
+      html = build(:admin_announcement, sender: sender, status: :error).decorate.status_label
+      expect(html).to include("label label-danger").and include("Error")
     end
   end
 

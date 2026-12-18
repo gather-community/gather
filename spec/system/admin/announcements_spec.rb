@@ -40,6 +40,8 @@ describe "admin announcements" do
       expect(page).to have_content("Upgrade on Saturday")
       expect(page).to have_content("We're upgrading Gather on Saturday morning.")
       expect(page).to have_content("-- Ada L. for the Gather team")
+      expect(page)
+        .to have_content("viewable on the support forum at [link to the forum post, added when sent]")
       expect(page).to have_content("cannot be opted out of")
     end
 
@@ -58,6 +60,8 @@ describe "admin announcements" do
     expect(ActionMailer::Base.deliveries.map(&:to).flatten)
       .to contain_exactly(actor.email, admin.email, cluster_admin.email)
     expect(ActionMailer::Base.deliveries.map(&:subject).uniq).to eq(["Upgrade on Sunday"])
+    expect(ActionMailer::Base.deliveries.first.body.encoded)
+      .to include("viewable on the support forum at https://forum.example.com/t/upgrade/42")
 
     visit(admin_announcements_path)
     row = find("tr", text: "Upgrade on Sunday")

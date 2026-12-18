@@ -19,11 +19,19 @@ describe Admin::AnnouncementJob do
     allow(client).to receive(:post_topic).and_return("https://forum.example.com/t/maintenance/42")
   end
 
-  it "emails every admin, one message each, then posts to the forum" do
+  it "posts to the forum, then emails every admin, one message each, with a link to the post" do
+    # The post has to exist before any email goes out, since the emails link to it.
+    allow(client).to receive(:post_topic) do
+      expect(ActionMailer::Base.deliveries).to be_empty
+      "https://forum.example.com/t/maintenance/42"
+    end
+
     perform_job
 
     expect(ActionMailer::Base.deliveries.map(&:to))
       .to contain_exactly([sender.email], [admin.email], [other_cluster_admin.email])
+    expect(ActionMailer::Base.deliveries.map { |m| m.body.encoded })
+      .to all(include("viewable on the support forum at https://forum.example.com/t/maintenance/42"))
     expect(SupportForum::Client).to have_received(:new).with(test_mode: false)
     expect(client).to have_received(:post_topic)
       .with(user: sender, title: "Scheduled maintenance this weekend", raw: announcement.forum_body)
@@ -51,13 +59,14 @@ describe Admin::AnnouncementJob do
   context "when the forum post fails" do
     before { allow(client).to receive(:post_topic).and_raise(SupportForum::Error, "422: Title is too short") }
 
-    it "keeps the emails as sent and records the error" do
+    it "sends no emails and records the error" do
       expect(Gather::ErrorReporter.instance).to receive(:report)
       perform_job
       announcement.reload
-      expect(ActionMailer::Base.deliveries.size).to eq(3)
-      expect(announcement).to be_sent_email_only
-      expect(announcement.recipient_count).to eq(3)
+      expect(ActionMailer::Base.deliveries).to be_empty
+      expect(announcement).to be_error
+      expect(announcement.recipient_count).to be_nil
+      expect(announcement.sent_at).to be_nil
       expect(announcement.error_message).to eq("Forum post failed: 422: Title is too short")
     end
   end
@@ -71,7 +80,7 @@ describe Admin::AnnouncementJob do
       end
     end
 
-    it "stops, marks the announcement as an error, and doesn't post to the forum" do
+    it "stops and marks the announcement as an error, keeping the forum post's link" do
       expect(Gather::ErrorReporter.instance).to receive(:report)
       perform_job
       announcement.reload
@@ -79,7 +88,7 @@ describe Admin::AnnouncementJob do
       expect(announcement.recipient_count).to eq(1)
       expect(announcement.error_message)
         .to match(/failed after 1 of 3 were sent: Net::SMTPFatalError: 550 rejected/)
-      expect(client).not_to have_received(:post_topic)
+      expect(announcement.forum_post_url).to eq("https://forum.example.com/t/maintenance/42")
     end
   end
 

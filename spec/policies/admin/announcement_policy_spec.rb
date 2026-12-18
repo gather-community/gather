@@ -21,7 +21,7 @@ describe Admin::AnnouncementPolicy do
       it "permits super admins, for drafts only" do
         expect(subject).to permit(super_admin, draft)
         expect(subject).not_to permit(cluster_admin, draft)
-        %i[pending sent sent_email_only error].each do |status|
+        %i[pending sent error].each do |status|
           expect(subject).not_to permit(super_admin, build(:admin_announcement, status: status))
         end
       end

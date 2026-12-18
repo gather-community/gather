@@ -19,17 +19,18 @@
 #  sender_id       :bigint
 #
 module Admin
-  # An announcement from the Gather team to every admin in every cluster. It goes out by email (a required
-  # notification admins can't turn off) and is also posted to the support forum's Announcements category.
+  # An announcement from the Gather team to every admin in every cluster. It's posted to the support
+  # forum's Announcements category, then emailed (a required notification admins can't turn off) with a
+  # link to the post.
   #
   # Not tenant-scoped: announcements span clusters, like community signups.
   #
   # Statuses:
   # - draft: written and previewed, but not sent.
   # - pending: the send job is queued or running.
-  # - sent: the emails went out and the forum post was made.
-  # - sent_email_only: the emails went out but the forum post failed (error_message says why). Terminal.
-  # - error: sending the emails failed (error_message says why). Some admins may have got it.
+  # - sent: the forum post was made and the emails went out.
+  # - error: the forum post or an email failed (error_message says which). If the post failed, no emails
+  #   went out. If an email failed, some admins may have got it.
   #
   # In test mode, the email goes only to the sender and the post goes to the forum's admin-only Testing
   # category.
@@ -42,17 +43,11 @@ module Admin
     SUBJECT_MIN_LENGTH = 15
     BODY_MIN_LENGTH = 20
 
-    enum :status, {draft: "draft", pending: "pending", sent: "sent", sent_email_only: "sent_email_only",
-                   error: "error"}
+    enum :status, {draft: "draft", pending: "pending", sent: "sent", error: "error"}
 
     belongs_to :sender, class_name: "User", optional: true
 
     scope :newest_first, -> { order(Arel.sql("COALESCE(sent_at, created_at) DESC"), id: :desc) }
-
-    # Whether the forum post was made or attempted, i.e. the emails went out.
-    def email_sent?
-      sent? || sent_email_only?
-    end
 
     # When it was sent, or for one not sent yet, when it was written.
     def date_time
@@ -80,9 +75,12 @@ module Admin
       test_mode? ? I18n.t("admin.announcements.email.test_subject", subject: subject, locale: :en) : subject
     end
 
-    # The email's full text: the body, the signature, and the note that admins can't opt out.
+    # The email's full text: the body, the signature, a link to the forum post, and the note that admins
+    # can't opt out. Before it's sent there's no post yet, so the preview says where the link will go.
     def email_body
-      [forum_body, I18n.t("admin.announcements.email.footer", locale: :en)].join("\n\n")
+      link = forum_post_url || I18n.t("admin.announcements.email.forum_link_placeholder", locale: :en)
+      [forum_body, I18n.t("admin.announcements.email.forum_link", url: link, locale: :en),
+        I18n.t("admin.announcements.email.footer", locale: :en)].join("\n\n")
     end
 
     # The forum post's text: the body and the signature, without the opt-out note.

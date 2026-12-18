@@ -15,14 +15,22 @@ describe Admin::Announcement do
   end
 
   describe "#email_body" do
-    it "has the body, the signature and the opt-out note" do
+    it "has the body, the signature, the forum link and the opt-out note" do
+      announcement.forum_post_url = "https://forum.example.com/t/big-news/42"
       expect(announcement.email_body).to eq(<<~TEXT.chomp)
         Hello admins.
 
         -- Tom S. for the Gather team
 
+        This announcement is viewable on the support forum at https://forum.example.com/t/big-news/42
+
         You are receiving this message because you are a Gather admin. These messages contain essential information about the app and cannot be opted out of. Thank you for your attention.
       TEXT
+    end
+
+    it "says where the link will go before there's a forum post" do
+      expect(announcement.email_body)
+        .to include("viewable on the support forum at [link to the forum post, added when sent]")
     end
   end
 

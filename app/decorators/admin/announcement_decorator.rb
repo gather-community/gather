@@ -4,8 +4,7 @@ module Admin
   class AnnouncementDecorator < ApplicationDecorator
     delegate_all
 
-    STATUS_LABEL_CLASSES = {draft: "default", pending: "info", sent: "success", sent_email_only: "warning",
-                            error: "danger"}.freeze
+    STATUS_LABEL_CLASSES = {draft: "default", pending: "info", sent: "success", error: "danger"}.freeze
 
     def status_label
       h.content_tag(:span, h.t("admin.announcements.statuses.#{status}"),

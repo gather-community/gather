@@ -220,7 +220,6 @@ en:
         draft: "Draft"
         pending: "Sending"
         sent: "Sent"
-        sent_email_only: "Sent email only"
         error: "Error"
       email:
         from: "From:"
@@ -230,6 +229,9 @@ en:
         test_subject: "[TEST] %{subject}"
         # The sign-off below the body, e.g. "-- Tom S. for the Gather team".
         signature: "-- %{name} for the Gather team"
+        forum_link: "This announcement is viewable on the support forum at %{url}"
+        # Stands in for the forum post's URL in the preview, since the post is made when sending.
+        forum_link_placeholder: "[link to the forum post, added when sent]"
         footer: "You are receiving this message because you are a Gather admin. These messages contain essential information about the app and cannot be opted out of. Thank you for your attention."
       errors:
         email: "Email to %{email} failed after %{sent} of %{total} were sent: %{error}"

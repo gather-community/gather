@@ -21,7 +21,7 @@ class CreateAdminAnnouncements < ActiveRecord::Migration[8.1]
     end
 
     add_check_constraint(:admin_announcements,
-      "status IN ('draft', 'pending', 'sent', 'sent_email_only', 'error')",
+      "status IN ('draft', 'pending', 'sent', 'error')",
       name: "admin_announcements_status_enum")
     add_check_constraint(:admin_announcements, "length(body) <= 20000",
       name: "admin_announcements_body_length")

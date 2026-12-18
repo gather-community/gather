@@ -68,6 +68,8 @@ module People
       # Apex-level (not tenant-scoped) FK back-reference; nullify so destroy isn't blocked.
       ActsAsTenant.without_tenant do
         Communities::Signup.where(reviewed_by_id: user.id).update_all(reviewed_by_id: nil)
+        # The signature is stored on the announcement, so it still reads right without the sender.
+        Announcement.where(sender_id: user.id).update_all(sender_id: nil)
       end
     end
 

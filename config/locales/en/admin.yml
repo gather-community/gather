@@ -207,3 +207,59 @@ en:
           dkim: "DKIM"
           return_path: "Return"
           tracking: "Tracking"
+    announcements:
+      queued: "Your announcement is being sent. This page shows its status; reload to update it."
+      test_category: "Testing category"
+      test_mode_warning_html: "Test mode: Email will actually go to your address only and forum post will actually go to the admin-only %{link} on the support forum."
+      deleted_sender: "Deleted user"
+      to:
+        one: "%{count} admin"
+        other: "%{count} admins"
+      to_test: "Only you (%{email}), because this is test mode"
+      statuses:
+        draft: "Draft"
+        pending: "Sending"
+        sent: "Sent"
+        sent_email_only: "Sent email only"
+        error: "Error"
+      email:
+        from: "From:"
+        to: "To:"
+        subject: "Subject:"
+        # Added to the subject of an announcement sent in test mode.
+        test_subject: "[TEST] %{subject}"
+        # The sign-off below the body, e.g. "-- Tom S. for the Gather team".
+        signature: "-- %{name} for the Gather team"
+        footer: "You are receiving this message because you are a Gather admin. These messages contain essential information about the app and cannot be opted out of. Thank you for your attention."
+      errors:
+        email: "Email to %{email} failed after %{sent} of %{total} were sent: %{error}"
+        forum: "Forum post failed: %{error}"
+      form:
+        intro_html: "Announcements are sent to all active Gather users with an Admin role. Use Announcements only for important matters because admins cannot opt out of them. Announcements are also posted to the support forum %{link} under your username."
+        announcements_category: "Announcements category"
+        # Shown in front of the subject box in test mode, matching email.test_subject.
+        test_prefix: "[TEST]"
+        test_mode: "Test mode"
+        preview: "Preview Message"
+      index:
+        title: "Announcements"
+        send: "Send"
+        none_found: "No announcements have been sent yet."
+        date_time: "Date/Time"
+        status: "Status"
+        sender: "Sender"
+        subject: "Subject"
+      show:
+        date_time: "Date/Time:"
+        sender: "Sender:"
+        status: "Status:"
+        forum_post: "Forum post:"
+        error: "Error:"
+      new:
+        title: "Send Announcement"
+      edit:
+        title: "Send Announcement"
+      preview:
+        title: "Preview Announcement"
+        make_changes: "Make Changes"
+        send: "Send Announcement"

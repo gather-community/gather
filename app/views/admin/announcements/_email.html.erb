@@ -1,0 +1,27 @@
+<%# The email as a mail reader would show it. `rows` are extra [label, value] header rows above From.
+    `to` is the To line, if any. %>
+<div class="announcement-email">
+  <dl class="announcement-email-headers">
+    <% rows.each do |label, value| %>
+      <div class="header-row">
+        <dt><%= label %></dt>
+        <dd><%= value %></dd>
+      </div>
+    <% end %>
+    <div class="header-row">
+      <dt><%= t("admin.announcements.email.from") %></dt>
+      <dd><%= Settings.email.from %></dd>
+    </div>
+    <% if to %>
+      <div class="header-row">
+        <dt><%= t("admin.announcements.email.to") %></dt>
+        <dd><%= to %></dd>
+      </div>
+    <% end %>
+    <div class="header-row subject">
+      <dt><%= t("admin.announcements.email.subject") %></dt>
+      <dd><%= announcement.full_subject %></dd>
+    </div>
+  </dl>
+  <div class="announcement-email-body"><%= announcement.email_body %></div>
+</div>

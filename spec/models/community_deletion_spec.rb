@@ -10,6 +10,7 @@ describe Community, :without_tenant do
     "Calendars::System::UserAnniversariesCalendar", # STI intermediate base
     "Calendars::SystemCalendar",                    # STI intermediate base
     "Cluster",                                      # managed directly by this test; not community-scoped
+    "Announcement",                                 # not tenant-scoped; spans clusters
     "Communities::Signup",                          # not tenant-scoped; outside the cluster/community lifecycle
     "Community",                                    # managed directly by this test (Defaults.community is destroyed)
     "Domain",                                       # cluster-scoped, spans communities; orphan cleanup tested below

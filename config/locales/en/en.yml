@@ -441,6 +441,9 @@ en:
           bad_name: "Could not find a user named '%{str}'"
 
   action_labels:
+    # Operator page (Admin::AnnouncementsController), English only.
+    announcement:
+      preview: "Preview"
     common:
       new: "Add"
       edit: "Edit"

@@ -30,6 +30,17 @@ describe People::UserDeletion do
       expect(message.reload.sender).to eq(placeholder)
     end
 
+    it "keeps announcements the user sent, with no sender but the same signature" do
+      announcement = create(:announcement, sender: user)
+      signature = announcement.signature
+
+      described_class.new(user: user, actor: actor).perform!
+
+      announcement.reload
+      expect(announcement.sender_id).to be_nil
+      expect(announcement.signature).to eq(signature)
+    end
+
     it "anonymizes memorial messages the user wrote" do
       memorial_message = create(:memorial_message, author: user)
 

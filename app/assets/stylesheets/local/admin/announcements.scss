@@ -1,0 +1,86 @@
+.admin--announcements {
+  // The subject takes whatever width the other columns don't need.
+  table.announcements {
+    th, td {
+      white-space: nowrap;
+    }
+
+    .subject {
+      width: 100%;
+      white-space: normal;
+    }
+  }
+
+  // form-control-static pads the top to line up with a text box, but these form labels have no top
+  // padding, so the value sat 7px below its label.
+  .announcement-to {
+    padding-top: 0;
+    font-weight: $medium-bold;
+  }
+
+  textarea.announcement-body {
+    min-height: 210px;
+    font-family: $font-family-sans-serif;
+    line-height: 1.5;
+  }
+
+  // The email as a mail reader shows a plain-text message: a header block, then the text.
+  .announcement-email {
+    max-width: 760px;
+    margin-bottom: $large-margin;
+    border: $light-border;
+    border-radius: 6px;
+    background-color: white;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  }
+
+  .announcement-email-headers {
+    margin: 0;
+    padding: 14px 20px;
+    border-bottom: $light-border;
+    background-color: $gray-lighterer;
+    border-radius: 6px 6px 0 0;
+
+    .header-row {
+      display: flex;
+      padding: 2px 0;
+    }
+
+    dt {
+      flex: 0 0 90px;
+      color: $text-muted;
+      font-weight: normal;
+    }
+
+    dd {
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .header-row.subject dd {
+      font-weight: $medium-bold;
+    }
+  }
+
+  .announcement-email-body {
+    padding: 20px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #222;
+  }
+
+  .announcement-preview-actions {
+    max-width: 760px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+
+    form {
+      display: inline;
+    }
+  }
+}

@@ -1,0 +1,18 @@
+<% announcement = @announcement.decorate %>
+<% content_for(:title, announcement.full_subject) %>
+<% content_for(:action_links, announcement.action_links(:show)) %>
+
+<div class="admin--announcements">
+  <% rows = [
+       [t(".date_time"), announcement.date_time_formatted],
+       [t(".sender"), announcement.sender_name],
+       [t(".status"), announcement.status_label]
+     ]
+     if announcement.forum_post_url
+       rows << [t(".forum_post"), link_to(announcement.forum_post_url, announcement.forum_post_url,
+         target: "_blank", rel: "noopener")]
+     end
+     rows << [t(".error"), announcement.error_message] if announcement.error_message.present? %>
+  <%= render("email", announcement: announcement, rows: rows,
+        to: announcement.recipient_count && t("admin.announcements.to", count: announcement.recipient_count)) %>
+</div>

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_24_220000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_18_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -60,6 +60,24 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_24_220000) do
     t.bigint "blob_id", null: false
     t.string "variation_digest", null: false
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
+  end
+
+  create_table "announcements", force: :cascade do |t|
+    t.string "subject", limit: 200, null: false
+    t.text "body", null: false
+    t.string "status", default: "draft", null: false
+    t.boolean "test_mode", default: false, null: false
+    t.bigint "sender_id"
+    t.string "signature", limit: 255, null: false
+    t.integer "recipient_count"
+    t.datetime "sent_at"
+    t.string "forum_post_url", limit: 2048
+    t.text "error_message"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["sender_id"], name: "index_announcements_on_sender_id"
+    t.check_constraint "length(body) <= 20000", name: "announcements_body_length"
+    t.check_constraint "status::text = ANY (ARRAY['draft'::character varying, 'pending'::character varying, 'sent'::character varying, 'sent_email_only'::character varying, 'error'::character varying]::text[])", name: "announcements_status_enum"
   end
 
   create_table "billing_template_member_types", force: :cascade do |t|
@@ -1399,6 +1417,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_24_220000) do
   add_foreign_key "accounts", "statements", column: "last_statement_id"
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "announcements", "users", column: "sender_id"
   add_foreign_key "billing_template_member_types", "billing_templates", column: "template_id"
   add_foreign_key "billing_template_member_types", "clusters"
   add_foreign_key "billing_template_member_types", "people_member_types", column: "member_type_id"

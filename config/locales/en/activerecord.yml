@@ -1,6 +1,11 @@
 en:
   activemodel:
     attributes:
+      # Admin::AnnouncementForm, which takes Announcement's model name. Operator page, English only.
+      announcement:
+        to: "To"
+        subject: "Subject"
+        body: "Body"
       # Admin::FeatureFlagForm, which takes FeatureFlag's model name.
       feature_flag:
         name: "Name"

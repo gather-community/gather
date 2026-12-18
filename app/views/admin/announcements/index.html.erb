@@ -1,0 +1,35 @@
+<% content_for(:title, t(".title")) %>
+
+<% content_for(:action_links) do %>
+  <% if policy([:admin, Announcement]).create? %>
+    <%= link_to(icon_tag("paper-plane") << " " << t(".send"), new_admin_announcement_path,
+          class: "btn btn-primary") %>
+  <% end %>
+<% end %>
+
+<div class="admin--announcements">
+  <% if @announcements.empty? %>
+    <div class="center-notice"><%= t(".none_found") %></div>
+  <% else %>
+    <table class="index announcements">
+      <thead>
+        <tr>
+          <th><%= t(".date_time") %></th>
+          <th><%= t(".status") %></th>
+          <th><%= t(".sender") %></th>
+          <th class="subject"><%= t(".subject") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @announcements.decorate.each do |announcement| %>
+          <tr>
+            <td><%= announcement.date_time_formatted %></td>
+            <td><%= announcement.status_label %></td>
+            <td><%= announcement.sender_name %></td>
+            <td class="subject"><%= link_to(announcement.full_subject, admin_announcement_path(announcement)) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% end %>
+</div>

@@ -77,7 +77,7 @@ en:
       wiki_page:
         comment: "A comment about this change."
     hints:
-      announcement:
+      admin_announcement:
         body: "A signature including your name will be added."
       feature_flag:
         name: >-

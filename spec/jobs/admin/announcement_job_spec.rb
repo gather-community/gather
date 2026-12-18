@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-describe AnnouncementJob do
+describe Admin::AnnouncementJob do
   include_context "jobs"
 
   let(:sender) { create(:super_admin, first_name: "Tom", last_name: "Smyth") }
@@ -10,7 +10,7 @@ describe AnnouncementJob do
   let!(:other_cluster_admin) do
     with_tenant(create(:cluster)) { create(:admin, community: create(:community)) }
   end
-  let!(:announcement) { create(:announcement, sender: sender, status: :pending) }
+  let!(:announcement) { create(:admin_announcement, sender: sender, status: :pending) }
   let(:client) { instance_double(SupportForum::Client) }
   subject(:job) { described_class.new(announcement.id) }
 
@@ -35,7 +35,7 @@ describe AnnouncementJob do
   end
 
   context "in test mode" do
-    let!(:announcement) { create(:announcement, sender: sender, status: :pending, test_mode: true) }
+    let!(:announcement) { create(:admin_announcement, sender: sender, status: :pending, test_mode: true) }
 
     it "emails only the sender, with a marked subject, and posts to the Testing category" do
       perform_job
@@ -84,7 +84,7 @@ describe AnnouncementJob do
   end
 
   context "when the announcement isn't pending" do
-    let!(:announcement) { create(:announcement, sender: sender, status: :sent) }
+    let!(:announcement) { create(:admin_announcement, sender: sender, status: :sent) }
 
     it "does nothing, so a repeated job can't send it twice" do
       perform_job

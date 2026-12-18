@@ -2,9 +2,9 @@
 
 # Announcements that Gather operators send to every admin in every cluster, by email and as a post on
 # the support forum. Not tenant-scoped: they span clusters, like community signups.
-class CreateAnnouncements < ActiveRecord::Migration[8.1]
+class CreateAdminAnnouncements < ActiveRecord::Migration[8.1]
   def change
-    create_table(:announcements) do |t|
+    create_table(:admin_announcements) do |t|
       t.string(:subject, null: false, limit: 200)
       t.text(:body, null: false)
       t.string(:status, null: false, default: "draft")
@@ -20,8 +20,10 @@ class CreateAnnouncements < ActiveRecord::Migration[8.1]
       t.timestamps
     end
 
-    add_check_constraint(:announcements,
-      "status IN ('draft', 'pending', 'sent', 'sent_email_only', 'error')", name: "announcements_status_enum")
-    add_check_constraint(:announcements, "length(body) <= 20000", name: "announcements_body_length")
+    add_check_constraint(:admin_announcements,
+      "status IN ('draft', 'pending', 'sent', 'sent_email_only', 'error')",
+      name: "admin_announcements_status_enum")
+    add_check_constraint(:admin_announcements, "length(body) <= 20000",
+      name: "admin_announcements_body_length")
   end
 end

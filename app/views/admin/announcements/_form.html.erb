@@ -11,18 +11,18 @@
       </p>
     <% end %>
     <% if form.test_mode? %>
-      <%# The prefix isn't part of the subject that's saved: Announcement#full_subject adds it. %>
+      <%# The prefix isn't part of the subject that's saved: Admin::Announcement#full_subject adds it. %>
       <%= f.input :subject do %>
         <div class="input-group">
           <span class="input-group-addon"><%= t("admin.announcements.form.test_prefix") %></span>
-          <%= f.input_field :subject, class: "form-control", maxlength: Announcement::SUBJECT_MAX_LENGTH,
+          <%= f.input_field :subject, class: "form-control", maxlength: Admin::Announcement::SUBJECT_MAX_LENGTH,
                 autocomplete: "off" %>
         </div>
       <% end %>
     <% else %>
-      <%= f.input :subject, maxlength: Announcement::SUBJECT_MAX_LENGTH, input_html: {autocomplete: "off"} %>
+      <%= f.input :subject, maxlength: Admin::Announcement::SUBJECT_MAX_LENGTH, input_html: {autocomplete: "off"} %>
     <% end %>
-    <%= f.input :body, as: :text, maxlength: Announcement::BODY_MAX_LENGTH,
+    <%= f.input :body, as: :text, maxlength: Admin::Announcement::BODY_MAX_LENGTH,
           input_html: {rows: 10, class: "announcement-body"} %>
     <%= form_actions do %>
       <%= f.button :primary, t("admin.announcements.form.preview") %>

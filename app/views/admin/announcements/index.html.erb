@@ -1,7 +1,7 @@
 <% content_for(:title, t(".title")) %>
 
 <% content_for(:action_links) do %>
-  <% if policy([:admin, Announcement]).create? %>
+  <% if policy(Admin::Announcement).create? %>
     <%= link_to(icon_tag("paper-plane") << " " << t(".send"), new_admin_announcement_path,
           class: "btn btn-primary") %>
   <% end %>

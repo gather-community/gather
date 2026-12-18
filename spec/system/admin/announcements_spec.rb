@@ -82,19 +82,19 @@ describe "admin announcements" do
     expect(page).to have_content("Only you (ada@admin.test)")
     expect(page).not_to have_link("Test mode")
     # The [TEST] prefix sits in front of the box and isn't part of what's typed.
-    expect(find(".announcement_subject .input-group-addon")).to have_content("[TEST]")
+    expect(find(".admin_announcement_subject .input-group-addon")).to have_content("[TEST]")
     fill_in("Subject", with: "Trying out announcements")
     fill_in("Body", with: "This is only a test of the announcement form.")
     click_button("Preview Message")
 
     expect(page).to have_content("Test mode: Email will actually go to your address only")
     expect(page).to have_content("[TEST] Trying out announcements")
-    announcement = Announcement.last
+    announcement = Admin::Announcement.last
     expect(announcement).to be_test_mode
     expect(announcement.subject).to eq("Trying out announcements")
 
     click_link("Make Changes")
-    expect(find(".announcement_subject .input-group-addon")).to have_content("[TEST]")
+    expect(find(".admin_announcement_subject .input-group-addon")).to have_content("[TEST]")
     expect(page).to have_field("Subject", with: "Trying out announcements")
   end
 end

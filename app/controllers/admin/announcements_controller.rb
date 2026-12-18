@@ -12,17 +12,17 @@ module Admin
     before_action -> { nav_context(:communities, :announcements) }
 
     def index
-      authorize([:admin, Announcement])
-      @announcements = policy_scope([:admin, Announcement]).includes(:sender).newest_first
+      authorize(Announcement)
+      @announcements = policy_scope(Announcement).includes(:sender).newest_first
     end
 
     def show
       @announcement = find_announcement
-      authorize([:admin, @announcement])
+      authorize(@announcement)
     end
 
     def new
-      authorize([:admin, Announcement])
+      authorize(Announcement)
       @form = AnnouncementForm.new(sender: current_user)
       @form.test_mode = params[:test].present?
       prepare_form
@@ -30,36 +30,36 @@ module Admin
 
     def edit
       @announcement = find_announcement
-      authorize([:admin, @announcement])
+      authorize(@announcement)
       @form = AnnouncementForm.new(announcement: @announcement)
       prepare_form
     end
 
     def create
-      authorize([:admin, Announcement])
-      @form = AnnouncementForm.new(sender: current_user, params: params.require(:announcement),
-        permitted: policy([:admin, Announcement]).permitted_attributes)
+      authorize(Announcement)
+      @form = AnnouncementForm.new(sender: current_user, params: params.require(:admin_announcement),
+        permitted: policy(Announcement).permitted_attributes)
       save_and_preview(:new)
     end
 
     def update
       @announcement = find_announcement
-      authorize([:admin, @announcement])
-      @form = AnnouncementForm.new(announcement: @announcement, params: params.require(:announcement),
-        permitted: policy([:admin, @announcement]).permitted_attributes)
+      authorize(@announcement)
+      @form = AnnouncementForm.new(announcement: @announcement, params: params.require(:admin_announcement),
+        permitted: policy(@announcement).permitted_attributes)
       save_and_preview(:edit)
     end
 
     def preview
       @announcement = find_announcement
-      authorize([:admin, @announcement])
+      authorize(@announcement)
       @recipient_count = @announcement.recipients.size
       test_mode_warning(@announcement)
     end
 
     def deliver
       @announcement = find_announcement
-      authorize([:admin, @announcement])
+      authorize(@announcement)
       @announcement.pending!
       AnnouncementJob.perform_later(@announcement.id)
       flash[:success] = t("admin.announcements.queued")
@@ -69,7 +69,7 @@ module Admin
     private
 
     def find_announcement
-      policy_scope([:admin, Announcement]).find(params[:id])
+      policy_scope(Announcement).find(params[:id])
     end
 
     def save_and_preview(failure_template)

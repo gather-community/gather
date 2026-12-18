@@ -442,7 +442,7 @@ en:
 
   action_labels:
     # Operator page (Admin::AnnouncementsController), English only.
-    announcement:
+    admin/announcement:
       preview: "Preview"
     common:
       new: "Add"

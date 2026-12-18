@@ -1,8 +1,8 @@
 en:
   activemodel:
     attributes:
-      # Admin::AnnouncementForm, which takes Announcement's model name. Operator page, English only.
-      announcement:
+      # Admin::AnnouncementForm, which takes Admin::Announcement's model name. Operator page, English only.
+      admin/announcement:
         to: "To"
         subject: "Subject"
         body: "Body"

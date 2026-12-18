@@ -2,10 +2,12 @@
 
 require "rails_helper"
 
-describe AnnouncementMailer do
+describe Admin::AnnouncementMailer do
   let(:sender) { create(:super_admin, first_name: "Tom", last_name: "Smyth") }
   let(:recipient) { create(:admin, locale: "fr") }
-  let(:announcement) { create(:announcement, sender: sender, subject: "Upgrade on Saturday", body: "Hello.") }
+  let(:announcement) {
+    create(:admin_announcement, sender: sender, subject: "Upgrade on Saturday", body: "Hello.")
+  }
   subject(:mail) { described_class.with(recipient: recipient).announcement(announcement).deliver_now }
 
   it "sends the announcement to the one admin, in English" do

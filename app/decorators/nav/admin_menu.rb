@@ -46,7 +46,7 @@ module Nav
           name: :announcements,
           parents: %i[admin communities],
           path: h.admin_announcements_path,
-          permitted: h.policy([:admin, Announcement]).index?,
+          permitted: h.policy(Admin::Announcement).index?,
           icon: "bullhorn"
         }
       ]

@@ -31,7 +31,7 @@ describe People::UserDeletion do
     end
 
     it "keeps announcements the user sent, with no sender but the same signature" do
-      announcement = create(:announcement, sender: user)
+      announcement = create(:admin_announcement, sender: user)
       signature = announcement.signature
 
       described_class.new(user: user, actor: actor).perform!

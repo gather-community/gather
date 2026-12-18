@@ -62,7 +62,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_18_120000) do
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
   end
 
-  create_table "announcements", force: :cascade do |t|
+  create_table "admin_announcements", force: :cascade do |t|
     t.string "subject", limit: 200, null: false
     t.text "body", null: false
     t.string "status", default: "draft", null: false
@@ -75,9 +75,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_18_120000) do
     t.text "error_message"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["sender_id"], name: "index_announcements_on_sender_id"
-    t.check_constraint "length(body) <= 20000", name: "announcements_body_length"
-    t.check_constraint "status::text = ANY (ARRAY['draft'::character varying, 'pending'::character varying, 'sent'::character varying, 'sent_email_only'::character varying, 'error'::character varying]::text[])", name: "announcements_status_enum"
+    t.index ["sender_id"], name: "index_admin_announcements_on_sender_id"
+    t.check_constraint "length(body) <= 20000", name: "admin_announcements_body_length"
+    t.check_constraint "status::text = ANY (ARRAY['draft'::character varying, 'pending'::character varying, 'sent'::character varying, 'sent_email_only'::character varying, 'error'::character varying]::text[])", name: "admin_announcements_status_enum"
   end
 
   create_table "billing_template_member_types", force: :cascade do |t|
@@ -1417,7 +1417,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_18_120000) do
   add_foreign_key "accounts", "statements", column: "last_statement_id"
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
-  add_foreign_key "announcements", "users", column: "sender_id"
+  add_foreign_key "admin_announcements", "users", column: "sender_id"
   add_foreign_key "billing_template_member_types", "billing_templates", column: "template_id"
   add_foreign_key "billing_template_member_types", "clusters"
   add_foreign_key "billing_template_member_types", "people_member_types", column: "member_type_id"

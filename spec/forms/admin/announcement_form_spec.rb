@@ -37,7 +37,7 @@ describe Admin::AnnouncementForm do
   end
 
   it "ignores attributes that aren't permitted" do
-    announcement = create(:announcement, sender: sender)
+    announcement = create(:admin_announcement, sender: sender)
     form = described_class.new(announcement: announcement, params: params, permitted: %i[subject body])
     expect(form.save).to be(true)
     expect(announcement.reload).not_to be_test_mode

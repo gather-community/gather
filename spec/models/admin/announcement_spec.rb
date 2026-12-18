@@ -2,10 +2,10 @@
 
 require "rails_helper"
 
-describe Announcement do
+describe Admin::Announcement do
   let(:sender) { create(:super_admin, first_name: "Tom", last_name: "Smyth") }
   let(:announcement) {
-    create(:announcement, sender: sender, subject: "Big news for admins", body: "Hello admins.\n\n")
+    create(:admin_announcement, sender: sender, subject: "Big news for admins", body: "Hello admins.\n\n")
   }
 
   describe ".signature_for" do

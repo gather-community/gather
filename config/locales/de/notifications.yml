@@ -33,6 +33,7 @@ de:
         statement_notice: "Kontoauszüge" # MT
         gdrive_migration_request: "Bitten um Hilfe beim Verschieben der Google-Drive-Dateien meiner Gemeinschaft" # MT
         community_inactivity: "Warnungen, dass meine Gemeinschaft wegen Inaktivität gelöscht werden könnte" # MT
+        gather_announcement: "Neuigkeiten zur Gather-Software (nur für Admins)" # MT
       show:
         title: "Benachrichtigungen" # MT
         intro: "Wähle, welche E-Mails Gather dir zu Dingen schickt, an denen du beteiligt bist. Ausgegraute sind unverzichtbar und können nicht abbestellt werden." # MT

@@ -32,4 +32,16 @@ describe Notifications::Catalog do
       expect(described_class::SECTIONS).to include(kind.section)
     end
   end
+
+  describe "gather_announcement" do
+    let(:kind) { described_class.find(:gather_announcement) }
+
+    it "is shown only to admins of every kind" do
+      expect(kind.visible_to?(create(:user))).to be(false)
+      expect(kind.visible_to?(create(:biller))).to be(false)
+      expect(kind.visible_to?(create(:admin))).to be(true)
+      expect(kind.visible_to?(create(:cluster_admin))).to be(true)
+      expect(kind.visible_to?(create(:super_admin))).to be(true)
+    end
+  end
 end

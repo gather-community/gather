@@ -399,6 +399,14 @@ Rails.application.routes.draw do
       put :activate, on: :member
     end
 
+    # Announcements to every admin, by email and on the support forum.
+    resources :announcements, only: %i[index show new edit create update] do
+      member do
+        get :preview
+        post :deliver
+      end
+    end
+
     # Reviewing signups for new communities. The public form is Communities::SignupsController.
     resources :signups, only: :index do
       member do

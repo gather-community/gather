@@ -86,6 +86,9 @@ module Notifications
       Kind.new(key: :community_inactivity, type: :required, section: :community,
         mailer_actions: %w[Communities::InactivityMailer#warning],
         audience: ->(user) { user.global_role?(:admin) }),
+      Kind.new(key: :gather_announcement, type: :required, section: :community,
+        mailer_actions: %w[Admin::AnnouncementMailer#announcement],
+        audience: ->(user) { User::ADMIN_ROLES.any? { |role| user.global_role?(role) } }),
 
       Kind.new(key: :community_signup, type: :internal,
         mailer_actions: %w[Communities::SignupMailer#notify_approvers

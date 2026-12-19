@@ -77,6 +77,8 @@ en:
       wiki_page:
         comment: "A comment about this change."
     hints:
+      admin_announcement:
+        body: "A signature including your name will be added."
       feature_flag:
         name: >-
           The name the code looks up, e.g. messaging for FeatureFlag.lookup("messaging"). Lowercase

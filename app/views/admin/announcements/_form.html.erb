@@ -1,0 +1,37 @@
+<div class="admin--announcements">
+  <p><%= t("admin.announcements.form.intro_html",
+         link: forum_link(t("admin.announcements.form.announcements_category"), test_mode: false)) %></p>
+
+  <%= gather_form_for(form, url: form.persisted? ? admin_announcement_path(form) : admin_announcements_path,
+        width: :full) do |f| %>
+    <%= f.hidden_field :test_mode unless form.persisted? %>
+    <%= f.input :to do %>
+      <p class="form-control-static announcement-to">
+        <%= form.announcement.decorate.to_text(recipient_count) %>
+      </p>
+    <% end %>
+    <% if form.test_mode? %>
+      <%# The prefix isn't part of the subject that's saved: Admin::Announcement#full_subject adds it. %>
+      <%= f.input :subject do %>
+        <div class="input-group">
+          <span class="input-group-addon"><%= t("admin.announcements.form.test_prefix") %></span>
+          <%= f.input_field :subject, class: "form-control", maxlength: Admin::Announcement::SUBJECT_MAX_LENGTH,
+                autocomplete: "off" %>
+        </div>
+      <% end %>
+    <% else %>
+      <%= f.input :subject, maxlength: Admin::Announcement::SUBJECT_MAX_LENGTH, input_html: {autocomplete: "off"} %>
+    <% end %>
+    <%= f.input :body, as: :text, maxlength: Admin::Announcement::BODY_MAX_LENGTH,
+          input_html: {rows: 10, class: "announcement-body"} %>
+    <%= form_actions do %>
+      <%= f.button :primary, t("admin.announcements.form.preview") %>
+    <% end %>
+  <% end %>
+</div>
+
+<% unless form.test_mode? || form.persisted? %>
+  <footer id="local-footer" class="footer-links">
+    <%= link_to(t("admin.announcements.form.test_mode"), new_admin_announcement_path(test: 1)) %>
+  </footer>
+<% end %>

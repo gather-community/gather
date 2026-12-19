@@ -605,10 +605,13 @@ $state-danger-border:               #f2dede;
 //** Primary label background color
 // $label-primary-bg:            $brand-primary
 //** Success label background color
-// $label-success-bg:            $brand-success
+// Matches primary buttons. Bootstrap's #5cb85c is too light for white text.
+$label-success-bg:            $theme-accent;
 //** Info label background color
-// $label-info-bg:               $brand-info
+// Darker than Bootstrap's #5bc0de so white text is readable (about 5.4:1).
+$label-info-bg:               #31708f;
 //** Warning label background color
+// Bootstrap's default. Its text is dark instead of white (see labels.scss).
 // $label-warning-bg:            $brand-warning
 //** Danger label background color
 // $label-danger-bg:             $brand-danger

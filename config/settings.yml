@@ -110,3 +110,13 @@ logtail:
 # Where the "translated automatically" notice sends people who want to help improve a translation.
 # Blank shows the notice without a link.
 translation_help_url: ""
+# The Discourse support forum that admin announcements are posted to (see SupportForum::Client).
+# Set in production with SETTINGS__SUPPORT_FORUM__*. api_key is an admin key with the "All Users"
+# level. Test-mode announcements go to test_category_id, an admin-only Testing category. sso_secret is
+# the forum's DiscourseConnect secret, if it differs from single_sign_on.secret above.
+support_forum:
+  base_url:
+  api_key:
+  category_id: 27 # Announcements
+  test_category_id:
+  sso_secret:

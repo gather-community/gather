@@ -23,11 +23,7 @@
             <small><%= mail_to(signup.contact_email) %></small>
           </td>
           <td><%= l(signup.created_at) %></td>
-          <td>
-            <span class="label label-<%= signup.new? ? "warning" : (signup.creating? ? "success" : "danger") %>">
-              <%= t("simple_form.options.communities_signup.status.#{signup.status}") %>
-            </span>
-          </td>
+          <td><%= signup.decorate.status_label %></td>
         </tr>
       <% end %>
     </tbody>

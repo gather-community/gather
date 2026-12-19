@@ -2,6 +2,10 @@
 
 Stripe.api_key = Settings.stripe.api_key
 
+# Terms: an API version is the full dated string ("2026-10-28.endive"). Its API release is the name after
+# the date ("endive"), which Stripe calls a major release. Breaking changes come only with a new release;
+# the monthly API versions within one only add things. Neither is the stripe gem's own version (e.g. 20.1).
+#
 # Pins the API version our requests use, instead of the one the installed gem pins, so that upgrading the
 # gem doesn't also change the shape of what Stripe sends back.
 #

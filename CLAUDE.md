@@ -681,6 +681,12 @@ When upgrading Rails to a new version, always read the official upgrade guide at
 
 ## Upgrading Stripe
 
+Three things here get called a "version". Keep them apart:
+
+- **API version**: the full dated string, such as `2026-10-28.endive`. It sets the shape of requests, responses and webhook payloads. Stripe publishes a new one about every month.
+- **API release**: the name after the date, such as `endive`. Stripe calls these major releases (acacia, basil, clover, dahlia, endive, ...). Breaking changes come only with a new release. The API versions within one release (`2026-10-28.endive`, `2026-11-18.endive`) only add things.
+- **Gem version**: the version of the `stripe` Ruby gem, such as 20.1. Each gem major comes with a default API version, but we override it (below).
+
 Two separate things set the shape of Stripe's data, and both have to stay on the same API release:
 
 - **Our API calls** use the version pinned by `Stripe.api_version` in [config/initializers/stripe.rb](config/initializers/stripe.rb), not the one the `stripe` gem ships with. **Bumping the gem (e.g. in a dependabot batch) doesn't change the API version**, but still read the gem's migration notes for Ruby-level changes.

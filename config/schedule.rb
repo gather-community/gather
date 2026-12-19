@@ -33,6 +33,10 @@ every 1.day, at: "3:15 am" do
   enqueue("Work::ArchivePeriodsJob")
 end
 
+every 1.day, at: "3:30 am" do
+  enqueue("Groups::Mailman::EnforceListConfigJob")
+end
+
 every 1.day, at: "4:00 am" do
   enqueue("GDrive::PermissionReconciliationJob")
 end

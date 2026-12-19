@@ -43,14 +43,52 @@ describe Groups::Mailman::List do
     end
   end
 
+  describe "#default_config" do
+    let(:list) { build(:group_mailman_list, name: "knitting", group: build(:group, name: "Knitting Club")) }
+
+    it "includes the defaults, the enforced settings, and the list's name and prefix" do
+      config = list.default_config
+      expect(config).to include(Groups::Mailman::List::DEFAULT_SETTINGS)
+      expect(config).to include(Groups::Mailman::List::ENFORCED_SETTINGS)
+      expect(config).to include(display_name: "Knitting Club", subject_prefix: "[knitting] ")
+    end
+  end
+
   describe "#enforced_config" do
-    it "includes the enforced config settings" do
-      expect(build(:group_mailman_list).enforced_config.keys).to include(*Groups::Mailman::List::ENFORCED_SETTINGS)
+    let(:list) { build(:group_mailman_list) }
+    let(:current_config) { {"archive_policy" => "private", "default_member_action" => "defer"} }
+    subject(:config) { list.enforced_config(current_config) }
+
+    it "includes the enforced settings but not the other defaults" do
+      expect(config).to include(Groups::Mailman::List::ENFORCED_SETTINGS)
+      expect(config.keys).not_to include(:send_welcome_message, :default_nonmember_action)
     end
 
-    it "does not include non-enforced config settings" do
-      non_enforced_keys = Groups::Mailman::List::DEFAULT_SETTINGS.keys - Groups::Mailman::List::ENFORCED_SETTINGS
-      expect(build(:group_mailman_list).enforced_config.keys).not_to include(*non_enforced_keys)
+    it "sets 10 MiB and From rewriting on every post" do
+      expect(config).to include(max_message_size: 10_240, dmarc_mitigate_action: "munge_from",
+        dmarc_mitigate_unconditionally: true)
+    end
+
+    context "when the list's values are allowed" do
+      it "leaves archive_policy and default_member_action alone" do
+        expect(config.keys).not_to include(:archive_policy, :default_member_action)
+      end
+    end
+
+    context "when the list has no archive and holds member posts" do
+      let(:current_config) { {"archive_policy" => "never", "default_member_action" => "hold"} }
+
+      it "leaves them alone" do
+        expect(config.keys).not_to include(:archive_policy, :default_member_action)
+      end
+    end
+
+    context "when the archive is public and member posts are rejected" do
+      let(:current_config) { {"archive_policy" => "public", "default_member_action" => "reject"} }
+
+      it "makes the archive private and member posts go through" do
+        expect(config).to include(archive_policy: "private", default_member_action: "defer")
+      end
     end
   end
 

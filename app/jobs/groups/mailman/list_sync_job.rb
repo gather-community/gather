@@ -2,11 +2,12 @@
 
 module Groups
   module Mailman
-    # Synchronizes Gather lists to Mailman lists, including list memberships.
+    # Synchronizes Gather lists to Mailman lists, including list memberships unless
+    # sync_memberships is false (as in the nightly EnforceListConfigJob).
     class ListSyncJob < SyncJob
       attr_accessor :list
 
-      def perform(list_id: nil, list_attribs: nil, destroyed: false)
+      def perform(list_id: nil, list_attribs: nil, destroyed: false, sync_memberships: true)
         # If the list was destroyed, build a temporary one with the passed attributes.
         # Otherwise, load the persisted one.
         params = {klass: Mailman::List}.merge(destroyed ? {attribs: list_attribs} : {id: list_id})
@@ -19,7 +20,7 @@ module Groups
           create_or_update_list(list)
           raise ArgumentError, "list remote_id is missing for #{list.fqdn_listname}" if list.remote_id.nil?
           api.configure_list(list)
-          MembershipSyncJob.perform_later("Groups::Mailman::List", list.id)
+          MembershipSyncJob.perform_later("Groups::Mailman::List", list.id) if sync_memberships
         end
       end
 
@@ -34,9 +35,10 @@ module Groups
           # `config` is an ephemeral attribute just used for passing things to the api adapter.
           # Since we just created this list, we send our full default set.
           list.config = list.default_config
-        # Otherwise, the list must already exist, so we just load an abbreviated config that we enforce.
+        # Otherwise, the list must already exist, so we just send the settings we enforce. Some of those
+        # depend on the list's current values, so we fetch them first.
         else
-          list.config = list.enforced_config
+          list.config = list.enforced_config(api.list_config(list))
         end
       end
     end

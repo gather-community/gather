@@ -25,19 +25,9 @@ module Groups
     class List < ApplicationRecord
       include Wisper.model
 
-      # Good initial settings for a lits.
+      # Settings for a new list. List owners can change these in Postorius afterward.
       DEFAULT_SETTINGS = {
-        advertised: false,
-        dmarc_mitigate_action: "munge_from",
         archive_policy: "private",
-
-        # Max size in kilobytes, so this is 5 MiB
-        max_message_size: 5 * 1_024,
-
-        # People shouldn't be subscribing to lists directly as their subscription won't be sync'd back
-        # to Gather. Also, lists won't be advertised so this should be rare.
-        # So at least this way the moderators will be able to tell them not to do that.
-        subscription_policy: "moderate",
 
         # "defer" means default processing
         default_member_action: "defer",
@@ -54,8 +44,65 @@ module Groups
         send_welcome_message: false
       }.freeze
 
-      # Settings that will get reset on each sync.
-      ENFORCED_SETTINGS = %i[advertised max_message_size subscription_policy].freeze
+      # Settings reset on every sync, including the nightly EnforceListConfigJob, so a change made in
+      # Postorius doesn't last. Some prevent trouble (spam, backscatter, bounces). The rest are Mailman
+      # features that no active list uses and that Gather's own lists won't support, so we keep anyone
+      # from starting to depend on them.
+      ENFORCED_SETTINGS = {
+        # Lists aren't shown in Postorius's public index.
+        advertised: false,
+
+        # Max size in kilobytes, so this is 10 MiB. For fair use of storage and to control costs.
+        max_message_size: 10 * 1_024,
+
+        # People shouldn't be subscribing to lists directly as their subscription won't be sync'd back
+        # to Gather. Also, lists aren't advertised so this should be rare.
+        # So at least this way the moderators will be able to tell them not to do that.
+        subscription_policy: "moderate",
+
+        # Our subject prefix and footer break the poster's DKIM signature even when their domain's DMARC
+        # policy is relaxed, so we rewrite From on every post, not just ones from p=reject domains.
+        dmarc_mitigate_action: "munge_from",
+        dmarc_mitigate_unconditionally: true,
+
+        # The "your post is held" reply, autoresponses and goodbye messages all go to the From address.
+        # On spam that address is forged, so the replies are backscatter. Goodbye messages would also
+        # go out in bursts when Gather removes members in bulk during a sync.
+        respond_to_post_requests: false,
+        autorespond_owner: "none",
+        autorespond_postings: "none",
+        autorespond_requests: "none",
+        send_goodbye_message: false,
+
+        # These hold ordinary posts (widely cc'd, mentioning "unsubscribe", sent by Bcc or via an alias)
+        # and annoy moderators. We rely on spam filtering and the sender rules instead.
+        max_num_recipients: 0, # 0 means no limit
+        administrivia: false,
+        require_explicit_destination: false,
+
+        # Held posts can be spam, so don't send their attachments to moderators. This setting comes from
+        # our patch to Mailman.
+        admin_notify_held_with_attachment: false,
+
+        # Not used and won't be supported.
+        anonymous_list: false,
+        personalize: "none",
+        gateway_to_mail: false,
+        gateway_to_news: false,
+        filter_content: false,
+        convert_html_to_plaintext: false,
+        preferred_language: "en",
+        reply_goes_to_list: "no_munging"
+      }.freeze
+
+      # Values replaced on every sync, with other values left alone. Each is setting => {from => to}.
+      ENFORCED_REPLACEMENTS = {
+        # Public archives won't be supported. Lists with no archive keep having none.
+        archive_policy: {"public" => "private"},
+
+        # Members' posts should never bounce back. Holding them (announcement lists) is fine.
+        default_member_action: {"reject" => "defer"}
+      }.freeze
 
       acts_as_tenant :cluster
 
@@ -113,19 +160,19 @@ module Groups
       end
 
       def default_config
-        DEFAULT_SETTINGS.merge(
+        DEFAULT_SETTINGS.merge(ENFORCED_SETTINGS).merge(
           display_name: group_name,
-          subject_prefix: "[#{name}] ",
-
-          # We will be turning this on for all domains soon. This is a trial.
-          dmarc_mitigate_unconditionally: domain_name == "touchstonecohousing.org"
+          subject_prefix: "[#{name}] "
         )
       end
 
-      def enforced_config
-        enforced_keys = ENFORCED_SETTINGS.dup
-        enforced_keys << :dmarc_mitigate_unconditionally if domain_name == "touchstonecohousing.org"
-        default_config.slice(*enforced_keys)
+      # The settings to send to an existing list, given its current config from the Mailman API.
+      def enforced_config(current_config)
+        replacements = ENFORCED_REPLACEMENTS.filter_map do |setting, map|
+          new_value = map[current_config[setting.to_s]]
+          [setting, new_value] if new_value
+        end
+        ENFORCED_SETTINGS.merge(replacements.to_h)
       end
 
       private

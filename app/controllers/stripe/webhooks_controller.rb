@@ -17,7 +17,11 @@ module Stripe
       # Persist the raw payload for debugging before doing any processing. Then emit a greppable line
       # tying this webhook to a community; the full payload lives in the DB by webhook_id.
       WebhookEvent.record!(event, JSON.parse(payload))
-      return head(:unprocessable_entity) unless api_release_matches?(event)
+      unless api_release_matches?(event)
+        return head(:ok) if overlap_copy?(event)
+        report_api_release_mismatch(event)
+        return head(:unprocessable_entity)
+      end
       log_webhook_arrival(event)
 
       handle_event(event)
@@ -36,18 +40,34 @@ module Stripe
     # A webhook payload is shaped by the API version set on the endpoint in the Stripe dashboard, not by
     # the version our requests use (see config/initializers/stripe.rb). When the two drift apart, field
     # lookups such as InvoiceFields.subscription_id come back nil and the event is silently dropped, so
-    # we refuse it loudly instead. Stripe retries a refused event for up to three days, so nothing is
-    # lost once the endpoint is fixed.
+    # we refuse it loudly instead (see report_api_release_mismatch).
     #
     # Only the release name (the part after the date, e.g. "endive") has to match. Stripe makes breaking
     # changes only at a new release; the monthly versions within one only add fields.
     def api_release_matches?(event)
-      return true if api_release(event.api_version) == api_release(::Stripe.api_version)
+      api_release(event.api_version) == api_release(::Stripe.api_version)
+    end
+
+    # While we move to a new API release, two dashboard endpoints are live, one per release, and Stripe
+    # sends every event to both (see config/initializers/stripe.rb). Having a second signing secret set
+    # is what says we're in that overlap. The copy from the other release is a duplicate of one we process,
+    # so we answer 200 and drop it, which stops Stripe retrying it. Refusing it instead would have Stripe
+    # redeliver it hours later, and our handlers act on the event type (TopupProcessor credits on any
+    # invoice.paid), so a late copy could undo a claw-back made in between.
+    def overlap_copy?(event)
+      return false if Settings.stripe.overlap_webhook_signing_secret.blank?
+      Rails.logger.info("Stripe webhook #{event.id} dropped: #{event.api_version} copy, release overlap")
+      true
+    end
+
+    # Outside an overlap, a mismatch means an endpoint was left behind. We store the event, report it,
+    # and refuse it with a 422, so Stripe retries it for up to three days. Once the endpoint is fixed
+    # the retries are processed, unless the endpoint is deleted first, which cancels them.
+    def report_api_release_mismatch(event)
       Gather::ErrorReporter.instance.report(
         RuntimeError.new("Stripe webhook API version doesn't match the pinned version"),
         data: {event_id: event.id, event_api_version: event.api_version, pinned: ::Stripe.api_version}
       )
-      false
     end
 
     def api_release(version)
@@ -125,15 +145,24 @@ module Stripe
       ::Subscription::SyncJob.perform_later(subscription.id) if subscription
     end
 
+    # Tries each configured signing secret, since during a release overlap two endpoints post here,
+    # each signing with its own secret.
     def construct_event(payload)
-      ::Stripe::Webhook.construct_event(
-        payload,
-        request.headers["Stripe-Signature"],
-        Settings.stripe.webhook_signing_secret
-      )
-    rescue JSON::ParserError, ::Stripe::SignatureVerificationError => e
-      Rails.logger.warn("Stripe webhook rejected: #{e.class}")
+      signature = request.headers["Stripe-Signature"]
+      webhook_signing_secrets.each do |secret|
+        return ::Stripe::Webhook.construct_event(payload, signature, secret)
+      rescue ::Stripe::SignatureVerificationError
+        next
+      end
+      Rails.logger.warn("Stripe webhook rejected: Stripe::SignatureVerificationError")
       nil
+    rescue JSON::ParserError
+      Rails.logger.warn("Stripe webhook rejected: JSON::ParserError")
+      nil
+    end
+
+    def webhook_signing_secrets
+      [Settings.stripe.webhook_signing_secret, Settings.stripe.overlap_webhook_signing_secret].compact_blank
     end
   end
 end

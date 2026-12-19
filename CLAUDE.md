@@ -679,6 +679,20 @@ When upgrading Rails to a new version, always read the official upgrade guide at
 
 **After generating the new framework defaults file, read all the commented-out options, summarize each one for the user (what it does and any risk), and ask which ones they'd like to enable.**
 
+## Upgrading Stripe
+
+Two separate things set the shape of Stripe's data, and both have to stay on the same API release:
+
+- **Our API calls** use the version pinned by `Stripe.api_version` in [config/initializers/stripe.rb](config/initializers/stripe.rb), not the one the `stripe` gem ships with. **Bumping the gem (e.g. in a dependabot batch) doesn't change the API version**, but still read the gem's migration notes for Ruby-level changes.
+- **Webhooks** are shaped by the version set on the endpoint in the Stripe dashboard. It can't be changed after the endpoint is created, and the gem has no say in it. Our code, not the gem, reads payload fields, so an endpoint on another release gives lookups that come back nil without an error. That once made every invoice webhook a silent no-op.
+
+`Stripe::WebhooksController` compares only the release name (the part after the date, e.g. `endive` in `2026-10-28.endive`):
+
+- **A new monthly version in the same release** only adds fields. Bump the pin; leave the endpoint alone.
+- **A new release** has breaking changes. Read Stripe's changelog for it and update the code. Moving the endpoint needs a second one running alongside the old for a while, using `overlap_webhook_signing_secret`. **Follow the numbered steps in the initializer**, and give the user the dashboard and secret steps to do, since they can't be done from here. Don't just bump the pin and swap endpoints after the deploy: deleting an endpoint cancels Stripe's retries for the events it refused, so everything in that window would be lost.
+
+Outside an overlap, an event from another release is reported to Sentry and refused with a 422 so Stripe retries it (up to three days in live mode). During an overlap, the other release's copy is dropped with a 200, because it duplicates one we process, and a late retry of it could undo a topup claw-back.
+
 ## Secrets Management
 
 Gather does **not** use Rails encrypted credentials. Secrets are managed in two places:

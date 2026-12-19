@@ -60,6 +60,7 @@ stripe:
   api_key:                 # sk_test_... (Stripe test secret key)
   publishable_key:         # pk_test_... (test publishable key, for the base-sub payment form)
   webhook_signing_secret:  # whsec_... (printed by `stripe listen`)
+  overlap_webhook_signing_secret:  # Blank. Only set while testing an API release move (see config/initializers/stripe.rb)
   messaging:
     topup_product_id:      # prod_... (a product created in Stripe TEST mode; topup prices live under it)
 

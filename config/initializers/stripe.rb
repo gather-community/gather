@@ -16,9 +16,10 @@ Stripe.api_key = Settings.stripe.api_key
 #   1. On a branch, update the code for the new shapes and bump the pin. Don't deploy it yet.
 #   2. In the dashboard, add an endpoint at the new version, with the same URL plus ?api_release=<name>
 #      and the same events, but disabled.
-#   3. Set SETTINGS__STRIPE__OVERLAP_WEBHOOK_SIGNING_SECRET to its secret, restart, then enable it.
-#   4. Deploy the branch. The new endpoint's copies are processed from then on.
-#   5. Once they're arriving fine, delete the old endpoint. Move the new secret into
+#   3. Set SETTINGS__STRIPE__OVERLAP_WEBHOOK_SIGNING_SECRET to its secret and restart.
+#   4. Enable the new endpoint.
+#   5. Deploy the branch. The new endpoint's copies are processed from then on.
+#   6. Once they're arriving fine, delete the old endpoint. Move the new secret into
 #      SETTINGS__STRIPE__WEBHOOK_SIGNING_SECRET, clear the overlap one, and restart.
 #   Rolling back the deploy during the overlap is safe: the old copies are processed again.
 #

@@ -68,7 +68,10 @@ class UsersController < ApplicationController
     end.to_h
     @head_cook_meals = policy_scope(Meals::Meal).worked_by(@user, head_cook_only: true)
       .includes(:community, signups: :parts).past.not_cancelled.newest_first.limit(10)
-    @memberships = @user.group_memberships.positive.by_group_name
+    # Computed memberships include 'everybody' groups, which store only opt-outs and managers.
+    memberships = Groups::User.new(user: @user).computed_memberships
+      .reject { |mship| mship.opt_out? || mship.group.inactive? }
+    @memberships = Gather::Collation.sort_by(memberships, &:group_name)
   end
 
   def new

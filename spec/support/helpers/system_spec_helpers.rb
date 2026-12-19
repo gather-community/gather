@@ -285,7 +285,8 @@ module SystemSpecHelpers
 
   def expect_sign_in_with_google_link_and_click
     # Should point to apex domain
-    expect(page).to have_css("a[href^='http://#{Settings.url.host}:31337']", text: "Sign in with Google")
+    expect(page).to have_css("a[href^='http://#{Settings.url.host}:#{Settings.url.port}']",
+      text: "Sign in with Google")
     click_link("Sign in with Google")
   end
 

@@ -43,6 +43,27 @@ describe "user show" do
     end
   end
 
+  context "with everybody groups" do
+    let(:user) { create(:user) }
+    let!(:everybody_group) { create(:group, name: "All Residents", availability: "everybody") }
+    let!(:opted_out_group) { create(:group, name: "Social Committee", availability: "everybody") }
+    let!(:inactive_group) { create(:group, :inactive, name: "Old Committee", availability: "everybody") }
+    let!(:open_group) { create(:group, name: "Book Club", availability: "open") }
+
+    before do
+      opted_out_group.memberships.create!(user: user, kind: "opt_out")
+      open_group.memberships.create!(user: user, kind: "joiner")
+    end
+
+    scenario "shows everybody groups unless opted out or inactive, sorted by name" do
+      visit(user_path(user))
+      expect(page).to have_link("All Residents")
+      expect(page).not_to have_content("Social Committee")
+      expect(page).not_to have_content("Old Committee")
+      expect(page.body.index("All Residents")).to be < page.body.index("Book Club")
+    end
+  end
+
   # See the User class for more documentation on email confirmation.
   context "pending reconfirmation" do
     let(:actor) { create(:user, :pending_reconfirmation) }

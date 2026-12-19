@@ -86,8 +86,8 @@ http_interactions:
     uri: http://localhost:8001/3.1/lists/yankee@foo.com/config
     body:
       encoding: UTF-8
-      string: '{"advertised":"false","dmarc_mitigate_action":"munge_from","archive_policy":"private","max_message_size":5120,"subscription_policy":"moderate","default_member_action":"defer","default_nonmember_action":"hold","send_welcome_message":"false","display_name":"Regular","subject_prefix":"[yankee]
-        ","dmarc_mitigate_unconditionally":"false"}'
+      string: '{"archive_policy":"private","default_member_action":"defer","default_nonmember_action":"hold","send_welcome_message":"false","advertised":"false","max_message_size":10240,"subscription_policy":"moderate","dmarc_mitigate_action":"munge_from","dmarc_mitigate_unconditionally":"true","respond_to_post_requests":"false","autorespond_owner":"none","autorespond_postings":"none","autorespond_requests":"none","send_goodbye_message":"false","max_num_recipients":0,"administrivia":"false","require_explicit_destination":"false","admin_notify_held_with_attachment":"false","anonymous_list":"false","personalize":"none","gateway_to_mail":"false","gateway_to_news":"false","filter_content":"false","convert_html_to_plaintext":"false","preferred_language":"en","reply_goes_to_list":"no_munging","display_name":"Regular","subject_prefix":"[yankee]
+        "}'
     headers:
       Accept-Encoding:
       - gzip;q=1.0,deflate;q=0.6,identity;q=0.3

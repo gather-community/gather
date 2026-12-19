@@ -77,20 +77,31 @@ describe Groups::Mailman::ListSyncJob do
     context "when remote list exists" do
       let(:initial_remote_id) { "foo.tscoho.org" }
 
-      it "configures list with sticky settings and enqueues list membership update" do
+      let(:current_config) { {"archive_policy" => "public", "default_member_action" => "defer"} }
+
+      before do
         expect(api).to receive(:create_domain, &with_obj_attribs(name: "tscoho.org")).ordered
         expect(api).to receive(:create_list, &with_obj_attribs(fqdn_listname: "foo@tscoho.org"))
           .and_return(nil).ordered
-        expected_config = Groups::Mailman::List::DEFAULT_SETTINGS
-          .slice(*Groups::Mailman::List::ENFORCED_SETTINGS)
-        expect(expected_config).to be_instance_of(Hash)
-        expect(expected_config.size).to eq(Groups::Mailman::List::ENFORCED_SETTINGS.size)
+        expect(api).to receive(:list_config, &with_obj_attribs(fqdn_listname: "foo@tscoho.org"))
+          .and_return(current_config).ordered
+        expected_config = Groups::Mailman::List::ENFORCED_SETTINGS.merge(archive_policy: "private")
         expect(api).to receive(:configure_list,
-          &with_obj_attribs(fqdn_listname: "foo@tscoho.org",
-            config: expected_config)).ordered
+          &with_obj_attribs(fqdn_listname: "foo@tscoho.org", config: expected_config)).ordered
+      end
+
+      it "configures list with enforced settings from its current config and enqueues membership sync" do
         expect { perform_job }.to have_enqueued_job(Groups::Mailman::MembershipSyncJob)
           .with("Groups::Mailman::List", list.id)
         expect(list.reload.remote_id).to eq("foo.tscoho.org")
+      end
+
+      context "when memberships aren't to be synced" do
+        let!(:job_args) { {list_id: list.id, sync_memberships: false} }
+
+        it "configures list but doesn't enqueue membership update" do
+          expect { perform_job }.not_to have_enqueued_job(Groups::Mailman::MembershipSyncJob)
+        end
       end
     end
   end

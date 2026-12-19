@@ -35,7 +35,7 @@
                 <%= t(".skip_to_content") %>
               </a>
               <% if show_nav %>
-                <% if current_community && FeatureFlag.lookup("search").on?(current_user) %>
+                <% if current_community %>
                   <form action="<%= search_path %>" method="get" class="nav-search-form" role="search">
                     <%= icon_tag("search", class: "nav-search-icon") %>
                     <input type="search" name="search" class="nav-search-input"
@@ -86,7 +86,7 @@
             <span class="icon-bar"></span>
           </button>
           <%= link_to(logo, logo_link_url, class: "logo #{"admin-mode" if admin_mode?}", alt: t(".home")) %>
-          <% if user_signed_in? && current_community && FeatureFlag.lookup("search").on?(current_user) %>
+          <% if user_signed_in? && current_community %>
             <%= link_to(icon_tag("search"), search_path, class: "search-nav-link mobile-search-link",
                         title: t(".search"), aria: {label: t(".search")}) %>
           <% end %>

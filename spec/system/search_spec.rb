@@ -7,7 +7,6 @@ describe "search", js: true do
   let(:community) { Defaults.community }
 
   before do
-    create(:feature_flag, name: "search", status: true)
     use_user_subdomain(actor)
     login_as(actor, scope: :user)
   end
@@ -138,13 +137,6 @@ describe "search", js: true do
       expect(page).to have_checked_field("Wiki Pages")
       expect(page).to have_unchecked_field("Meals")
       expect(page).to have_link("Compost Guide")
-    end
-
-    scenario "isn't shown when search is turned off" do
-      FeatureFlag.find_by(name: "search").update!(status: false)
-      visit(wiki_page_path(slug: wiki_page.slug))
-      expect(page).to have_content("Compost Guide")
-      expect(page).not_to have_css(".lens-bar input[name=search]")
     end
   end
 

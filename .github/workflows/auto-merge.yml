@@ -1,0 +1,33 @@
+name: Auto-merge on approval
+# When someone with write access approves a PR, turn on auto-merge so it squash-merges once the
+# required checks pass. Branch protection on `develop` (a required approval, the required `Tests`
+# check and dismissal of stale approvals) is what makes it wait; without it this would merge at once.
+# If the PR can already merge (CI went green before the approval), `gh pr merge --auto` merges it now.
+#
+# The merge is made with the workflow's GITHUB_TOKEN, and GitHub doesn't start workflows for pushes
+# made with that token, so there's no `Tests` run on `develop` after the merge. The PR's own run
+# covered the same code.
+#
+# To stop one PR merging, click "Disable auto-merge" on it. To stop this for every PR, disable the
+# workflow from the Actions tab.
+on:
+  pull_request_review:
+    types: [submitted]
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  enable-auto-merge:
+    # Fork PRs get a read-only token on this event, so they're left to be merged by hand.
+    if: >-
+      github.event.review.state == 'approved' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.review.author_association)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Enable auto-merge
+        run: gh pr merge "$PR_NUMBER" --auto --squash --repo "$REPO"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}

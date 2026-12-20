@@ -218,9 +218,9 @@ nl:
         round_duration: "Hoe lang duurt elke ronde? Er moet net genoeg tijd zijn voor een gemiddeld persoon om rustig te kiezen." # MT
         job_copy_source_id: "Kies eventueel een periode waaruit taken worden gekopieerd bij het aanmaken van de periode. Maaltijdtaken worden niet gekopieerd, die moeten worden gesynchroniseerd (zie hieronder)." # MT
       billing_transaction_type:
-        code: "Verschijnt in CSV-exports. Alleen kleine letters, cijfers en streepjes, bijv. logeerkamer." # MT
-        label: "Verschijnt op afschriften en in lijsten." # MT
-        unit: "Wat één eenheid is, bijv. nacht of kWh. Transacties van een type met een eenheid hebben een aantal en een stukprijs. Laat leeg voor types die als één bedrag worden afgeschreven." # MT
+        code: "Verschijnt in CSV-exports. Maximaal %{max} kleine letters en cijfers, bijv. logeerkamer." # MT
+        label: "Verschijnt op afschriften en in lijsten. Maximaal %{max} tekens." # MT
+        unit: "Wat één eenheid is, bijv. nacht of kWh. Maximaal %{max} letters. Transacties van een type met een eenheid hebben een aantal en een stukprijs. Laat leeg voor types die als één bedrag worden afgeschreven." # MT
         manual: "Of dit type kan worden gekozen bij het handmatig toevoegen van een transactie of sjabloon." # MT
     options:
       feature_flag:

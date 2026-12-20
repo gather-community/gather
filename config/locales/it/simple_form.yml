@@ -218,9 +218,9 @@ it:
         round_duration: "Quanto deve durare ogni turno di scelta? Il tempo deve bastare perché una persona media possa scegliere con calma." # MT
         job_copy_source_id: "Se vuoi, scegli un periodo da cui copiare gli incarichi quando crei il periodo. Gli incarichi dei pasti non verranno copiati e vanno invece sincronizzati (vedi sotto)." # MT
       billing_transaction_type:
-        code: "Compare nelle esportazioni CSV. Solo lettere minuscole, numeri e trattini, ad es. camera-ospiti." # MT
-        label: "Compare negli estratti conto e negli elenchi." # MT
-        unit: "Cos'è un'unità, ad es. notte o kWh. I movimenti di un tipo con unità hanno quantità e prezzo unitario. Lascia vuoto per i tipi addebitati come un solo importo." # MT
+        code: "Compare nelle esportazioni CSV. Fino a %{max} lettere minuscole e numeri, ad es. cameraospiti." # MT
+        label: "Compare negli estratti conto e negli elenchi. Fino a %{max} caratteri." # MT
+        unit: "Cos'è un'unità, ad es. notte o kWh. Fino a %{max} lettere. I movimenti di un tipo con unità hanno quantità e prezzo unitario. Lascia vuoto per i tipi addebitati come un solo importo." # MT
         manual: "Se questo tipo si può scegliere quando si aggiunge a mano un movimento o un modello." # MT
     options:
       feature_flag:

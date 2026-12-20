@@ -3,7 +3,7 @@
 FactoryBot.define do
   factory :transaction_type, class: "Billing::TransactionType" do
     community { Defaults.community }
-    sequence(:code) { |n| "custom-#{n}" }
+    sequence(:code) { |n| "custom#{n}" }
     sequence(:label) { |n| "Custom Type #{n}" }
     effect { :increase }
     manual { true }

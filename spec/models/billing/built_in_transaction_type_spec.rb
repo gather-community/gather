@@ -41,6 +41,14 @@ describe Billing::BuiltInTransactionType do
       end
     end
 
+    # English exports must keep the codes they had before types became translatable.
+    it "are the stored codes in English, so English CSV exports are unchanged" do
+      I18n.with_locale(:en) do
+        expect(described_class.all.map(&:display_code)).to eq(described_class::CODES)
+      end
+      expect(I18n.t("starter_content.transaction_types.dues.code", locale: :en)).to eq("dues")
+    end
+
     it "don't include any community's starter dues code" do
       dues = Gather::Locales::TRANSLATED.map { |l| I18n.t("starter_content.transaction_types.dues.code", locale: l) }
       expect(described_class.reserved_codes & dues).to be_empty

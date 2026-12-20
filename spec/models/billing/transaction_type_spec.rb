@@ -3,7 +3,7 @@
 require "rails_helper"
 
 describe Billing::TransactionType do
-  let(:type) { create(:transaction_type, code: "guest-room", label: "Guest Room", unit: "night") }
+  let(:type) { create(:transaction_type, code: "guestroom", label: "Guest Room", unit: "night") }
 
   describe "DB constraints" do
     it "rejects codes with uppercase letters or other characters" do
@@ -48,7 +48,7 @@ describe Billing::TransactionType do
     before { create(:transaction, built_in_type_id: nil, custom_type: type) }
 
     it "raises on a change to a locked attribute" do
-      %i[code label effect unit].zip(["new-code", "New", :decrease, "hour"]).each do |attr, value|
+      %i[code label effect unit].zip(["newcode", "New", :decrease, "hour"]).each do |attr, value|
         type.reload
         expect { type.update!(attr => value) }.to raise_error(described_class::LockedError), attr.to_s
       end

@@ -8,7 +8,7 @@ describe "transactions CSV export" do
   let(:actor) { create(:biller) }
   let(:account) { create(:account, community: actor.community) }
   let(:guest_room) {
-    create(:transaction_type, community: actor.community, code: "guest-room", label: "Guest Room")
+    create(:transaction_type, community: actor.community, code: "guestroom", label: "Guest Room")
   }
 
   before do
@@ -26,6 +26,6 @@ describe "transactions CSV export" do
     expect(response).to have_http_status(:ok)
     rows = CSV.parse(response.body, headers: true)
     expect(rows.map { |r| [r["Code"], r["Type Name"], r["Type"]] })
-      .to eq([%w[othchg Other\ Charge charge], ["guest-room", "Guest Room", "charge"]])
+      .to eq([%w[othchg Other\ Charge charge], ["guestroom", "Guest Room", "charge"]])
   end
 end

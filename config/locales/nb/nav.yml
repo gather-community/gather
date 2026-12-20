@@ -72,7 +72,7 @@ nb:
       _self: "Fakturering" # MT
       accounts: "Kontoer" # MT
       templates: "Maler" # MT
-      transaction_types: "Typer" # MT
+      transaction_types: "Transaksjonstyper" # MT
     personal:
       profile: "Profil" # MT
       accounts: "Kontoer" # MT

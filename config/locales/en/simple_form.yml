@@ -210,9 +210,9 @@ en:
         round_duration: "How long should each round be? There should be just enough time for an average person to choose comfortably."
         job_copy_source_id: "Choose a period from which to copy jobs upon period creation, if desired. Meal jobs will not be copied and should be sync'd instead (see below)."
       billing_transaction_type:
-        code: "Appears in CSV exports. Lowercase letters, numbers and dashes only, e.g. guest-room."
-        label: "Appears on statements and in lists."
-        unit: "What one unit is, e.g. night or kWh. Transactions of a type with a unit take a quantity and unit price. Leave blank for types charged as a single amount."
+        code: "Appears in CSV exports. Up to %{max} lowercase letters and numbers, e.g. guestroom."
+        label: "Appears on statements and in lists. Up to %{max} characters."
+        unit: "What one unit is, e.g. night or kWh. Up to %{max} letters. Transactions of a type with a unit take a quantity and unit price. Leave blank for types charged as a single amount."
         manual: "Whether this type can be chosen when adding a transaction or template by hand."
     options:
       feature_flag:

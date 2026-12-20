@@ -91,18 +91,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_20_100100) do
   create_table "billing_transaction_types", force: :cascade do |t|
     t.bigint "cluster_id", null: false
     t.bigint "community_id", null: false
-    t.string "code", limit: 16, null: false
+    t.string "code", limit: 12, null: false
     t.string "label", limit: 24, null: false
     t.string "effect", limit: 8, null: false
     t.boolean "manual", default: true, null: false
-    t.string "unit", limit: 16
+    t.string "unit", limit: 8
     t.datetime "deactivated_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["cluster_id"], name: "index_billing_transaction_types_on_cluster_id"
     t.index ["community_id", "code"], name: "index_billing_transaction_types_on_community_id_and_code", unique: true
     t.index ["community_id"], name: "index_billing_transaction_types_on_community_id"
-    t.check_constraint "code::text ~ '^[a-z0-9-]+$'::text", name: "billing_transaction_types_code_format"
+    t.check_constraint "code::text ~ '^[a-z0-9]+$'::text", name: "billing_transaction_types_code_format"
     t.check_constraint "effect::text = ANY (ARRAY['increase'::character varying, 'decrease'::character varying]::text[])", name: "billing_transaction_types_effect"
   end
 

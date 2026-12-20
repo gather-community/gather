@@ -21,7 +21,7 @@ describe Billing::TransactionCsvExporter do
       let(:household) { create(:household, name: "Smith") }
       let(:account) { household.accounts[0] }
       let(:meal) { create(:meal, served_at: "2018-08-17 18:15") }
-      let(:guest_room) { create(:transaction_type, code: "guest-room", label: "Guest Room", unit: "night") }
+      let(:guest_room) { create(:transaction_type, code: "guestroom", label: "Guest Room", unit: "night") }
       let!(:transactions) do
         Timecop.freeze("2018-09-10 12:00") do
           [
@@ -53,7 +53,7 @@ describe Billing::TransactionCsvExporter do
         expect(rows.map { |r| [r["Code"], r["Nom du type"], r["Type"]] }).to eq([
           ["repas", "Repas", "frais"],
           ["autrecredit", "Autre crédit", "crédit"],
-          ["guest-room", "Guest Room", "frais"]
+          ["guestroom", "Guest Room", "frais"]
         ])
       end
     end

@@ -6,7 +6,7 @@ describe "adding a transaction", js: true do
   let(:actor) { create(:biller) }
   let!(:account) { create(:account, :no_activity, community: actor.community) }
   let!(:guest_room) do
-    create(:transaction_type, community: actor.community, label: "Guest Room", code: "guest-room",
+    create(:transaction_type, community: actor.community, label: "Guest Room", code: "guestroom",
       unit: "night")
   end
 

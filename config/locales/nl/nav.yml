@@ -72,7 +72,7 @@ nl:
       _self: "Facturatie" # MT
       accounts: "Rekeningen" # MT
       templates: "Sjablonen" # MT
-      transaction_types: "Types" # MT
+      transaction_types: "Transactietypes" # MT
     personal:
       profile: "Profiel" # MT
       accounts: "Rekeningen" # MT

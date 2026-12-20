@@ -218,9 +218,9 @@ nb:
         round_duration: "Hvor lang skal hver runde være? Det bør være akkurat nok tid til at en gjennomsnittlig person kan velge i ro og mak." # MT
         job_copy_source_id: "Velg eventuelt en periode du vil kopiere oppgaver fra når perioden opprettes. Måltidsoppgaver blir ikke kopiert og bør synkroniseres i stedet (se nedenfor)." # MT
       billing_transaction_type:
-        code: "Vises i CSV-eksporter. Bare små bokstaver, tall og bindestrek, f.eks. gjesterom." # MT
-        label: "Vises på kontoutskrifter og i lister." # MT
-        unit: "Hva én enhet er, f.eks. natt eller kWh. Transaksjoner av en type med enhet har antall og stykkpris. La stå tomt for typer som belastes som ett beløp." # MT
+        code: "Vises i CSV-eksporter. Opptil %{max} små bokstaver og tall, f.eks. gjesterom." # MT
+        label: "Vises på kontoutskrifter og i lister. Opptil %{max} tegn." # MT
+        unit: "Hva én enhet er, f.eks. natt eller kWh. Opptil %{max} bokstaver. Transaksjoner av en type med enhet har antall og stykkpris. La stå tomt for typer som belastes som ett beløp." # MT
         manual: "Om typen kan velges når en transaksjon eller mal legges til manuelt." # MT
     options:
       feature_flag:

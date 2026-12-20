@@ -275,8 +275,8 @@ it:
     meal: "pasto" # MT
     late: "mora" # MT
     payout: "erogazione" # MT
-    othchg: "altroaddebito" # MT
+    othchg: "altroaddeb" # MT
     payment: "pagamento" # MT
     reimb: "rimborso" # MT
-    initcrd: "saldoiniziale" # MT
-    othcrd: "altroaccredito" # MT
+    initcrd: "saldoinizio" # MT
+    othcrd: "altroaccred" # MT

@@ -212,9 +212,9 @@ es:
         round_duration: "¿Cuánto debe durar cada ronda? Debería haber el tiempo justo para que una persona media elija con calma." # MT
         job_copy_source_id: "Si quieres, elige un período del que copiar las tareas al crear este. Las tareas de comidas no se copiarán; deben sincronizarse (ver abajo)." # MT
       billing_transaction_type:
-        code: "Aparece en las exportaciones CSV. Solo letras minúsculas, números y guiones, p. ej. cuarto-invitados." # MT
-        label: "Aparece en los estados de cuenta y en las listas." # MT
-        unit: "Qué es una unidad, p. ej. noche o kWh. Los movimientos de un tipo con unidad llevan cantidad y precio unitario. Déjalo en blanco para los tipos que se cobran como un solo importe." # MT
+        code: "Aparece en las exportaciones CSV. Hasta %{max} letras minúsculas y números, p. ej. invitados." # MT
+        label: "Aparece en los estados de cuenta y en las listas. Hasta %{max} caracteres." # MT
+        unit: "Qué es una unidad, p. ej. noche o kWh. Hasta %{max} letras. Los movimientos de un tipo con unidad llevan cantidad y precio unitario. Déjalo en blanco para los tipos que se cobran como un solo importe." # MT
         manual: "Si este tipo se puede elegir al añadir a mano un movimiento o una plantilla." # MT
     options:
       feature_flag:

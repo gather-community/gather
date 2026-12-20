@@ -16,8 +16,17 @@ describe MoveDuesToCustomTransactionType do
     create(:billing_template, community: french).tap { |t| t.update_columns(built_in_type_id: "dues") }
   end
   let!(:other) { create(:transaction, account: english_account, built_in_type_id: "othchg") }
+  let!(:template_only) { create(:community) }
+  let!(:template_only_template) do
+    create(:billing_template, community: template_only)
+      .tap { |t| t.update_columns(built_in_type_id: "dues") }
+  end
+  let!(:no_dues) { create(:community) }
+  let!(:no_dues_charge) do
+    create(:transaction, account: create(:account, community: no_dues), built_in_type_id: "othchg")
+  end
 
-  it "gives each community a dues type in its language and moves its dues onto it, and back on down" do
+  it "gives each community using dues a dues type in its language and moves its dues onto it, and back on down" do
     migrate(:up)
 
     english_type = Billing::TransactionType.find_by!(community: english)
@@ -29,6 +38,9 @@ describe MoveDuesToCustomTransactionType do
     expect(french_dues.reload).to have_attributes(custom_type: french_type, built_in_type_id: nil)
     expect(dues_template.reload).to have_attributes(custom_type: french_type, built_in_type_id: nil)
     expect(other.reload).to have_attributes(custom_type: nil, built_in_type_id: "othchg")
+    template_only_type = Billing::TransactionType.find_by!(community: template_only)
+    expect(template_only_template.reload).to have_attributes(custom_type: template_only_type)
+    expect(Billing::TransactionType.where(community: no_dues)).to be_empty
 
     migrate(:down)
 

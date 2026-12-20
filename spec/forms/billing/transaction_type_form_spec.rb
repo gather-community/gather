@@ -17,9 +17,9 @@ describe Billing::TransactionTypeForm do
 
   it "creates a type, downcasing the code and blanking an empty unit" do
     form = form_for(Billing::TransactionType.new(community: community),
-      code: " Guest-Room ", label: "Guest Room", effect: "increase", unit: "", manual: "1")
+      code: " GuestRoom ", label: "Guest Room", effect: "increase", unit: "", manual: "1")
     expect(form.save).to be(true)
-    expect(form.transaction_type.reload).to have_attributes(code: "guest-room", label: "Guest Room",
+    expect(form.transaction_type.reload).to have_attributes(code: "guestroom", label: "Guest Room",
       effect: :increase, unit: nil, manual: true)
   end
 
@@ -29,6 +29,23 @@ describe Billing::TransactionTypeForm do
     expect(form.save).to be(false)
     expect(form.errors[:code]).to be_present
     expect(form.errors[:label]).to be_present
+  end
+
+  it "allows codes of up to 12 lowercase letters and numbers, without dashes" do
+    {"guest-room" => false, "a" * 13 => false, "guestroom123" => true}.each do |code, valid|
+      form = form_for(Billing::TransactionType.new(community: community), code: code, label: "X",
+        effect: "increase")
+      expect(form.valid?).to be(valid), "expected '#{code}' to be #{valid ? "valid" : "invalid"}"
+    end
+  end
+
+  it "allows units of up to 8 letters in any language" do
+    {"kWh" => true, "Stück" => true, "nuitées" => true, "m3" => false, "per night" => false,
+     "a" * 9 => false}.each do |unit, valid|
+      form = form_for(Billing::TransactionType.new(community: community), code: "x", label: "X",
+        effect: "increase", unit: unit)
+      expect(form.valid?).to be(valid), "expected '#{unit}' to be #{valid ? "valid" : "invalid"}"
+    end
   end
 
   it "rejects built-in codes in any language" do

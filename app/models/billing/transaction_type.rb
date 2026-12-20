@@ -10,10 +10,12 @@ module Billing
   class TransactionType < ApplicationRecord
     include Deactivatable
 
-    CODE_MAX_LENGTH = 16
+    CODE_MAX_LENGTH = 12
     LABEL_MAX_LENGTH = 24
-    UNIT_MAX_LENGTH = 16
-    CODE_FORMAT = /\A[a-z0-9-]+\z/
+    UNIT_MAX_LENGTH = 8
+    CODE_FORMAT = /\A[a-z0-9]+\z/
+    # Letters in any language, e.g. nuit or Stück.
+    UNIT_FORMAT = /\A\p{L}+\z/
     EFFECTS = %i[increase decrease].freeze
     LOCKED_ATTRIBUTES = %w[code label effect unit].freeze
 

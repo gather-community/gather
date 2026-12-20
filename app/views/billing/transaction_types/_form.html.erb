@@ -3,11 +3,17 @@
   <% if locked %>
     <p class="hint"><%= t(".locked_hint") %></p>
   <% end %>
-  <%= f.input(:label, maxlength: Billing::TransactionType::LABEL_MAX_LENGTH, disabled: locked) %>
-  <%= f.input(:code, maxlength: Billing::TransactionType::CODE_MAX_LENGTH, disabled: locked) %>
+  <%= f.input(:label, maxlength: Billing::TransactionType::LABEL_MAX_LENGTH, disabled: locked,
+                      hint: t("simple_form.hints.billing_transaction_type.label",
+                              max: Billing::TransactionType::LABEL_MAX_LENGTH)) %>
+  <%= f.input(:code, maxlength: Billing::TransactionType::CODE_MAX_LENGTH, disabled: locked,
+                     hint: t("simple_form.hints.billing_transaction_type.code",
+                             max: Billing::TransactionType::CODE_MAX_LENGTH)) %>
   <%= f.input(:effect, as: :radio_buttons, collection: Billing::TransactionType::EFFECTS,
                        disabled: locked) %>
-  <%= f.input(:unit, maxlength: Billing::TransactionType::UNIT_MAX_LENGTH, disabled: locked) %>
+  <%= f.input(:unit, maxlength: Billing::TransactionType::UNIT_MAX_LENGTH, disabled: locked,
+                     hint: t("simple_form.hints.billing_transaction_type.unit",
+                             max: Billing::TransactionType::UNIT_MAX_LENGTH)) %>
   <%= f.input(:manual, as: :boolean) %>
   <%= form_actions do %>
     <%= f.button :primary %>

@@ -1,4 +1,4 @@
 "ID",Date Incurred,Date Recorded,Household,Household ID,Code,Type Name,Type,Description,Quantity,Unit,Unit Price,Amount,Account ID,Statement ID,Meal ID
 *id2*,2018-09-01,2018-09-10T12:00:00,Smith,*household_id1*,meal,Meal,charge,Tasty burgers - Adult,3,each,1.50,4.50,*account_id1*,*statement_id1*,*meal_id1*
 *id1*,2018-09-05,2018-09-10T12:00:00,Smith,*household_id1*,othcrd,Other Credit,credit,Mistake correction,,,,-1.23,*account_id1*,*statement_id1*,
-*id3*,2018-09-07,2018-09-10T12:00:00,Smith,*household_id1*,guest-room,Guest Room,charge,Two nights,2,night,15.00,30.00,*account_id1*,*statement_id1*,
+*id3*,2018-09-07,2018-09-10T12:00:00,Smith,*household_id1*,guestroom,Guest Room,charge,Two nights,2,night,15.00,30.00,*account_id1*,*statement_id1*,

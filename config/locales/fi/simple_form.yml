@@ -218,9 +218,9 @@ fi:
         round_duration: "Kuinka pitkä kunkin kierroksen pitää olla? Ajan pitäisi riittää juuri ja juuri keskivertoihmiselle valita rauhassa." # MT
         job_copy_source_id: "Valitse halutessasi jakso, josta tehtävät kopioidaan jaksoa luotaessa. Ateriatehtäviä ei kopioida, vaan ne pitää synkronoida (katso alta)." # MT
       billing_transaction_type:
-        code: "Näkyy CSV-vienneissä. Vain pieniä kirjaimia, numeroita ja yhdysmerkkejä, esim. vierashuone." # MT
-        label: "Näkyy tiliotteilla ja luetteloissa." # MT
-        unit: "Mikä yksi yksikkö on, esim. yö tai kWh. Yksiköllisen tyypin tapahtumissa on määrä ja yksikköhinta. Jätä tyhjäksi, jos tyyppi veloitetaan yhtenä summana." # MT
+        code: "Näkyy CSV-vienneissä. Enintään %{max} pientä kirjainta ja numeroa, esim. vierashuone." # MT
+        label: "Näkyy tiliotteilla ja luetteloissa. Enintään %{max} merkkiä." # MT
+        unit: "Mikä yksi yksikkö on, esim. yö tai kWh. Enintään %{max} kirjainta. Yksiköllisen tyypin tapahtumissa on määrä ja yksikköhinta. Jätä tyhjäksi, jos tyyppi veloitetaan yhtenä summana." # MT
         manual: "Voiko tyypin valita, kun tapahtuma tai pohja lisätään käsin." # MT
     options:
       feature_flag:

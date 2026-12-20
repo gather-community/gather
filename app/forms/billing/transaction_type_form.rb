@@ -21,7 +21,8 @@ module Billing
     validates :code, length: {maximum: TransactionType::CODE_MAX_LENGTH},
       format: {with: TransactionType::CODE_FORMAT}, allow_blank: true
     validates :label, length: {maximum: TransactionType::LABEL_MAX_LENGTH}
-    validates :unit, length: {maximum: TransactionType::UNIT_MAX_LENGTH}
+    validates :unit, length: {maximum: TransactionType::UNIT_MAX_LENGTH},
+      format: {with: TransactionType::UNIT_FORMAT}, allow_blank: true
     validate :code_not_reserved
     validate :code_unique
     validate :locked_attributes_unchanged

@@ -12,16 +12,16 @@ class CreateBillingTransactionTypes < ActiveRecord::Migration[8.1]
     create_table(:billing_transaction_types) do |t|
       t.references(:cluster, null: false, foreign_key: true, index: true)
       t.references(:community, null: false, foreign_key: true, index: true)
-      t.string(:code, limit: 16, null: false)
+      t.string(:code, limit: 12, null: false)
       t.string(:label, limit: 24, null: false)
       t.string(:effect, limit: 8, null: false)
       t.boolean(:manual, null: false, default: true)
-      t.string(:unit, limit: 16)
+      t.string(:unit, limit: 8)
       t.datetime(:deactivated_at)
       t.timestamps
 
       t.index(%i[community_id code], unique: true)
-      t.check_constraint("code ~ '^[a-z0-9-]+$'", name: "billing_transaction_types_code_format")
+      t.check_constraint("code ~ '^[a-z0-9]+$'", name: "billing_transaction_types_code_format")
       t.check_constraint("effect IN ('increase', 'decrease')", name: "billing_transaction_types_effect")
     end
 
@@ -46,7 +46,7 @@ class CreateBillingTransactionTypes < ActiveRecord::Migration[8.1]
           (SELECT code FROM billing_transaction_types tt WHERE tt.id = #{table}.type_id))
       SQL
       change_column_null(table, :code, false)
-      remove_check_constraint(table, name: "#{table}_exactly_one_type")
+      execute("ALTER TABLE #{table} DROP CONSTRAINT #{table}_exactly_one_type")
       remove_reference(table, :type, index: true, foreign_key: {to_table: :billing_transaction_types})
       remove_column(table, :built_in_type_id)
     end

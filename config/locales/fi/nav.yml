@@ -72,7 +72,7 @@ fi:
       _self: "Laskutus" # MT
       accounts: "Tilit" # MT
       templates: "Pohjat" # MT
-      transaction_types: "Tyypit" # MT
+      transaction_types: "Tapahtumatyypit" # MT
     personal:
       profile: "Profiili" # MT
       accounts: "Tilit" # MT

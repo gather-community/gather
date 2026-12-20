@@ -24,10 +24,10 @@ describe "transaction types", js: true do
     click_button("Save")
     expect_validation_error("is used by a built-in type")
 
-    fill_in("Code", with: "Guest-Room")
+    fill_in("Code", with: "GuestRoom")
     click_button("Save")
     expect_success("Transaction type created successfully.")
-    expect(page).to have_content("guest-room")
+    expect(page).to have_content("guestroom")
 
     click_link("Guest Room")
     fill_in("Name", with: "Spare Room")

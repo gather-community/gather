@@ -212,9 +212,9 @@ de:
         round_duration: "Wie lange soll jede Runde dauern? Die Zeit sollte gerade reichen, damit eine durchschnittliche Person in Ruhe wählen kann." # MT
         job_copy_source_id: "Wähle bei Bedarf einen Zeitraum, aus dem beim Anlegen Aufgaben kopiert werden. Mahlzeit-Aufgaben werden nicht kopiert, sondern abgeglichen (siehe unten)." # MT
       billing_transaction_type:
-        code: "Erscheint in CSV-Exporten. Nur Kleinbuchstaben, Ziffern und Bindestriche, z. B. gaestezimmer." # MT
-        label: "Erscheint auf Kontoauszügen und in Listen." # MT
-        unit: "Was eine Einheit ist, z. B. Nacht oder kWh. Buchungen einer Art mit Einheit haben eine Menge und einen Stückpreis. Leer lassen für Arten, die als ein Betrag berechnet werden." # MT
+        code: "Erscheint in CSV-Exporten. Bis zu %{max} Kleinbuchstaben und Ziffern, z. B. gaestezimmer." # MT
+        label: "Erscheint auf Kontoauszügen und in Listen. Bis zu %{max} Zeichen." # MT
+        unit: "Was eine Einheit ist, z. B. Nacht oder kWh. Bis zu %{max} Buchstaben. Buchungen einer Art mit Einheit haben eine Menge und einen Stückpreis. Leer lassen für Arten, die als ein Betrag berechnet werden." # MT
         manual: "Ob diese Art beim manuellen Hinzufügen einer Buchung oder Vorlage gewählt werden kann." # MT
     options:
       feature_flag:

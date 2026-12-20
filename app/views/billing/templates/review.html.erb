@@ -15,7 +15,7 @@
     <% templates.each do |template| %>
       <tr>
         <td class="description"><%= template.description %></td>
-        <td class="type"><%= t("transaction_codes.#{template.code}") %></td>
+        <td class="type"><%= template.type.label %></td>
         <td class="amount"><%= format_money(template.value) %></td>
         <td class="amount">
           <%= template.households.map(&:name).join(", ") %>

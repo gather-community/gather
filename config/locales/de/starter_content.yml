@@ -69,3 +69,7 @@ de:
       name: "Ganze Gemeinschaft" # MT
       description: "Allgemeine Gruppe mit allen Vollmitgliedern der Gemeinschaft." # MT
     allergens: "Milchprodukte, Schalentiere, Soja, Nüsse" # MT
+    transaction_types:
+      dues:
+        code: "beitrag" # MT
+        label: "Mitgliedsbeitrag" # MT

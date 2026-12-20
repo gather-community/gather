@@ -100,6 +100,11 @@ sv:
             ends_at:
               before_start: "måste vara efter starttiden" # MT
               in_past: "kan inte ändras till en tid som har passerat" # MT
+        billing/transaction_type:
+          attributes:
+            code:
+              reserved: "används av en inbyggd typ" # MT
+          locked: "kan inte ändras när typen har använts" # MT
   activerecord:
     models:
       feature_flag: "Funktionsflagga" # MT
@@ -201,16 +206,18 @@ sv:
       billing/transaction:
         incurred_on: "Uppkom" # MT
         household_name: "Hushållets namn" # MT
-        code: "Typ" # MT
+        type_key: "Typ" # MT
         description: "Beskrivning" # MT
         value: "Belopp" # MT
+        quantity: "Antal" # MT
+        unit_price: "Styckpris" # MT
       billing/account:
         household_id: "Hushåll" # MT
         community_id: "Konto i gemenskap" # MT
         current_balance: "Aktuellt saldo" # MT
         credit_limit: "Kreditgräns" # MT
       billing/template:
-        code: "Typ" # MT
+        type_key: "Typ" # MT
         description: "Beskrivning" # MT
         value: "Belopp" # MT
         member_type_ids: "Medlemstyper" # MT
@@ -345,6 +352,12 @@ sv:
         comment: "Kommentar" # MT
         editable_by: "Kan redigeras av" # MT
         data_source: "Datakälla" # MT
+      billing/transaction_type:
+        code: "Kod" # MT
+        label: "Namn" # MT
+        effect: "Debitering eller kreditering" # MT
+        unit: "Enhet" # MT
+        manual: "Kan läggas till manuellt" # MT
     errors:
       messages:
         invalid_content_type: "Filen har fel typ" # MT
@@ -513,3 +526,7 @@ sv:
               not_after_start: "måste vara efter starttiden" # MT
             assignments:
               no_double_assignments: "Dubbla tilldelningar är inte tillåtna" # MT
+        billing/template:
+          attributes:
+            type_key:
+              has_unit: "kan inte prissättas per enhet, eftersom en mall bara har ett belopp" # MT

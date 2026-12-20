@@ -7,7 +7,7 @@
 #  id                 :integer          not null, primary key
 #  account_id         :integer          not null
 #  cluster_id         :integer          not null
-#  code               :string(16)       not null
+#  built_in_type_id   :string(16)
 #  created_at         :datetime         not null
 #  description        :string(255)      not null
 #  incurred_on        :date             not null
@@ -22,7 +22,7 @@
 FactoryBot.define do
   factory :transaction, class: "Billing::Transaction" do
     incurred_on { "2015-10-18" }
-    code { "othchg" }
+    built_in_type_id { "othchg" }
     description { "Some stuff" }
     value { "9.99" }
     account
@@ -30,7 +30,7 @@ FactoryBot.define do
 
   factory :meal_transaction, class: "Billing::Transaction" do
     incurred_on { "2015-10-18" }
-    code { "meal" }
+    built_in_type_id { "meal" }
     description { "Yummy meal" }
     value { "9.99" }
     account

@@ -36,6 +36,7 @@ describe "deletion dispositions", :without_tenant do
     "Billing::Template" => :none,
     "Billing::TemplateMemberType" => :none,
     "Billing::Transaction" => :none,
+    "Billing::TransactionType" => :none,
     "Calendars::Calendar" => :none,
     # Non-meal events require a creator (DB check constraint), so creator is anonymized rather
     # than nullified. Sponsor is optional attribution.
@@ -158,6 +159,7 @@ describe "deletion dispositions", :without_tenant do
     "Billing::Account" => :destroy,
     "Billing::Statement" => :destroy,
     "Billing::Transaction" => :destroy,
+    "Billing::TransactionType" => :none,
     "Meals::Signup" => :destroy,
     "People::EmergencyContact" => :destroy,
     "People::Pet" => :destroy,

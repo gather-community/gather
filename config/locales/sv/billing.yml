@@ -13,7 +13,6 @@
 sv:
   transaction_codes:
     meal: "Måltid" # MT
-    dues: "Medlemsavgift" # MT
     payout: "Utbetalning" # MT
     payment: "Betalning" # MT
     reimb: "Ersättning" # MT
@@ -161,7 +160,7 @@ sv:
 
   transactions:
     core_fields:
-      # Headings over the two columns of transaction types on the transaction and template forms.
+      # Groups in the transaction type select on the transaction and template forms.
       charges: "Debiteringar" # MT
       credits: "Krediteringar" # MT
     added: "Transaktionen har lagts till." # MT
@@ -225,6 +224,37 @@ sv:
         outdated_warning: "Listan över hushåll ovan kan bli inaktuell om hushållens medlemstyper ändras mellan att den här bekräftelsesidan laddades och att du klickar på ”Använd” nedan." # MT
         cancel: "Avbryt" # MT
         apply: "Använd" # MT
+    units:
+      each: "st" # MT
+    charge_credit:
+      charge: "debitering" # MT
+      credit: "kreditering" # MT
+    transaction_types:
+      created: "Transaktionstypen har skapats." # MT
+      updated: "Transaktionstypen har uppdaterats." # MT
+      effects:
+        increase: "Debitering" # MT
+        decrease: "Kreditering" # MT
+      index:
+        title: "Transaktionstyper" # MT
+        create: "Skapa typ" # MT
+        intro: "Varje debitering och kreditering på ett hushålls konto har en typ. Gather har inbyggda typer, och du kan lägga till din gemenskaps egna." # MT
+        custom_heading: "Egna typer" # MT
+        none_found: "Inga egna typer ännu." # MT
+        built_in_heading: "Inbyggda typer" # MT
+        built_in_hint: "De här följer med Gather och kan inte ändras." # MT
+      table:
+        label: "Namn" # MT
+        code: "Kod" # MT
+        effect: "Debitering eller kreditering" # MT
+        unit: "Enhet" # MT
+        manual: "Kan läggas till manuellt" # MT
+      form:
+        locked_hint: "Den här typen har använts, så bara ”Kan läggas till manuellt” kan ändras. Du kan inaktivera den om den inte behövs längre." # MT
+      new:
+        title: "Ny transaktionstyp" # MT
+      edit:
+        title: "Redigera transaktionstyp: %{label}" # MT
 
   account_mailer:
     statement_notice:
@@ -241,3 +271,12 @@ sv:
       amount_due: "Att betala: %{amount}. Gå till länken nedan för att se detaljerna:" # MT
       disregard: "Om du redan har betalat kan du bortse från det här meddelandet." # MT
       thanks: "Tack för att du betalar i tid!" # MT
+  transaction_type_codes:
+    meal: "maltid" # MT
+    late: "forsening" # MT
+    payout: "utbetalning" # MT
+    othchg: "ovrigdeb" # MT
+    payment: "betalning" # MT
+    reimb: "ersattning" # MT
+    initcrd: "ingsaldo" # MT
+    othcrd: "ovrigkred" # MT

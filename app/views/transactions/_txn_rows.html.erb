@@ -11,7 +11,7 @@
   <% transactions.each do |txn| %>
     <tr>
       <td><%= l(txn.incurred_on) %></td>
-      <td><%= t("transaction_codes.#{txn.code}") %></td>
+      <td><%= txn.type.label %></td>
       <td>
         <% if txn.statementable.present? %>
           <%= link_to(txn.description, txn.statementable_path) %>

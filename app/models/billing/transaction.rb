@@ -7,7 +7,7 @@
 #  id                 :integer          not null, primary key
 #  account_id         :integer          not null
 #  cluster_id         :integer          not null
-#  code               :string(16)       not null
+#  built_in_type_id   :string(16)
 #  created_at         :datetime         not null
 #  description        :string(255)      not null
 #  incurred_on        :date             not null
@@ -15,6 +15,7 @@
 #  statement_id       :integer
 #  statementable_id   :integer
 #  statementable_type :string(32)
+#  type_id            :bigint
 #  unit_price         :decimal(10, 2)
 #  updated_at         :datetime         not null
 #  value              :decimal(10, 2)   not null
@@ -47,7 +48,6 @@ module Billing
     scope :oldest_first, -> { order(:incurred_on, :created_at) }
 
     delegate :household, :household_id, :community_id, :community, to: :account
-    delegate :effect, to: :type
 
     before_validation do
       # Respect qty and unit price
@@ -78,7 +78,7 @@ module Billing
 
     # Used only for CSV
     def chg_crd
-      increaser? ? "charge" : "credit"
+      I18n.t("billing.charge_credit.#{increaser? ? "charge" : "credit"}")
     end
 
     def meal_id
@@ -90,6 +90,10 @@ module Billing
     end
 
     private
+
+    def transactable_community_id
+      account&.community_id
+    end
 
     def quantity_and_unit_price
       if quantity.present? && unit_price.blank?

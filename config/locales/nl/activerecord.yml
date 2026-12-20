@@ -100,6 +100,11 @@ nl:
             ends_at:
               before_start: "moet na de begintijd liggen" # MT
               in_past: "kan niet worden gewijzigd naar een tijd in het verleden" # MT
+        billing/transaction_type:
+          attributes:
+            code:
+              reserved: "wordt gebruikt door een ingebouwd type" # MT
+          locked: "kan niet meer worden gewijzigd zodra het type is gebruikt" # MT
   activerecord:
     models:
       feature_flag: "Featureflag" # MT
@@ -201,16 +206,18 @@ nl:
       billing/transaction:
         incurred_on: "Datum ontstaan" # MT
         household_name: "Naam huishouden" # MT
-        code: "Type" # MT
+        type_key: "Type" # MT
         description: "Omschrijving" # MT
         value: "Bedrag" # MT
+        quantity: "Aantal" # MT
+        unit_price: "Stukprijs" # MT
       billing/account:
         household_id: "Huishouden" # MT
         community_id: "Rekening bij gemeenschap" # MT
         current_balance: "Huidig saldo" # MT
         credit_limit: "Kredietlimiet" # MT
       billing/template:
-        code: "Type" # MT
+        type_key: "Type" # MT
         description: "Omschrijving" # MT
         value: "Bedrag" # MT
         member_type_ids: "Lidtypes" # MT
@@ -345,6 +352,12 @@ nl:
         comment: "Opmerking" # MT
         editable_by: "Te bewerken door" # MT
         data_source: "Gegevensbron" # MT
+      billing/transaction_type:
+        code: "Code" # MT
+        label: "Naam" # MT
+        effect: "Afschrijving of tegoed" # MT
+        unit: "Eenheid" # MT
+        manual: "Handmatig toe te voegen" # MT
     errors:
       messages:
         invalid_content_type: "Het bestand heeft een onjuist type" # MT
@@ -513,3 +526,7 @@ nl:
               not_after_start: "moet na de begintijd liggen" # MT
             assignments:
               no_double_assignments: "Dezelfde persoon kan niet twee keer worden toegewezen" # MT
+        billing/template:
+          attributes:
+            type_key:
+              has_unit: "kan niet per eenheid worden geprijsd, omdat een sjabloon één bedrag heeft" # MT

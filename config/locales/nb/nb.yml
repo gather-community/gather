@@ -157,6 +157,9 @@ nb:
       destroy: "Er du sikker på at du vil slette perioden «%{name}»? Dette kan ikke angres." # MT
     work/shift:
       unsignup: "Er du sikker på at du vil fjerne navnet ditt fra denne oppgaven?" # MT
+    billing/transaction_type:
+      destroy: "Er du sikker på at du vil slette transaksjonstypen «%{label}»? Dette kan ikke angres." # MT
+      deactivate: "Er du sikker på at du vil deaktivere transaksjonstypen «%{label}»? Den blir ikke lenger tilbudt for nye transaksjoner eller maler." # MT
 
   activatables:
     community:
@@ -191,6 +194,10 @@ nb:
       one_html: "Denne typen ble markert som inaktiv %{time}." # MT
       two_html: "Du kan %{link}." # MT
       three: "aktivere den igjen" # MT
+    billing/transaction_type:
+      one_html: "Denne typen ble merket som inaktiv %{time}." # MT
+      two_html: "Du kan %{link}." # MT
+      three: "reaktivere den" # MT
 
   deactivatable:
     community:
@@ -276,6 +283,11 @@ nb:
     work/period:
       success:
         destroy: "Perioden er slettet." # MT
+    billing/transaction_type:
+      success:
+        activate: "Transaksjonstypen er aktivert." # MT
+        deactivate: "Transaksjonstypen er deaktivert." # MT
+        destroy: "Transaksjonstypen er slettet." # MT
 
   cocoon:
     add_links:
@@ -376,6 +388,8 @@ nb:
         account_id: "Konto-ID" # MT
         statement_id: "Kontoutskrift-ID" # MT
         meal_id: "Måltids-ID" # MT
+        type_label: "Typenavn" # MT
+        unit: "Enhet" # MT
       meals/meal:
         served_at: "Dato/tid" # MT
         calendars: "Steder" # MT

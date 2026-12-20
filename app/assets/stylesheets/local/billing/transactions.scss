@@ -18,18 +18,9 @@
 }
 
 .transaction-core-fields {
-  input[id$=_value] {
+  input[id$=_value],
+  input[id$=_quantity],
+  input[id$=_unit_price] {
     width: 200px;
-  }
-
-  .transaction-code-columns {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: 3rem;
-  }
-
-  .transaction-code-heading {
-    font-weight: bold;
-    padding-top: 7px;
   }
 }

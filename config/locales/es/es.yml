@@ -153,6 +153,9 @@ es:
       destroy: "¿Seguro que quieres eliminar el período «%{name}»? Esta acción no se puede deshacer." # MT
     work/shift:
       unsignup: "¿Seguro que quieres quitar tu nombre de esta tarea?" # MT
+    billing/transaction_type:
+      destroy: "¿Seguro que quieres eliminar el tipo de movimiento «%{label}»? Esta acción no se puede deshacer." # MT
+      deactivate: "¿Seguro que quieres desactivar el tipo de movimiento «%{label}»? Ya no se ofrecerá para nuevos movimientos ni plantillas." # MT
 
   activatables:
     community:
@@ -184,6 +187,10 @@ es:
       two_html: "Puedes %{link}." # MT
       three: "reactivarlo" # MT
     meals/type:
+      one_html: "Este tipo se marcó como inactivo el %{time}." # MT
+      two_html: "Puedes %{link}." # MT
+      three: "reactivarlo" # MT
+    billing/transaction_type:
       one_html: "Este tipo se marcó como inactivo el %{time}." # MT
       two_html: "Puedes %{link}." # MT
       three: "reactivarlo" # MT
@@ -272,6 +279,11 @@ es:
     work/period:
       success:
         destroy: "Período eliminado." # MT
+    billing/transaction_type:
+      success:
+        activate: "Tipo de movimiento activado correctamente." # MT
+        deactivate: "Tipo de movimiento desactivado correctamente." # MT
+        destroy: "Tipo de movimiento eliminado correctamente." # MT
 
   cocoon:
     add_links:
@@ -372,6 +384,8 @@ es:
         account_id: "ID de la cuenta" # MT
         statement_id: "ID del estado de cuenta" # MT
         meal_id: "ID de la comida" # MT
+        type_label: "Nombre del tipo" # MT
+        unit: "Unidad" # MT
       meals/meal:
         served_at: "Fecha/hora" # MT
         calendars: "Lugares" # MT

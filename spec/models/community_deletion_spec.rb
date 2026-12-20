@@ -66,6 +66,10 @@ describe Community, :without_tenant do
       create(:statement)
       billing_template = create(:billing_template)
       create(:transaction)
+      # In use by a transaction and a template, so deletion has to destroy those first.
+      used_type = create(:transaction_type)
+      create(:transaction, built_in_type_id: nil, custom_type: used_type)
+      create(:billing_template, built_in_type_id: nil, custom_type: used_type)
 
       # ── Calendars ─────────────────────────────────────────────────────────
       create(:calendar, :with_shared_guidelines)

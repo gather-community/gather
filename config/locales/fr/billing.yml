@@ -13,7 +13,6 @@
 fr:
   transaction_codes:
     meal: "Repas" # MT
-    dues: "Cotisation" # MT
     payout: "Versement" # MT
     payment: "Paiement" # MT
     reimb: "Remboursement" # MT
@@ -159,7 +158,7 @@ fr:
 
   transactions:
     core_fields:
-      # Headings over the two columns of transaction types on the transaction and template forms.
+      # Groups in the transaction type select on the transaction and template forms.
       charges: "Frais" # MT
       credits: "Crédits" # MT
     added: "Transaction ajoutée." # MT
@@ -222,6 +221,37 @@ fr:
         outdated_warning: "La liste de foyers ci-dessus peut devenir obsolète si les types de membre des foyers changent entre le chargement de cette page de confirmation et le clic sur « Appliquer » ci-dessous." # MT
         cancel: "Annuler" # MT
         apply: "Appliquer" # MT
+    units:
+      each: "unité" # MT
+    charge_credit:
+      charge: "frais" # MT
+      credit: "crédit" # MT
+    transaction_types:
+      created: "Type de transaction créé." # MT
+      updated: "Type de transaction mis à jour." # MT
+      effects:
+        increase: "Frais" # MT
+        decrease: "Crédit" # MT
+      index:
+        title: "Types de transaction" # MT
+        create: "Créer un type" # MT
+        intro: "Chaque frais et chaque crédit du compte d'un foyer a un type. Gather a des types intégrés, et vous pouvez ajouter ceux de votre communauté." # MT
+        custom_heading: "Types personnalisés" # MT
+        none_found: "Aucun type personnalisé pour l'instant." # MT
+        built_in_heading: "Types intégrés" # MT
+        built_in_hint: "Ces types sont fournis par Gather et ne peuvent pas être modifiés." # MT
+      table:
+        label: "Nom" # MT
+        code: "Code" # MT
+        effect: "Frais ou crédit" # MT
+        unit: "Unité" # MT
+        manual: "Ajout manuel" # MT
+      form:
+        locked_hint: "Ce type a déjà été utilisé, donc seul « Ajout manuel » peut être modifié. Vous pouvez le désactiver s'il ne sert plus." # MT
+      new:
+        title: "Nouveau type de transaction" # MT
+      edit:
+        title: "Modifier le type de transaction : %{label}" # MT
 
   account_mailer:
     statement_notice:
@@ -238,3 +268,12 @@ fr:
       amount_due: "Le montant dû est de %{amount}. Consultez le lien ci-dessous pour voir le détail :" # MT
       disregard: "Si vous avez déjà payé, ne tenez pas compte de cet avis." # MT
       thanks: "Merci de votre paiement rapide !" # MT
+  transaction_type_codes:
+    meal: "repas" # MT
+    late: "retard" # MT
+    payout: "versement" # MT
+    othchg: "autresfrais" # MT
+    payment: "paiement" # MT
+    reimb: "rembours" # MT
+    initcrd: "soldeinit" # MT
+    othcrd: "autrecredit" # MT

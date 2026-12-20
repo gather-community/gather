@@ -82,7 +82,7 @@ class AccountsController < ApplicationController
     @last_statement_run = last_statement&.created_on
 
     last_fee = Billing::Transaction.joins(:account)
-      .where(code: "late_fee", accounts: {community_id: @community.id})
+      .where(built_in_type_id: "late", accounts: {community_id: @community.id})
       .order(:incurred_on).last
     @late_fee_days_ago = last_fee.nil? ? nil : (Time.zone.today - last_fee.incurred_on).to_i
     @late_fee_count = late_fee_applier.policy? ? late_fee_applier.late_accounts.count : 0

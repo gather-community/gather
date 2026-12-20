@@ -57,7 +57,7 @@ module Meals
       Billing::Transaction.create!(
         account: Billing::AccountManager.instance.account_for(household_id: signup_part.household_id,
           community_id: meal.community_id),
-        code: "meal",
+        built_in_type_id: "meal",
         incurred_on: meal.served_at.to_date,
         description: "#{meal.title}: #{signup_part.type_name}".truncate(Billing::Transaction::DESCRIPTION_MAX_LENGTH),
         quantity: signup_part.count,
@@ -75,7 +75,7 @@ module Meals
       Billing::Transaction.create!(
         account: Billing::AccountManager.instance.account_for(household_id: cost.reimbursee.household_id,
           community_id: meal.community_id),
-        code: "reimb",
+        built_in_type_id: "reimb",
         incurred_on: meal.served_at.to_date,
         description: "#{meal.title}: Grocery Reimbursement",
         value: cost.total_cost,

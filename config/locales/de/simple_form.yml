@@ -104,8 +104,10 @@ de:
       billing_transaction:
         incurred_on: "Dieses Datum erscheint auf den Kontoauszügen als Buchungsdatum. Das heutige Datum wird ebenfalls mit der Buchung gespeichert." # MT
         description: "Die Beschreibung erscheint auf dem Kontoauszug. Eine genaue Beschreibung hilft, spätere Unstimmigkeiten zu klären." # MT
-        code: "Belastungen erhöhen, was der Haushalt schuldet. Gutschriften verringern es." # MT
+        type_key: "Belastungen erhöhen, was der Haushalt schuldet. Gutschriften verringern es." # MT
         value: "Der Betrag muss positiv sein. Die Buchungsart (oben) bestimmt, ob der Betrag das Konto erhöht oder verringert." # MT
+        quantity_html: "Einheit: %{unit}" # MT
+        unit_price: "Der Preis einer Einheit. Der Betrag ist die Menge mal diesem Preis." # MT
       billing_template:
         member_type_ids: "Wähle die Mitgliedsart(en), für die diese Vorlage gilt." # MT
       calendars_export:
@@ -209,6 +211,11 @@ de:
         workers_per_round: "Wie viele Personen sollen pro Runde wählen? Mehr Personen bedeuten eine hektischere Wahl. Weniger Personen bedeuten mehr Runden, die Aufgabenwahl dauert also länger." # MT
         round_duration: "Wie lange soll jede Runde dauern? Die Zeit sollte gerade reichen, damit eine durchschnittliche Person in Ruhe wählen kann." # MT
         job_copy_source_id: "Wähle bei Bedarf einen Zeitraum, aus dem beim Anlegen Aufgaben kopiert werden. Mahlzeit-Aufgaben werden nicht kopiert, sondern abgeglichen (siehe unten)." # MT
+      billing_transaction_type:
+        code: "Erscheint in CSV-Exporten. Nur Kleinbuchstaben, Ziffern und Bindestriche, z. B. gaestezimmer." # MT
+        label: "Erscheint auf Kontoauszügen und in Listen." # MT
+        unit: "Was eine Einheit ist, z. B. Nacht oder kWh. Buchungen einer Art mit Einheit haben eine Menge und einen Stückpreis. Leer lassen für Arten, die als ein Betrag berechnet werden." # MT
+        manual: "Ob diese Art beim manuellen Hinzufügen einer Buchung oder Vorlage gewählt werden kann." # MT
     options:
       feature_flag:
         mode:
@@ -230,17 +237,6 @@ de:
         active:
           active_only: "Nur aktive anzeigen" # MT
           all: "Alle anzeigen" # MT
-      # Transaction type labels on the transaction and template forms. Statements and lists use the
-      # shorter transaction_codes.* labels.
-      billing_transaction:
-        code:
-          meal: "Mahlzeit-Belastung" # MT
-          dues: "Belastung Mitgliedsbeitrag" # MT
-          payout: "Auszahlung an Mitglied" # MT
-          othchg: "Sonstige Belastung" # MT
-          payment: "Zahlung an die Gemeinschaft" # MT
-          reimb: "Gutschrift Mahlzeit-Rückerstattung" # MT
-          othcrd: "Sonstige Gutschrift" # MT
       communities_signup:
         status:
           all: "Alle" # MT
@@ -420,6 +416,10 @@ de:
           all: "Vergangene und künftige" # MT
           curftr: "Aktuelle und künftige" # MT
           past: "Nur vergangene" # MT
+      billing_transaction_type:
+        effect:
+          increase: "Belastung (erhöht, was der Haushalt schuldet)" # MT
+          decrease: "Gutschrift (verringert, was der Haushalt schuldet)" # MT
 
     prompts:
       user:

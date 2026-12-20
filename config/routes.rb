@@ -279,6 +279,12 @@ Rails.application.routes.draw do
         post :review
       end
     end
+    resources :transaction_types, except: :show, path: "transaction-types" do
+      member do
+        put :activate
+        put :deactivate
+      end
+    end
   end
 
   # Top-level search.

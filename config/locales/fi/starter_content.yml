@@ -69,3 +69,7 @@ fi:
       name: "Koko yhteisö" # MT
       description: "Yleinen ryhmä, johon kuuluvat kaikki yhteisön täysivaltaiset jäsenet." # MT
     allergens: "Maitotuotteet, Äyriäiset, Soija, Pähkinät" # MT
+    transaction_types:
+      dues:
+        code: "jasenmaksu" # MT
+        label: "Jäsenmaksu" # MT

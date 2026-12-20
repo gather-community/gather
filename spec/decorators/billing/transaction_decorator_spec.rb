@@ -3,33 +3,50 @@
 require "rails_helper"
 
 describe Billing::TransactionDecorator do
-  let(:transaction) { described_class.new(Billing::Transaction.new) }
+  let(:community) { Defaults.community }
+  let(:account) { create(:account, community: community) }
+  let(:transaction) { described_class.new(Billing::Transaction.new(account: account)) }
 
-  describe "#transaction_code_columns" do
-    it "puts charges in the first column and credits in the second" do
-      columns = transaction.transaction_code_columns
-      expect(columns.keys).to eq(%i[charges credits])
-      expect(columns[:charges]).to eq(transaction.transaction_code_options(:increase))
-      expect(columns[:credits]).to eq(transaction.transaction_code_options(:decrease))
+  describe "#transaction_type_select_options" do
+    let!(:guest_room) { create(:transaction_type, community: community, label: "Guest Room", unit: "night") }
+    let!(:dues) { create(:transaction_type, community: community, label: "Dues") }
+    let!(:refund) { create(:transaction_type, :credit, community: community, label: "Bike Refund") }
+
+    before do
+      create(:transaction_type, community: community, label: "Old Fee", deactivated_at: Time.current)
+      create(:transaction_type, community: community, label: "Auto Only", manual: false)
+      create(:transaction_type, community: create(:community), label: "Elsewhere")
     end
-  end
 
-  describe "#transaction_code_options" do
-    it "lists the charges that can be added by hand" do
-      expect(transaction.transaction_code_options(:increase)).to eq([
-        ["Meal charge", "meal"],
-        ["Membership dues charge", "dues"],
-        ["Payout to user", "payout"],
-        ["Other charge", "othchg"]
+    it "groups manual, active types into charges and credits, sorted by label, with their units" do
+      expect(transaction.transaction_type_select_options(community: community)).to eq([
+        ["Charges", [
+          ["Dues", dues.select_value, {data: {unit: ""}}],
+          ["Guest Room", guest_room.select_value, {data: {unit: "night"}}],
+          ["Meal", "built_in:meal", {data: {unit: "each"}}],
+          ["Other Charge", "built_in:othchg", {data: {unit: ""}}],
+          ["Payout", "built_in:payout", {data: {unit: ""}}]
+        ]],
+        ["Credits", [
+          ["Bike Refund", refund.select_value, {data: {unit: ""}}],
+          ["Other Credit", "built_in:othcrd", {data: {unit: ""}}],
+          ["Payment", "built_in:payment", {data: {unit: ""}}],
+          ["Reimbursement", "built_in:reimb", {data: {unit: ""}}]
+        ]]
       ])
     end
 
-    it "lists the credits that can be added by hand" do
-      expect(transaction.transaction_code_options(:decrease)).to eq([
-        ["Payment to community", "payment"],
-        ["Meal reimbursement credit", "reimb"],
-        ["Other credit", "othcrd"]
-      ])
+    it "leaves out types with a unit when asked" do
+      labels = transaction.transaction_type_select_options(community: community, allow_unit: false)
+        .flat_map { |_, options| options.map(&:first) }
+      expect(labels).not_to include("Guest Room", "Meal")
+    end
+
+    it "keeps the record's current type even if it's inactive" do
+      old_fee = Billing::TransactionType.find_by(label: "Old Fee")
+      transaction.object.type = old_fee
+      labels = transaction.transaction_type_select_options(community: community).dig(0, 1).map(&:first)
+      expect(labels).to include("Old Fee")
     end
   end
 end

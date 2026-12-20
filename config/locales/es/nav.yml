@@ -71,6 +71,7 @@ es:
       _self: "Facturación" # MT
       accounts: "Cuentas" # MT
       templates: "Plantillas" # MT
+      transaction_types: "Tipos" # MT
     personal:
       profile: "Perfil" # MT
       accounts: "Cuentas" # MT

@@ -110,8 +110,10 @@ fi:
       billing_transaction:
         incurred_on: "Tämä päivämäärä näkyy tiliotteilla tapahtuman päivämääränä. Myös tämän päivän päivämäärä tallennetaan tapahtuman yhteyteen." # MT
         description: "Kuvaus näytetään käyttäjälle tiliotteella. Tarkka kuvaus voi auttaa selvittämään epäselvyyksiä myöhemmin." # MT
-        code: "Veloitukset kasvattavat kotitalouden velkaa. Hyvitykset pienentävät sitä." # MT
+        type_key: "Veloitukset kasvattavat kotitalouden velkaa. Hyvitykset pienentävät sitä." # MT
         value: "Summan täytyy olla positiivinen. Tapahtuman tyyppi (yllä) määrää, kasvattaako vai pienentääkö summa tiliä." # MT
+        quantity_html: "Yksikkö: %{unit}" # MT
+        unit_price: "Yhden yksikön hinta. Summa on määrä kertaa tämä hinta." # MT
       billing_template:
         member_type_ids: "Valitse jäsentyypit, joita tämä pohja koskee." # MT
       calendars_export:
@@ -215,6 +217,11 @@ fi:
         workers_per_round: "Kuinka monta tekijää valitsee tehtäviä samalla kierroksella? Useampi tekijä tarkoittaa hektisempää valintaa. Harvempi tekijä tarkoittaa useampia kierroksia, jolloin valintatilaisuus kestää pidempään." # MT
         round_duration: "Kuinka pitkä kunkin kierroksen pitää olla? Ajan pitäisi riittää juuri ja juuri keskivertoihmiselle valita rauhassa." # MT
         job_copy_source_id: "Valitse halutessasi jakso, josta tehtävät kopioidaan jaksoa luotaessa. Ateriatehtäviä ei kopioida, vaan ne pitää synkronoida (katso alta)." # MT
+      billing_transaction_type:
+        code: "Näkyy CSV-vienneissä. Vain pieniä kirjaimia, numeroita ja yhdysmerkkejä, esim. vierashuone." # MT
+        label: "Näkyy tiliotteilla ja luetteloissa." # MT
+        unit: "Mikä yksi yksikkö on, esim. yö tai kWh. Yksiköllisen tyypin tapahtumissa on määrä ja yksikköhinta. Jätä tyhjäksi, jos tyyppi veloitetaan yhtenä summana." # MT
+        manual: "Voiko tyypin valita, kun tapahtuma tai pohja lisätään käsin." # MT
     options:
       feature_flag:
         mode:
@@ -236,17 +243,6 @@ fi:
         active:
           active_only: "Näytä vain aktiiviset" # MT
           all: "Näytä kaikki" # MT
-      # Transaction type labels on the transaction and template forms. Statements and lists use the
-      # shorter transaction_codes.* labels.
-      billing_transaction:
-        code:
-          meal: "Ateriaveloitus" # MT
-          dues: "Jäsenmaksuveloitus" # MT
-          payout: "Ulosmaksu jäsenelle" # MT
-          othchg: "Muu veloitus" # MT
-          payment: "Maksu yhteisölle" # MT
-          reimb: "Ateriakulukorvauksen hyvitys" # MT
-          othcrd: "Muu hyvitys" # MT
       communities_signup:
         status:
           all: "Kaikki" # MT
@@ -426,6 +422,10 @@ fi:
           all: "Menneet ja tulevat" # MT
           curftr: "Nykyiset ja tulevat" # MT
           past: "Vain menneet" # MT
+      billing_transaction_type:
+        effect:
+          increase: "Veloitus (kasvattaa kotitalouden velkaa)" # MT
+          decrease: "Hyvitys (pienentää kotitalouden velkaa)" # MT
 
     prompts:
       user:

@@ -6,7 +6,7 @@
 #
 #  id           :bigint           not null, primary key
 #  cluster_id   :bigint           not null
-#  code         :string(16)       not null
+#  built_in_type_id :string(16)
 #  community_id :bigint           not null
 #  created_at   :datetime         not null
 #  description  :string(255)      not null
@@ -17,7 +17,7 @@ FactoryBot.define do
   factory :billing_template, class: "Billing::Template" do
     community { Defaults.community }
     description { "MyString" }
-    code { "othchg" }
+    built_in_type_id { "othchg" }
     value { "9.99" }
   end
 end

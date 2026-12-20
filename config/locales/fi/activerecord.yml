@@ -100,6 +100,11 @@ fi:
             ends_at:
               before_start: "täytyy olla alkamisajan jälkeen" # MT
               in_past: "ei voi muuttaa menneeseen aikaan" # MT
+        billing/transaction_type:
+          attributes:
+            code:
+              reserved: "on valmiin tyypin käytössä" # MT
+          locked: "ei voi muuttaa, kun tyyppiä on käytetty" # MT
   activerecord:
     models:
       feature_flag: "Ominaisuuslippu" # MT
@@ -201,16 +206,18 @@ fi:
       billing/transaction:
         incurred_on: "Syntymispäivä" # MT
         household_name: "Kotitalouden nimi" # MT
-        code: "Tyyppi" # MT
+        type_key: "Tyyppi" # MT
         description: "Kuvaus" # MT
         value: "Summa" # MT
+        quantity: "Määrä" # MT
+        unit_price: "Yksikköhinta" # MT
       billing/account:
         household_id: "Kotitalous" # MT
         community_id: "Yhteisön tili" # MT
         current_balance: "Nykyinen saldo" # MT
         credit_limit: "Luottoraja" # MT
       billing/template:
-        code: "Tyyppi" # MT
+        type_key: "Tyyppi" # MT
         description: "Kuvaus" # MT
         value: "Summa" # MT
         member_type_ids: "Jäsentyypit" # MT
@@ -345,6 +352,12 @@ fi:
         comment: "Kommentti" # MT
         editable_by: "Muokkausoikeus" # MT
         data_source: "Tietolähde" # MT
+      billing/transaction_type:
+        code: "Koodi" # MT
+        label: "Nimi" # MT
+        effect: "Veloitus vai hyvitys" # MT
+        unit: "Yksikkö" # MT
+        manual: "Lisättävissä käsin" # MT
     errors:
       messages:
         invalid_content_type: "Tiedosto on väärää tyyppiä" # MT
@@ -513,3 +526,7 @@ fi:
               not_after_start: "täytyy olla alkamisajan jälkeen" # MT
             assignments:
               no_double_assignments: "Samaa tekijää ei voi määrätä kahdesti" # MT
+        billing/template:
+          attributes:
+            type_key:
+              has_unit: "ei voi olla yksikköhinnoiteltu, koska pohjassa on vain yksi summa" # MT

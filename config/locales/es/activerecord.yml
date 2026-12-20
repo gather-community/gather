@@ -97,6 +97,11 @@ es:
             ends_at:
               before_start: "debe ser posterior a la hora de inicio" # MT
               in_past: "no se puede cambiar a un momento pasado" # MT
+        billing/transaction_type:
+          attributes:
+            code:
+              reserved: "lo usa un tipo predefinido" # MT
+          locked: "no se puede cambiar una vez que el tipo se ha usado" # MT
   activerecord:
     models:
       feature_flag: "Indicador de funcionalidad" # MT
@@ -198,16 +203,18 @@ es:
       billing/transaction:
         incurred_on: "Fecha en que se produjo" # MT
         household_name: "Nombre del hogar" # MT
-        code: "Tipo" # MT
+        type_key: "Tipo" # MT
         description: "Descripción" # MT
         value: "Importe" # MT
+        quantity: "Cantidad" # MT
+        unit_price: "Precio unitario" # MT
       billing/account:
         household_id: "Hogar" # MT
         community_id: "Cuenta de la comunidad" # MT
         current_balance: "Saldo actual" # MT
         credit_limit: "Límite de crédito" # MT
       billing/template:
-        code: "Tipo" # MT
+        type_key: "Tipo" # MT
         description: "Descripción" # MT
         value: "Importe" # MT
         member_type_ids: "Tipos de miembro" # MT
@@ -342,6 +349,12 @@ es:
         comment: "Comentario" # MT
         editable_by: "Pueden editarla" # MT
         data_source: "Fuente de datos" # MT
+      billing/transaction_type:
+        code: "Código" # MT
+        label: "Nombre" # MT
+        effect: "Cargo o abono" # MT
+        unit: "Unidad" # MT
+        manual: "Se añade a mano" # MT
     errors:
       messages:
         invalid_content_type: "El tipo de archivo no es correcto" # MT
@@ -510,3 +523,7 @@ es:
               not_after_start: "debe ser posterior a la hora de inicio" # MT
             assignments:
               no_double_assignments: "No se permiten personas asignadas por duplicado" # MT
+        billing/template:
+          attributes:
+            type_key:
+              has_unit: "no puede tener precio por unidad, porque una plantilla tiene un solo importe" # MT

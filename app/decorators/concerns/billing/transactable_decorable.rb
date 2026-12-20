@@ -4,17 +4,22 @@ module Billing
   module TransactableDecorable
     extend ActiveSupport::Concern
 
-    # The manually addable types split into the Charges and Credits columns of the type field,
-    # as {heading => options}.
-    def transaction_code_columns
-      {charges: :increase, credits: :decrease}.transform_values { |effect| transaction_code_options(effect) }
-    end
-
-    # Radio button options for the manually addable types with the given effect (:increase or :decrease),
-    # as [label, code] pairs.
-    def transaction_code_options(effect)
-      Transaction::MANUALLY_ADDABLE_TYPES.select { |type| type.effect == effect }.map do |type|
-        [h.t("simple_form.options.billing_transaction.code.#{type.code}"), type.code]
+    # Options for the type select on the transaction and template forms, grouped into Charges and Credits:
+    # the manually addable built-in types and the community's active, manually addable custom types. The
+    # record's current type is always included, so editing a template whose type was deactivated keeps it.
+    # Each option carries its unit (blank if none) for the billing--transaction-fields controller.
+    def transaction_type_select_options(community:, allow_unit: true)
+      types = BuiltInTransactionType.all.select(&:manual) +
+        TransactionType.in_community(community).active.manual.to_a
+      types.reject!(&:unit?) unless allow_unit
+      types << type if type && types.none? { |t| t.select_value == type.select_value }
+      groups = {h.t("transactions.core_fields.charges") => :increase,
+                h.t("transactions.core_fields.credits") => :decrease}
+      groups.map do |heading, effect|
+        options = Gather::Collation.sort_by(types.select { |t| t.effect == effect }, &:label).map do |t|
+          [t.label, t.select_value, {data: {unit: t.unit.to_s}}]
+        end
+        [heading, options]
       end
     end
   end

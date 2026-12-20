@@ -47,7 +47,7 @@ module Billing
     end
 
     def permitted_attributes
-      %i[description code value] << {member_type_ids: []}
+      %i[description type_key value] << {member_type_ids: []}
     end
   end
 end

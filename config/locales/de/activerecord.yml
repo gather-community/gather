@@ -100,6 +100,11 @@ de:
             ends_at:
               before_start: "muss nach der Startzeit liegen" # MT
               in_past: "kann nicht auf eine Zeit in der Vergangenheit geändert werden" # MT
+        billing/transaction_type:
+          attributes:
+            code:
+              reserved: "wird von einer eingebauten Art verwendet" # MT
+          locked: "kann nicht mehr geändert werden, wenn die Art verwendet wurde" # MT
   activerecord:
     models:
       feature_flag: "Feature-Flag" # MT
@@ -201,16 +206,18 @@ de:
       billing/transaction:
         incurred_on: "Angefallen am" # MT
         household_name: "Name des Haushalts" # MT
-        code: "Art" # MT
+        type_key: "Art" # MT
         description: "Beschreibung" # MT
         value: "Betrag" # MT
+        quantity: "Menge" # MT
+        unit_price: "Stückpreis" # MT
       billing/account:
         household_id: "Haushalt" # MT
         community_id: "Konto bei Gemeinschaft" # MT
         current_balance: "Aktueller Saldo" # MT
         credit_limit: "Kreditlimit" # MT
       billing/template:
-        code: "Art" # MT
+        type_key: "Art" # MT
         description: "Beschreibung" # MT
         value: "Betrag" # MT
         member_type_ids: "Mitgliedsarten" # MT
@@ -345,6 +352,12 @@ de:
         comment: "Kommentar" # MT
         editable_by: "Bearbeitbar von" # MT
         data_source: "Datenquelle" # MT
+      billing/transaction_type:
+        code: "Code" # MT
+        label: "Name" # MT
+        effect: "Belastung oder Gutschrift" # MT
+        unit: "Einheit" # MT
+        manual: "Manuell hinzufügbar" # MT
     errors:
       messages:
         invalid_content_type: "Die Datei hat das falsche Format" # MT
@@ -513,3 +526,7 @@ de:
               not_after_start: "muss nach der Startzeit liegen" # MT
             assignments:
               no_double_assignments: "Doppelte Zuweisungen sind nicht erlaubt" # MT
+        billing/template:
+          attributes:
+            type_key:
+              has_unit: "kann nicht pro Einheit berechnet werden, da eine Vorlage nur einen Betrag enthält" # MT

@@ -5,7 +5,7 @@ require "rails_helper"
 describe Billing::BuiltInTransactionType do
   it "lists manually addable types, leaving out automatic-only ones" do
     expect(described_class.all.select(&:manual).map(&:code))
-      .to eq(%w[meal payout othchg payment reimb othcrd])
+      .to eq(%w[payout othchg payment reimb othcrd])
   end
 
   it "has a label for every type" do

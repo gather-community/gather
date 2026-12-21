@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 module Billing
-  # Adds a transaction to an account by hand. A type that's priced per unit (Meal, or a custom type with a
-  # unit) takes a quantity and unit price, and the amount is their product. Any other type takes an amount.
+  # Adds a transaction to an account by hand. A type with a unit takes a quantity and unit price, and the
+  # amount is their product. Any other type takes an amount.
   class TransactionForm
     include ActiveModel::Conversion
     include ActiveModel::Validations

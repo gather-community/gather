@@ -23,7 +23,6 @@ describe Billing::TransactionDecorator do
         ["Charges", [
           ["Dues", dues.select_value, {data: {unit: ""}}],
           ["Guest Room", guest_room.select_value, {data: {unit: "night"}}],
-          ["Meal", "built_in:meal", {data: {unit: "each"}}],
           ["Other Charge", "built_in:othchg", {data: {unit: ""}}],
           ["Payout", "built_in:payout", {data: {unit: ""}}]
         ]],
@@ -39,7 +38,7 @@ describe Billing::TransactionDecorator do
     it "leaves out types with a unit when asked" do
       labels = transaction.transaction_type_select_options(community: community, allow_unit: false)
         .flat_map { |_, options| options.map(&:first) }
-      expect(labels).not_to include("Guest Room", "Meal")
+      expect(labels).not_to include("Guest Room")
     end
 
     it "keeps the record's current type even if it's inactive" do

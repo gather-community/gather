@@ -38,13 +38,11 @@ describe Billing::TransactionForm do
         custom_type: type)
     end
 
-    it "requires quantity and unit price, built-in meal included" do
-      [type.select_value, "built_in:meal"].each do |key|
-        form = form_for(base.merge(type_key: key, value: "10"))
-        expect(form).not_to be_valid
-        expect(form.errors[:quantity]).to be_present, key
-        expect(form.errors[:unit_price]).to be_present, key
-      end
+    it "requires quantity and unit price" do
+      form = form_for(base.merge(type_key: type.select_value, value: "10"))
+      expect(form).not_to be_valid
+      expect(form.errors[:quantity]).to be_present
+      expect(form.errors[:unit_price]).to be_present
     end
 
     it "rejects a fractional quantity instead of truncating it" do
@@ -52,6 +50,12 @@ describe Billing::TransactionForm do
       expect(form).not_to be_valid
       expect(form.errors.details[:quantity]).to include(error: :not_an_integer)
     end
+  end
+
+  it "rejects built-in types that only Gather adds, such as meal" do
+    form = form_for(base.merge(type_key: "built_in:meal", quantity: "2", unit_price: "5"))
+    expect(form).not_to be_valid
+    expect(form.errors.details[:type_key]).to include(hash_including(error: :inclusion))
   end
 
   it "rejects inactive, non-manual and other communities' types" do

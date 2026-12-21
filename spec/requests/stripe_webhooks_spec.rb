@@ -222,6 +222,65 @@ describe "Stripe webhooks" do
     end
   end
 
+  # The endpoint's API version is set in the Stripe dashboard, separately from the pinned version our
+  # requests use. An endpoint left on an old version posts shapes our field lookups can't read, which
+  # once made every invoice event a silent no-op, so a mismatch is refused and reported, except during
+  # a release overlap, when it's a duplicate.
+  describe "API version check" do
+    let(:release) { Stripe.api_version.split(".", 2).second }
+
+    it "accepts an event from a different monthly version of the pinned release" do
+      expect(Gather::ErrorReporter.instance).not_to receive(:report)
+      expect { post_event(subscription_updated_event.merge(api_version: "2099-01-01.#{release}")) }
+        .to have_enqueued_job(Subscription::SyncJob).with(subscription.id)
+      expect(response).to have_http_status(:ok)
+    end
+
+    it "refuses and reports an event from another release, after recording it" do
+      expect(Gather::ErrorReporter.instance).to receive(:report) do |_error, data:|
+        expect(data).to eq(event_id: "evt_test", event_api_version: "2020-08-27", pinned: Stripe.api_version)
+      end
+
+      expect { post_event(invoice_event("invoice.paid", line_amount: 1500).merge(api_version: "2020-08-27")) }
+        .not_to have_enqueued_job(Subscription::SyncJob)
+
+      expect(response).to have_http_status(:unprocessable_entity)
+      expect(Stripe::WebhookEvent.count).to eq(1)
+      with_default_tenant { expect(Messaging::Transaction.count).to eq(0) }
+    end
+
+    # While moving to a new release, two endpoints are live and each event arrives once per release.
+    context "during a release overlap" do
+      let(:overlap_secret) { "whsec_test_overlap" }
+
+      before { allow(Settings.stripe).to receive(:overlap_webhook_signing_secret).and_return(overlap_secret) }
+
+      it "processes a matching event signed with the overlap endpoint's secret" do
+        expect { post_event(subscription_updated_event, secret: overlap_secret) }
+          .to have_enqueued_job(Subscription::SyncJob).with(subscription.id)
+        expect(response).to have_http_status(:ok)
+      end
+
+      it "still accepts the main endpoint's secret" do
+        expect { post_event(subscription_updated_event) }
+          .to have_enqueued_job(Subscription::SyncJob).with(subscription.id)
+      end
+
+      it "drops the other release's copy with a 200, without processing or reporting it" do
+        expect(Gather::ErrorReporter.instance).not_to receive(:report)
+
+        expect do
+          post_event(invoice_event("invoice.paid", line_amount: 1500).merge(api_version: "2099-01-01.zzz"),
+            secret: overlap_secret)
+        end.not_to have_enqueued_job(Subscription::SyncJob)
+
+        expect(response).to have_http_status(:ok)
+        expect(Stripe::WebhookEvent.count).to eq(1)
+        with_default_tenant { expect(Messaging::Transaction.count).to eq(0) }
+      end
+    end
+  end
+
   context "with an invalid signature" do
     it "returns 400 and creates nothing" do
       payload = JSON.generate(invoice_event("invoice.paid"))
@@ -282,13 +341,15 @@ describe "Stripe webhooks" do
     }
   end
 
-  def post_event(event)
-    payload = JSON.generate(event)
+  # Events carry the pinned API version unless the caller sets one, as they do once the dashboard
+  # endpoint matches the pin.
+  def post_event(event, secret: self.secret)
+    payload = JSON.generate(event.reverse_merge(api_version: Stripe.api_version))
     post("/stripe/webhooks", params: payload,
-      headers: {"Content-Type" => "application/json"}.merge(signature_header(payload)))
+      headers: {"Content-Type" => "application/json"}.merge(signature_header(payload, secret: secret)))
   end
 
-  def signature_header(payload, timestamp: Time.now.to_i)
+  def signature_header(payload, secret:, timestamp: Time.now.to_i)
     signature = OpenSSL::HMAC.hexdigest("SHA256", secret, "#{timestamp}.#{payload}")
     {"Stripe-Signature" => "t=#{timestamp},v1=#{signature}"}
   end

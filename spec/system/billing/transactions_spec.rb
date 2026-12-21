@@ -21,7 +21,6 @@ describe "adding a transaction", js: true do
 
     within(:select, "Type") do
       within(:xpath, ".//optgroup[@label='Charges']") do
-        expect(page).to have_css("option", text: "Meal")
         expect(page).to have_css("option", text: "Payout")
         expect(page).to have_css("option", text: "Guest Room")
         expect(page).not_to have_css("option", text: "Payment")
@@ -32,6 +31,7 @@ describe "adding a transaction", js: true do
       end
       expect(page).not_to have_css("option", text: "Retired Fee")
       expect(page).not_to have_css("option", text: "Late Fee")
+      expect(page).not_to have_css("option", text: "Meal")
     end
     expect(page).to have_content("Charges increase what the household owes. Credits decrease it.")
 

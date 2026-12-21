@@ -19,7 +19,7 @@ module Billing
     end
 
     TYPES = [
-      new(code: "meal", effect: :increase, manual: true, unit_key: :each),
+      new(code: "meal", effect: :increase, manual: false, unit_key: :each),
       new(code: "late", effect: :increase, manual: false),
       # Money the community pays out to a household, e.g. to refund a credit balance.
       new(code: "payout", effect: :increase, manual: true),

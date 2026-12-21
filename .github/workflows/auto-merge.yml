@@ -21,13 +21,21 @@ jobs:
     # Fork PRs get a read-only token on this event, so they're left to be merged by hand.
     if: >-
       github.event.review.state == 'approved' &&
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.review.author_association)
+      github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     steps:
-      - name: Enable auto-merge
-        run: gh pr merge "$PR_NUMBER" --auto --squash --repo "$REPO"
+      # Look up the reviewer's permission instead of trusting the event's `author_association`, which
+      # says CONTRIBUTOR, not MEMBER, for people whose membership in the organization is private.
+      # `permission` is admin, write, read or none (the maintain role counts as write, triage as read).
+      - name: Enable auto-merge if the reviewer has write access
+        run: |
+          permission=$(gh api "repos/$REPO/collaborators/$REVIEWER/permission" --jq .permission)
+          case "$permission" in
+            admin|write) gh pr merge "$PR_NUMBER" --auto --squash --repo "$REPO" ;;
+            *) echo "::notice::Not enabling auto-merge: $REVIEWER has '$permission' permission, not write." ;;
+          esac
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           REPO: ${{ github.repository }}
+          REVIEWER: ${{ github.event.review.user.login }}

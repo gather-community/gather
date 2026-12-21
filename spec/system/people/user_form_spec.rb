@@ -195,6 +195,23 @@ describe "user form", js: true, perform_jobs: true do
             expect(page).not_to have_content("Gluten-free")
           end
 
+          scenario "restrictions aren't stored if the rest of the form is invalid" do
+            visit(edit_path)
+            check("Gluten-free")
+            fill_in("First Name", with: "")
+            click_button("Save")
+
+            expect(page).to have_content("can't be blank")
+            expect(page).to have_checked_field("Gluten-free")
+            expect(user.reload.meal_restrictions).to be_empty
+
+            fill_in("First Name", with: "Zoor")
+            click_button("Save")
+
+            expect_success
+            expect(page).to have_content("Gluten-free")
+          end
+
           scenario "a deactivated restriction is hidden but kept" do
             spicy = create(:restriction, contains: "Spicy", absence: "Not Spicy", community: user.community)
             user.update!(meal_restriction_ids: [restriction.id, spicy.id])

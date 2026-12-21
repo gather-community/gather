@@ -276,6 +276,7 @@ class User < ApplicationRecord
   before_save { raise People::AdultWithGuardianError if adult? && guardians.present? }
   after_validation :log_errors, if: proc { |m| m.errors }
   before_save :unconfirm_if_no_email
+  after_save :save_meal_restrictions
 
   def log_errors
     Rails.logger.debug("USER-VALIDATION-ERRORS-LINE", errors: errors.full_messages.join(";"))
@@ -375,11 +376,19 @@ class User < ApplicationRecord
     self[:privacy_settings] = settings
   end
 
-  # The profile form only offers active restrictions, so it never submits deactivated ones. Keep those
-  # rather than dropping them, so they come back if the restriction is reactivated.
+  # Rails would write these to the DB as soon as they're assigned to a persisted user. We hold them until
+  # the user is saved instead, so that nothing is stored if the save never happens (e.g. it's invalid).
   def meal_restriction_ids=(ids)
-    kept = persisted? ? meal_restrictions.where(deactivated: true).ids : []
-    super(Array(ids).compact_blank.map(&:to_i) | kept)
+    @unsaved_meal_restriction_ids = Array(ids).compact_blank.map(&:to_i)
+  end
+
+  def meal_restriction_ids
+    @unsaved_meal_restriction_ids || super
+  end
+
+  def reload(*)
+    @unsaved_meal_restriction_ids = nil
+    super
   end
 
   def active_meal_restrictions
@@ -534,6 +543,18 @@ class User < ApplicationRecord
   def unconfirm_if_no_email
     # This is currently only applicable if the user is inactive.
     self.confirmed_at = nil if email.blank?
+  end
+
+  # Only accepts active restrictions from the person's own community, plus any they already have (they
+  # may have changed community). The profile form never submits deactivated restrictions, so we keep those
+  # rather than dropping them, and they come back if the restriction is reactivated.
+  def save_meal_restrictions
+    return if @unsaved_meal_restriction_ids.nil?
+    current = Meals::Restriction.where(id: meal_user_restrictions.select(:restriction_id))
+    allowed = Meals::Restriction.active.where(community_id: community.id).or(current)
+    submitted = allowed.where(id: @unsaved_meal_restriction_ids)
+    self.meal_restrictions = submitted.or(current.where(deactivated: true)).to_a
+    @unsaved_meal_restriction_ids = nil
   end
 
   def birthdate_age_certification_agreement

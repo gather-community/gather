@@ -15,8 +15,9 @@ class TransactionsController < ApplicationController
   def new
     @account = Billing::Account.find(params[:account_id])
     authorize(@account, :update?)
-    @transaction = Billing::Transaction.new(incurred_on: Time.zone.today, account: @account).decorate
+    @transaction = Billing::Transaction.new(incurred_on: Time.zone.today, account: @account)
     authorize(@transaction)
+    @form = Billing::TransactionForm.new(transaction: @transaction)
   end
 
   def create
@@ -24,8 +25,9 @@ class TransactionsController < ApplicationController
     authorize(@account, :update?)
     @transaction = Billing::Transaction.new(account: @account)
     authorize(@transaction)
-    @transaction.assign_attributes(transaction_params)
-    if @transaction.valid?
+    @form = Billing::TransactionForm.new(transaction: @transaction,
+      params: params.require(:billing_transaction), permitted: policy(@transaction).permitted_attributes)
+    if @form.valid?
       handle_confirmation_flow
     else
       render(:new)
@@ -66,12 +68,15 @@ class TransactionsController < ApplicationController
                    else
                      transactions.in_community(current_community)
                    end
-    transactions.order(:incurred_on).alpha_order(households: :name).order(:code).alpha_order(:description)
+    # Sort by the stored code, built-in or custom.
+    transactions.left_joins(:custom_type).order(:incurred_on).alpha_order(households: :name)
+      .order(Arel.sql("COALESCE(billing_transaction_types.code, transactions.built_in_type_id)"))
+      .alpha_order(:description)
   end
 
   def handle_confirmation_flow
     if params[:confirmed] == "1"
-      @transaction.save
+      @form.save
       flash[:success] = t("transactions.added")
       redirect_to(accounts_path)
     elsif params[:confirmed] == "0"
@@ -80,11 +85,6 @@ class TransactionsController < ApplicationController
     else
       render(:confirm)
     end
-  end
-
-  # Pundit built-in helper doesn't work due to namespacing
-  def transaction_params
-    params.require(:billing_transaction).permit(policy(@transaction).permitted_attributes)
   end
 
   def sample_transaction

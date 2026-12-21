@@ -102,8 +102,10 @@ en:
       billing_transaction:
         incurred_on: "This date will show as the trasaction date on statements. Today's date will also be saved with the transaction."
         description: "Description will be shown to the user on the statement. A detailed description can help resolve discrepancies in the future."
-        code_html: "<i class='fa fa-arrow-up'></i> Increases amount user owes &nbsp;&nbsp;&nbsp; <i class='fa fa-arrow-down'></i> Decreases amount user owes"
+        type_key: "Charges increase what the household owes. Credits decrease it."
         value: "Amount must be positive. The transaction type (above) determines whether the amount increases or decreases the account."
+        quantity_html: "Unit: %{unit}"
+        unit_price: "The price of one unit. The amount will be the quantity times this price."
       billing_template:
         member_type_ids: "Select the member type(s) this template applies to."
       calendars_export:
@@ -207,6 +209,11 @@ en:
         workers_per_round: "How many workers should be choosing jobs in a given round? More workers means more hectic choosing. Fewer workers means more rounds so the job choosing event takes longer."
         round_duration: "How long should each round be? There should be just enough time for an average person to choose comfortably."
         job_copy_source_id: "Choose a period from which to copy jobs upon period creation, if desired. Meal jobs will not be copied and should be sync'd instead (see below)."
+      billing_transaction_type:
+        code: "Appears in CSV exports. Up to %{max} lowercase letters and numbers, e.g. guestroom."
+        label: "Appears on statements and in lists. Up to %{max} characters."
+        unit: "What one unit is, e.g. night or kWh. Up to %{max} letters. Transactions of a type with a unit take a quantity and unit price. Leave blank for types charged as a single amount."
+        manual: "Whether this type can be chosen when adding a transaction or template by hand."
     options:
       feature_flag:
         mode:
@@ -407,6 +414,10 @@ en:
           all: "Past & Future"
           curftr: "Current & Future"
           past: "Past Only"
+      billing_transaction_type:
+        effect:
+          increase: "Charge (increases what the household owes)"
+          decrease: "Credit (decreases what the household owes)"
 
     prompts:
       user:

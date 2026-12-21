@@ -13,7 +13,7 @@
 nl:
   transaction_codes:
     meal: "Maaltijd" # MT
-    dues: "Contributie" # MT
+    payout: "Uitbetaling" # MT
     payment: "Betaling" # MT
     reimb: "Vergoeding" # MT
     othcrd: "Ander tegoed" # MT
@@ -159,6 +159,10 @@ nl:
       statement_balance: "Saldo afschrift" # MT
 
   transactions:
+    core_fields:
+      # Groups in the transaction type select on the transaction and template forms.
+      charges: "Afschrijvingen" # MT
+      credits: "Tegoeden" # MT
     added: "Transactie toegevoegd." # MT
     not_added: "De transactie is niet toegevoegd. Je kunt haar hieronder bewerken en het opnieuw proberen, of hieronder op “Annuleren” klikken om terug te gaan naar de rekeningenpagina." # MT
     form:
@@ -220,6 +224,37 @@ nl:
         outdated_warning: "De lijst met huishoudens hierboven kan verouderd raken als de lidtypes van huishoudens worden gewijzigd tussen het laden van deze bevestigingspagina en het klikken op “Toepassen” hieronder." # MT
         cancel: "Annuleren" # MT
         apply: "Toepassen" # MT
+    units:
+      each: "stuk" # MT
+    charge_credit:
+      charge: "afschrijving" # MT
+      credit: "tegoed" # MT
+    transaction_types:
+      created: "Transactietype aangemaakt." # MT
+      updated: "Transactietype bijgewerkt." # MT
+      effects:
+        increase: "Afschrijving" # MT
+        decrease: "Tegoed" # MT
+      index:
+        title: "Transactietypes" # MT
+        create: "Type aanmaken" # MT
+        intro: "Elke afschrijving en elk tegoed op de rekening van een huishouden heeft een type. Gather heeft ingebouwde types, en je kunt eigen types voor je gemeenschap toevoegen." # MT
+        custom_heading: "Eigen types" # MT
+        none_found: "Nog geen eigen types." # MT
+        built_in_heading: "Ingebouwde types" # MT
+        built_in_hint: "Deze horen bij Gather en kunnen niet worden gewijzigd." # MT
+      table:
+        label: "Naam" # MT
+        code: "Code" # MT
+        effect: "Afschrijving of tegoed" # MT
+        unit: "Eenheid" # MT
+        manual: "Handmatig toe te voegen" # MT
+      form:
+        locked_hint: "Dit type is al gebruikt, dus alleen 'Handmatig toe te voegen' kan nog worden gewijzigd. Je kunt het deactiveren als het niet meer nodig is." # MT
+      new:
+        title: "Nieuw transactietype" # MT
+      edit:
+        title: "Transactietype bewerken: %{label}" # MT
 
   account_mailer:
     statement_notice:
@@ -236,3 +271,12 @@ nl:
       amount_due: "Het te betalen bedrag is %{amount}. Ga naar de link hieronder voor de details:" # MT
       disregard: "Heb je al betaald, dan kun je dit bericht negeren." # MT
       thanks: "Bedankt voor je snelle betaling!" # MT
+  transaction_type_codes:
+    meal: "maaltijd" # MT
+    late: "boete" # MT
+    payout: "uitbetaling" # MT
+    othchg: "andafschr" # MT
+    payment: "betaling" # MT
+    reimb: "vergoeding" # MT
+    initcrd: "beginsaldo" # MT
+    othcrd: "andtegoed" # MT

@@ -59,3 +59,6 @@ application.register("language-menu", LanguageMenuController);
 
 import SecretFieldController from "./secret_field_controller";
 application.register("secret-field", SecretFieldController);
+
+import Billing__TransactionFieldsController from "./billing/transaction_fields_controller";
+application.register("billing--transaction-fields", Billing__TransactionFieldsController);

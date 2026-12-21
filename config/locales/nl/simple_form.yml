@@ -110,8 +110,10 @@ nl:
       billing_transaction:
         incurred_on: "Deze datum staat als transactiedatum op afschriften. De datum van vandaag wordt ook bij de transactie opgeslagen." # MT
         description: "De omschrijving staat voor de gebruiker op het afschrift. Een duidelijke omschrijving helpt later om verschillen op te lossen." # MT
-        code_html: "<i class='fa fa-arrow-up'></i> Verhoogt het bedrag dat de gebruiker verschuldigd is &nbsp;&nbsp;&nbsp; <i class='fa fa-arrow-down'></i> Verlaagt het bedrag dat de gebruiker verschuldigd is" # MT
+        type_key: "Afschrijvingen verhogen wat het huishouden verschuldigd is. Tegoeden verlagen het." # MT
         value: "Het bedrag moet positief zijn. Het transactietype (hierboven) bepaalt of het bedrag het saldo van de rekening verhoogt of verlaagt." # MT
+        quantity_html: "Eenheid: %{unit}" # MT
+        unit_price: "De prijs van één eenheid. Het bedrag is het aantal maal deze prijs." # MT
       billing_template:
         member_type_ids: "Kies het lidtype of de lidtypes waarvoor dit sjabloon geldt." # MT
       calendars_export:
@@ -215,6 +217,11 @@ nl:
         workers_per_round: "Hoeveel mensen kiezen er per ronde taken? Meer mensen betekent drukker kiezen. Minder mensen betekent meer rondes, dus het kiezen duurt langer." # MT
         round_duration: "Hoe lang duurt elke ronde? Er moet net genoeg tijd zijn voor een gemiddeld persoon om rustig te kiezen." # MT
         job_copy_source_id: "Kies eventueel een periode waaruit taken worden gekopieerd bij het aanmaken van de periode. Maaltijdtaken worden niet gekopieerd, die moeten worden gesynchroniseerd (zie hieronder)." # MT
+      billing_transaction_type:
+        code: "Verschijnt in CSV-exports. Maximaal %{max} kleine letters en cijfers, bijv. logeerkamer." # MT
+        label: "Verschijnt op afschriften en in lijsten. Maximaal %{max} tekens." # MT
+        unit: "Wat één eenheid is, bijv. nacht of kWh. Maximaal %{max} letters. Transacties van een type met een eenheid hebben een aantal en een stukprijs. Laat leeg voor types die als één bedrag worden afgeschreven." # MT
+        manual: "Of dit type kan worden gekozen bij het handmatig toevoegen van een transactie of sjabloon." # MT
     options:
       feature_flag:
         mode:
@@ -415,6 +422,10 @@ nl:
           all: "Verleden en toekomst" # MT
           curftr: "Huidig en toekomst" # MT
           past: "Alleen verleden" # MT
+      billing_transaction_type:
+        effect:
+          increase: "Afschrijving (verhoogt wat het huishouden verschuldigd is)" # MT
+          decrease: "Tegoed (verlaagt wat het huishouden verschuldigd is)" # MT
 
     prompts:
       user:

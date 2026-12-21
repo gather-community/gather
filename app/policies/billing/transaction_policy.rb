@@ -17,12 +17,12 @@ module Billing
     end
 
     def permitted_attributes
-      %i[incurred_on code description value]
+      %i[incurred_on type_key description quantity unit_price value]
     end
 
     def exportable_attributes
-      %i[id incurred_on created_at household_name household_id code chg_crd description quantity unit_price
-         amount account_id statement_id meal_id]
+      %i[id incurred_on created_at household_name household_id code type_label chg_crd description
+        quantity unit unit_price amount account_id statement_id meal_id]
     end
   end
 end

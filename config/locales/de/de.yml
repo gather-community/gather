@@ -157,6 +157,9 @@ de:
       destroy: "Möchtest du den Zeitraum „%{name}“ wirklich löschen? Das kann nicht rückgängig gemacht werden." # MT
     work/shift:
       unsignup: "Möchtest du dich wirklich von dieser Aufgabe abmelden?" # MT
+    billing/transaction_type:
+      destroy: "Möchtest du die Buchungsart „%{label}“ wirklich löschen? Das kann nicht rückgängig gemacht werden." # MT
+      deactivate: "Möchtest du die Buchungsart „%{label}“ wirklich deaktivieren? Sie wird dann für neue Buchungen und Vorlagen nicht mehr angeboten." # MT
 
   activatables:
     community:
@@ -189,6 +192,10 @@ de:
       three: "sie reaktivieren" # MT
     meals/type:
       one_html: "Diese Essensart wurde am %{time} als inaktiv markiert." # MT
+      two_html: "Du kannst %{link}." # MT
+      three: "sie reaktivieren" # MT
+    billing/transaction_type:
+      one_html: "Diese Art wurde am %{time} als inaktiv markiert." # MT
       two_html: "Du kannst %{link}." # MT
       three: "sie reaktivieren" # MT
 
@@ -276,6 +283,11 @@ de:
     work/period:
       success:
         destroy: "Zeitraum gelöscht." # MT
+    billing/transaction_type:
+      success:
+        activate: "Buchungsart aktiviert." # MT
+        deactivate: "Buchungsart deaktiviert." # MT
+        destroy: "Buchungsart gelöscht." # MT
 
   cocoon:
     add_links:
@@ -376,6 +388,8 @@ de:
         account_id: "Konto-ID" # MT
         statement_id: "Kontoauszugs-ID" # MT
         meal_id: "Mahlzeit-ID" # MT
+        type_label: "Name der Art" # MT
+        unit: "Einheit" # MT
       meals/meal:
         served_at: "Datum/Uhrzeit" # MT
         calendars: "Orte" # MT

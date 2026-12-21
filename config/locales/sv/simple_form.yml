@@ -104,8 +104,10 @@ sv:
       billing_transaction:
         incurred_on: "Det här datumet visas som transaktionsdatum på kontoutdragen. Dagens datum sparas också med transaktionen." # MT
         description: "Beskrivningen visas på kontoutdraget. En utförlig beskrivning kan hjälpa till att reda ut oklarheter senare." # MT
-        code_html: "<i class='fa fa-arrow-up'></i> Ökar beloppet som är skyldigt &nbsp;&nbsp;&nbsp; <i class='fa fa-arrow-down'></i> Minskar beloppet som är skyldigt" # MT
+        type_key: "Debiteringar ökar det hushållet är skyldigt. Krediteringar minskar det." # MT
         value: "Beloppet måste vara positivt. Transaktionstypen (ovan) avgör om beloppet ökar eller minskar kontot." # MT
+        quantity_html: "Enhet: %{unit}" # MT
+        unit_price: "Priset för en enhet. Beloppet blir antalet gånger det här priset." # MT
       billing_template:
         member_type_ids: "Välj de medlemstyper som mallen gäller för." # MT
       calendars_export:
@@ -209,6 +211,11 @@ sv:
         workers_per_round: "Hur många personer ska välja uppgifter i varje omgång? Fler personer betyder ett rörigare val. Färre personer betyder fler omgångar, så uppgiftsvalet tar längre tid." # MT
         round_duration: "Hur lång ska varje omgång vara? Tiden ska räcka för att en genomsnittlig person ska kunna välja i lugn och ro." # MT
         job_copy_source_id: "Välj en period att kopiera uppgifter från när perioden skapas, om du vill. Måltidsuppgifter kopieras inte utan ska synkroniseras i stället (se nedan)." # MT
+      billing_transaction_type:
+        code: "Visas i CSV-exporter. Högst %{max} små bokstäver och siffror, t.ex. gastrum." # MT
+        label: "Visas på kontoutdrag och i listor. Högst %{max} tecken." # MT
+        unit: "Vad en enhet är, t.ex. natt eller kWh. Högst %{max} bokstäver. Transaktioner av en typ med enhet har antal och styckpris. Lämna tomt för typer som debiteras som ett belopp." # MT
+        manual: "Om typen kan väljas när en transaktion eller mall läggs till manuellt." # MT
     options:
       feature_flag:
         mode:
@@ -409,6 +416,10 @@ sv:
           all: "Tidigare och kommande" # MT
           curftr: "Aktuella och kommande" # MT
           past: "Bara tidigare" # MT
+      billing_transaction_type:
+        effect:
+          increase: "Debitering (ökar det hushållet är skyldigt)" # MT
+          decrease: "Kreditering (minskar det hushållet är skyldigt)" # MT
 
     prompts:
       user:

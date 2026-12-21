@@ -100,6 +100,11 @@ it:
             ends_at:
               before_start: "deve venire dopo l'ora di inizio" # MT
               in_past: "non si può spostare a un momento passato" # MT
+        billing/transaction_type:
+          attributes:
+            code:
+              reserved: "è usato da un tipo predefinito" # MT
+          locked: "non si può modificare dopo che il tipo è stato usato" # MT
   activerecord:
     models:
       feature_flag: "Feature flag" # MT
@@ -201,16 +206,18 @@ it:
       billing/transaction:
         incurred_on: "Data di competenza" # MT
         household_name: "Nome del nucleo" # MT
-        code: "Tipo" # MT
+        type_key: "Tipo" # MT
         description: "Descrizione" # MT
         value: "Importo" # MT
+        quantity: "Quantità" # MT
+        unit_price: "Prezzo unitario" # MT
       billing/account:
         household_id: "Nucleo" # MT
         community_id: "Comunità del conto" # MT
         current_balance: "Saldo attuale" # MT
         credit_limit: "Limite di credito" # MT
       billing/template:
-        code: "Tipo" # MT
+        type_key: "Tipo" # MT
         description: "Descrizione" # MT
         value: "Importo" # MT
         member_type_ids: "Tipi di membro" # MT
@@ -345,6 +352,12 @@ it:
         comment: "Commento" # MT
         editable_by: "Modificabile da" # MT
         data_source: "Fonte dei dati" # MT
+      billing/transaction_type:
+        code: "Codice" # MT
+        label: "Nome" # MT
+        effect: "Addebito o accredito" # MT
+        unit: "Unità" # MT
+        manual: "Aggiungibile a mano" # MT
     errors:
       messages:
         invalid_content_type: "Il tipo di file non è corretto" # MT
@@ -513,3 +526,7 @@ it:
               not_after_start: "deve venire dopo l'ora di inizio" # MT
             assignments:
               no_double_assignments: "Non sono ammesse assegnazioni duplicate" # MT
+        billing/template:
+          attributes:
+            type_key:
+              has_unit: "non può avere un prezzo per unità, perché un modello ha un solo importo" # MT

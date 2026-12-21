@@ -100,6 +100,11 @@ nb:
             ends_at:
               before_start: "må være etter starttiden" # MT
               in_past: "kan ikke endres til et tidspunkt som har vært" # MT
+        billing/transaction_type:
+          attributes:
+            code:
+              reserved: "brukes av en innebygd type" # MT
+          locked: "kan ikke endres når typen er brukt" # MT
   activerecord:
     models:
       feature_flag: "Funksjonsflagg" # MT
@@ -201,16 +206,18 @@ nb:
       billing/transaction:
         incurred_on: "Påløpt dato" # MT
         household_name: "Navn på husstanden" # MT
-        code: "Type" # MT
+        type_key: "Type" # MT
         description: "Beskrivelse" # MT
         value: "Beløp" # MT
+        quantity: "Antall" # MT
+        unit_price: "Stykkpris" # MT
       billing/account:
         household_id: "Husstand" # MT
         community_id: "Fellesskap for kontoen" # MT
         current_balance: "Nåværende saldo" # MT
         credit_limit: "Kredittgrense" # MT
       billing/template:
-        code: "Type" # MT
+        type_key: "Type" # MT
         description: "Beskrivelse" # MT
         value: "Beløp" # MT
         member_type_ids: "Medlemstyper" # MT
@@ -345,6 +352,12 @@ nb:
         comment: "Kommentar" # MT
         editable_by: "Kan redigeres av" # MT
         data_source: "Datakilde" # MT
+      billing/transaction_type:
+        code: "Kode" # MT
+        label: "Navn" # MT
+        effect: "Belastning eller kreditering" # MT
+        unit: "Enhet" # MT
+        manual: "Kan legges til manuelt" # MT
     errors:
       messages:
         invalid_content_type: "Filen har feil type" # MT
@@ -513,3 +526,7 @@ nb:
               not_after_start: "må være etter starttiden" # MT
             assignments:
               no_double_assignments: "Samme person kan ikke tildeles flere ganger" # MT
+        billing/template:
+          attributes:
+            type_key:
+              has_unit: "kan ikke prises per enhet, siden en mal bare har ett beløp" # MT

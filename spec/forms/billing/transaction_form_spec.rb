@@ -1,0 +1,71 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+describe Billing::TransactionForm do
+  let(:account) { create(:account) }
+  let(:permitted) { Billing::TransactionPolicy.new(create(:biller), Billing::Transaction.new).permitted_attributes }
+
+  def form_for(params)
+    described_class.new(transaction: Billing::Transaction.new(account: account), params: params,
+      permitted: permitted)
+  end
+
+  let(:base) { {incurred_on: "2026-12-01", description: "Stuff"} }
+
+  context "with a type that has no unit" do
+    it "saves the amount and drops any quantity and unit price" do
+      form = form_for(base.merge(type_key: "built_in:othchg", value: "12.50", quantity: "3", unit_price: "2"))
+      expect(form.save).to be(true)
+      expect(form.transaction.reload).to have_attributes(value: 12.5, quantity: nil, unit_price: nil,
+        built_in_type_id: "othchg")
+    end
+
+    it "requires a positive amount" do
+      form = form_for(base.merge(type_key: "built_in:othchg", value: "0"))
+      expect(form).not_to be_valid
+      expect(form.errors[:value]).to be_present
+    end
+  end
+
+  context "with a type that has a unit" do
+    let(:type) { create(:transaction_type, community: account.community, unit: "night") }
+
+    it "computes the amount from quantity and unit price" do
+      form = form_for(base.merge(type_key: type.select_value, quantity: "2", unit_price: "15", value: ""))
+      expect(form.save).to be(true)
+      expect(form.transaction.reload).to have_attributes(value: 30, quantity: 2, unit_price: 15,
+        custom_type: type)
+    end
+
+    it "requires quantity and unit price" do
+      form = form_for(base.merge(type_key: type.select_value, value: "10"))
+      expect(form).not_to be_valid
+      expect(form.errors[:quantity]).to be_present
+      expect(form.errors[:unit_price]).to be_present
+    end
+
+    it "rejects a fractional quantity instead of truncating it" do
+      form = form_for(base.merge(type_key: type.select_value, quantity: "2.5", unit_price: "15"))
+      expect(form).not_to be_valid
+      expect(form.errors.details[:quantity]).to include(error: :not_an_integer)
+    end
+  end
+
+  it "rejects built-in types that only Gather adds, such as meal" do
+    form = form_for(base.merge(type_key: "built_in:meal", quantity: "2", unit_price: "5"))
+    expect(form).not_to be_valid
+    expect(form.errors.details[:type_key]).to include(hash_including(error: :inclusion))
+  end
+
+  it "rejects inactive, non-manual and other communities' types" do
+    inactive = create(:transaction_type, :inactive, community: account.community)
+    automatic = create(:transaction_type, community: account.community, manual: false)
+    elsewhere = create(:transaction_type, community: create(:community))
+    [inactive.select_value, automatic.select_value, elsewhere.select_value, "built_in:late", ""].each do |key|
+      form = form_for(base.merge(type_key: key, value: "5"))
+      expect(form).not_to be_valid
+      expect(form.errors[:type_key]).to be_present, key
+    end
+  end
+end

@@ -72,6 +72,7 @@ sv:
       _self: "Fakturering" # MT
       accounts: "Konton" # MT
       templates: "Mallar" # MT
+      transaction_types: "Transaktionstyper" # MT
     personal:
       profile: "Profil" # MT
       accounts: "Konton" # MT

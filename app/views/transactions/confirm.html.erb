@@ -1,14 +1,16 @@
 <% content_for(:title, t(".title")) %>
 
-<%= gather_form_for([account, transaction],
+<%= gather_form_for(@form,
       width: :full, url: account_transactions_path(account)) do |f| %>
 
   <%= hidden_field_tag :account_id, account.id %>
   <%= hidden_field_tag :confirmed, "1" %>
   <%= f.hidden_field :incurred_on %>
-  <%= f.hidden_field :code  %>
+  <%= f.hidden_field :type_key %>
   <%= f.hidden_field :description %>
-  <%= f.hidden_field :value  %>
+  <%= f.hidden_field :quantity %>
+  <%= f.hidden_field :unit_price %>
+  <%= f.hidden_field :value %>
 
   <p>
     <%= t(".intro") %>

@@ -13,7 +13,7 @@
 es:
   transaction_codes:
     meal: "Comida" # MT
-    dues: "Cuotas de socio" # MT
+    payout: "Desembolso" # MT
     payment: "Pago" # MT
     reimb: "Reembolso" # MT
     othcrd: "Otro abono" # MT
@@ -157,6 +157,10 @@ es:
       statement_balance: "Saldo del estado de cuenta" # MT
 
   transactions:
+    core_fields:
+      # Groups in the transaction type select on the transaction and template forms.
+      charges: "Cargos" # MT
+      credits: "Abonos" # MT
     added: "Movimiento añadido." # MT
     not_added: "No se añadió el movimiento. Puedes editarlo abajo e intentarlo de nuevo, o hacer clic en «Cancelar» para volver a la página de cuentas." # MT
     form:
@@ -217,6 +221,37 @@ es:
         outdated_warning: "La lista de hogares de arriba podría quedar desactualizada si cambian los tipos de miembro de los hogares entre que se cargó esta página de confirmación y que se pulse «Aplicar» abajo." # MT
         cancel: "Cancelar" # MT
         apply: "Aplicar" # MT
+    units:
+      each: "unidad" # MT
+    charge_credit:
+      charge: "cargo" # MT
+      credit: "abono" # MT
+    transaction_types:
+      created: "Tipo de movimiento creado correctamente." # MT
+      updated: "Tipo de movimiento actualizado correctamente." # MT
+      effects:
+        increase: "Cargo" # MT
+        decrease: "Abono" # MT
+      index:
+        title: "Tipos de movimiento" # MT
+        create: "Crear tipo" # MT
+        intro: "Cada cargo y cada abono de la cuenta de un hogar tiene un tipo. Gather tiene tipos predefinidos, y puedes añadir los de tu comunidad." # MT
+        custom_heading: "Tipos personalizados" # MT
+        none_found: "Todavía no hay tipos personalizados." # MT
+        built_in_heading: "Tipos predefinidos" # MT
+        built_in_hint: "Vienen con Gather y no se pueden cambiar." # MT
+      table:
+        label: "Nombre" # MT
+        code: "Código" # MT
+        effect: "Cargo o abono" # MT
+        unit: "Unidad" # MT
+        manual: "Se añade a mano" # MT
+      form:
+        locked_hint: "Este tipo ya se ha usado, así que solo se puede cambiar «Se añade a mano». Puedes desactivarlo si ya no lo necesitas." # MT
+      new:
+        title: "Nuevo tipo de movimiento" # MT
+      edit:
+        title: "Editar tipo de movimiento: %{label}" # MT
 
   account_mailer:
     statement_notice:
@@ -233,3 +268,12 @@ es:
       amount_due: "El importe a pagar es %{amount}. Visita el enlace de abajo para ver los detalles:" # MT
       disregard: "Si ya has pagado, no tengas en cuenta este aviso." # MT
       thanks: "¡Gracias por tu pago puntual!" # MT
+  transaction_type_codes:
+    meal: "comida" # MT
+    late: "recargo" # MT
+    payout: "desembolso" # MT
+    othchg: "otrocargo" # MT
+    payment: "pago" # MT
+    reimb: "reembolso" # MT
+    initcrd: "saldoinicial" # MT
+    othcrd: "otroabono" # MT

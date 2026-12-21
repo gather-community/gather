@@ -1,0 +1,4 @@
+<% content_for(:flashes, inactive_notice(transaction_type)) if transaction_type.inactive? %>
+<% content_for(:title, t(".title", label: transaction_type.label)) %>
+<% content_for(:action_links, transaction_type.action_links(:edit)) %>
+<%= render("form") %>

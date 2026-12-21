@@ -1,7 +1,7 @@
 en:
   transaction_codes:
     meal: "Meal"
-    dues: "Membership Dues"
+    payout: "Payout"
     payment: "Payment"
     reimb: "Reimbursement"
     othcrd: "Other Credit"
@@ -147,6 +147,10 @@ en:
       statement_balance: "Statement balance"
 
   transactions:
+    core_fields:
+      # Groups in the transaction type select on the transaction and template forms.
+      charges: "Charges"
+      credits: "Credits"
     added: "Transaction added successfully."
     not_added: "The transaction was not added. You can edit it below and try again, or click 'Cancel' below to return to the accounts page."
     form:
@@ -208,6 +212,37 @@ en:
         outdated_warning: "The above list of households may become outdated if changes are made to household member types between when this confirmation page was loaded and when 'Apply' is clicked below."
         cancel: "Cancel"
         apply: "Apply"
+    units:
+      each: "each"
+    charge_credit:
+      charge: "charge"
+      credit: "credit"
+    transaction_types:
+      created: "Transaction type created successfully."
+      updated: "Transaction type updated successfully."
+      effects:
+        increase: "Charge"
+        decrease: "Credit"
+      index:
+        title: "Transaction Types"
+        create: "Create Type"
+        intro: "Each charge and credit on a household's account has a type. Gather has built-in types, and you can add your community's own."
+        custom_heading: "Custom Types"
+        none_found: "No custom types yet."
+        built_in_heading: "Built-in Types"
+        built_in_hint: "These come with Gather and can't be changed."
+      table:
+        label: "Name"
+        code: "Code"
+        effect: "Charge or Credit"
+        unit: "Unit"
+        manual: "Manually Addable"
+      form:
+        locked_hint: "This type has been used, so only 'Manually addable' can be changed. You can deactivate it if it's no longer needed."
+      new:
+        title: "New Transaction Type"
+      edit:
+        title: "Edit Transaction Type: %{label}"
 
   account_mailer:
     statement_notice:
@@ -224,3 +259,12 @@ en:
       amount_due: "The amount due is %{amount}. Please visit the link below to see the details:"
       disregard: "If you have already sent payment, please disregard this notice."
       thanks: "Thanks for your prompt payment!"
+  transaction_type_codes:
+    meal: "meal"
+    late: "late"
+    payout: "payout"
+    othchg: "othchg"
+    payment: "payment"
+    reimb: "reimb"
+    initcrd: "initcrd"
+    othcrd: "othcrd"

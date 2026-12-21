@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_24_220000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_20_100100) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -75,14 +75,35 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_24_220000) do
 
   create_table "billing_templates", force: :cascade do |t|
     t.bigint "cluster_id", null: false
-    t.string "code", limit: 16, null: false
     t.bigint "community_id", null: false
     t.datetime "created_at", null: false
     t.string "description", limit: 255, null: false
     t.datetime "updated_at", null: false
     t.decimal "value", precision: 10, scale: 2, null: false
+    t.string "built_in_type_id", limit: 16
+    t.bigint "type_id"
     t.index ["cluster_id"], name: "index_billing_templates_on_cluster_id"
     t.index ["community_id"], name: "index_billing_templates_on_community_id"
+    t.index ["type_id"], name: "index_billing_templates_on_type_id"
+    t.check_constraint "num_nonnulls(built_in_type_id, type_id) = 1", name: "billing_templates_exactly_one_type"
+  end
+
+  create_table "billing_transaction_types", force: :cascade do |t|
+    t.bigint "cluster_id", null: false
+    t.bigint "community_id", null: false
+    t.string "code", limit: 12, null: false
+    t.string "label", limit: 24, null: false
+    t.string "effect", limit: 8, null: false
+    t.boolean "manual", default: true, null: false
+    t.string "unit", limit: 8
+    t.datetime "deactivated_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["cluster_id"], name: "index_billing_transaction_types_on_cluster_id"
+    t.index ["community_id", "code"], name: "index_billing_transaction_types_on_community_id_and_code", unique: true
+    t.index ["community_id"], name: "index_billing_transaction_types_on_community_id"
+    t.check_constraint "code::text ~ '^[a-z0-9]+$'::text", name: "billing_transaction_types_code_format"
+    t.check_constraint "effect::text = ANY (ARRAY['increase'::character varying, 'decrease'::character varying]::text[])", name: "billing_transaction_types_effect"
   end
 
   create_table "calendar_event_overrides", force: :cascade do |t|
@@ -1160,7 +1181,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_24_220000) do
   create_table "transactions", id: :serial, force: :cascade do |t|
     t.integer "account_id", null: false
     t.integer "cluster_id", null: false
-    t.string "code", limit: 16, null: false
     t.datetime "created_at", precision: nil, null: false
     t.string "description", limit: 255, null: false
     t.date "incurred_on", null: false
@@ -1171,12 +1191,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_24_220000) do
     t.decimal "unit_price", precision: 10, scale: 2
     t.datetime "updated_at", precision: nil, null: false
     t.decimal "value", precision: 10, scale: 2, null: false
+    t.string "built_in_type_id", limit: 16
+    t.bigint "type_id"
     t.index ["account_id"], name: "index_transactions_on_account_id"
+    t.index ["built_in_type_id"], name: "index_transactions_on_built_in_type_id"
     t.index ["cluster_id"], name: "index_transactions_on_cluster_id"
-    t.index ["code"], name: "index_transactions_on_code"
     t.index ["incurred_on"], name: "index_transactions_on_incurred_on"
     t.index ["statement_id"], name: "index_transactions_on_statement_id"
     t.index ["statementable_id", "statementable_type"], name: "index_transactions_on_statementable_id_and_statementable_type"
+    t.index ["type_id"], name: "index_transactions_on_type_id"
+    t.check_constraint "num_nonnulls(built_in_type_id, type_id) = 1", name: "transactions_exactly_one_type"
   end
 
   create_table "users", id: :serial, force: :cascade do |t|
@@ -1402,8 +1426,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_24_220000) do
   add_foreign_key "billing_template_member_types", "billing_templates", column: "template_id"
   add_foreign_key "billing_template_member_types", "clusters"
   add_foreign_key "billing_template_member_types", "people_member_types", column: "member_type_id"
+  add_foreign_key "billing_templates", "billing_transaction_types", column: "type_id", on_delete: :restrict
   add_foreign_key "billing_templates", "clusters"
   add_foreign_key "billing_templates", "communities"
+  add_foreign_key "billing_transaction_types", "clusters"
+  add_foreign_key "billing_transaction_types", "communities"
   add_foreign_key "calendar_event_overrides", "calendar_events", column: "event_id"
   add_foreign_key "calendar_event_overrides", "clusters"
   add_foreign_key "calendar_eventlet_overrides", "calendar_event_overrides", column: "event_override_id"
@@ -1560,6 +1587,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_24_220000) do
   add_foreign_key "subscriptions", "clusters"
   add_foreign_key "subscriptions", "communities"
   add_foreign_key "transactions", "accounts"
+  add_foreign_key "transactions", "billing_transaction_types", column: "type_id", on_delete: :restrict
   add_foreign_key "transactions", "clusters"
   add_foreign_key "transactions", "statements"
   add_foreign_key "users", "clusters"

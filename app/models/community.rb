@@ -68,6 +68,10 @@ class Community < ApplicationRecord
   has_one :gdrive_migration_operation, class_name: "GDrive::Migration::Operation", inverse_of: :community,
     dependent: :destroy
   has_many :restrictions, class_name: "Meals::Restriction", inverse_of: :community, dependent: :destroy
+  # Must come after billing_templates and households (which destroy accounts and their transactions),
+  # because templates and transactions have FKs to their types.
+  has_many :transaction_types, class_name: "Billing::TransactionType", inverse_of: :community,
+    dependent: :destroy
 
   scope :by_name, -> { alpha_order(:name) }
   scope :by_one_cmty_first, ->(c) { order(arel_table[:id].not_eq(c.id)) }

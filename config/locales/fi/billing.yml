@@ -13,7 +13,7 @@
 fi:
   transaction_codes:
     meal: "Ateria" # MT
-    dues: "Jäsenmaksu" # MT
+    payout: "Ulosmaksu" # MT
     payment: "Maksu" # MT
     reimb: "Kulukorvaus" # MT
     othcrd: "Muu hyvitys" # MT
@@ -159,6 +159,10 @@ fi:
       statement_balance: "Tiliotteen saldo" # MT
 
   transactions:
+    core_fields:
+      # Groups in the transaction type select on the transaction and template forms.
+      charges: "Veloitukset" # MT
+      credits: "Hyvitykset" # MT
     added: "Tapahtuma lisätty." # MT
     not_added: "Tapahtumaa ei lisätty. Voit muokata sitä alla ja yrittää uudelleen tai palata tilisivulle valitsemalla alta ”Peruuta”." # MT
     form:
@@ -220,6 +224,37 @@ fi:
         outdated_warning: "Yllä oleva kotitalousluettelo voi vanhentua, jos kotitalouksien jäsentyyppejä muutetaan tämän vahvistussivun latauksen ja alla olevan ”Käytä”-painikkeen valitsemisen välillä." # MT
         cancel: "Peruuta" # MT
         apply: "Käytä" # MT
+    units:
+      each: "kpl" # MT
+    charge_credit:
+      charge: "veloitus" # MT
+      credit: "hyvitys" # MT
+    transaction_types:
+      created: "Tapahtumatyyppi luotu." # MT
+      updated: "Tapahtumatyyppi päivitetty." # MT
+      effects:
+        increase: "Veloitus" # MT
+        decrease: "Hyvitys" # MT
+      index:
+        title: "Tapahtumatyypit" # MT
+        create: "Luo tyyppi" # MT
+        intro: "Jokaisella kotitalouden tilin veloituksella ja hyvityksellä on tyyppi. Gatherissa on valmiita tyyppejä, ja voit lisätä yhteisöllesi omia." # MT
+        custom_heading: "Omat tyypit" # MT
+        none_found: "Omia tyyppejä ei vielä ole." # MT
+        built_in_heading: "Valmiit tyypit" # MT
+        built_in_hint: "Nämä tulevat Gatherin mukana, eikä niitä voi muuttaa." # MT
+      table:
+        label: "Nimi" # MT
+        code: "Koodi" # MT
+        effect: "Veloitus vai hyvitys" # MT
+        unit: "Yksikkö" # MT
+        manual: "Lisättävissä käsin" # MT
+      form:
+        locked_hint: "Tätä tyyppiä on jo käytetty, joten vain ”Lisättävissä käsin” on muutettavissa. Voit poistaa tyypin käytöstä, jos sitä ei enää tarvita." # MT
+      new:
+        title: "Uusi tapahtumatyyppi" # MT
+      edit:
+        title: "Muokkaa tapahtumatyyppiä: %{label}" # MT
 
   account_mailer:
     statement_notice:
@@ -236,3 +271,12 @@ fi:
       amount_due: "Maksettava summa on %{amount}. Katso tiedot alla olevasta linkistä:" # MT
       disregard: "Jos olet jo maksanut, voit jättää tämän ilmoituksen huomiotta." # MT
       thanks: "Kiitos nopeasta maksustasi!" # MT
+  transaction_type_codes:
+    meal: "ateria" # MT
+    late: "viivastys" # MT
+    payout: "maksatus" # MT
+    othchg: "muuveloitus" # MT
+    payment: "maksu" # MT
+    reimb: "korvaus" # MT
+    initcrd: "alkusaldo" # MT
+    othcrd: "muuhyvitys" # MT

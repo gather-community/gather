@@ -1,7 +1,8 @@
 <%= gather_form_for(template) do |f| %>
   <%= f.input :member_type_ids, collection: member_type_options, required: true,
                                 input_html: {multiple: "multiple"} %>
-  <%= render("transactions/core_fields", f: f) %>
+  <%= render("transactions/core_fields", f: f, transactable: template, community: template.community,
+                                         allow_unit: false) %>
 
   <%= form_actions do %>
     <%= f.button :primary %>

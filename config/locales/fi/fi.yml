@@ -157,6 +157,9 @@ fi:
       destroy: "Haluatko varmasti poistaa jakson ”%{name}”? Tätä ei voi kumota." # MT
     work/shift:
       unsignup: "Haluatko varmasti poistaa nimesi tästä tehtävästä?" # MT
+    billing/transaction_type:
+      destroy: "Haluatko varmasti poistaa tapahtumatyypin ”%{label}”? Tätä ei voi perua." # MT
+      deactivate: "Haluatko varmasti poistaa tapahtumatyypin ”%{label}” käytöstä? Sitä ei enää tarjota uusille tapahtumille eikä pohjille." # MT
 
   activatables:
     community:
@@ -191,6 +194,10 @@ fi:
       one_html: "Tämä tyyppi merkittiin ei-aktiiviseksi %{time}." # MT
       two_html: "Voit %{link}." # MT
       three: "aktivoida sen uudelleen" # MT
+    billing/transaction_type:
+      one_html: "Tämä tyyppi merkittiin passiiviseksi %{time}." # MT
+      two_html: "Voit %{link}." # MT
+      three: "ottaa sen uudelleen käyttöön" # MT
 
   deactivatable:
     community:
@@ -276,6 +283,11 @@ fi:
     work/period:
       success:
         destroy: "Jakso poistettu." # MT
+    billing/transaction_type:
+      success:
+        activate: "Tapahtumatyyppi otettu käyttöön." # MT
+        deactivate: "Tapahtumatyyppi poistettu käytöstä." # MT
+        destroy: "Tapahtumatyyppi poistettu." # MT
 
   cocoon:
     add_links:
@@ -376,6 +388,8 @@ fi:
         account_id: "Tilin ID" # MT
         statement_id: "Tiliotteen ID" # MT
         meal_id: "Aterian ID" # MT
+        type_label: "Tyypin nimi" # MT
+        unit: "Yksikkö" # MT
       meals/meal:
         served_at: "Päivämäärä/aika" # MT
         calendars: "Paikat" # MT

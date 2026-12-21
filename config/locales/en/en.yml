@@ -146,6 +146,9 @@ en:
       destroy: "Are you sure you want to delete the period '%{name}'? This action cannot be undone."
     work/shift:
       unsignup: "Are you sure you want to remove your name from this job?"
+    billing/transaction_type:
+      destroy: "Are you sure you want to delete the transaction type '%{label}'? This action cannot be undone."
+      deactivate: "Are you sure you want to deactivate the transaction type '%{label}'? It will no longer be offered for new transactions or templates."
 
   activatables:
     community:
@@ -177,6 +180,10 @@ en:
       two_html: "You can %{link}."
       three: "reactivate it"
     meals/type:
+      one_html: "This type was marked inactive at %{time}."
+      two_html: "You can %{link}."
+      three: "reactivate it"
+    billing/transaction_type:
       one_html: "This type was marked inactive at %{time}."
       two_html: "You can %{link}."
       three: "reactivate it"
@@ -265,6 +272,11 @@ en:
     work/period:
       success:
         destroy: "Period deleted successfully."
+    billing/transaction_type:
+      success:
+        activate: "Transaction type activated successfully."
+        deactivate: "Transaction type deactivated successfully."
+        destroy: "Transaction type deleted successfully."
 
   cocoon:
     add_links:
@@ -365,6 +377,8 @@ en:
         account_id: "Account ID"
         statement_id: "Statement ID"
         meal_id: "Meal ID"
+        type_label: "Type Name"
+        unit: "Unit"
       meals/meal:
         served_at: "Date/Time"
         calendars: "Locations"

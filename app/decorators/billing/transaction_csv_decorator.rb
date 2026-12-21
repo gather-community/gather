@@ -5,6 +5,18 @@ module Billing
   class TransactionCsvDecorator < AccountDecorator
     include CsvDecorable
 
+    def code
+      object.type.display_code
+    end
+
+    def type_label
+      object.type.label
+    end
+
+    def unit
+      object.type.unit if object.quantity.present?
+    end
+
     def amount
       csv_currency(object.amount)
     end

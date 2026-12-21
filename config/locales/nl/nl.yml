@@ -157,6 +157,9 @@ nl:
       destroy: "Weet je zeker dat je de periode “%{name}” wilt verwijderen? Dit kan niet ongedaan worden gemaakt." # MT
     work/shift:
       unsignup: "Weet je zeker dat je je naam van deze taak wilt halen?" # MT
+    billing/transaction_type:
+      destroy: "Weet je zeker dat je het transactietype '%{label}' wilt verwijderen? Dit kan niet ongedaan worden gemaakt." # MT
+      deactivate: "Weet je zeker dat je het transactietype '%{label}' wilt deactiveren? Het wordt dan niet meer aangeboden voor nieuwe transacties of sjablonen." # MT
 
   activatables:
     community:
@@ -188,6 +191,10 @@ nl:
       two_html: "Je kunt %{link}." # MT
       three: "haar opnieuw activeren" # MT
     meals/type:
+      one_html: "Dit type is op %{time} als inactief gemarkeerd." # MT
+      two_html: "Je kunt %{link}." # MT
+      three: "het opnieuw activeren" # MT
+    billing/transaction_type:
       one_html: "Dit type is op %{time} als inactief gemarkeerd." # MT
       two_html: "Je kunt %{link}." # MT
       three: "het opnieuw activeren" # MT
@@ -276,6 +283,11 @@ nl:
     work/period:
       success:
         destroy: "Periode verwijderd." # MT
+    billing/transaction_type:
+      success:
+        activate: "Transactietype geactiveerd." # MT
+        deactivate: "Transactietype gedeactiveerd." # MT
+        destroy: "Transactietype verwijderd." # MT
 
   cocoon:
     add_links:
@@ -376,6 +388,8 @@ nl:
         account_id: "ID rekening" # MT
         statement_id: "ID afschrift" # MT
         meal_id: "ID maaltijd" # MT
+        type_label: "Typenaam" # MT
+        unit: "Eenheid" # MT
       meals/meal:
         served_at: "Datum/tijd" # MT
         calendars: "Locaties" # MT

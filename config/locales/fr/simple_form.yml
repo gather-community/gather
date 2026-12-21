@@ -104,8 +104,10 @@ fr:
       billing_transaction:
         incurred_on: "Cette date s'affichera comme date de la transaction sur les relevés. La date du jour sera aussi enregistrée avec la transaction." # MT
         description: "La description sera montrée à la personne sur le relevé. Une description détaillée peut aider à régler d'éventuels écarts plus tard." # MT
-        code_html: "<i class='fa fa-arrow-up'></i> Augmente le montant dû &nbsp;&nbsp;&nbsp; <i class='fa fa-arrow-down'></i> Diminue le montant dû" # MT
+        type_key: "Les frais augmentent ce que doit le foyer. Les crédits le diminuent." # MT
         value: "Le montant doit être positif. Le type de transaction (ci-dessus) détermine s'il augmente ou diminue le compte." # MT
+        quantity_html: "Unité : %{unit}" # MT
+        unit_price: "Le prix d'une unité. Le montant sera la quantité multipliée par ce prix." # MT
       billing_template:
         member_type_ids: "Choisissez le ou les types de membre auxquels ce modèle s'applique." # MT
       calendars_export:
@@ -209,6 +211,11 @@ fr:
         workers_per_round: "Combien de personnes doivent choisir à chaque tour ? Plus de personnes, c'est un choix plus chaotique. Moins de personnes, c'est plus de tours et donc un choix plus long." # MT
         round_duration: "Quelle doit être la durée de chaque tour ? Il faut juste assez de temps pour qu'une personne moyenne choisisse tranquillement." # MT
         job_copy_source_id: "Si vous le souhaitez, choisissez une période dont les tâches seront copiées à la création. Les tâches de repas ne seront pas copiées et doivent plutôt être synchronisées (voir ci-dessous)." # MT
+      billing_transaction_type:
+        code: "Apparaît dans les exportations CSV. Jusqu'à %{max} lettres minuscules et chiffres, par ex. chambreamis." # MT
+        label: "Apparaît sur les relevés et dans les listes. Jusqu'à %{max} caractères." # MT
+        unit: "Ce qu'est une unité, par ex. nuit ou kWh. Jusqu'à %{max} lettres. Les transactions d'un type avec unité prennent une quantité et un prix unitaire. Laissez vide pour les types facturés en un seul montant." # MT
+        manual: "Indique si ce type peut être choisi lors de l'ajout manuel d'une transaction ou d'un modèle." # MT
     options:
       feature_flag:
         mode:
@@ -409,6 +416,10 @@ fr:
           all: "Passé et à venir" # MT
           curftr: "En cours et à venir" # MT
           past: "Passé seulement" # MT
+      billing_transaction_type:
+        effect:
+          increase: "Frais (augmente ce que doit le foyer)" # MT
+          decrease: "Crédit (diminue ce que doit le foyer)" # MT
     prompts:
       user:
         preferred_contact: "Comment préférez-vous être contacté hors urgence ?" # MT

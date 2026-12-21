@@ -157,6 +157,9 @@ sv:
       destroy: "Vill du verkligen radera perioden ”%{name}”? Det går inte att ångra." # MT
     work/shift:
       unsignup: "Vill du verkligen ta bort ditt namn från uppgiften?" # MT
+    billing/transaction_type:
+      destroy: "Vill du verkligen ta bort transaktionstypen ”%{label}”? Det går inte att ångra." # MT
+      deactivate: "Vill du verkligen inaktivera transaktionstypen ”%{label}”? Den erbjuds inte längre för nya transaktioner eller mallar." # MT
 
   activatables:
     community:
@@ -191,6 +194,10 @@ sv:
       one_html: "Typen markerades som inaktiv %{time}." # MT
       two_html: "Du kan %{link}." # MT
       three: "aktivera den igen" # MT
+    billing/transaction_type:
+      one_html: "Den här typen markerades som inaktiv %{time}." # MT
+      two_html: "Du kan %{link}." # MT
+      three: "återaktivera den" # MT
 
   deactivatable:
     community:
@@ -276,6 +283,11 @@ sv:
     work/period:
       success:
         destroy: "Perioden har raderats." # MT
+    billing/transaction_type:
+      success:
+        activate: "Transaktionstypen har aktiverats." # MT
+        deactivate: "Transaktionstypen har inaktiverats." # MT
+        destroy: "Transaktionstypen har tagits bort." # MT
 
   cocoon:
     add_links:
@@ -376,6 +388,8 @@ sv:
         account_id: "Konto-id" # MT
         statement_id: "Kontoutdrags-id" # MT
         meal_id: "Måltids-id" # MT
+        type_label: "Typnamn" # MT
+        unit: "Enhet" # MT
       meals/meal:
         served_at: "Datum/tid" # MT
         calendars: "Platser" # MT

@@ -69,3 +69,7 @@ fr:
       name: "Toute la communauté" # MT
       description: "Groupe général réunissant tous les membres à part entière de la communauté." # MT
     allergens: "Produits laitiers, Fruits de mer, Soja, Fruits à coque" # MT
+    transaction_types:
+      dues:
+        code: "cotisation" # MT
+        label: "Cotisation" # MT

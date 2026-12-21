@@ -97,6 +97,11 @@ fr:
             ends_at:
               before_start: "doit être après l'heure de début" # MT
               in_past: "ne peut pas être changée pour un moment passé" # MT
+        billing/transaction_type:
+          attributes:
+            code:
+              reserved: "est utilisé par un type intégré" # MT
+          locked: "ne peut plus être modifié une fois le type utilisé" # MT
   activerecord:
     models:
       feature_flag: "Indicateur de fonctionnalité" # MT
@@ -198,16 +203,18 @@ fr:
       billing/transaction:
         incurred_on: "Date d'engagement" # MT
         household_name: "Nom du foyer" # MT
-        code: "Type" # MT
+        type_key: "Type" # MT
         description: "Description" # MT
         value: "Montant" # MT
+        quantity: "Quantité" # MT
+        unit_price: "Prix unitaire" # MT
       billing/account:
         household_id: "Foyer" # MT
         community_id: "Compte de la communauté" # MT
         current_balance: "Solde actuel" # MT
         credit_limit: "Limite de crédit" # MT
       billing/template:
-        code: "Type" # MT
+        type_key: "Type" # MT
         description: "Description" # MT
         value: "Montant" # MT
         member_type_ids: "Types de membre" # MT
@@ -342,6 +349,12 @@ fr:
         comment: "Commentaire" # MT
         editable_by: "Modifiable par" # MT
         data_source: "Source de données" # MT
+      billing/transaction_type:
+        code: "Code" # MT
+        label: "Nom" # MT
+        effect: "Frais ou crédit" # MT
+        unit: "Unité" # MT
+        manual: "Ajout manuel" # MT
     errors:
       messages:
         invalid_content_type: "Le type de fichier est incorrect" # MT
@@ -510,3 +523,7 @@ fr:
               not_after_start: "doit être après l'heure de début" # MT
             assignments:
               no_double_assignments: "Les personnes affectées en double ne sont pas autorisées" # MT
+        billing/template:
+          attributes:
+            type_key:
+              has_unit: "ne peut pas être tarifé à l'unité, car un modèle contient un seul montant" # MT

@@ -18,14 +18,9 @@
 }
 
 .transaction-core-fields {
-  input[id$=_value] {
+  input[id$=_value],
+  input[id$=_quantity],
+  input[id$=_unit_price] {
     width: 200px;
-  }
-
-  .billing_transaction_code {
-    .fa-arrow-up, .fa-arrow-down {
-      font-size: 1.1rem;
-      color: $text-muted;
-    }
   }
 }

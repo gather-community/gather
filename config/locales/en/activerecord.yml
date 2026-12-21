@@ -89,6 +89,11 @@ en:
             ends_at:
               before_start: "must be after start time"
               in_past: "can't be changed to a time in the past"
+        billing/transaction_type:
+          attributes:
+            code:
+              reserved: "is used by a built-in type"
+          locked: "can't be changed once the type has been used"
   activerecord:
     models:
       feature_flag: "Feature Flag"
@@ -190,16 +195,18 @@ en:
       billing/transaction:
         incurred_on: "Date Incurred"
         household_name: "Household Name"
-        code: "Type"
+        type_key: "Type"
         description: "Description"
         value: "Amount"
+        quantity: "Quantity"
+        unit_price: "Unit Price"
       billing/account:
         household_id: "Household"
         community_id: "Community Account"
         current_balance: "Current Balance"
         credit_limit: "Credit Limit"
       billing/template:
-        code: "Type"
+        type_key: "Type"
         description: "Description"
         value: "Amount"
         member_type_ids: "Member Types"
@@ -334,6 +341,12 @@ en:
         comment: "Comment"
         editable_by: "Editable By"
         data_source: "Data Source"
+      billing/transaction_type:
+        code: "Code"
+        label: "Name"
+        effect: "Charge or Credit"
+        unit: "Unit"
+        manual: "Manually addable"
     errors:
       messages:
         invalid_content_type: "File is incorrect type"
@@ -502,3 +515,7 @@ en:
               not_after_start: "must be after start time"
             assignments:
               no_double_assignments: "Duplicate assignees not allowed"
+        billing/template:
+          attributes:
+            type_key:
+              has_unit: "can't be priced per unit, since templates hold a single amount"

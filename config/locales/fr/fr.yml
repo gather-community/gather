@@ -153,6 +153,9 @@ fr:
       destroy: "Voulez-vous vraiment supprimer la période « %{name} » ? Cette action est irréversible." # MT
     work/shift:
       unsignup: "Voulez-vous vraiment retirer votre nom de cette tâche ?" # MT
+    billing/transaction_type:
+      destroy: "Voulez-vous vraiment supprimer le type de transaction « %{label} » ? Cette action est irréversible." # MT
+      deactivate: "Voulez-vous vraiment désactiver le type de transaction « %{label} » ? Il ne sera plus proposé pour les nouvelles transactions ni les nouveaux modèles." # MT
 
   activatables:
     community:
@@ -185,6 +188,10 @@ fr:
       three: "le réactiver" # MT
     meals/type:
       one_html: "Ce type a été marqué comme inactif le %{time}." # MT
+      two_html: "Vous pouvez %{link}." # MT
+      three: "le réactiver" # MT
+    billing/transaction_type:
+      one_html: "Ce type a été marqué inactif le %{time}." # MT
       two_html: "Vous pouvez %{link}." # MT
       three: "le réactiver" # MT
 
@@ -272,6 +279,11 @@ fr:
     work/period:
       success:
         destroy: "Période supprimée." # MT
+    billing/transaction_type:
+      success:
+        activate: "Type de transaction activé." # MT
+        deactivate: "Type de transaction désactivé." # MT
+        destroy: "Type de transaction supprimé." # MT
 
   cocoon:
     add_links:
@@ -372,6 +384,8 @@ fr:
         account_id: "ID du compte" # MT
         statement_id: "ID du relevé" # MT
         meal_id: "ID du repas" # MT
+        type_label: "Nom du type" # MT
+        unit: "Unité" # MT
       meals/meal:
         served_at: "Date/Heure"
         calendars: "Lieux" # MT

@@ -110,8 +110,10 @@ nb:
       billing_transaction:
         incurred_on: "Denne datoen vises som transaksjonsdato på kontoutskriftene. Dagens dato blir også lagret med transaksjonen." # MT
         description: "Beskrivelsen vises for brukeren på kontoutskriften. En detaljert beskrivelse kan gjøre det lettere å oppklare uoverensstemmelser senere." # MT
-        code_html: "<i class='fa fa-arrow-up'></i> Øker beløpet brukeren skylder &nbsp;&nbsp;&nbsp; <i class='fa fa-arrow-down'></i> Reduserer beløpet brukeren skylder" # MT
+        type_key: "Belastninger øker det husstanden skylder. Krediteringer reduserer det." # MT
         value: "Beløpet må være positivt. Transaksjonstypen (ovenfor) bestemmer om beløpet øker eller reduserer saldoen på kontoen." # MT
+        quantity_html: "Enhet: %{unit}" # MT
+        unit_price: "Prisen for én enhet. Beløpet blir antallet ganger denne prisen." # MT
       billing_template:
         member_type_ids: "Velg medlemstypen(e) denne malen gjelder for." # MT
       calendars_export:
@@ -215,6 +217,11 @@ nb:
         workers_per_round: "Hvor mange personer skal velge oppgaver i hver runde? Flere personer gir et mer hektisk valg. Færre personer gir flere runder, så oppgavevalget tar lengre tid." # MT
         round_duration: "Hvor lang skal hver runde være? Det bør være akkurat nok tid til at en gjennomsnittlig person kan velge i ro og mak." # MT
         job_copy_source_id: "Velg eventuelt en periode du vil kopiere oppgaver fra når perioden opprettes. Måltidsoppgaver blir ikke kopiert og bør synkroniseres i stedet (se nedenfor)." # MT
+      billing_transaction_type:
+        code: "Vises i CSV-eksporter. Opptil %{max} små bokstaver og tall, f.eks. gjesterom." # MT
+        label: "Vises på kontoutskrifter og i lister. Opptil %{max} tegn." # MT
+        unit: "Hva én enhet er, f.eks. natt eller kWh. Opptil %{max} bokstaver. Transaksjoner av en type med enhet har antall og stykkpris. La stå tomt for typer som belastes som ett beløp." # MT
+        manual: "Om typen kan velges når en transaksjon eller mal legges til manuelt." # MT
     options:
       feature_flag:
         mode:
@@ -415,6 +422,10 @@ nb:
           all: "Tidligere og kommende" # MT
           curftr: "Nåværende og kommende" # MT
           past: "Bare tidligere" # MT
+      billing_transaction_type:
+        effect:
+          increase: "Belastning (øker det husstanden skylder)" # MT
+          decrease: "Kreditering (reduserer det husstanden skylder)" # MT
 
     prompts:
       user:

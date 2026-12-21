@@ -1,9 +1,32 @@
-<div class="transaction-core-fields">
+<%# locals: f (form builder for a Billing::TransactionForm or a Billing::Template),
+            transactable (the decorated transaction or template), community,
+            allow_unit (whether types priced per unit are offered; templates hold only an amount) %>
+<div class="transaction-core-fields" data-controller="billing--transaction-fields">
   <%# We include the hints explicitly because these fields are used on multiple forms
       so automatic lookup doesn't work %>
-  <%= f.input :code, as: :radio_buttons, collection: f.object.transaction_code_options,
-                     hint: t("simple_form.hints.billing_transaction.code_html") %>
-  <%= f.input :description, hint: t("simple_form.hints.billing_transaction.description")  %>
-  <%= f.input :value, input_html: {value: number_with_precision(f.object.value, precision: 2)},
-                      hint: t("simple_form.hints.billing_transaction.value") %>
+  <%= f.input :type_key, required: true, hint: t("simple_form.hints.billing_transaction.type_key") do %>
+    <%= f.select(:type_key,
+          grouped_options_for_select(
+            transactable.transaction_type_select_options(community: community, allow_unit: allow_unit),
+            f.object.type_key),
+          {include_blank: true},
+          class: "form-control",
+          data: {"billing--transaction-fields-target": "type", action: "billing--transaction-fields#update"}) %>
+  <% end %>
+  <%= f.input :description, hint: t("simple_form.hints.billing_transaction.description") %>
+  <% if allow_unit %>
+    <div data-billing--transaction-fields-target="priced">
+      <%= f.input :quantity, required: true, input_html: {min: 1, step: 1},
+                             hint: t("simple_form.hints.billing_transaction.quantity_html",
+                                     unit: tag.span(transactable.type&.unit,
+                                                    data: {"billing--transaction-fields-target": "unit"})) %>
+      <%= f.input :unit_price, required: true,
+                               input_html: {value: number_with_precision(f.object.unit_price, precision: 2)},
+                               hint: t("simple_form.hints.billing_transaction.unit_price") %>
+    </div>
+  <% end %>
+  <div data-billing--transaction-fields-target="amount">
+    <%= f.input :value, required: true, input_html: {value: number_with_precision(f.object.value, precision: 2)},
+                        hint: t("simple_form.hints.billing_transaction.value") %>
+  </div>
 </div>

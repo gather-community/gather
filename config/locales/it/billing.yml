@@ -13,7 +13,7 @@
 it:
   transaction_codes:
     meal: "Pasto" # MT
-    dues: "Quote associative" # MT
+    payout: "Erogazione" # MT
     payment: "Pagamento" # MT
     reimb: "Rimborso" # MT
     othcrd: "Altro accredito" # MT
@@ -159,6 +159,10 @@ it:
       statement_balance: "Saldo dell'estratto conto" # MT
 
   transactions:
+    core_fields:
+      # Groups in the transaction type select on the transaction and template forms.
+      charges: "Addebiti" # MT
+      credits: "Accrediti" # MT
     added: "Movimento aggiunto." # MT
     not_added: "Il movimento non è stato aggiunto. Puoi modificarlo qui sotto e riprovare, oppure fare clic su «Annulla» qui sotto per tornare alla pagina dei conti." # MT
     form:
@@ -220,6 +224,37 @@ it:
         outdated_warning: "L'elenco dei nuclei qui sopra potrebbe non essere più aggiornato se i tipi di membro dei nuclei vengono modificati tra il caricamento di questa pagina di conferma e il clic su «Applica» qui sotto." # MT
         cancel: "Annulla" # MT
         apply: "Applica" # MT
+    units:
+      each: "unità" # MT
+    charge_credit:
+      charge: "addebito" # MT
+      credit: "accredito" # MT
+    transaction_types:
+      created: "Tipo di movimento creato." # MT
+      updated: "Tipo di movimento aggiornato." # MT
+      effects:
+        increase: "Addebito" # MT
+        decrease: "Accredito" # MT
+      index:
+        title: "Tipi di movimento" # MT
+        create: "Crea tipo" # MT
+        intro: "Ogni addebito e accredito sul conto di un nucleo ha un tipo. Gather ha dei tipi predefiniti, e puoi aggiungere quelli della tua comunità." # MT
+        custom_heading: "Tipi personalizzati" # MT
+        none_found: "Ancora nessun tipo personalizzato." # MT
+        built_in_heading: "Tipi predefiniti" # MT
+        built_in_hint: "Sono inclusi in Gather e non si possono modificare." # MT
+      table:
+        label: "Nome" # MT
+        code: "Codice" # MT
+        effect: "Addebito o accredito" # MT
+        unit: "Unità" # MT
+        manual: "Aggiungibile a mano" # MT
+      form:
+        locked_hint: "Questo tipo è già stato usato, quindi si può modificare solo «Aggiungibile a mano». Puoi disattivarlo se non serve più." # MT
+      new:
+        title: "Nuovo tipo di movimento" # MT
+      edit:
+        title: "Modifica tipo di movimento: %{label}" # MT
 
   account_mailer:
     statement_notice:
@@ -236,3 +271,12 @@ it:
       amount_due: "L'importo dovuto è %{amount}. Visita il link qui sotto per vedere i dettagli:" # MT
       disregard: "Se hai già inviato il pagamento, ignora questo avviso." # MT
       thanks: "Grazie per il pagamento puntuale!" # MT
+  transaction_type_codes:
+    meal: "pasto" # MT
+    late: "mora" # MT
+    payout: "erogazione" # MT
+    othchg: "altroaddeb" # MT
+    payment: "pagamento" # MT
+    reimb: "rimborso" # MT
+    initcrd: "saldoinizio" # MT
+    othcrd: "altroaccred" # MT

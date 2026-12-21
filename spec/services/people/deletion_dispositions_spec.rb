@@ -112,6 +112,7 @@ describe "deletion dispositions", :without_tenant do
     "Meals::Signup" => :none,
     "Meals::SignupPart" => :none,
     "Meals::Type" => :none,
+    "Meals::UserRestriction" => :destroy,
     "Messaging::Account" => :none,
     "Messaging::Transaction" => {creator_id: :nullify},
     "People::EmergencyContact" => :none,

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_24_220000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_120100) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -797,13 +797,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_24_220000) do
     t.index ["community_id"], name: "index_meal_restrictions_on_community_id"
   end
 
-  create_table "meal_restrictions_signup_parts", id: false, force: :cascade do |t|
-    t.bigint "meal_restriction_id", null: false
-    t.bigint "meal_signup_part_id", null: false
-    t.index ["meal_restriction_id", "meal_signup_part_id"], name: "restriction_signup_part_index"
-    t.index ["meal_signup_part_id", "meal_restriction_id"], name: "signup_part_restriction_index"
-  end
-
   create_table "meal_roles", force: :cascade do |t|
     t.integer "cluster_id", null: false
     t.integer "community_id", null: false
@@ -867,6 +860,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_24_220000) do
     t.datetime "updated_at", precision: nil, null: false
     t.index ["cluster_id"], name: "index_meal_types_on_cluster_id"
     t.index ["community_id"], name: "index_meal_types_on_community_id"
+  end
+
+  create_table "meal_user_restrictions", force: :cascade do |t|
+    t.bigint "cluster_id", null: false
+    t.bigint "user_id", null: false
+    t.bigint "restriction_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["cluster_id"], name: "index_meal_user_restrictions_on_cluster_id"
+    t.index ["restriction_id"], name: "index_meal_user_restrictions_on_restriction_id"
+    t.index ["user_id", "restriction_id"], name: "index_meal_user_restrictions_on_user_id_and_restriction_id", unique: true
   end
 
   create_table "meals", id: :serial, force: :cascade do |t|
@@ -1519,6 +1523,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_24_220000) do
   add_foreign_key "meal_signups", "meals"
   add_foreign_key "meal_types", "clusters"
   add_foreign_key "meal_types", "communities"
+  add_foreign_key "meal_user_restrictions", "clusters"
+  add_foreign_key "meal_user_restrictions", "meal_restrictions", column: "restriction_id"
+  add_foreign_key "meal_user_restrictions", "users"
   add_foreign_key "meals", "clusters"
   add_foreign_key "meals", "communities"
   add_foreign_key "meals", "meal_formulas", column: "formula_id"

@@ -12,7 +12,10 @@ module Billing
 
     def index
       authorize(sample_transaction_type)
-      @built_in_types = Gather::Collation.sort_by(BuiltInTransactionType.all, &:label)
+      # Charges first, then credits, each by name.
+      @built_in_types = TransactionType::EFFECTS.flat_map do |effect|
+        Gather::Collation.sort_by(BuiltInTransactionType.all.select { |t| t.effect == effect }, &:label)
+      end
       @transaction_types = policy_scope(TransactionType).in_community(current_community)
         .deactivated_last.by_label
     end

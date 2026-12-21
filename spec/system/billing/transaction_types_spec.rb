@@ -13,7 +13,9 @@ describe "transaction types", js: true do
   scenario "create, edit, deactivate, reactivate and delete" do
     visit(billing_transaction_types_path)
     expect(page).to have_content("No custom types yet.")
-    within("table", text: "Late Fee") { expect(page).to have_content("Meal") }
+    # Built-in charges come first, then credits, each by name.
+    expect(all("table.transaction-types td.name").map(&:text)).to eq(["Late Fee", "Meal", "Other Charge",
+      "Payout", "Opening Balance", "Other Credit", "Payment", "Reimbursement"])
 
     click_link("Create Type")
     expect(page).to have_field("Unit", with: "each")

@@ -38,6 +38,7 @@ it:
         introduction: "La tua comunità" # MT
         country_code: "Paese" # MT
         time_zone: "Fuso orario" # MT
+        locale: "Lingua predefinita" # MT
         want_sample_data: "Dati di esempio" # MT
       communities_signup_action:
         decision: "Azione" # MT
@@ -94,6 +95,9 @@ it:
         ein: "L'Employer Identification Number (codice fiscale) a 9 cifre della tua comunità, rilasciato dall'IRS (il fisco statunitense)." # MT
         email: "Gli operatori potrebbero contattare questo indirizzo riguardo alla registrazione." # MT
         website: "Il sito web della tua comunità, o il suo indirizzo Gather." # MT
+      feature_flag:
+        name: "Il nome che il codice cerca, ad es. messaging per FeatureFlag.lookup(\"messaging\"). Lettere minuscole, numeri e trattini bassi. Non potrà essere modificato in seguito." # MT
+        user_ids: "Solo questi utenti vedono la funzionalità. Le modifiche hanno effetto quando salvi. Se salvi il flag come disattivato o attivo per tutti, vengono rimossi." # MT
       markdown_suffix_html: "Puoi usare la <a href='/about/markdown' target='_new'>formattazione avanzata</a>." # MT
       communities_signup:
         community_name: "Fino a 20 caratteri." # MT
@@ -177,10 +181,10 @@ it:
         joined_on: "Data approssimativa in cui sei entrato nella comunità" # MT
         job_choosing_proxy_id: "Una persona esterna al tuo nucleo che può iscriversi agli incarichi per conto tuo. I membri del nucleo possono già farlo." # MT
         email: "L'indirizzo email a cui preferisci essere contattato. Serve anche per accedere con la password." # MT
-        google_email: "L'indirizzo email legato all'account Google usato per accedere. Non compare nella rubrica. Chiedi a un <a href='/roles'>amministratore</a> se devi cambiarlo." # MT
         paypal_email: "L'indirizzo email del tuo conto PayPal. Serve per i rimborsi ai cuochi. Lascia vuoto per usare l'indirizzo email principale indicato sopra." # MT
         full_access: "I bambini senza accesso completo non possono accedere a Gather ma compaiono nella rubrica. I bambini con accesso completo contano come adulti ai fini della fatturazione." # MT
         certify_13_or_older: "I bambini devono avere almeno 13 anni per accedere a Gather." # MT
+        locale: "Le email e i calendari esportati da Gather saranno in questa lingua. Il sito segue l'impostazione della lingua del tuo browser, o la lingua che scegli in fondo a qualsiasi pagina." # MT
       meals_formula:
         is_default: "Se selezionata, sarà la formula proposta per impostazione predefinita quando si crea un nuovo pasto." # MT
         pantry_fee_formatted: "Ai commensali con un costo del pasto di 0,00 non verrà addebitata la quota dispensa, anche se l'importo della quota è fisso." # MT
@@ -223,6 +227,11 @@ it:
           NON_PROFIT: "Ente non profit" # MT
           PRIVATE_PROFIT: "Azienda privata (incluse cooperative e LLC)" # MT
           GOVERNMENT: "Ente pubblico" # MT
+      feature_flag:
+        mode:
+          "off": "Disattivato" # MT
+          selected_users: "Attivo per gli utenti selezionati" # MT
+          everyone: "Attivo per tutti" # MT
       calendars_event:
         repeat_frequency:
           none: "Mai" # MT
@@ -241,8 +250,8 @@ it:
       communities_signup:
         status:
           all: "Tutte" # MT
-          pending: "In attesa" # MT
-          approved: "Approvata" # MT
+          new: "Nuova" # MT
+          creating: "In creazione" # MT
           denied: "Respinta" # MT
           created: "Creata" # MT
           failed: "Non riuscita" # MT

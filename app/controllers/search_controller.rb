@@ -40,7 +40,6 @@ class SearchController < ApplicationController
   # rubocop:disable Metrics/MethodLength
   def index
     authorize(:search)
-    raise Pundit::NotAuthorizedError unless FeatureFlag.lookup("search").on?(current_user)
     skip_policy_scope
 
     @query = params[:search].to_s.strip

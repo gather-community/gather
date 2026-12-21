@@ -30,10 +30,13 @@ nl:
       unknown: "Onbekend" # MT
     # Descriptions of the messaging balance transactions a topup creates.
     messaging_transactions:
-      credit: "Maandelijkse opwaardering voor berichten" # MT
-      reversal: "Terugboeking van niet-geïnde opwaardering voor berichten" # MT
+      topup_credit: "Maandelijkse opwaardering voor berichten" # MT
+      topup_reversal: "Terugboeking van niet-geïnde opwaardering voor berichten" # MT
       setup_credit: "Betaling voor het instellen van sms" # MT
       setup_reversal: "Terugboeking van niet-geïnde betaling voor het instellen van sms" # MT
+      brand_fee: "Registratie van je organisatie bij de providers" # MT
+      review_fee: "Beoordeling van je sms-programma door de providers" # MT
+      campaign_prepaid: "Kosten sms-programma, eerste 3 maanden" # MT
     # e.g. "$5.00/month"
     per_month: "%{amount}/maand" # MT
     every_months:

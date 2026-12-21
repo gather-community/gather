@@ -26,6 +26,7 @@ en:
         introduction: "About Your Community"
         country_code: "Country"
         time_zone: "Time Zone"
+        locale: "Default Language"
         want_sample_data: "Sample Data"
       communities_signup_action:
         decision: "Action"
@@ -82,6 +83,13 @@ en:
         ein: "Your community's 9-digit Employer Identification Number, from the IRS."
         email: "The carriers may contact this address about the registration."
         website: "Your community's website, or its Gather address."
+      feature_flag:
+        name: >-
+          The name the code looks up, e.g. messaging for FeatureFlag.lookup("messaging"). Lowercase
+          letters, numbers and underscores. It can't be changed later.
+        user_ids: >-
+          Only these users see the feature. Changes take effect when you save. Saving the flag as
+          off or on for everyone removes them.
       markdown_suffix_html: "You can use <a href='/about/markdown' target='_new'>rich formatting</a>."
       communities_signup:
         community_name: "Up to 20 characters."
@@ -165,10 +173,10 @@ en:
         joined_on: "Approximate date when you joined the community"
         job_choosing_proxy_id: "Someone outside your household who can sign up for jobs on your behalf. Household members can already do this by default."
         email: "The email address at which you'd prefer to be contacted. Also used for signing in with a password."
-        google_email: "The email address tied to the Google account used for sign-in. Not displayed in the directory. Ask an <a href='/roles'>admin</a> if you need this changed."
         paypal_email: "The email address on your PayPal account. Used for cook reimbursements. Leave blank to use your main email address shown above."
         full_access: "Children without full access can't sign in to Gather but appear in the directory. Children with full access count as adults for billing purposes."
         certify_13_or_older: "Children must be 13 years or older to sign in to Gather."
+        locale: "Emails and calendar feeds from Gather will be in this language. The website follows your browser language setting, or the language you pick at the bottom of any page."
       meals_formula:
         is_default: "If checked, this will be the formula selected by default for new meal creation."
         pantry_fee_formatted: "Diners with a meal cost of $0.00 will not be billed a pantry fee even if the fee amount is fixed."
@@ -211,6 +219,11 @@ en:
           NON_PROFIT: "Nonprofit"
           PRIVATE_PROFIT: "Private company (including co-ops and LLCs)"
           GOVERNMENT: "Government"
+      feature_flag:
+        mode:
+          "off": "Off"
+          selected_users: "On for selected users"
+          everyone: "On for everyone"
       calendars_event:
         repeat_frequency:
           none: "Never"
@@ -229,8 +242,8 @@ en:
       communities_signup:
         status:
           all: "All"
-          pending: "Pending"
-          approved: "Approved"
+          new: "New"
+          creating: "Creating"
           denied: "Denied"
           created: "Created"
           failed: "Failed"

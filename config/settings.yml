@@ -53,6 +53,9 @@ stripe:
   billing_portal_url: https://billing.stripe.com/p/login/test_xxx
   # Used to verify incoming webhook signatures. Override per environment.
   webhook_signing_secret: whsec_test_xxx
+  # The second endpoint's secret, set only while moving to a new API release, when two endpoints are
+  # live (see config/initializers/stripe.rb). Blank otherwise.
+  overlap_webhook_signing_secret: ~
   messaging:
     # The Stripe product whose purchase tops up a messaging account. Override per environment.
     topup_product_id: prod_test_messaging_topup

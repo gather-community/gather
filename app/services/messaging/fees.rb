@@ -27,11 +27,12 @@ module Messaging
 
     module_function
 
-    # What a community pays to set up texting, as {key => cents}, in the order they're shown and debited.
+    # What a community pays to set up texting, as {Messaging::Transaction kind => cents}, in the order
+    # they're shown and debited.
     def setup_items
       {
-        brand_registration: BRAND_REGISTRATION_CENTS,
-        campaign_review: CAMPAIGN_REVIEW_CENTS,
+        brand_fee: BRAND_REGISTRATION_CENTS,
+        review_fee: CAMPAIGN_REVIEW_CENTS,
         campaign_prepaid: CAMPAIGN_MONTHLY_CENTS * CAMPAIGN_PREPAID_MONTHS
       }
     end

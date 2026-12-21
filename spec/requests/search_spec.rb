@@ -7,7 +7,6 @@ describe "search" do
   let(:community) { Defaults.community }
 
   before do
-    create(:feature_flag, name: "search", status: true)
     use_user_subdomain(actor)
     sign_in(actor)
   end
@@ -491,14 +490,6 @@ describe "search" do
   end
 
   describe "authorization" do
-    context "when the search feature flag is off" do
-      before { FeatureFlag.find_by(name: "search").update!(status: false) }
-
-      it "refuses the page" do
-        expect { get(search_path) }.to raise_error(Pundit::NotAuthorizedError)
-      end
-    end
-
     context "when not signed in" do
       before { sign_out(actor) }
 

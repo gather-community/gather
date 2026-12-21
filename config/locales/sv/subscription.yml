@@ -29,10 +29,13 @@ sv:
       other: "Okänd" # MT
       unknown: "Okänd" # MT
     messaging_transactions:
-      credit: "Månatlig påfyllning för meddelanden" # MT
-      reversal: "Återföring av en påfyllning för meddelanden som inte betalades" # MT
+      topup_credit: "Månatlig påfyllning för meddelanden" # MT
+      topup_reversal: "Återföring av en påfyllning för meddelanden som inte betalades" # MT
       setup_credit: "Startbetalning för sms" # MT
       setup_reversal: "Återföring av en startbetalning för sms som inte betalades" # MT
+      brand_fee: "Operatörernas registrering av din organisation" # MT
+      review_fee: "Operatörernas granskning av ditt sms-program" # MT
+      campaign_prepaid: "Avgift för sms-programmet, de första 3 månaderna" # MT
     per_month: "%{amount}/månad" # MT
     every_months:
       one: "%{amount} var %{count}:e månad" # MT

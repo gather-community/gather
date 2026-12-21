@@ -11,25 +11,10 @@ Rails.application.routes.draw do
     }
   get "people/users/signed-out", to: "landing#signed_out", as: :user_signed_out
 
-  resources :communities, only: %i[index destroy] do
-    collection do
-      post :resync_all
-    end
-    member do
-      get :admin
-      put :activate
-    end
-  end
-
+  # The public signup form for new communities. Reviewing signups is under /admin.
   namespace :communities do
-    resources :signups, only: %i[index new create] do
-      collection do
-        get :submitted
-      end
-      member do
-        get :review
-        post :act
-      end
+    resources :signups, only: %i[new create] do
+      get :submitted, on: :collection
     end
   end
 
@@ -72,6 +57,7 @@ Rails.application.routes.draw do
       put :deactivate
       put :resend_email_confirmation
       delete :cancel_email_change
+      delete :clear_google_id, path: "clear-google-id"
       post :impersonate
       post :unimpersonate
     end
@@ -107,12 +93,15 @@ Rails.application.routes.draw do
   end
 
   get "/meals/reports", to: redirect("/meals/report") # Legacy path
+  # The signups export used to live here, sharing its URL with the signup form's AJAX POST. Some phones
+  # later reload a page at the POST's URL, which sent members to the export and a 403.
+  get "/meals/signups", to: redirect("/meals", status: 302)
 
   resources :meals, controller: "meals/meals" do
     collection do
       get :jobs
       get :report
-      get :export_signups, path: "signups"
+      get :export_signups, path: "export-signups"
       get :worker_form, path: "worker-form"
       get :reimbursee_paypal_email, path: "reimbursee-paypal-email"
     end
@@ -396,14 +385,47 @@ Rails.application.routes.draw do
 
   resources :uploads, only: :create
 
+  # Community settings, for community admins.
+  scope module: :app_settings do
+    resource :settings, only: %i[edit update]
+
+    # The community's single sign-on secret, linked from the community settings page.
+    resource :sso_secret, path: "settings/sso", only: :show do
+      put :reset
+    end
+  end
+
   namespace :admin do
-    get "settings/:type", to: "settings#edit", as: :settings
-    patch "settings/:type", to: "settings#update"
+    # Operator pages (apex domain; span all clusters). /admin redirects to the first one the user can see.
+    get "/", to: "home#show", as: :home
+
+    resources :communities, only: %i[index show destroy] do
+      post :resync_all, path: "resync-all", on: :collection
+      put :activate, on: :member
+    end
+
+    # Reviewing signups for new communities. The public form is Communities::SignupsController.
+    resources :signups, only: :index do
+      member do
+        get :review
+        post :act
+        post :retry
+      end
+    end
+
+    # Legacy: community settings were here until they moved to /settings/edit (they're for community
+    # admins, not operators). :type was always "community". Kept so old links and bookmarks still work.
+    get "settings/:type", to: redirect("/settings/edit", status: 301), as: :legacy_settings
 
     # Operator dashboard for domains (apex domain; spans all clusters).
     resources :domains, only: %i[index show] do
       post :refresh, on: :collection
       post :refresh, on: :member
+    end
+
+    # Operator dashboard for feature flags (apex domain; flags are global, users from any cluster).
+    resources :feature_flags, path: "feature-flags" do
+      get :user_search, path: "user-search", on: :collection, defaults: {format: :json}
     end
   end
 

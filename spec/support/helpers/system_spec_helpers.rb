@@ -64,7 +64,8 @@ module SystemSpecHelpers
       # Several of the elements selected below are inserted at the bottom of the DOM so we can't scope them.
       with_top_level_scope do
         if multiple
-          span_el.find(".select2-search__field").click
+          # Typing is needed for AJAX selects (nothing loads until you do) and harmless for others.
+          span_el.find(".select2-search__field").click.set(value)
         else
           execute_script("$('#{css}').select2('open')")
           find(".select2-search--dropdown .select2-search__field").set(value)
@@ -284,7 +285,8 @@ module SystemSpecHelpers
 
   def expect_sign_in_with_google_link_and_click
     # Should point to apex domain
-    expect(page).to have_css("a[href^='http://#{Settings.url.host}:31337']", text: "Sign in with Google")
+    expect(page).to have_css("a[href^='http://#{Settings.url.host}:#{Settings.url.port}']",
+      text: "Sign in with Google")
     click_link("Sign in with Google")
   end
 

@@ -70,4 +70,44 @@ describe "household worker form", js: true do
       expect(page).not_to have_content("#{other_user.name} - Head Cook")
     end
   end
+
+  context "when someone is already signed up for a role with more than one slot" do
+    let(:asst_role) { formula.roles.detect { |r| r.title == "Assistant Cook" } }
+    let!(:assign) { create(:meal_assignment, meal: meal, role: asst_role, user: user) }
+
+    before { asst_role.update!(count_per_meal: 3) }
+
+    scenario "signing them up again for the same role" do
+      visit(meal_path(meal))
+      expect(page).to have_content("#{user.name} - Assistant Cook")
+
+      click_on("Help Out")
+      all("select", id: /assignments_attributes_\d+_user_id/)[1].select(user.name)
+      all("select", id: /assignments_attributes_\d+_user_id/)[2].select(other_user.name)
+      click_on("Save")
+
+      expect(page).to have_content("This person is already signed up for Assistant Cook for this meal")
+      expect(meal.assignments.reload.map(&:user)).to contain_exactly(user)
+
+      all("select", id: /assignments_attributes_\d+_user_id/)[1].select("")
+      click_on("Save")
+      expect(page).to have_content("2 people from your household are helping")
+      expect(page).to have_content("#{other_user.name} - Assistant Cook")
+      expect(meal.assignments.reload.map(&:user)).to contain_exactly(user, other_user)
+    end
+
+    context "when the role allows double signups" do
+      before { asst_role.update!(double_signups_allowed: true) }
+
+      scenario "signing them up again for the same role" do
+        visit(meal_path(meal))
+        click_on("Help Out")
+        all("select", id: /assignments_attributes_\d+_user_id/)[1].select(user.name)
+        click_on("Save")
+
+        expect(page).to have_content("2 people from your household are helping")
+        expect(meal.assignments.reload.map(&:user)).to contain_exactly(user, user)
+      end
+    end
+  end
 end

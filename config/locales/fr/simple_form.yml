@@ -20,7 +20,7 @@ fr:
     error_notification:
       default_message: "Veuillez corriger les problèmes ci-dessous :" # MT
       field_errors:
-        one: "Il y a 1 erreur dans le formulaire ci-dessous." # MT
+        one: "Il y a %{count} erreur dans le formulaire ci-dessous." # MT
         other: "Il y a %{count} erreurs dans le formulaire ci-dessous." # MT
     labels:
       communities_signup:
@@ -32,6 +32,7 @@ fr:
         introduction: "À propos de votre communauté" # MT
         country_code: "Pays" # MT
         time_zone: "Fuseau horaire" # MT
+        locale: "Langue par défaut" # MT
         want_sample_data: "Données d'exemple" # MT
       communities_signup_action:
         decision: "Action" # MT
@@ -88,6 +89,9 @@ fr:
         ein: "Le numéro d'identification d'employeur (Employer Identification Number) à 9 chiffres de votre communauté, attribué par l'IRS (le fisc américain)." # MT
         email: "Les opérateurs peuvent contacter cette adresse au sujet de l'enregistrement." # MT
         website: "Le site web de votre communauté, ou son adresse Gather." # MT
+      feature_flag:
+        name: "Le nom que le code consulte, p. ex. messaging pour FeatureFlag.lookup(\"messaging\"). Lettres minuscules, chiffres et tirets bas. Il ne pourra pas être modifié par la suite." # MT
+        user_ids: "Seuls ces utilisateurs voient la fonctionnalité. Les modifications prennent effet à l'enregistrement. Enregistrer l'indicateur comme désactivé ou activé pour tout le monde les retire." # MT
       markdown_suffix_html: "Vous pouvez utiliser une <a href='/about/markdown' target='_new'>mise en forme enrichie</a>." # MT
       communities_signup:
         community_name: "20 caractères maximum." # MT
@@ -171,10 +175,10 @@ fr:
         joined_on: "Date approximative de votre arrivée dans la communauté" # MT
         job_choosing_proxy_id: "Une personne extérieure à votre foyer qui peut s'inscrire aux tâches à votre place. Les membres du foyer le peuvent déjà par défaut." # MT
         email: "L'adresse e-mail à laquelle vous préférez être contacté. Aussi utilisée pour la connexion avec mot de passe." # MT
-        google_email: "L'adresse e-mail liée au compte Google utilisé pour la connexion. Elle n'est pas affichée dans l'annuaire. Demandez à un <a href='/roles'>administrateur</a> si vous devez la changer." # MT
         paypal_email: "L'adresse e-mail de votre compte PayPal. Utilisée pour les remboursements des cuisiniers. Laissez vide pour utiliser votre adresse e-mail principale ci-dessus." # MT
         full_access: "Les enfants sans accès complet ne peuvent pas se connecter à Gather, mais figurent dans l'annuaire. Les enfants avec accès complet comptent comme des adultes pour la facturation." # MT
         certify_13_or_older: "Les enfants doivent avoir 13 ans ou plus pour se connecter à Gather." # MT
+        locale: "Les e-mails et les flux de calendrier de Gather seront dans cette langue. Le site suit la langue de votre navigateur, ou la langue que vous choisissez en bas de chaque page." # MT
       meals_formula:
         is_default: "Si la case est cochée, cette formule sera choisie par défaut lors de la création d'un repas." # MT
         pantry_fee_formatted: "Les convives dont le coût du repas est de 0,00 ne seront pas facturés pour le garde-manger, même si ces frais sont fixes." # MT
@@ -217,6 +221,11 @@ fr:
           NON_PROFIT: "Organisme à but non lucratif" # MT
           PRIVATE_PROFIT: "Entreprise privée (y compris les coopératives et les LLC)" # MT
           GOVERNMENT: "Administration publique" # MT
+      feature_flag:
+        mode:
+          "off": "Désactivé" # MT
+          selected_users: "Activé pour les utilisateurs sélectionnés" # MT
+          everyone: "Activé pour tout le monde" # MT
       calendars_event:
         repeat_frequency:
           none: "Jamais" # MT
@@ -235,8 +244,8 @@ fr:
       communities_signup:
         status:
           all: "Toutes" # MT
-          pending: "En attente" # MT
-          approved: "Approuvée" # MT
+          new: "Nouvelle" # MT
+          creating: "En cours de création" # MT
           denied: "Refusée" # MT
           created: "Créée" # MT
           failed: "Échec" # MT

@@ -16,6 +16,11 @@ en:
         phone: "Contact phone"
         website: "Website"
         accept_fees: "Setup fee"
+      # Admin::FeatureFlagForm, which takes FeatureFlag's model name.
+      feature_flag:
+        name: "Name"
+        mode: "State"
+        user_ids: "Users"
       # EventletForm (drag-and-drop), for its error messages.
       calendars/eventlet:
         starts_at: "Start Time"
@@ -27,7 +32,9 @@ en:
         starts_at: "Start Time"
         ends_at: "End Time"
         creator: "Creator"
+        creator_id: "Creator"
         group: "Group"
+        group_id: "Group"
         all_day: "All-Day Event?"
         kind: "Type"
         note: "Note"
@@ -50,6 +57,10 @@ en:
               invalid: "must be 9 digits, like 12-3456789"
             postal_code:
               invalid: "must be a 5-digit ZIP code"
+        feature_flag:
+          attributes:
+            name:
+              invalid: "must start with a lowercase letter and contain only lowercase letters, numbers and underscores"
         # EventForm, which takes Calendars::Event's model name.
         calendars/event:
           attributes:
@@ -104,6 +115,7 @@ en:
               in_past: "can't be changed to a time in the past"
   activerecord:
     models:
+      feature_flag: "Feature Flag"
       meals/meal: "Meal"
     attributes:
       user:
@@ -124,6 +136,7 @@ en:
         paypal_email: "PayPal Email"
         school: "School"
         allergies: "Allergies"
+        meal_restriction_ids: "Dietary Restrictions"
         doctor: "Doctor Info"
         medical: "Medical Info"
         remember_me: "Stay signed in after you close your browser"
@@ -131,6 +144,7 @@ en:
         full_access: "User should have full access to the system?"
         certify_13_or_older: "I certify that this user is 13 years of age or older"
         pronouns: "Pronouns"
+        locale: "Default Language"
       household:
         name: "Household Name"
         community_id: "Community"
@@ -420,6 +434,7 @@ en:
           attributes:
             user_id:
               role_not_in_formula: "Role '%{role}' does not match the selected formula"
+              already_assigned: "This person is already signed up for %{role} for this meal"
         calendars/event:
           attributes:
             starts_at:

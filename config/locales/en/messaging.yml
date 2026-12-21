@@ -1,10 +1,5 @@
 en:
   messaging:
-    # Ledger descriptions for the setup fees, debited as Telnyx charges them.
-    fees:
-      brand_registration: "Carrier registration of your organization"
-      campaign_review: "Carrier review of your texting program"
-      campaign_prepaid: "Texting program fee, first 3 months"
     registration_statuses:
       draft: "Not paid"
       awaiting_payment: "Waiting for payment"

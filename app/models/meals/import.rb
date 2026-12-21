@@ -9,6 +9,7 @@
 #  community_id  :bigint           not null
 #  created_at    :datetime         not null
 #  errors_by_row :jsonb
+#  locale        :string(10)       not null
 #  status        :string           default("queued"), not null
 #  updated_at    :datetime         not null
 #  user_id       :bigint           not null
@@ -43,12 +44,17 @@ module Meals
     accepts_attachment_via_form :file
     validates :file, presence: true, content_type: {in: %w[text/plain text/csv]}
 
+    # The uploader's language. The import runs later in a job, but reads dates and writes its errors in it.
+    attribute :locale, :string, default: -> { I18n.locale.to_s }
+
     def import
-      update!(status: "running")
-      self.row_pointer = 0
-      self.errors_by_row ||= {}
-      process
-      update!(status: "finished")
+      I18n.with_locale(Gather::Locales.find(locale) || I18n.default_locale) do
+        update!(status: "running")
+        self.row_pointer = 0
+        self.errors_by_row ||= {}
+        process
+        update!(status: "finished")
+      end
     end
 
     # crashed status indicates an unexpected error
@@ -115,7 +121,7 @@ module Meals
         return add_error(I18n.t("csv.errors.meals/meal.action_not_permitted", action: row_action))
       end
       return destroy_target_meal if row_action == :destroy
-      assign_defaults_to_new_meal
+      assign_defaults_to_new_meal if row_action == :create
       copy_attribs_to_target_meal if row_action == :update
       unless target_meal.save
         target_meal.errors.each do |error|
@@ -137,10 +143,25 @@ module Meals
     def copy_attribs_to_target_meal
       attribs = []
       attribs.concat(%i[served_at calendars]) if row_policy.change_date_loc?
-      attribs.concat(%i[communities]) if row_policy.change_invites?
-      attribs << :formula if row_policy.change_formula?
-      attribs << :assignments if row_policy.change_workers?
+      attribs << :communities if row_policy.change_invites? && new_meal.communities.any?
+      attribs << :formula if row_policy.change_formula? && new_meal.formula.present?
       attribs.each { |attrib| target_meal.send("#{attrib}=", new_meal.send(attrib)) }
+      copy_assignments_to_target_meal if row_policy.change_workers?
+    end
+
+    def copy_assignments_to_target_meal
+      imported = new_meal.assignments.map { |assignment| [assignment.role, assignment.user] }.uniq
+      kept = target_meal.assignments.select do |assignment|
+        imported_roles.exclude?(assignment.role) || imported.include?([assignment.role, assignment.user])
+      end
+      added = (imported - kept.map { |assignment| [assignment.role, assignment.user] }).map do |role, user|
+        Meals::Assignment.new(meal: target_meal, role: role, user: user)
+      end
+      target_meal.assignments = kept + added
+    end
+
+    def imported_roles
+      header_map.values.grep(Meals::Role)
     end
 
     def destroy_target_meal
@@ -263,7 +284,7 @@ module Meals
 
     def parse_served_at(str)
       return add_error(I18n.t("csv.errors.meals/meal.served_at_required")) if str.blank?
-      new_meal.served_at = Time.zone.parse(str)
+      new_meal.served_at = Time.zone.parse(Gather::LocalizedDate.normalize(str))
       raise ArgumentError if new_meal.served_at.nil?
     rescue ArgumentError, TypeError
       add_error(I18n.t("csv.errors.meals/meal.invalid_served_at", str: str))

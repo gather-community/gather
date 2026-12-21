@@ -53,12 +53,23 @@ module CustomFields
         false
       end
 
+      # Whether the field holds a value that's saved with the record. False for fields that only display
+      # something, like a link.
+      def stored?
+        true
+      end
+
       def group?
         false
       end
 
       # The collection to pass in the input_params. Should be overridden as needed.
       def collection
+        nil
+      end
+
+      # The label for an item in the collection. Nil means look it up in custom_fields.options.
+      def option_label(_item)
         nil
       end
 

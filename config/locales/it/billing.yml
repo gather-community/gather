@@ -19,7 +19,7 @@ it:
     othcrd: "Altro accredito" # MT
     othchg: "Altro addebito" # MT
     late: "Penale di mora" # MT
-    initbal: "Saldo iniziale" # MT
+    initcrd: "Saldo iniziale" # MT
 
   accounts:
     updated: "Conto aggiornato." # MT

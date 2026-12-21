@@ -7,6 +7,10 @@
     "Betterstack": {
       "type": "http",
       "url": "https://mcp.betterstack.com"
+    },
+    "whimsical": {
+      "type": "http",
+      "url": "https://mcp.whimsical.com/mcp"
     }
   }
 }

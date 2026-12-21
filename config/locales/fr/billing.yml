@@ -19,7 +19,7 @@ fr:
     othcrd: "Autre crédit" # MT
     othchg: "Autres frais" # MT
     late: "Frais de retard" # MT
-    initbal: "Solde d'ouverture" # MT
+    initcrd: "Solde d'ouverture" # MT
 
   accounts:
     updated: "Compte mis à jour." # MT

@@ -31,22 +31,27 @@ module Meals
     end
 
     def open
-      @open ||= open_counts.flat_map do |count|
-        count[:count].times.map do
-          meal.assignments.build(role: count[:role])
-        end
-      end
+      @open ||= open_counts.flat_map { |count| slots_for(count[:role], count[:count]) }
     end
 
     private
 
     def open_counts
       @open_counts ||= meal.roles.map do |role|
-        existing = meal.assignments_by_role[role] || []
-        if (count = role.count_per_meal - existing.size).positive?
+        saved = meal.assignments.count { |a| a.persisted? && a.role_id == role.id }
+        if (count = role.count_per_meal - saved).positive?
           {role: role, count: count}
         end
       end.compact
+    end
+
+    def slots_for(role, count)
+      unsaved = unsaved_assignments_by_role.fetch(role.id, []).first(count)
+      unsaved + Array.new(count - unsaved.size) { meal.assignments.build(role: role) }
+    end
+
+    def unsaved_assignments_by_role
+      @unsaved_assignments_by_role ||= meal.assignments.select(&:new_record?).group_by(&:role_id)
     end
   end
 end

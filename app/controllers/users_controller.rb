@@ -3,6 +3,7 @@
 class UsersController < ApplicationController
   include Destructible
   include Lensable
+  include UserSelectJson
 
   helper_method :sample_user
 
@@ -45,9 +46,7 @@ class UsersController < ApplicationController
           extra_data: extra_data).resolve
         @users = @users.matching(params[:search])
         @users = @users.in_community(params[:community_id]) if params[:community_id]
-        @users = @users.page(params[:page]).per(20)
-        render(json: @users.decorate, meta: {more: @users.next_page.present?}, root: "results",
-          each_serializer: UserSerializer, hide_inactive_in_name: true)
+        render_user_select_json(@users)
       end
 
       format.csv do
@@ -69,7 +68,10 @@ class UsersController < ApplicationController
     end.to_h
     @head_cook_meals = policy_scope(Meals::Meal).worked_by(@user, head_cook_only: true)
       .includes(:community, signups: :parts).past.not_cancelled.newest_first.limit(10)
-    @memberships = @user.group_memberships.positive.by_group_name
+    # Computed memberships include 'everybody' groups, which store only opt-outs and managers.
+    memberships = Groups::User.new(user: @user).computed_memberships
+      .reject { |mship| mship.opt_out? || mship.group.inactive? }
+    @memberships = Gather::Collation.sort_by(memberships, &:group_name)
   end
 
   def new
@@ -172,6 +174,16 @@ class UsersController < ApplicationController
     @user.update!(unconfirmed_email: nil, confirmation_token: nil)
     flash[:success] = t("users.email_change_canceled")
     redirect_to(user_path(@user))
+  end
+
+  # Admins can't set someone's Google ID (only the member can, via Google sign-in), but they can remove it.
+  def clear_google_id
+    @user = User.find(params[:id])
+    authorize(@user)
+    @user.clear_google_id!
+    AuthMailer.google_id_cleared(@user).deliver_later
+    flash[:success] = t("users.google_id_cleared")
+    redirect_to(edit_user_path(@user))
   end
 
   def impersonate
@@ -328,6 +340,8 @@ class UsersController < ApplicationController
     @user.household = @user.household.decorate
     @max_photo_size = User.validators_on(:photo).detect { |v| v.is_a?(FileSizeValidator) }.options[:max]
     @member_types = People::MemberType.in_community(@user.community).by_name
+    @meal_restrictions = Meals::Restriction.active.where(community: @user.community)
+      .alpha_order(meal_restrictions: :absence)
   end
 
   def sample_user

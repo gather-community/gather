@@ -38,6 +38,7 @@ describe Messaging::RegistrationSubmitter do
       expect(registration.telnyx_brand_id).to eq("b1")
       expect(registration.submitted_at).to be_present
       expect(balance_cents).to eq(-450)
+      expect(registration.community.messaging_account.transactions.pluck(:kind)).to eq(%w[brand_fee])
     end
 
     it "fails without charging when Telnyx refuses the brand" do

@@ -34,6 +34,7 @@
 #  last_name              :string           not null
 #  last_sign_in_at        :datetime
 #  last_sign_in_ip        :inet
+#  locale                 :string(10)       not null
 #  medical                :text
 #  mobile_phone           :string
 #  notification_prefs     :jsonb            not null
@@ -148,6 +149,11 @@ class User < ApplicationRecord
   has_many :group_memberships, class_name: "Groups::Membership", inverse_of: :user, dependent: :destroy
   has_one :group_mailman_user, class_name: "Groups::Mailman::User", inverse_of: :user, dependent: :destroy,
     autosave: false
+  # Dietary restrictions chosen on the person's profile.
+  # Includes deactivated restrictions, which are kept but not shown; see active_meal_restrictions.
+  has_many :meal_user_restrictions, class_name: "Meals::UserRestriction", inverse_of: :user,
+    dependent: :destroy
+  has_many :meal_restrictions, through: :meal_user_restrictions, source: :restriction
   has_many :meal_assignments, class_name: "Meals::Assignment", inverse_of: :user, dependent: :destroy
   has_many :meal_costs, class_name: "Meals::Cost", foreign_key: :reimbursee_id,
     inverse_of: :reimbursee, dependent: :nullify
@@ -176,20 +182,11 @@ class User < ApplicationRecord
   scope :active_or_assigned_to, lambda { |meal|
     where(arel_table[:deactivated_at].eq(nil).or(arel_table[:id].in(meal.assignments.map(&:user_id))))
   }
-  # Accented letters and the plain letters they fold to when matching names, for Postgres's translate().
-  # Pairs up character by character. Hyphens become spaces, so they count as word breaks.
-  NAME_FOLD_FROM = "-ÀÁÂÃÄÅàáâãäåÇçÈÉÊËèéêëÌÍÎÏìíîïÑñÒÓÔÕÖØòóôõöøÙÚÛÜùúûüÝýÿŠšŽžČčĆćŁłŃńŚśŹźŻżĘęĄąŘřĚěŮů"
-  NAME_FOLD_TO = " AAAAAAaaaaaaCcEEEEeeeeIIIIiiiiNnOOOOOOooooooUUUUuuuuYyySsZzCcCcLlNnSsZzZzEeAaRrEeUu"
-
-  # Each word of the query must start a word of the name, so "ma gre" matches Max Greenfelder but
-  # "ax" doesn't, and accents don't matter, so "zoe" matches Zoë. The same as Work::Shift.text_search.
+  # Matches the start of each word of the name (see ApplicationRecord.matching_word_starts), or an exact
+  # unit number, with or without its suffix.
   scope :matching, lambda { |q|
-    words = I18n.transliterate(q.to_s).tr("-", " ").split
-    name_words = "(' ' || translate(first_name || ' ' || last_name, #{connection.quote(NAME_FOLD_FROM)}, " \
-      "#{connection.quote(NAME_FOLD_TO)}))"
-    by_name = words.reduce(joins(:household)) do |rel, word|
-      rel.where("#{name_words} ILIKE ?", "% #{sanitize_sql_like(word)}%")
-    end
+    by_name = joins(:household).matching_word_starts("users.first_name || ' ' || users.last_name", q)
+    q = sanitize_sql_like(q.to_s.strip) # The unit number matches are exact, so % and _ are literal.
     by_name
       .or( # Exact unit num without suffix
         joins(:household)
@@ -234,7 +231,7 @@ class User < ApplicationRecord
   delegate :country_code, to: :community, allow_nil: true
 
   normalize_attributes :email, :google_email, :paypal_email, with: :email
-  normalize_attributes :first_name, :last_name, :preferred_contact
+  normalize_attributes :first_name, :last_name, :preferred_contact, :locale
 
   handle_phone_types :mobile, :home, :work # In order of general preference
 
@@ -245,6 +242,8 @@ class User < ApplicationRecord
   validates :google_email, format: Devise.email_regexp, uniqueness: true,
     unless: ->(u) { u.google_email.blank? }
   validates :first_name, presence: true
+  # The language for this person's email and calendar feeds. See Gather::Locales.for_user.
+  validates :locale, inclusion: {in: ->(_) { Gather::Locales.available.map(&:to_s) }}
   validates :last_name, presence: true
   validates :up_guardianships, presence: true, if: :child?
   validates :password, presence: true, if: :password_required?
@@ -268,12 +267,16 @@ class User < ApplicationRecord
   accepts_nested_attributes_for :up_guardianships, reject_if: :all_blank, allow_destroy: true
 
   before_validation :normalize
+  # Also before_create, for the few places that save without validating.
+  before_validation :assign_default_locale, on: :create
+  before_create :assign_default_locale
 
   # This is needed for remembering users across sessions because users don't always have passwords.
   before_create { self.remember_token ||= UniqueTokenGenerator.generate(self.class, :remember_token) }
   before_save { raise People::AdultWithGuardianError if adult? && guardians.present? }
   after_validation :log_errors, if: proc { |m| m.errors }
   before_save :unconfirm_if_no_email
+  after_save :save_meal_restrictions
 
   def log_errors
     Rails.logger.debug("USER-VALIDATION-ERRORS-LINE", errors: errors.full_messages.join(";"))
@@ -323,6 +326,29 @@ class User < ApplicationRecord
     save(validate: false)
   end
 
+  # Links the user to a different Google account, from a successful Google sign-in.
+  # Skips validations, like update_for_oauth!, so an unrelated problem elsewhere on an old record can't
+  # block it. The unique index on google_email still stops two users sharing an account; callers check
+  # for that first so they can say so.
+  def change_google_id!(auth)
+    self.google_email = auth.info[:email]
+    self.provider = "google_oauth2"
+    self.uid = auth.uid
+    save!(validate: false)
+  end
+
+  def clear_google_id!
+    self.google_email = nil
+    self.provider = nil
+    self.uid = nil
+    save!(validate: false)
+  end
+
+  # Whether a user other than this one is linked to the given Google account, in any cluster.
+  def google_id_taken?(google_email)
+    ActsAsTenant.without_tenant { User.where.not(id: id).exists?(google_email: google_email) }
+  end
+
   def name
     full = "#{first_name} #{last_name}"
     active? ? full : I18n.t("common.with_inactive", name: full)
@@ -348,6 +374,25 @@ class User < ApplicationRecord
     settings = {} if settings.blank?
     settings.each { |k, v| settings[k] = ["1", "true", true].include?(v) }
     self[:privacy_settings] = settings
+  end
+
+  # Rails would write these to the DB as soon as they're assigned to a persisted user. We hold them until
+  # the user is saved instead, so that nothing is stored if the save never happens (e.g. it's invalid).
+  def meal_restriction_ids=(ids)
+    @unsaved_meal_restriction_ids = Array(ids).compact_blank.map(&:to_i)
+  end
+
+  def meal_restriction_ids
+    @unsaved_meal_restriction_ids || super
+  end
+
+  def reload(*)
+    @unsaved_meal_restriction_ids = nil
+    super
+  end
+
+  def active_meal_restrictions
+    meal_restrictions.active
   end
 
   # Whether this user wants the given kind of notification over the given channel.
@@ -450,6 +495,11 @@ class User < ApplicationRecord
 
   private
 
+  # New people start with their community's default language and can change it on their profile.
+  def assign_default_locale
+    self.locale ||= Gather::Locales.community_default(household&.community).to_s
+  end
+
   def normalize
     unless child?
       self.full_access = true
@@ -493,6 +543,18 @@ class User < ApplicationRecord
   def unconfirm_if_no_email
     # This is currently only applicable if the user is inactive.
     self.confirmed_at = nil if email.blank?
+  end
+
+  # Only accepts active restrictions from the person's own community, plus any they already have (they
+  # may have changed community). The profile form never submits deactivated restrictions, so we keep those
+  # rather than dropping them, and they come back if the restriction is reactivated.
+  def save_meal_restrictions
+    return if @unsaved_meal_restriction_ids.nil?
+    current = Meals::Restriction.where(id: meal_user_restrictions.select(:restriction_id))
+    allowed = Meals::Restriction.active.where(community_id: community.id).or(current)
+    submitted = allowed.where(id: @unsaved_meal_restriction_ids)
+    self.meal_restrictions = submitted.or(current.where(deactivated: true)).to_a
+    @unsaved_meal_restriction_ids = nil
   end
 
   def birthdate_age_certification_agreement

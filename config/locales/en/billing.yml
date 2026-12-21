@@ -7,7 +7,7 @@ en:
     othcrd: "Other Credit"
     othchg: "Other Charge"
     late: "Late Fee"
-    initbal: "Opening Balance"
+    initcrd: "Opening Balance"
 
   accounts:
     updated: "Account updated successfully."

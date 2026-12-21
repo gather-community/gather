@@ -28,6 +28,10 @@ it:
         phone: "Telefono di contatto" # MT
         website: "Sito web" # MT
         accept_fees: "Costo di attivazione" # MT
+      feature_flag:
+        name: "Nome" # MT
+        mode: "Stato" # MT
+        user_ids: "Utenti" # MT
       # EventletForm (drag-and-drop), for its error messages.
       calendars/eventlet:
         starts_at: "Ora di inizio" # MT
@@ -39,7 +43,9 @@ it:
         starts_at: "Ora di inizio" # MT
         ends_at: "Ora di fine" # MT
         creator: "Creato da" # MT
+        creator_id: "Creato da" # MT
         group: "Gruppo" # MT
+        group_id: "Gruppo" # MT
         all_day: "Evento di tutto il giorno?" # MT
         kind: "Tipo" # MT
         note: "Nota" # MT
@@ -62,6 +68,10 @@ it:
               invalid: "deve essere di 9 cifre, ad esempio 12-3456789" # MT
             postal_code:
               invalid: "deve essere un CAP (ZIP code) di 5 cifre" # MT
+        feature_flag:
+          attributes:
+            name:
+              invalid: "deve iniziare con una lettera minuscola e contenere solo lettere minuscole, numeri e trattini bassi" # MT
         # EventForm, which takes Calendars::Event's model name.
         calendars/event:
           attributes:
@@ -116,6 +126,7 @@ it:
               in_past: "non si può spostare a un momento passato" # MT
   activerecord:
     models:
+      feature_flag: "Feature flag" # MT
       meals/meal: "Pasto" # MT
     attributes:
       user:
@@ -136,6 +147,7 @@ it:
         paypal_email: "Email PayPal" # MT
         school: "Scuola" # MT
         allergies: "Allergie" # MT
+        meal_restriction_ids: "Restrizioni alimentari" # MT
         doctor: "Dati del medico" # MT
         medical: "Informazioni mediche" # MT
         remember_me: "Resta connesso dopo aver chiuso il browser" # MT
@@ -143,6 +155,7 @@ it:
         full_access: "L'utente deve avere accesso completo al sistema?" # MT
         certify_13_or_older: "Certifico che questo utente ha almeno 13 anni" # MT
         pronouns: "Pronomi" # MT
+        locale: "Lingua predefinita" # MT
       household:
         name: "Nome del nucleo" # MT
         community_id: "Comunità" # MT
@@ -432,6 +445,7 @@ it:
           attributes:
             user_id:
               role_not_in_formula: "Il ruolo «%{role}» non corrisponde alla formula selezionata" # MT
+              already_assigned: "Questa persona è già iscritta come «%{role}» per questo pasto" # MT
         calendars/event:
           attributes:
             starts_at:

@@ -29,10 +29,13 @@ de:
       other: "Unbekannt" # MT
       unknown: "Unbekannt" # MT
     messaging_transactions:
-      credit: "Monatliche Aufladung für Nachrichten" # MT
-      reversal: "Storno einer nicht eingezogenen Aufladung für Nachrichten" # MT
+      topup_credit: "Monatliche Aufladung für Nachrichten" # MT
+      topup_reversal: "Storno einer nicht eingezogenen Aufladung für Nachrichten" # MT
       setup_credit: "Zahlung für die SMS-Einrichtung" # MT
       setup_reversal: "Storno einer nicht eingezogenen Zahlung für die SMS-Einrichtung" # MT
+      brand_fee: "Registrierung deiner Organisation bei den Mobilfunkanbietern" # MT
+      review_fee: "Prüfung deines SMS-Programms durch die Mobilfunkanbieter" # MT
+      campaign_prepaid: "Gebühr für das SMS-Programm, erste 3 Monate" # MT
     per_month: "%{amount}/Monat" # MT
     every_months:
       one: "%{amount} alle %{count} Monat" # MT

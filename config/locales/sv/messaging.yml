@@ -13,10 +13,6 @@
 sv:
   messaging:
     # Ledger descriptions for the setup fees, debited as Telnyx charges them.
-    fees:
-      brand_registration: "Operatörernas registrering av din organisation" # MT
-      campaign_review: "Operatörernas granskning av ditt sms-program" # MT
-      campaign_prepaid: "Avgift för sms-programmet, de första 3 månaderna" # MT
     registration_statuses:
       draft: "Inte betald" # MT
       awaiting_payment: "Väntar på betalning" # MT

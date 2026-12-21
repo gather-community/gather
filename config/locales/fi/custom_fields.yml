@@ -20,12 +20,14 @@ fi:
         settings:
           main_nav_customizations: "Ylävalikon mukautukset" # MT
           time_zone: "Aikavyöhyke" # MT
+          locale: "Oletuskieli" # MT
           default_landing_page: "Oletusaloitussivu" # MT
           people:
             _self: "Ihmiset" # MT
             default_directory_sort: "Jäsenluettelon oletusjärjestys" # MT
             plain_user_selects: "Tavalliset käyttäjävalikot" # MT
             user_custom_fields_spec: "Käyttäjien omien kenttien määrittely" # MT
+            single_sign_on: "Kertakirjautuminen" # MT
           meals:
             _self: "Ateriat" # MT
             reimb_instructions: "Kulukorvausohjeet" # MT
@@ -74,6 +76,11 @@ fi:
               fee_type: "Maksun tyyppi" # MT
               threshold: "Raja" # MT
               amount: "Määrä" # MT
+    link_texts:
+      community:
+        settings:
+          people:
+            single_sign_on: "Näytä/vaihda salaisuus" # MT
     hints:
       community:
         settings:

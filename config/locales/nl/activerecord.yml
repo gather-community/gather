@@ -28,6 +28,10 @@ nl:
         phone: "Contacttelefoon" # MT
         website: "Website" # MT
         accept_fees: "Instelkosten" # MT
+      feature_flag:
+        name: "Naam" # MT
+        mode: "Status" # MT
+        user_ids: "Gebruikers" # MT
       # EventletForm (drag-and-drop), for its error messages.
       calendars/eventlet:
         starts_at: "Begintijd" # MT
@@ -39,7 +43,9 @@ nl:
         starts_at: "Begintijd" # MT
         ends_at: "Eindtijd" # MT
         creator: "Maker" # MT
+        creator_id: "Maker" # MT
         group: "Groep" # MT
+        group_id: "Groep" # MT
         all_day: "Afspraak voor de hele dag?" # MT
         kind: "Type" # MT
         note: "Opmerking" # MT
@@ -62,6 +68,10 @@ nl:
               invalid: "moet uit 9 cijfers bestaan, zoals 12-3456789" # MT
             postal_code:
               invalid: "moet een postcode (ZIP) van 5 cijfers zijn" # MT
+        feature_flag:
+          attributes:
+            name:
+              invalid: "moet beginnen met een kleine letter en mag alleen kleine letters, cijfers en underscores bevatten" # MT
         # EventForm, which takes Calendars::Event's model name.
         calendars/event:
           attributes:
@@ -116,6 +126,7 @@ nl:
               in_past: "kan niet worden gewijzigd naar een tijd in het verleden" # MT
   activerecord:
     models:
+      feature_flag: "Featureflag" # MT
       meals/meal: "Maaltijd" # MT
     attributes:
       user:
@@ -136,6 +147,7 @@ nl:
         paypal_email: "PayPal-e-mailadres" # MT
         school: "School" # MT
         allergies: "Allergieën" # MT
+        meal_restriction_ids: "Dieetwensen" # MT
         doctor: "Gegevens huisarts" # MT
         medical: "Medische gegevens" # MT
         remember_me: "Ingelogd blijven nadat je je browser sluit" # MT
@@ -143,6 +155,7 @@ nl:
         full_access: "Moet de gebruiker volledige toegang tot het systeem hebben?" # MT
         certify_13_or_older: "Ik verklaar dat deze gebruiker 13 jaar of ouder is" # MT
         pronouns: "Voornaamwoorden" # MT
+        locale: "Standaardtaal" # MT
       household:
         name: "Naam huishouden" # MT
         community_id: "Gemeenschap" # MT
@@ -432,6 +445,7 @@ nl:
           attributes:
             user_id:
               role_not_in_formula: "De rol “%{role}” past niet bij de gekozen formule" # MT
+              already_assigned: "Deze persoon staat al ingeschreven als “%{role}” voor deze maaltijd" # MT
         calendars/event:
           attributes:
             starts_at:

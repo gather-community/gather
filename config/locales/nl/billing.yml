@@ -19,7 +19,7 @@ nl:
     othcrd: "Ander tegoed" # MT
     othchg: "Andere afschrijving" # MT
     late: "Boete voor late betaling" # MT
-    initbal: "Beginsaldo" # MT
+    initcrd: "Beginsaldo" # MT
 
   accounts:
     updated: "Rekening bijgewerkt." # MT

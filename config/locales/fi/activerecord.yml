@@ -28,6 +28,10 @@ fi:
         phone: "Yhteyspuhelin" # MT
         website: "Verkkosivusto" # MT
         accept_fees: "Käyttöönottomaksu" # MT
+      feature_flag:
+        name: "Nimi" # MT
+        mode: "Tila" # MT
+        user_ids: "Käyttäjät" # MT
       # EventletForm (drag-and-drop), for its error messages.
       calendars/eventlet:
         starts_at: "Alkamisaika" # MT
@@ -39,7 +43,9 @@ fi:
         starts_at: "Alkamisaika" # MT
         ends_at: "Päättymisaika" # MT
         creator: "Luoja" # MT
+        creator_id: "Luoja" # MT
         group: "Ryhmä" # MT
+        group_id: "Ryhmä" # MT
         all_day: "Koko päivän tapahtuma?" # MT
         kind: "Tyyppi" # MT
         note: "Huomautus" # MT
@@ -62,6 +68,10 @@ fi:
               invalid: "on oltava 9 numeroa, esim. 12-3456789" # MT
             postal_code:
               invalid: "on oltava 5-numeroinen postinumero (ZIP)" # MT
+        feature_flag:
+          attributes:
+            name:
+              invalid: "täytyy alkaa pienellä kirjaimella ja sisältää vain pieniä kirjaimia, numeroita ja alaviivoja" # MT
         # EventForm, which takes Calendars::Event's model name.
         calendars/event:
           attributes:
@@ -116,6 +126,7 @@ fi:
               in_past: "ei voi muuttaa menneeseen aikaan" # MT
   activerecord:
     models:
+      feature_flag: "Ominaisuuslippu" # MT
       meals/meal: "Ateria" # MT
     attributes:
       user:
@@ -136,6 +147,7 @@ fi:
         paypal_email: "PayPal-sähköposti" # MT
         school: "Koulu" # MT
         allergies: "Allergiat" # MT
+        meal_restriction_ids: "Ruokavaliorajoitukset" # MT
         doctor: "Lääkärin tiedot" # MT
         medical: "Terveystiedot" # MT
         remember_me: "Pysy kirjautuneena selaimen sulkemisen jälkeen" # MT
@@ -143,6 +155,7 @@ fi:
         full_access: "Käyttäjällä on täydet käyttöoikeudet järjestelmään?" # MT
         certify_13_or_older: "Vakuutan, että tämä käyttäjä on vähintään 13-vuotias" # MT
         pronouns: "Pronominit" # MT
+        locale: "Oletuskieli" # MT
       household:
         name: "Kotitalouden nimi" # MT
         community_id: "Yhteisö" # MT
@@ -432,6 +445,7 @@ fi:
           attributes:
             user_id:
               role_not_in_formula: "Rooli ”%{role}” ei vastaa valittua hinnoittelukaavaa" # MT
+              already_assigned: "Tämä henkilö on jo ilmoittautunut tähän ateriaan roolissa ”%{role}”" # MT
         calendars/event:
           attributes:
             starts_at:

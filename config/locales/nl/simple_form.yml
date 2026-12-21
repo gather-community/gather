@@ -38,6 +38,7 @@ nl:
         introduction: "Over je gemeenschap" # MT
         country_code: "Land" # MT
         time_zone: "Tijdzone" # MT
+        locale: "Standaardtaal" # MT
         want_sample_data: "Voorbeeldgegevens" # MT
       communities_signup_action:
         decision: "Actie" # MT
@@ -94,6 +95,9 @@ nl:
         ein: "Het 9-cijferige Employer Identification Number (fiscaal nummer) van je gemeenschap, van de IRS (de Amerikaanse belastingdienst)." # MT
         email: "De providers kunnen over de registratie contact opnemen met dit adres." # MT
         website: "De website van je gemeenschap, of het Gather-adres." # MT
+      feature_flag:
+        name: "De naam die de code opzoekt, bijv. messaging voor FeatureFlag.lookup(\"messaging\"). Kleine letters, cijfers en underscores. Deze kan later niet worden gewijzigd." # MT
+        user_ids: "Alleen deze gebruikers zien de functie. Wijzigingen gaan in zodra je opslaat. Als je de flag opslaat als uit of aan voor iedereen, worden ze verwijderd." # MT
       markdown_suffix_html: "Je kunt <a href='/about/markdown' target='_new'>uitgebreide opmaak</a> gebruiken." # MT
       communities_signup:
         community_name: "Hoogstens 20 tekens." # MT
@@ -177,10 +181,10 @@ nl:
         joined_on: "Ongeveer de datum waarop je bij de gemeenschap kwam" # MT
         job_choosing_proxy_id: "Iemand buiten je huishouden die namens jou kan aanmelden voor taken. Leden van je huishouden kunnen dit standaard al." # MT
         email: "Het e-mailadres waarop je het liefst benaderd wordt. Wordt ook gebruikt om met een wachtwoord in te loggen." # MT
-        google_email: "Het e-mailadres van het Google-account waarmee je inlogt. Wordt niet in de ledenlijst getoond. Vraag een <a href='/roles'>beheerder</a> als dit moet worden gewijzigd." # MT
         paypal_email: "Het e-mailadres van je PayPal-account. Wordt gebruikt voor vergoedingen aan koks. Laat leeg om je hoofde-mailadres hierboven te gebruiken." # MT
         full_access: "Kinderen zonder volledige toegang kunnen niet bij Gather inloggen, maar staan wel in de ledenlijst. Kinderen met volledige toegang tellen voor de facturatie als volwassenen." # MT
         certify_13_or_older: "Kinderen moeten 13 jaar of ouder zijn om bij Gather in te loggen." # MT
+        locale: "E-mails en agendafeeds van Gather zijn in deze taal. De website volgt de taalinstelling van je browser, of de taal die je onderaan een pagina kiest." # MT
       meals_formula:
         is_default: "Als dit is aangevinkt, wordt deze formule standaard gekozen bij het aanmaken van een nieuwe maaltijd." # MT
         pantry_fee_formatted: "Eters met maaltijdkosten van 0,00 betalen geen bijdrage voor de voorraadkast, ook niet als het bedrag vast is." # MT
@@ -223,6 +227,11 @@ nl:
           NON_PROFIT: "Non-profitorganisatie" # MT
           PRIVATE_PROFIT: "Privébedrijf (inclusief coöperaties en LLC's)" # MT
           GOVERNMENT: "Overheid" # MT
+      feature_flag:
+        mode:
+          "off": "Uit" # MT
+          selected_users: "Aan voor geselecteerde gebruikers" # MT
+          everyone: "Aan voor iedereen" # MT
       calendars_event:
         repeat_frequency:
           none: "Nooit" # MT
@@ -241,8 +250,8 @@ nl:
       communities_signup:
         status:
           all: "Alle" # MT
-          pending: "In behandeling" # MT
-          approved: "Goedgekeurd" # MT
+          new: "Nieuw" # MT
+          creating: "Wordt aangemaakt" # MT
           denied: "Afgewezen" # MT
           created: "Aangemaakt" # MT
           failed: "Mislukt" # MT

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_02_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_21_220000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -281,10 +281,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_02_120000) do
     t.datetime "reviewed_at"
     t.bigint "reviewed_by_id"
     t.string "slug", limit: 20, null: false
-    t.string "status", default: "pending", null: false
+    t.string "status", default: "new", null: false
     t.string "time_zone", limit: 64, default: "UTC", null: false
     t.datetime "updated_at", null: false
     t.boolean "want_sample_data", default: false, null: false
+    t.string "locale", limit: 10, default: "en", null: false
     t.index ["slug"], name: "index_community_signups_on_slug", unique: true
   end
 
@@ -348,7 +349,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_02_120000) do
   create_table "feature_flags", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "interface", default: "basic", null: false
-    t.string "name", null: false
+    t.string "name", limit: 64, null: false
     t.boolean "status"
     t.datetime "updated_at", null: false
     t.index ["name"], name: "index_feature_flags_on_name", unique: true
@@ -484,6 +485,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_02_120000) do
     t.string "status", limit: 16, default: "new", null: false
     t.string "token", null: false
     t.datetime "updated_at", null: false
+    t.datetime "expired_at"
     t.index ["cluster_id"], name: "index_gdrive_migration_requests_on_cluster_id"
     t.index ["file_drop_drive_id"], name: "index_gdrive_migration_requests_on_file_drop_drive_id", unique: true
     t.index ["operation_id", "google_email"], name: "index_migration_requests_on_operation_id_and_google_email", unique: true
@@ -535,7 +537,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_02_120000) do
     t.index ["gdrive_config_id"], name: "index_gdrive_synced_permissions_on_gdrive_config_id"
     t.index ["item_id"], name: "index_gdrive_synced_permissions_on_item_id"
     t.index ["user_id"], name: "index_gdrive_synced_permissions_on_user_id"
-    t.check_constraint "access_level::text = ANY (ARRAY['reader'::character varying, 'commenter'::character varying, 'writer'::character varying, 'fileOrganizer'::character varying, 'organizer'::character varying, 'owner'::character varying]::text[])", name: "access_level_enum"
+    t.check_constraint "access_level::text = ANY (ARRAY['reader'::character varying::text, 'commenter'::character varying::text, 'writer'::character varying::text, 'fileOrganizer'::character varying::text, 'organizer'::character varying::text, 'owner'::character varying::text])", name: "access_level_enum"
   end
 
   create_table "gdrive_tokens", force: :cascade do |t|
@@ -746,6 +748,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_02_120000) do
     t.string "status", default: "queued", null: false
     t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
+    t.string "locale", limit: 10, null: false
     t.index ["cluster_id"], name: "index_meal_imports_on_cluster_id"
     t.index ["community_id"], name: "index_meal_imports_on_community_id"
     t.index ["user_id"], name: "index_meal_imports_on_user_id"
@@ -794,13 +797,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_02_120000) do
     t.index ["community_id"], name: "index_meal_restrictions_on_community_id"
   end
 
-  create_table "meal_restrictions_signup_parts", id: false, force: :cascade do |t|
-    t.bigint "meal_restriction_id", null: false
-    t.bigint "meal_signup_part_id", null: false
-    t.index ["meal_restriction_id", "meal_signup_part_id"], name: "restriction_signup_part_index"
-    t.index ["meal_signup_part_id", "meal_restriction_id"], name: "signup_part_restriction_index"
-  end
-
   create_table "meal_roles", force: :cascade do |t|
     t.integer "cluster_id", null: false
     t.integer "community_id", null: false
@@ -834,8 +830,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_02_120000) do
     t.integer "user_id"
     t.index ["cluster_id"], name: "index_meal_signup_parts_on_cluster_id"
     t.index ["signup_id"], name: "index_meal_signup_parts_on_signup_id"
-    t.index ["type_id", "signup_id"], name: "index_meal_signup_parts_on_type_id_and_signup_id", unique: true
     t.index ["type_id"], name: "index_meal_signup_parts_on_type_id"
+    t.unique_constraint ["type_id", "signup_id"], deferrable: :deferred, name: "meal_signup_parts_type_id_signup_id_unique"
   end
 
   create_table "meal_signups", id: :serial, force: :cascade do |t|
@@ -864,6 +860,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_02_120000) do
     t.datetime "updated_at", precision: nil, null: false
     t.index ["cluster_id"], name: "index_meal_types_on_cluster_id"
     t.index ["community_id"], name: "index_meal_types_on_community_id"
+  end
+
+  create_table "meal_user_restrictions", force: :cascade do |t|
+    t.bigint "cluster_id", null: false
+    t.bigint "user_id", null: false
+    t.bigint "restriction_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["cluster_id"], name: "index_meal_user_restrictions_on_cluster_id"
+    t.index ["restriction_id"], name: "index_meal_user_restrictions_on_restriction_id"
+    t.index ["user_id", "restriction_id"], name: "index_meal_user_restrictions_on_user_id_and_restriction_id", unique: true
   end
 
   create_table "meals", id: :serial, force: :cascade do |t|
@@ -940,17 +947,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_02_120000) do
     t.bigint "cluster_id", null: false
     t.bigint "account_id", null: false
     t.bigint "creator_id"
-    t.string "description", limit: 255, null: false
+    t.string "description", limit: 255
     t.integer "amount_cents", null: false
     t.string "stripe_invoice_line_item_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "stripe_event_id"
+    t.string "kind", limit: 16, null: false
     t.index ["account_id"], name: "index_messaging_transactions_on_account_id"
     t.index ["cluster_id"], name: "index_messaging_transactions_on_cluster_id"
     t.index ["creator_id"], name: "index_messaging_transactions_on_creator_id"
     t.index ["stripe_event_id"], name: "index_messaging_transactions_on_stripe_event_id"
     t.index ["stripe_invoice_line_item_id"], name: "index_messaging_transactions_on_stripe_invoice_line_item_id"
+    t.check_constraint "(kind::text = 'manual'::text) = (description IS NOT NULL)", name: "description_only_if_manual"
+    t.check_constraint "kind::text = ANY (ARRAY['topup_credit'::character varying, 'topup_reversal'::character varying, 'setup_credit'::character varying, 'setup_reversal'::character varying, 'brand_fee'::character varying, 'review_fee'::character varying, 'campaign_prepaid'::character varying, 'manual'::character varying]::text[])", name: "kind_valid"
   end
 
   create_table "people_emergency_contacts", id: :serial, force: :cascade do |t|
@@ -1256,6 +1266,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_02_120000) do
     t.string "work_phone"
     t.boolean "deleted_placeholder", default: false, null: false
     t.jsonb "notification_prefs", default: {}, null: false
+    t.string "locale", limit: 10, null: false
     t.index ["alternate_id"], name: "index_users_on_alternate_id"
     t.index ["cluster_id"], name: "index_users_on_cluster_id"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
@@ -1546,6 +1557,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_02_120000) do
   add_foreign_key "meal_signups", "meals"
   add_foreign_key "meal_types", "clusters"
   add_foreign_key "meal_types", "communities"
+  add_foreign_key "meal_user_restrictions", "clusters"
+  add_foreign_key "meal_user_restrictions", "meal_restrictions", column: "restriction_id"
+  add_foreign_key "meal_user_restrictions", "users"
   add_foreign_key "meals", "clusters"
   add_foreign_key "meals", "communities"
   add_foreign_key "meals", "meal_formulas", column: "formula_id"

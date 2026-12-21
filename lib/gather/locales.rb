@@ -21,7 +21,8 @@ module Gather
     FEATURE_FLAG = "i18n"
 
     # The cookie holding the locale someone picked from the footer's language menu. It wins over the browser's
-    # Accept-Language header. With no cookie, the header decides.
+    # Accept-Language header. With no cookie, the header decides. It's a session cookie, so the choice lasts
+    # until the browser closes.
     COOKIE = "locale"
 
     def self.available
@@ -70,6 +71,29 @@ module Gather
     # See Gather::Collation.
     def self.collation(locale = I18n.locale)
       (locale.to_sym == :en) ? "und-x-icu" : "#{locale}-x-icu"
+    end
+
+    # The most characters a locale code can have, for the columns that store one (e.g. users.locale).
+    MAX_LENGTH = 10
+
+    # The locale for what Gather sends `user` without their browser involved: emails and calendar feeds. It's
+    # the language on their profile, which starts as their community's default. Only the app default is used
+    # unless the feature flag is on for them.
+    def self.for_user(user)
+      return I18n.default_locale unless user && enabled?(user)
+      find(user.locale) || I18n.default_locale
+    end
+
+    # The locale for what Gather sends on behalf of `community` to people who aren't users, or to no one in
+    # particular, e.g. its public calendar feed. Only the app default is used unless the feature flag is on
+    # for everyone.
+    def self.for_community(community)
+      enabled?(nil) ? community_default(community) : I18n.default_locale
+    end
+
+    # The language a community's new members start with (see User#assign_default_locale).
+    def self.community_default(community)
+      find(community&.settings&.locale) || I18n.default_locale
     end
 
     # Whether `user` (nil when signed out) gets locales other than the default. A "user"-interface flag needs

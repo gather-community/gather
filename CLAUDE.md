@@ -13,8 +13,16 @@ Gather is a Ruby on Rails community management platform for cooperative housing.
 ```bash
 bin/dev                  # Start Rails + JS build + type checking (via foreman/Procfile.dev)
 bin/delayed_job run      # Background jobs (separate terminal)
-docker compose up -d     # Start PostgreSQL, Redis, Elasticsearch, Mailcatcher
+docker compose up -d     # Start PostgreSQL, Redis, Elasticsearch, Mailcatcher, Mailman (REST API only)
 ```
+
+### Mailman in Dev
+
+Several dev envs often run on one machine, and the Mailman images run under x86 emulation, so dev Mailman is cut down by default to save about 1 GB per env (details in the README's "Mailman 3 Setup"):
+
+- **`mailman-core` runs only the REST API**, which is all Gather uses. The mail-handling runners are turned off by `docker/mailman-core-rest-only.cfg`, so mail Mailman generates sits in its queue. To run them all: `MAILMAN_REST_ONLY=false docker compose up -d --force-recreate mailman-core`.
+- **`mailman-web` (Postorius/HyperKitty) is behind the `mailman-web` compose profile**, so `docker compose up -d` doesn't start it. Start it with `bin/mailman-web` only when someone needs the web UI, and stop it with `bin/mailman-web stop` when done.
+- **Look up a compose service's container with `docker compose ps -q <service>`**, not `docker ps --filter name=...`. Name filters also match other dev envs' containers (`gather1-mailman-web-1` and so on).
 
 ### Verifying a Clean Boot Before Deploying
 Development already uses `config.eager_load = true`, so boot errors surface locally. Before deploying a branch that touches gems, initializers, or models, run these three checks:
@@ -90,19 +98,24 @@ bundle exec thin start -p "$PORT" --ssl --ssl-key-file config/ssl/gatherdev.org.
 
 The port is `url.port` in `config/settings.local.yml` (3000 if unset). Each dev env on the machine has its own, and the app builds its URLs from it, so always use that port — never assume 3000.
 
-Screenshots use the Selenium container (`gather-selenium`) via a Ruby script with `selenium-webdriver`. The container shares `vibrant_borg`'s network namespace; reach it from this container at `172.18.0.3:4444`. The app is at `172.18.0.2`. Use `--host-resolver-rules` to make Chrome resolve both apex and wildcard subdomains to `172.18.0.2`.
+**Run only one dev server per dev env.** Before starting one, check whether a server is already running on that port (`pgrep -af thin`). If one is, use it. Don't start a second server on another port, and don't start one from a git worktree. A worktree has no `storage/` directory, because `storage/` is gitignored. It shares the database, though, so pages render normally while every photo and attachment fails with `ActiveStorage::FileNotFoundError`. That looks like broken images, and it confuses whoever is browsing the app. If you need to see a branch in the browser, check it out in the main checkout and use the existing server.
+
+Screenshots use the same Selenium container as the system specs (see [Headless Chrome for System Tests](#headless-chrome-for-system-tests)), driven by a Ruby script with `selenium-webdriver`. That container shares the devcontainer's network namespace, so it's at `localhost:4444` (the `SELENIUM_REMOTE_URL` env var), and the app's dev server is at `127.0.0.1` from Chrome's point of view. Use `--host-resolver-rules` to make Chrome resolve both apex and wildcard subdomains to `127.0.0.1`.
 
 ```ruby
 # tmp/screenshot.rb — adapt as needed
 require 'selenium-webdriver'
+require 'yaml'
 
-SELENIUM_URL  = 'http://172.18.0.3:4444'
-APP_IP        = '172.18.0.2'
+SELENIUM_URL  = ENV.fetch('SELENIUM_REMOTE_URL', 'http://localhost:4444')
+APP_IP        = '127.0.0.1'
 PORT          = 3000                               # url.port from config/settings.local.yml
 APEX_URL      = "https://gatherdev.org:#{PORT}"
 COMMUNITY_URL = "https://foo.gatherdev.org:#{PORT}" # adjust community slug
-EMAIL         = 'user@example.com'                 # set a known password first (see below)
-PASSWORD      = 'testtest1'
+# Sign in as the user's own dev account (see "Sign-in credentials" below).
+DEV_USER      = YAML.safe_load(File.read('config/settings.local.yml')).fetch('dev_user')
+EMAIL         = DEV_USER.fetch('email')
+PASSWORD      = DEV_USER.fetch('password')
 
 options = Selenium::WebDriver::Chrome::Options.new
 options.add_argument('--ignore-certificate-errors')
@@ -136,7 +149,24 @@ ensure
 end
 ```
 
-To set a known password for any user before running the script:
+#### Sign-in credentials for scripts
+
+Scripts that drive the app sign in with the credentials stored in `config/settings.local.yml`
+under `dev_user` (documented in `config/templates/settings.local.yml`):
+
+```yaml
+dev_user:
+  email: someone@example.com
+  password: "..."
+```
+
+This is the user's own dev account, usually a super admin. **Never overwrite this account's
+password** — that locks the user out of their own dev environment. If `dev_user` is missing from
+the local config, ask the user for their credentials and add the entry; don't reset their
+password to work around it.
+
+When a screenshot needs a different role (a regular member, a biller, etc.), pick a
+**sample-data user** — never the `dev_user` account — and set a known password on it:
 
 ```ruby
 # bundle exec rails runner this snippet
@@ -156,34 +186,39 @@ GitHub's drag-and-drop uploads go to its `user-attachments` CDN through a browse
 1. Crop the dead space off the full-page screenshot — `vips` is installed:
 
 ```bash
-vips crop tmp/shot.png tmp/pr_shot.png 0 0 1280 680   # args: x y width height
+vipsheader -f width tmp/shot.png                        # usually 1272, not 1280: the scrollbar takes 8px
+vips crop tmp/shot.png tmp/pr_shot.png 0 0 1272 680   # args: x y width height
 ```
 
-2. Commit the image and push. `tmp/` is gitignored, so force-add. Tag the message with `[skip ci]` — this commit is a throwaway that never reaches `develop`, and a full CI run on it wastes ~28 min of runner time:
+The crop area must fit inside the image, or `vips` fails with "bad extract area". Check the size with `vipsheader -f width` / `-f height` first.
+
+2. Commit the images to the **`pr-screenshots` branch**, never to the PR's own branch. A PR's latest commit must get a `Tests` run, because `develop` requires that check and PRs merge themselves once the user approves them (see [Merging PRs](#merging-prs)). A `[skip ci]` commit on the PR branch would leave the check stuck on "Pending" and block the merge. `pr-screenshots` is a branch that only collects these images. `tests.yml` ignores pushes to it, and it's never merged.
+
+These commands build the commit with git's low-level commands, using a throwaway index, so your working tree, staging area and current branch are left alone. Each PR's images go in a folder named after its branch:
 
 ```bash
-git add -f tmp/pr_shot.png
-git commit -m "Add PR screenshot (temporary) [skip ci]"
-git push
+PR_BRANCH="$(git branch --show-current)"
+git fetch origin pr-screenshots 2>/dev/null || true      # fails harmlessly the first time
+PARENT="$(git rev-parse -q --verify origin/pr-screenshots || true)"
+export GIT_INDEX_FILE="$(mktemp -u)"
+[ -n "$PARENT" ] && git read-tree "$PARENT"
+for f in tmp/pr_shot.png; do                             # list every image for this PR
+  git update-index --add --cacheinfo "100644,$(git hash-object -w "$f"),$PR_BRANCH/$(basename "$f")"
+done
+SHA="$(git commit-tree "$(git write-tree)" ${PARENT:+-p "$PARENT"} -m "Screenshots for $PR_BRANCH")"
+rm -f "$GIT_INDEX_FILE"; unset GIT_INDEX_FILE
+git push origin "$SHA:refs/heads/pr-screenshots" && echo "$SHA"
 ```
 
-3. Embed it in the PR body using a **SHA-pinned** raw URL with that commit's SHA:
+If the push is rejected as non-fast-forward, another dev env pushed screenshots in the meantime. Run the block again.
+
+3. Embed each image in the PR body using a **SHA-pinned** raw URL with that commit's SHA:
 
 ```
-https://raw.githubusercontent.com/gather-community/gather/<SHA>/tmp/pr_shot.png
+https://raw.githubusercontent.com/gather-community/gather/<SHA>/<pr-branch>/pr_shot.png
 ```
 
-4. Delete the image in a follow-up commit and push, also with `[skip ci]`:
-
-```bash
-git rm --cached tmp/pr_shot.png
-git commit -m "Remove PR screenshots from the tree [skip ci]"
-git push
-```
-
-The URL keeps rendering after the delete because the blob still exists at the pinned SHA, so the PR shows the images while the merged tree stays clean — only the blobs remain in history (a few hundred KB). **Pin to the SHA, not a branch name**; a branch-based URL breaks the moment the file is deleted.
-
-Both commits change no application code, so skipping CI on them is safe — the last code commit's green run still certifies the code. If you forget `[skip ci]` and a needless run starts, you can't stop it yourself: `gh run cancel` returns `HTTP 403: Resource not accessible by integration`. **Ask the user to cancel it from the GitHub Actions UI.**
+Pin to the SHA, not the branch name, so the URL keeps showing the image it was written for even if a later commit replaces it. Never delete or force-push `pr-screenshots`: commits that no branch reaches are eventually garbage-collected, and every PR's images would break.
 
 ## Architecture
 
@@ -242,7 +277,7 @@ FeatureFlag.lookup("messaging").on?(current_user)
 - Don't gate inbound webhooks/background reconciliation: turning a flag off shouldn't strand data that already exists.
 - Specs that exercise a flagged feature must turn it on: `create(:feature_flag, name: "messaging", status: true)`.
 
-Existing flags: `messaging`, `gdrive`, `restrictions`, `search` (global search page), `i18n` (turns on every locale other than English, for everyone or for chosen users; see below).
+Existing flags: `messaging`, `gdrive`, `restrictions`, `i18n` (turns on every locale other than English, for everyone or for chosen users; see below).
 
 ### Controller Conventions
 
@@ -273,6 +308,7 @@ Existing flags: `messaging`, `gdrive`, `restrictions`, `search` (global search p
 ### Model Conventions
 
 - `ApplicationRecord` provides `alpha_order(*args)` for sorting text the way people expect in the current locale (see Sorting under User-Facing Strings)
+- **Text search uses `matching_word_starts(sql_expression, query)`** (on `ApplicationRecord`, rules in `Gather::WordMatch`): each word of the query must start a word of the text, ignoring case, accents and punctuation. Every search box (lenses and select2 lookups) uses it, so they all behave the same. Don't write `ILIKE "%q%"` searches. To search several fields, OR separate calls (see `Meals::Meal.matching`).
 - `skip_listener_action` transient attribute suppresses Wisper listener side effects (used in factories/tests)
 - Models use `in_community(community)` scopes for community filtering
 - `active` scopes filter deactivated records
@@ -337,11 +373,11 @@ The dispositions map is a **declaration**, not an assertion — it does not read
 - **JS strings:** use `i18n.t("...")` from `app/javascript/utils/i18n.ts` (or `I18n.t` in the legacy Backbone bundle). Add the key's namespace to `config/i18n-js.yml` if it isn't exported yet, then regenerate the bundle: `bundle exec i18n export -c config/i18n-js.yml -r config/environment.rb`.
 - **Fragment caches** must include `I18n.locale` in the cache key.
 - **Missing translations raise** in development and test (`config.i18n.raise_on_missing_translations`).
-- **Linters enforce this everywhere.** `.erb_lint.yml` checks every view and `.rubocop.yml` (`Gather/HardCodedString`) checks all Ruby under `app/`. Both have a short `exclude` list: staff-only mail and the new-community generators (starter content). [spec/lint/i18n_linters_spec.rb](spec/lint/i18n_linters_spec.rb) runs both in CI. Run them locally with `bundle exec erb_lint --lint-all` and `bundle exec rubocop --only Gather/HardCodedString,Gather/NumberToCurrency`.
-  - Views get three checks: literal text between tags (`HardCodedString`), literal `aria-label`/`alt`/`title`/`placeholder` values ([.erb_linters/hard_coded_attribute.rb](.erb_linters/hard_coded_attribute.rb)), and text-like string literals inside ERB tags.
+- **Linters enforce this everywhere.** `.erb_lint.yml` checks every view and `.rubocop.yml` (`Gather/HardCodedString`) checks all Ruby under `app/`. Both have a short `exclude` list, mostly staff-only mail. The new-community generators are linted too: the starter content every new community gets (calendars, meal roles, restrictions and so on) is in `starter_content.yml`, and the optional sample data's text is in `sample_data.yml`. Both are created in the community's language. [spec/lint/i18n_linters_spec.rb](spec/lint/i18n_linters_spec.rb) runs both in CI. Run them locally with `bundle exec erb_lint --lint-all` and `bundle exec rubocop --only Gather/HardCodedString,Gather/NumberToCurrency`.
+  - Views get three checks: literal text between tags (`HardCodedText`), literal `aria-label`/`alt`/`title`/`placeholder` values ([.erb_linters/hard_coded_attribute.rb](.erb_linters/hard_coded_attribute.rb)), and text-like string literals inside ERB tags.
   - The Ruby cop ([lib/rubocop/cop/gather/hard_coded_string.rb](lib/rubocop/cop/gather/hard_coded_string.rb)) flags strings that start with a capitalized word ("Close", "Generated: …"). It skips exception, log and `EventLog` messages, regexps, class names, and strings used as keys or compared against (`headers["Vary"]`, `type == "User"`).
   - The view linter skips inline JS, both in `<script>` tags and in `javascript_tag do` blocks. Strings the JS shows to users still go through `I18n.t`.
-  - For a genuine false positive, disable inline and say why: `# rubocop:disable Gather/HardCodedString` or `<%# erb_lint:disable HardCodedString %>` on the same line.
+  - For a genuine false positive, disable inline and say why: `# rubocop:disable Gather/HardCodedString` or `<%# erb_lint:disable HardCodedText %>` on the same line. The view linter is named `HardCodedText` (see `.erb_lint.yml`); `HardCodedString` is the Ruby cop's name.
 - **Static error pages** (`public/404.html` etc.) are generated from `app/views/error_pages/` by `bundle exec rake error_pages:generate`, one copy per translated locale. Edit the templates and regenerate rather than editing `public/` by hand.
 - **[spec/i18n_spec.rb](spec/i18n_spec.rb) runs in CI** (config in `config/i18n-tasks.yml`). It fails on keys used in code but missing from `en`, on unused keys, on interpolation variables that differ between locales, on a stale JS export, and on stale static error pages. Run `bundle exec i18n-tasks missing -l en` and `bundle exec i18n-tasks unused -l en` locally. When a key is built dynamically (`t("gdrive.item_kinds.#{kind}")`), add a pattern to `ignore_unused` with a comment saying where it's used. Delete keys that are really unused.
 
@@ -353,12 +389,15 @@ The dispositions map is a **declaration**, not an assertion — it does not read
 - **Keep the structure:** same `%{placeholders}`, same HTML in `_html` keys, and the plural sub-keys the locale needs (French, for example, uses `one` for 0 and 1).
 - **Canadian French** (`config/locales/fr-CA/`) only holds keys where Québec usage differs from `fr`; everything else falls back to `fr`.
 - **Don't translate** date/time formats (written by hand per locale, see above) or the legal documents, which stay English.
+- **Operator pages aren't translated (for now).** Controllers under `AdminController` (the apex-domain pages under `/admin`) always render in English. Their strings still go in YAML, but only in `en`; add their keys to `ignore_missing` in `config/i18n-tasks.yml` so the other locales aren't expected to have them. This doesn't cover the community-level `Admin::SettingsController`, which is translated as usual.
 
 **How the locale is chosen** ([lib/gather/locales.rb](lib/gather/locales.rb)):
 
-- **Web requests** get English unless the `i18n` feature flag is on. With the flag on (`"basic"` interface for everyone, `"user"` for chosen users), they get the language picked from the footer's language menu, which is stored in the `locale` cookie, or else the best match for the browser's `Accept-Language` header. The flag covers every locale at once; there's no per-locale release. This happens in the `ApplicationControllable::Locale` around_action. Everything runs inside `I18n.with_locale`. Never assign `I18n.locale =`, because it leaks across requests.
-- **Email** renders in the recipient's locale via the `RecipientLocale` mailer concern, which every mailer must include ([spec](spec/mailers/recipient_locale_spec.rb)). For now that's always the default locale. Don't rely on the ambient locale in mailers: ActiveJob restores the *sender's* locale when delivering.
-- **Jobs** (`ApplicationJob`) and **calendar feeds** run in the default locale.
+- **Web requests** get English unless the `i18n` feature flag is on. With the flag on (`"basic"` interface for everyone, `"user"` for chosen users), they get the language picked from the footer's language menu, which is stored in the `locale` session cookie (so it lasts until the browser closes), or else the best match for the browser's `Accept-Language` header. The flag covers every locale at once; there's no per-locale release. This happens in the `ApplicationControllable::Locale` around_action. Everything runs inside `I18n.with_locale`. Never assign `I18n.locale =`, because it leaks across requests.
+- **What Gather sends a person without their browser involved** (email, calendar feeds) uses `Gather::Locales.for_user`: the language on their profile (`users.locale`, never null). A new user starts with their community's default (the `locale` community setting, chosen at signup), and can change it. Changing the community's default only affects new members. Like the website, it's English unless the `i18n` flag is on for that person.
+- **Email** renders in the recipient's locale via the `RecipientLocale` mailer concern, which every mailer must include ([spec](spec/mailers/recipient_locale_spec.rb)). Mail sent with `.with(recipient: user)` gets that user's locale automatically. A mailer whose recipient is an action argument wraps the action in `in_locale_of(user)`. Required notifications that go to several people on one message (a household, a community's admins) are sent once per language: loop with `ApplicationJob#each_recipient_locale_group` and pass each group as the recipient. Don't rely on the ambient locale in mailers: ActiveJob restores the *sender's* locale when delivering.
+- **Calendar feeds** are in their owner's language: a personalized feed in its token user's, a community feed in the community's default (`Calendars::Exportable#with_feed_locale`), not the calendar app's `Accept-Language`.
+- **Jobs** (`ApplicationJob`) run in the default locale. Anything a job sends a person goes through a mailer, which picks the recipient's locale itself.
 
 ### Locale Files
 
@@ -533,6 +572,16 @@ Write PR descriptions for a reviewer who knows Gather but hasn't followed this w
 
 Link files with repo-relative markdown links. End with the attribution line. Dependabot batch PRs keep their own required content (see [Handling Dependabot Batches](#handling-dependabot-batches)), written in the same plain style.
 
+## Merging PRs
+
+**PRs merge themselves when the user approves them.** [auto-merge.yml](.github/workflows/auto-merge.yml) turns on GitHub's auto-merge (squash) when someone with write access approves a PR. Branch protection on `develop` holds the merge until the required `Tests` check passes. If CI is already green, it merges at once. A push after the approval dismisses it, so new commits wait for a new approval.
+
+- **Never merge a PR yourself**, and never turn on auto-merge (`gh pr merge --auto`) yourself. Approval is the user's call.
+- **Everything you want in a PR must be pushed before the user approves it.** Once it's approved and green, it can merge within seconds.
+- **Never leave a `[skip ci]` commit at the tip of a PR branch.** The required check stays "Pending" on it and the PR can't merge. This is why screenshots go on the `pr-screenshots` branch (see [Adding Screenshots to a PR](#adding-screenshots-to-a-pr)).
+- **Don't write the skip phrase in a commit message unless you mean it.** GitHub skips CI when `[skip ci]` (or `[ci skip]`, `[no ci]`, `[skip actions]`, `[actions skip]`) appears anywhere in the message, including the body, so even a sentence that mentions it skips the run.
+- The user can stop one PR from merging with "Disable auto-merge" on its page, or turn the whole thing off by disabling the workflow in the Actions tab.
+
 ## Polling CI After Opening a PR
 
 **Always poll CI after opening a new PR (or pushing fixes to one), and keep going until the build is green or the only failures are known flappers.** Do not declare success or walk away while checks are pending or red.
@@ -642,6 +691,26 @@ When upgrading Rails to a new version, always read the official upgrade guide at
 
 **After generating the new framework defaults file, read all the commented-out options, summarize each one for the user (what it does and any risk), and ask which ones they'd like to enable.**
 
+## Upgrading Stripe
+
+Three things here get called a "version". Keep them apart:
+
+- **API version**: the full dated string, such as `2026-10-28.endive`. It sets the shape of requests, responses and webhook payloads. Stripe publishes a new one about every month.
+- **API release**: the name after the date, such as `endive`. Stripe calls these major releases (acacia, basil, clover, dahlia, endive, ...). Breaking changes come only with a new release. The API versions within one release (`2026-10-28.endive`, `2026-11-18.endive`) only add things.
+- **Gem version**: the version of the `stripe` Ruby gem, such as 20.1. Each gem major comes with a default API version, but we override it (below).
+
+Two separate things set the shape of Stripe's data, and both have to stay on the same API release:
+
+- **Our API calls** use the version pinned by `Stripe.api_version` in [config/initializers/stripe.rb](config/initializers/stripe.rb), not the one the `stripe` gem ships with. **Bumping the gem (e.g. in a dependabot batch) doesn't change the API version**, but still read the gem's migration notes for Ruby-level changes.
+- **Webhooks** are shaped by the version set on the endpoint in the Stripe dashboard. It can't be changed after the endpoint is created, and the gem has no say in it. Our code, not the gem, reads payload fields, so an endpoint on another release gives lookups that come back nil without an error. That once made every invoice webhook a silent no-op.
+
+`Stripe::WebhooksController` compares only the release name (the part after the date, e.g. `endive` in `2026-10-28.endive`):
+
+- **A new monthly version in the same release** only adds fields. Bump the pin; leave the endpoint alone.
+- **A new release** has breaking changes. Read Stripe's changelog for it and update the code. Moving the endpoint needs a second one running alongside the old for a while, using `overlap_webhook_signing_secret`. **Follow the numbered steps in the initializer**, and give the user the dashboard and secret steps to do, since they can't be done from here. Don't just bump the pin and swap endpoints after the deploy: deleting an endpoint cancels Stripe's retries for the events it refused, so everything in that window would be lost.
+
+Outside an overlap, an event from another release is reported to Sentry and refused with a 422 so Stripe retries it (up to three days in live mode). During an overlap, the other release's copy is dropped with a 200, because it duplicates one we process, and a late retry of it could undo a topup claw-back.
+
 ## Secrets Management
 
 Gather does **not** use Rails encrypted credentials. Secrets are managed in two places:
@@ -658,7 +727,7 @@ Active Record Encryption keys follow the same pattern — set them as `SETTINGS_
 
 ## Tech Stack
 
-- Ruby 3.2.2, Node.js 18.12.1
+- Ruby 3.2.2, Node.js 24.22.2
 - Rails 8.1, PostgreSQL, Redis, Elasticsearch
 - Devise + OmniAuth (Google OAuth2) for auth
 - Delayed Job for background processing
@@ -680,6 +749,10 @@ System specs (`js: true`) use headless Chrome via Selenium. On macOS the locally
 The Selenium container is started automatically when the devcontainer starts (via `postStartCommand`) using `--network=container:<devcontainer-id>`, which **shares the devcontainer's network namespace**. This means:
 - `*.gatherdev.org` wildcard DNS (configured on the Mac host) resolves to `127.0.0.1` inside Chrome, reaching Capybara's test server
 - VCR already ignores `localhost:4444` (the Selenium WebDriver endpoint)
+
+The node allows three browser sessions (`SE_NODE_MAX_SESSIONS` in `.devcontainer/post-start.sh`), because Capybara keeps one open per driver and specs use up to three (`js`, `desktop`, `mobile`). With one, a run needing a second driver queued until it timed out with `Net::ReadTimeout`. A run that's killed mid-spec can leave its sessions open for up to five minutes; `curl localhost:4444/status` shows the busy slots.
+
+Specs reach Elasticsearch at `elasticsearch:9200` through `SETTINGS__ELASTICSEARCH__HOST` in `containerEnv`, since the config gem doesn't load `settings.local.yml` in test and no host port is published. CI uses the default `127.0.0.1`.
 
 **Why shared network namespace instead of a docker-compose service?** The Mac's wildcard DNS for `*.gatherdev.org` resolves to `127.0.0.1`. In a regular docker-compose service, `127.0.0.1` is that container's own loopback — Capybara's test server isn't there. Sharing the devcontainer's network namespace means Chrome and the test server share the same `127.0.0.1`.
 

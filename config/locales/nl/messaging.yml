@@ -13,10 +13,6 @@
 nl:
   messaging:
     # Ledger descriptions for the setup fees, debited as Telnyx charges them.
-    fees:
-      brand_registration: "Registratie van je organisatie bij de providers" # MT
-      campaign_review: "Beoordeling van je sms-programma door de providers" # MT
-      campaign_prepaid: "Kosten sms-programma, eerste 3 maanden" # MT
     registration_statuses:
       draft: "Niet betaald" # MT
       awaiting_payment: "Wacht op betaling" # MT

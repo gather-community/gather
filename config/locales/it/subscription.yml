@@ -30,10 +30,13 @@ it:
       unknown: "Sconosciuto" # MT
     # Descriptions of the messaging balance transactions a topup creates.
     messaging_transactions:
-      credit: "Ricarica mensile messaggistica" # MT
-      reversal: "Storno della ricarica messaggistica non riscossa" # MT
+      topup_credit: "Ricarica mensile messaggistica" # MT
+      topup_reversal: "Storno della ricarica messaggistica non riscossa" # MT
       setup_credit: "Pagamento di attivazione SMS" # MT
       setup_reversal: "Storno del pagamento di attivazione SMS non riscosso" # MT
+      brand_fee: "Registrazione della tua organizzazione presso gli operatori" # MT
+      review_fee: "Revisione del tuo programma SMS da parte degli operatori" # MT
+      campaign_prepaid: "Tariffa del programma SMS, primi 3 mesi" # MT
     # e.g. "$5.00/month"
     per_month: "%{amount}/mese" # MT
     every_months:

@@ -28,6 +28,10 @@ de:
         phone: "Kontakttelefon" # MT
         website: "Website" # MT
         accept_fees: "Einrichtungsgebühr" # MT
+      feature_flag:
+        name: "Name" # MT
+        mode: "Status" # MT
+        user_ids: "Benutzer" # MT
       # EventletForm (drag-and-drop), for its error messages.
       calendars/eventlet:
         starts_at: "Startzeit" # MT
@@ -39,7 +43,9 @@ de:
         starts_at: "Startzeit" # MT
         ends_at: "Endzeit" # MT
         creator: "Erstellt von" # MT
+        creator_id: "Erstellt von" # MT
         group: "Gruppe" # MT
+        group_id: "Gruppe" # MT
         all_day: "Ganztägiger Termin?" # MT
         kind: "Art" # MT
         note: "Notiz" # MT
@@ -62,6 +68,10 @@ de:
               invalid: "muss 9 Ziffern haben, z. B. 12-3456789" # MT
             postal_code:
               invalid: "muss eine 5-stellige Postleitzahl (ZIP-Code) sein" # MT
+        feature_flag:
+          attributes:
+            name:
+              invalid: "muss mit einem Kleinbuchstaben beginnen und darf nur Kleinbuchstaben, Ziffern und Unterstriche enthalten" # MT
         # EventForm, which takes Calendars::Event's model name.
         calendars/event:
           attributes:
@@ -116,6 +126,7 @@ de:
               in_past: "kann nicht auf eine Zeit in der Vergangenheit geändert werden" # MT
   activerecord:
     models:
+      feature_flag: "Feature-Flag" # MT
       meals/meal: "Mahlzeit" # MT
     attributes:
       user:
@@ -136,6 +147,7 @@ de:
         paypal_email: "PayPal-E-Mail" # MT
         school: "Schule" # MT
         allergies: "Allergien" # MT
+        meal_restriction_ids: "Ernährungseinschränkungen" # MT
         doctor: "Arztpraxis" # MT
         medical: "Medizinische Angaben" # MT
         remember_me: "Angemeldet bleiben, wenn du den Browser schließt" # MT
@@ -143,6 +155,7 @@ de:
         full_access: "Soll die Person vollen Zugang zum System haben?" # MT
         certify_13_or_older: "Ich bestätige, dass diese Person mindestens 13 Jahre alt ist" # MT
         pronouns: "Pronomen" # MT
+        locale: "Standardsprache" # MT
       household:
         name: "Name des Haushalts" # MT
         community_id: "Gemeinschaft" # MT
@@ -432,6 +445,7 @@ de:
           attributes:
             user_id:
               role_not_in_formula: "Die Rolle „%{role}“ passt nicht zur gewählten Preisformel" # MT
+              already_assigned: "Diese Person ist für diese Mahlzeit schon als „%{role}“ eingetragen" # MT
         calendars/event:
           attributes:
             starts_at:

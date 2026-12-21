@@ -1,8 +1,20 @@
 name: RSpec & JS Tests
-on: [push]
+# `push` only fires for branches in this repo, so PRs from forks also need `pull_request`.
+# `pr-screenshots` only holds images for PR descriptions (see CLAUDE.md), so it doesn't need a run.
+on:
+  push:
+    branches-ignore: [pr-screenshots]
+  pull_request:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/develop' && github.ref != 'refs/heads/master' }}
 jobs:
   tests:
     name: Tests
+    # Branches in this repo already run on `push`, so skip their `pull_request` run to avoid running
+    # the suite twice. Fork PRs run on `pull_request` with a read-only token and no secrets, which is
+    # fine because the suite doesn't use any.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-24.04
     env:
       CI: true
@@ -70,7 +82,7 @@ jobs:
       - name: Install node
         uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 24.22.2
       - name: Install yarn
         uses: borales/actions-yarn@v3.0.0
         with:
@@ -82,7 +94,7 @@ jobs:
       - name: Setup test database
         run: |
           cp config/database.yml.ci config/database.yml
-          bin/rails db:setup
+          bin/rails "parallel:setup[2]"
       - name: Configure sysctl limits (for elasticsearch)
         run: |
           sudo swapoff -a
@@ -99,8 +111,17 @@ jobs:
         run: |
           export DISPLAY=:99
           chromedriver --url-base=/wd/hub &
+      - name: Spec runtime cache
+        uses: actions/cache@v4
+        with:
+          path: tmp/parallel_runtime_rspec.log
+          key: spec-runtimes-${{ github.run_id }}
+          restore-keys: spec-runtimes-
       - name: RSpec Tests
-        run: bundle exec rspec --format RSpec::Github::Formatter --format documentation
+        run: >-
+          bundle exec parallel_rspec -n 2 --serialize-stdout --combine-stderr
+          -o "--format RSpec::Github::Formatter --format documentation
+          --format ParallelTests::RSpec::RuntimeLogger --out tmp/parallel_runtime_rspec.log"
       - name: Archive test artifacts
         uses: actions/upload-artifact@v4
         if: success() || failure()

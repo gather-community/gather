@@ -115,6 +115,7 @@ RSpec.configure do |config|
   end
 
   Capybara.always_include_port = true
+  Capybara.default_max_wait_time = 5
   Capybara.server_port = Settings.url.port
   Capybara.app_host = "http://#{Settings.url.host}"
 
@@ -150,12 +151,16 @@ RSpec.configure do |config|
     c.cassette_library_dir = "spec/cassettes"
     c.hook_into(:webmock)
     c.default_cassette_options = {match_requests_on: %i[method uri host path body]}
+    c.filter_sensitive_data("<GATHER_PORT>") { Settings.url.port.to_s }
 
     # Ignore Capybara app server requests and, when using SELENIUM_REMOTE_URL, the WebDriver
     # protocol endpoint (localhost:4444). We can't ignore all of localhost because Mailman API
     # specs use VCR cassettes against localhost:8001.
     c.ignore_hosts("127.0.0.1")
     c.ignore_request { |r| URI(r.uri).then { |u| u.host == "localhost" && u.port == 4444 } }
+
+    # Elasticsearch is 127.0.0.1 on CI but its Docker service name in the devcontainer.
+    c.ignore_hosts(Settings.elasticsearch.host)
 
     c.ignore_hosts("o1375887.ingest.sentry.io")
 

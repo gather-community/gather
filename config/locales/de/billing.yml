@@ -19,7 +19,7 @@ de:
     othcrd: "Sonstige Gutschrift" # MT
     othchg: "Sonstige Belastung" # MT
     late: "Säumnisgebühr" # MT
-    initbal: "Anfangssaldo" # MT
+    initcrd: "Anfangssaldo" # MT
 
   accounts:
     updated: "Konto aktualisiert." # MT

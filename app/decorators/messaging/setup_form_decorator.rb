@@ -8,7 +8,7 @@ module Messaging
     # Rows for the setup fee breakdown, as [label, amount].
     def setup_fee_rows
       Fees.setup_items.map do |key, cents|
-        [h.t("messaging.fees.#{key}"), money(cents)]
+        [h.t("subscription.messaging_transactions.#{key}"), money(cents)]
       end
     end
 

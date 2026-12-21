@@ -19,7 +19,7 @@ nb:
     othcrd: "Annen kreditering" # MT
     othchg: "Annen belastning" # MT
     late: "Forsinkelsesgebyr" # MT
-    initbal: "Inngående saldo" # MT
+    initcrd: "Inngående saldo" # MT
 
   accounts:
     updated: "Kontoen er oppdatert." # MT

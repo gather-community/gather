@@ -38,6 +38,7 @@ fi:
         introduction: "Tietoja yhteisöstäsi" # MT
         country_code: "Maa" # MT
         time_zone: "Aikavyöhyke" # MT
+        locale: "Oletuskieli" # MT
         want_sample_data: "Esimerkkiaineisto" # MT
       communities_signup_action:
         decision: "Toiminto" # MT
@@ -94,6 +95,9 @@ fi:
         ein: "Yhteisösi 9-numeroinen Employer Identification Number (Y-tunnusta vastaava tunnus) IRS:ltä (Yhdysvaltain veroviranomaiselta)." # MT
         email: "Operaattorit voivat ottaa tähän osoitteeseen yhteyttä rekisteröintiin liittyen." # MT
         website: "Yhteisösi verkkosivusto tai sen Gather-osoite." # MT
+      feature_flag:
+        name: "Nimi, jolla koodi hakee lipun, esim. messaging kutsussa FeatureFlag.lookup(\"messaging\"). Pieniä kirjaimia, numeroita ja alaviivoja. Nimeä ei voi muuttaa myöhemmin." # MT
+        user_ids: "Vain nämä käyttäjät näkevät ominaisuuden. Muutokset tulevat voimaan, kun tallennat. Jos tallennat lipun pois päältä tai päällä kaikille, heidät poistetaan." # MT
       markdown_suffix_html: "Voit käyttää <a href='/about/markdown' target='_new'>monipuolista muotoilua</a>." # MT
       communities_signup:
         community_name: "Enintään 20 merkkiä." # MT
@@ -177,10 +181,10 @@ fi:
         joined_on: "Likimääräinen päivämäärä, jolloin liityit yhteisöön" # MT
         job_choosing_proxy_id: "Joku kotitaloutesi ulkopuolelta, joka voi ilmoittautua tehtäviin puolestasi. Kotitaloutesi jäsenet voivat tehdä tämän jo oletuksena." # MT
         email: "Sähköpostiosoite, johon haluat sinuun otettavan yhteyttä. Käytetään myös salasanalla kirjautumiseen." # MT
-        google_email: "Sen Google-tilin sähköpostiosoite, jolla kirjaudut. Ei näy jäsenluettelossa. Pyydä <a href='/roles'>ylläpitäjää</a> muuttamaan tämä tarvittaessa." # MT
         paypal_email: "PayPal-tilisi sähköpostiosoite. Käytetään kokkien kulukorvauksiin. Jätä tyhjäksi, jos haluat käyttää yllä näkyvää pääsähköpostiosoitettasi." # MT
         full_access: "Lapset, joilla ei ole täysiä käyttöoikeuksia, eivät voi kirjautua Gatheriin, mutta he näkyvät jäsenluettelossa. Lapset, joilla on täydet käyttöoikeudet, lasketaan laskutuksessa aikuisiksi." # MT
         certify_13_or_older: "Lasten täytyy olla vähintään 13-vuotiaita voidakseen kirjautua Gatheriin." # MT
+        locale: "Gatherin sähköpostit ja kalenterisyötteet tulevat tällä kielellä. Sivusto käyttää selaimesi kieliasetusta tai kieltä, jonka valitset sivun alareunasta." # MT
       meals_formula:
         is_default: "Jos valittu, tämä hinnoittelukaava on oletuksena valittuna uusia aterioita luotaessa." # MT
         pantry_fee_formatted: "Ruokailijoilta, joiden aterian hinta on 0,00, ei peritä ruokavarastomaksua, vaikka maksu olisi kiinteä." # MT
@@ -223,6 +227,11 @@ fi:
           NON_PROFIT: "Voittoa tavoittelematon yhteisö" # MT
           PRIVATE_PROFIT: "Yksityinen yritys (myös osuuskunnat ja LLC:t)" # MT
           GOVERNMENT: "Julkinen viranomainen" # MT
+      feature_flag:
+        mode:
+          "off": "Pois" # MT
+          selected_users: "Päällä valituille käyttäjille" # MT
+          everyone: "Päällä kaikille" # MT
       calendars_event:
         repeat_frequency:
           none: "Ei koskaan" # MT
@@ -241,8 +250,8 @@ fi:
       communities_signup:
         status:
           all: "Kaikki" # MT
-          pending: "Odottaa" # MT
-          approved: "Hyväksytty" # MT
+          new: "Uusi" # MT
+          creating: "Luodaan" # MT
           denied: "Hylätty" # MT
           created: "Luotu" # MT
           failed: "Epäonnistui" # MT

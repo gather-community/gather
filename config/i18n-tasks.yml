@@ -26,6 +26,9 @@ data:
       line_width: -1
 
 search:
+  # Count keys matched by a dynamic lookup such as t("accounts.payment_badge_alt.#{type}") as used.
+  # i18n-tasks 1.1 always did; since 1.2, unused follows this setting, which defaults to true.
+  strict: false
   paths:
     - app/
     - config/initializers/
@@ -56,9 +59,16 @@ ignore_missing:
   # default_i18n_subject runs in the protected meal_message helper, but action_name is the public
   # normal_message/cancellation_message action that called it, and those keys exist.
   - meal_mailer.meal_message.subject
-  # Sample names for generated demo data, read by Faker (config/initializers/faker.rb). Demo content is
-  # English until new communities get starter content in their own language.
-  - "random_data.*"
+  # First names for sample members, the same in every language (Faker::Name.unisex_name in
+  # config/initializers/faker.rb).
+  - "random_data.unisex_names"
+  # Operator pages (AdminController) always render in English, so their strings are English-only.
+  - "admin.{communities,signups,feature_flags,domains}.*"
+  - "nav_links.admin.{communities,domains,flags}"
+  - "nav_links.admin.communities.*"
+  - "layouts.application.admin_label"
+  - "layouts.footer.return_to_main_site"
+  - "pagination.page_entries_info.community"
 
 # Keys looked up by frameworks or by dynamically built key strings, which the scanner can't see.
 ignore_unused:
@@ -82,8 +92,9 @@ ignore_unused:
   - "calendars.{all,community,my}_*"      # system calendar names
   - "calendars/protocol.durations.*"
   - "roles.index.descriptions.*"  # roles/index.html.erb, by role
-  - "subscription.messaging_transactions.*"  # Stripe::TopupProcessor, by direction
-  - "messaging.{fees,registration_statuses,registration_explanations}.*"  # by fee key and registration status
+  - "subscription.messaging_transactions.*"  # Messaging::Transaction#display_description, by kind
+  - "sample_data.{calendars,shared_guidelines,groups,meals}.*"  # Utils::Generators::Generator#sample_text
+  - "messaging.{registration_statuses,registration_explanations}.*"  # by registration status
   - "calendars.drag.{confirm,confirm_occurrence}"  # calendar_view.js#confirmMove, by series scope
   - "calendars.drag.series.{occurrence,following,series}"  # calendar_view.js#promptForSeriesScope
   - "search.kinds.*"               # SearchHelper#search_result_kind_label, by result kind

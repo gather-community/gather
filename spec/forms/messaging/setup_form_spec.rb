@@ -92,8 +92,8 @@ describe Messaging::SetupForm do
       expect(registration.paid_at).to be_present
       expect(registration.ein).to eq("12-3456789")
       expect(community.messaging_account.balance_cents).to eq(3400)
-      expect(community.messaging_account.transactions.pluck(:description))
-        .to contain_exactly("Monthly messaging topup", "Texting setup payment")
+      expect(community.messaging_account.transactions.pluck(:kind))
+        .to contain_exactly("topup_credit", "setup_credit")
     end
 
     it "waits for a payment that hasn't settled yet (e.g. ACH)" do

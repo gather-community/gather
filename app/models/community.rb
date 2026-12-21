@@ -75,6 +75,14 @@ class Community < ApplicationRecord
   scope :by_one_cmty_first, ->(c) { order(arel_table[:id].not_eq(c.id)) }
   scope :by_name_with_first, ->(c) { by_one_cmty_first(c).by_name }
 
+  # Matches the start of each word of the name (see ApplicationRecord.matching_word_starts), or a
+  # whole slug or ID.
+  scope :matching, lambda { |q|
+    q = q.to_s.strip
+    by_name = matching_word_starts("communities.name", q).or(where(slug: q.downcase))
+    q.match?(/\A\d+\z/) ? by_name.or(where(id: q.to_i)) : by_name
+  }
+
   accepts_nested_attributes_for :restrictions
 
   validates :slug, length: {maximum: SLUG_MAX_LENGTH}
@@ -99,13 +107,16 @@ class Community < ApplicationRecord
   custom_fields :settings, spec: lambda { |_cmty|
     [
       {key: :time_zone, type: :time_zone, required: true, default: "UTC"},
+      # The language new members start with for emails and calendar feeds. They can change theirs.
+      {key: :locale, type: :locale, required: true, default: "en"},
       {key: :default_landing_page, type: :enum, options: %w[meals directory calendars wiki],
        default: "directory", required: true},
       {key: :main_nav_customizations, type: :text},
       {key: :people, type: :group, fields: [
         {key: :default_directory_sort, type: :enum, options: %w[name unit], default: "name", required: true},
         {key: :plain_user_selects, type: :boolean, default: false},
-        {key: :user_custom_fields_spec, type: :spec}
+        {key: :user_custom_fields_spec, type: :spec},
+        {key: :single_sign_on, type: :link, url: Rails.application.routes.url_helpers.sso_secret_path}
       ]},
       {key: :meals, type: :group, fields: [
         {key: :reimb_instructions, type: :markdown},
@@ -124,9 +135,6 @@ class Community < ApplicationRecord
           {key: :early_menu, type: :integer, required: true, default: 10},
           {key: :late_menu, type: :integer, required: true, default: 5}
         ]}
-      ]},
-      {key: :restrictions, type: :group, fields: [
-        {key: :restriction, type: :integer}
       ]},
       {key: :calendars, type: :group, fields: [
         {key: :kinds, type: :string},
@@ -186,6 +194,11 @@ class Community < ApplicationRecord
   # own deactivated placeholder household and is excluded from directories, selects, etc.
   def deleted_member
     households.find_by(deleted_placeholder: true)&.users&.first || create_deleted_member
+  end
+
+  # Gives the community a new single sign-on secret. Apps signed with the old one stop working.
+  def reset_sso_secret!
+    update!(sso_secret: UniqueTokenGenerator.generate(self.class, :sso_secret, type: :hex32))
   end
 
   def subdomain

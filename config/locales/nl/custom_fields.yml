@@ -20,12 +20,14 @@ nl:
         settings:
           main_nav_customizations: "Aanpassingen van het hoofdmenu" # MT
           time_zone: "Tijdzone" # MT
+          locale: "Standaardtaal" # MT
           default_landing_page: "Standaard startpagina" # MT
           people:
             _self: "Mensen" # MT
             default_directory_sort: "Standaardsortering ledenlijst" # MT
             plain_user_selects: "Eenvoudige keuzelijsten voor gebruikers" # MT
             user_custom_fields_spec: "Specificatie van eigen gebruikersvelden" # MT
+            single_sign_on: "Eenmalige aanmelding" # MT
           meals:
             _self: "Maaltijden" # MT
             reimb_instructions: "Instructies voor vergoedingen" # MT
@@ -74,6 +76,11 @@ nl:
               fee_type: "Soort boete" # MT
               threshold: "Drempel" # MT
               amount: "Bedrag" # MT
+    link_texts:
+      community:
+        settings:
+          people:
+            single_sign_on: "Geheim bekijken/opnieuw instellen" # MT
     hints:
       community:
         settings:

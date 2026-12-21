@@ -96,8 +96,6 @@ Gather/HardCodedString:
   Include:
     - app/**/*.rb
   Exclude:
-    # Starter content for new communities, translated in the release phase of the i18n plan.
-    - app/models/utils/generators/**/*.rb
     # Mail that only goes to Gather staff (exempt per CLAUDE.md).
     - app/mailers/system_mailer.rb
     - app/mailers/test_mailer.rb

@@ -12,11 +12,6 @@
 # ======================================================================================================
 fi:
   messaging:
-    # Ledger descriptions for the setup fees, debited as Telnyx charges them.
-    fees:
-      brand_registration: "Organisaatiosi rekisteröinti operaattoreille" # MT
-      campaign_review: "Operaattoreiden suorittama tekstiviestiohjelmasi tarkistus" # MT
-      campaign_prepaid: "Tekstiviestiohjelman maksu, ensimmäiset 3 kuukautta" # MT
     registration_statuses:
       draft: "Maksamatta" # MT
       awaiting_payment: "Odottaa maksua" # MT

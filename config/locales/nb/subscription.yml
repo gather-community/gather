@@ -30,10 +30,13 @@ nb:
       unknown: "Ukjent" # MT
     # Descriptions of the messaging balance transactions a topup creates.
     messaging_transactions:
-      credit: "Månedlig påfylling for meldinger" # MT
-      reversal: "Tilbakeføring av påfylling for meldinger som ikke ble betalt" # MT
+      topup_credit: "Månedlig påfylling for meldinger" # MT
+      topup_reversal: "Tilbakeføring av påfylling for meldinger som ikke ble betalt" # MT
       setup_credit: "Oppstartsbetaling for SMS" # MT
       setup_reversal: "Tilbakeføring av oppstartsbetaling for SMS som ikke ble betalt" # MT
+      brand_fee: "Operatørenes registrering av organisasjonen din" # MT
+      review_fee: "Operatørenes gjennomgang av SMS-programmet ditt" # MT
+      campaign_prepaid: "Avgift for SMS-programmet, de første 3 månedene" # MT
     # e.g. "$5.00/month"
     per_month: "%{amount}/måned" # MT
     every_months:

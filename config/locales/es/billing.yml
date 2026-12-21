@@ -19,7 +19,7 @@ es:
     othcrd: "Otro abono" # MT
     othchg: "Otro cargo" # MT
     late: "Recargo por demora" # MT
-    initbal: "Saldo inicial" # MT
+    initcrd: "Saldo inicial" # MT
 
   accounts:
     updated: "Cuenta actualizada." # MT

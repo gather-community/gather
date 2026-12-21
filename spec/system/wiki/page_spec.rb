@@ -4,7 +4,7 @@ require "rails_helper"
 
 describe "pages", js: true do
   let(:actor) { create(:user, first_name: "Jane", last_name: "Doe") }
-  let(:other_community) { create(:community, cluster: actor.cluster) }
+  let(:other_community) { create(:community) }
   let!(:decoy_page) { create(:wiki_page, community: other_community, title: "Another Page") }
 
   before do
@@ -87,6 +87,14 @@ describe "pages", js: true do
     click_on("Cancel")
     visit("/wiki")
     expect(page).not_to have_content("New content")
+  end
+
+  scenario "cancelling a new page" do
+    visit("/wiki/new")
+    fill_in("Title", with: "Never Mind")
+    click_on("Cancel")
+    expect(page).to have_content("This is your wiki home page!")
+    expect(Wiki::Page.find_by(title: "Never Mind")).to be_nil
   end
 
   scenario "validation error" do

@@ -54,7 +54,7 @@ module Messaging
     def submit_brand
       response = refusable { client.create_brand(**brand_attributes) }
       return if response.nil?
-      debit(:brand_registration, Fees::BRAND_REGISTRATION_CENTS)
+      debit(:brand_fee, Fees::BRAND_REGISTRATION_CENTS)
       registration.update!(status: "brand_pending", telnyx_brand_id: response.fetch("brandId"),
         brand_identity_status: response["identityStatus"], submitted_at: Time.current)
       log("brand_submitted")
@@ -81,7 +81,7 @@ module Messaging
         client.create_campaign(**template.to_telnyx(brand_id: registration.telnyx_brand_id))
       }
       return if response.nil?
-      debit(:campaign_review, Fees::CAMPAIGN_REVIEW_CENTS)
+      debit(:review_fee, Fees::CAMPAIGN_REVIEW_CENTS)
       debit(:campaign_prepaid, Fees::CAMPAIGN_MONTHLY_CENTS * Fees::CAMPAIGN_PREPAID_MONTHS)
       registration.update!(status: "campaign_pending", telnyx_campaign_id: response.fetch("campaignId"),
         campaign_status: response["campaignStatus"], campaign_version: template.version)
@@ -135,9 +135,9 @@ module Messaging
       log("registration_failed", reason: reason.to_s)
     end
 
-    def debit(fee, cents)
+    def debit(kind, cents)
       account = Account.find_or_create_by!(community: registration.community) { |a| a.currency = Fees::CURRENCY }
-      account.transactions.create!(amount_cents: -cents, description: I18n.t("messaging.fees.#{fee}"))
+      account.transactions.create!(amount_cents: -cents, kind: kind.to_s)
     end
 
     def log(event, **data)

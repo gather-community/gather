@@ -28,6 +28,10 @@ nb:
         phone: "Kontakttelefon" # MT
         website: "Nettsted" # MT
         accept_fees: "Oppstartsgebyr" # MT
+      feature_flag:
+        name: "Navn" # MT
+        mode: "Tilstand" # MT
+        user_ids: "Brukere" # MT
       # EventletForm (drag-and-drop), for its error messages.
       calendars/eventlet:
         starts_at: "Starttid" # MT
@@ -39,7 +43,9 @@ nb:
         starts_at: "Starttid" # MT
         ends_at: "Sluttid" # MT
         creator: "Opprettet av" # MT
+        creator_id: "Opprettet av" # MT
         group: "Gruppe" # MT
+        group_id: "Gruppe" # MT
         all_day: "Heldagshendelse?" # MT
         kind: "Type" # MT
         note: "Merknad" # MT
@@ -62,6 +68,10 @@ nb:
               invalid: "må være 9 sifre, som 12-3456789" # MT
             postal_code:
               invalid: "må være et femsifret postnummer (ZIP)" # MT
+        feature_flag:
+          attributes:
+            name:
+              invalid: "må begynne med en liten bokstav og kan bare inneholde små bokstaver, tall og understreker" # MT
         # EventForm, which takes Calendars::Event's model name.
         calendars/event:
           attributes:
@@ -116,6 +126,7 @@ nb:
               in_past: "kan ikke endres til et tidspunkt som har vært" # MT
   activerecord:
     models:
+      feature_flag: "Funksjonsflagg" # MT
       meals/meal: "Måltid" # MT
     attributes:
       user:
@@ -136,6 +147,7 @@ nb:
         paypal_email: "PayPal-e-post" # MT
         school: "Skole" # MT
         allergies: "Allergier" # MT
+        meal_restriction_ids: "Kostrestriksjoner" # MT
         doctor: "Lege" # MT
         medical: "Medisinsk informasjon" # MT
         remember_me: "Forbli innlogget etter at du lukker nettleseren" # MT
@@ -143,6 +155,7 @@ nb:
         full_access: "Skal brukeren ha full tilgang til systemet?" # MT
         certify_13_or_older: "Jeg bekrefter at denne brukeren er 13 år eller eldre" # MT
         pronouns: "Pronomen" # MT
+        locale: "Standardspråk" # MT
       household:
         name: "Navn på husstanden" # MT
         community_id: "Fellesskap" # MT
@@ -432,6 +445,7 @@ nb:
           attributes:
             user_id:
               role_not_in_formula: "Rollen «%{role}» passer ikke med den valgte formelen" # MT
+              already_assigned: "Denne personen er allerede påmeldt som «%{role}» for dette måltidet" # MT
         calendars/event:
           attributes:
             starts_at:

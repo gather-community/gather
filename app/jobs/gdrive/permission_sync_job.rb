@@ -3,6 +3,10 @@
 module GDrive
   # Parent class for permission sync jobs.
   class PermissionSyncJob < BaseJob
+    # A sync waits for its advisory locks for up to 120 seconds. When it can't get them, e.g. while a
+    # big group's item sync is running, the sync must still happen later or a removal could be lost.
+    retry_on(WithAdvisoryLock::FailedToAcquireLock, wait: :polynomially_longer)
+
     protected
 
     attr_accessor :community, :wrapper
@@ -32,6 +36,25 @@ module GDrive
 
     def access_level_cmp(level_a, level_b)
       SyncedPermission.level_index(level_a) <=> SyncedPermission.level_index(level_b)
+    end
+
+    # Applies the changes for each permission in turn. One permission failing must not stop the
+    # rest, or every removal after it would be skipped on every run. So a Google client error is
+    # reported and we move on. Rate limit and server errors aren't client errors, so they still
+    # end the job and BaseJob retries it, which starts over from fresh data.
+    def apply_all_permission_changes(permissions)
+      permissions.each do |permission|
+        apply_permission_changes(permission)
+      rescue Google::Apis::ClientError => error
+        Gather::ErrorReporter.instance.report(error, data: {
+          job: self.class.name,
+          item_id: permission.item_id,
+          item_external_id: permission.item_external_id,
+          user_id: permission.user_id,
+          access_level: permission.access_level,
+          inherited_access_level: permission.inherited_access_level
+        })
+      end
     end
 
     def apply_permission_changes(permission)
@@ -140,19 +163,27 @@ module GDrive
         supports_all_drives: true)
       permission.destroy
     rescue Google::Apis::ClientError => error
+      raise unless nothing_to_delete?(error, permission)
+      permission.destroy
+    end
+
+    # Errors from a delete that mean there's nothing for us to remove on this item, so we can just
+    # drop the local record to match.
+    def nothing_to_delete?(error, permission)
       if error.message.match?(/notFound: Permission not found/)
-        # If the permission was not found, no problem!
-        # Just go ahead and destroy the permission to match.
         log("Permission not found, skipping delete", permission)
-        permission.destroy
       elsif error.message.match?(/cannotModifyInheritedTeamDrivePermission/)
-        # It is ok to swallow these if we are destroying because it just means the supplemental
-        # permission was already destroyed, so it's kind of like the "not found" case
+        # The supplemental permission was already destroyed, so it's kind of like the "not found" case.
         log("Swallowing cannotModifyInheritedTeamDrivePermission", permission)
-        permission.destroy
+      elsif error.message.match?(/cannotDeletePermission/) && permission.inherited_access_level.present?
+        # Google won't delete access that comes from a parent folder. It has to be removed there,
+        # and the next refresh records whatever access remains. We only swallow it when we know the
+        # permission is inherited, since Google gives the same error when we just lack the right to delete.
+        log("Swallowing cannotDeletePermission for inherited permission", permission)
       else
-        raise
+        return false
       end
+      true
     end
 
     def log(message, permission)
@@ -163,6 +194,7 @@ module GDrive
         google_email: permission.google_email,
         item_external_id: permission.item_external_id,
         item_id: permission.item_id,
+        inherited_access_level: permission.inherited_access_level,
         user_id: permission.user_id,
       )
     end

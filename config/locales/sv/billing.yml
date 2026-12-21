@@ -19,7 +19,7 @@ sv:
     othcrd: "Övrig kreditering" # MT
     othchg: "Övrig debitering" # MT
     late: "Förseningsavgift" # MT
-    initbal: "Ingående saldo" # MT
+    initcrd: "Ingående saldo" # MT
 
   accounts:
     updated: "Kontot har uppdaterats." # MT

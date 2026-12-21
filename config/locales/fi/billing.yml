@@ -19,7 +19,7 @@ fi:
     othcrd: "Muu hyvitys" # MT
     othchg: "Muu veloitus" # MT
     late: "Viivästysmaksu" # MT
-    initbal: "Alkusaldo" # MT
+    initcrd: "Alkusaldo" # MT
 
   accounts:
     updated: "Tili päivitetty." # MT

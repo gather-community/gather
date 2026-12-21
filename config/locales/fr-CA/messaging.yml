@@ -12,9 +12,6 @@
 # ======================================================================================================
 fr-CA:
   messaging:
-    fees:
-      campaign_review: "Examen de votre programme de textos par les opérateurs" # MT
-      campaign_prepaid: "Frais du programme de textos, 3 premiers mois" # MT
     registration_explanations:
       draft: "Votre paiement de mise en service n'a pas abouti. Essayez à nouveau de configurer les textos." # MT
       campaign_pending: "Les opérateurs examinent votre programme de textos. Cela prend généralement de 1 à 3 semaines. Nous vous enverrons un courriel une fois l'examen terminé." # MT

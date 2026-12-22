@@ -129,7 +129,7 @@ group :test do
   gem "rspec-github", require: false
 end
 
-gem "stripe", "~> 21.1"
+gem "stripe", "~> 22.0"
 
 # GSM-7/UCS-2 encoding detection and SMS segment counting, for pricing outbound SMS.
 gem "smstools", "~> 0.2"

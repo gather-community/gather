@@ -75,6 +75,12 @@ pricing:
 # Telnyx bearer API key: create in the Mission Control portal under Auth.
 telnyx:
   api_key:
+  # Uncomment to use the fake Telnyx (bin/telnyx-stub) instead of the real API, which bills for 10DLC.
+  # base_url: http://127.0.0.1:4010
+
+# Any URL will do in dev; Telnyx needs one before a texting campaign can be submitted.
+# messaging:
+#   opt_in_screenshot_url: https://example.com/opt-in-screenshot.png
 
 # SMTP2GO API key, for the mail domain migration page. Leave blank unless you're testing it
 # locally. Create in the SMTP2GO dashboard under Settings > API Keys.

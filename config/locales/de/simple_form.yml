@@ -83,6 +83,12 @@ de:
       wiki_page:
         comment: "Ein Kommentar zu dieser Änderung." # MT
     hints:
+      messaging_registration:
+        legal_name: "Genau so, wie bei der IRS registriert." # MT
+        display_name: "Der Name, unter dem deine Gemeinschaft bekannt ist, falls er vom offiziellen Namen abweicht." # MT
+        ein: "Die 9-stellige Employer Identification Number (Steuernummer) deiner Gemeinschaft, von der IRS (der US-Steuerbehörde)." # MT
+        email: "Die Mobilfunkanbieter melden sich eventuell unter dieser Adresse wegen der Registrierung." # MT
+        website: "Die Website deiner Gemeinschaft oder ihre Gather-Adresse." # MT
       feature_flag:
         name: "Der Name, den der Code abfragt, z. B. messaging für FeatureFlag.lookup(\"messaging\"). Kleinbuchstaben, Ziffern und Unterstriche. Er kann später nicht geändert werden." # MT
         user_ids: "Nur diese Benutzer sehen die Funktion. Änderungen werden beim Speichern wirksam. Wenn du das Flag als aus oder für alle an speicherst, werden sie entfernt." # MT
@@ -210,6 +216,11 @@ de:
         round_duration: "Wie lange soll jede Runde dauern? Die Zeit sollte gerade reichen, damit eine durchschnittliche Person in Ruhe wählen kann." # MT
         job_copy_source_id: "Wähle bei Bedarf einen Zeitraum, aus dem beim Anlegen Aufgaben kopiert werden. Mahlzeit-Aufgaben werden nicht kopiert, sondern abgeglichen (siehe unten)." # MT
     options:
+      messaging_registration:
+        entity_type:
+          NON_PROFIT: "Gemeinnützige Organisation" # MT
+          PRIVATE_PROFIT: "Privatunternehmen (auch Genossenschaften und LLCs)" # MT
+          GOVERNMENT: "Behörde" # MT
       feature_flag:
         mode:
           "off": "Aus" # MT

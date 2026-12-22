@@ -114,6 +114,7 @@ describe "deletion dispositions", :without_tenant do
     "Meals::Type" => :none,
     "Meals::UserRestriction" => :destroy,
     "Messaging::Account" => :none,
+    "Messaging::Registration" => :none,
     "Messaging::Transaction" => {creator_id: :nullify},
     "People::EmergencyContact" => :none,
     "People::Guardianship" => :destroy,

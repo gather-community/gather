@@ -33,6 +33,7 @@ it:
       settings: "Impostazioni" # MT
       subscription: "Abbonamento" # MT
       billing: "Fatturazione" # MT
+      texting: "SMS" # MT
       # Shown on pages in machine-translated locales (Gather::Locales::MACHINE_TRANSLATED).
       machine_translated: "Questa pagina è stata tradotta automaticamente e potrebbe contenere errori." # MT
       machine_translated_with_link_html: "Questa pagina è stata tradotta automaticamente e potrebbe contenere errori. %{link}" # MT

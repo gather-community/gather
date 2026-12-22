@@ -63,6 +63,14 @@ module Nav
         icon: "dollar",
         display: :mobile
       )
+      # Reached from the footer, so never shown in the main menu. Its pages still get a subnav.
+      items << customizer.filter_item(
+        name: :messaging,
+        path: h.messaging_settings_path,
+        permitted: messaging_permitted?,
+        icon: "comment",
+        display: :none
+      )
 
       # Add all the new menu items defined as customizations
       items.concat(customizer.extra_items).compact

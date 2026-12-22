@@ -33,6 +33,7 @@ nb:
       settings: "Innstillinger" # MT
       subscription: "Abonnement" # MT
       billing: "Fakturering" # MT
+      texting: "SMS" # MT
       # Shown on pages in machine-translated locales (Gather::Locales::MACHINE_TRANSLATED).
       machine_translated: "Denne siden ble oversatt automatisk og kan inneholde feil." # MT
       machine_translated_with_link_html: "Denne siden ble oversatt automatisk og kan inneholde feil. %{link}" # MT

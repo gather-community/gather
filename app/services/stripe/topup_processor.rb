@@ -81,7 +81,7 @@ module Stripe
     def post_transaction(account, line, delta)
       account.transactions.create!(
         amount_cents: delta,
-        kind: delta.positive? ? "topup_credit" : "topup_reversal",
+        kind: transaction_kind(line, delta),
         stripe_invoice_line_item_id: line.id,
         stripe_event_id: event&.id
       )
@@ -91,6 +91,14 @@ module Stripe
         description: delta.positive? ? "Credited messaging topup" : "Clawed back messaging topup",
         amount_cents: delta, line_item: line.id
       )
+    end
+
+    # The texting setup fee is a one-time invoice item on the topup's first invoice (see
+    # MessagingTopupManager#start_with_setup!); every other topup line is the monthly subscription item.
+    def transaction_kind(line, delta)
+      parent = line.respond_to?(:parent) ? line.parent : nil
+      prefix = (parent&.type == "invoice_item_details") ? "setup" : "topup"
+      "#{prefix}_#{delta.positive? ? "credit" : "reversal"}"
     end
 
     def topup_lines

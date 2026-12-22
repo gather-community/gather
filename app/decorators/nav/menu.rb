@@ -38,6 +38,12 @@ module Nav
       h.current_community
     end
 
+    # Texting pages: admins, while the feature is behind its flag.
+    def messaging_permitted?
+      community.present? && user.present? && FeatureFlag.lookup("messaging").on?(user) &&
+        Messaging::MessagingPolicy.new(user, community).administer?
+    end
+
     def sign_out_item
       {
         name: :sign_out,

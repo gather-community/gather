@@ -286,6 +286,66 @@ Reset and re-populate the index:
 bin/rails search:reindex
 ```
 
+## Texting (Telnyx) in Dev
+
+Only required if working on texting setup. It's behind the `messaging` feature flag, and only US communities can set it up.
+
+Telnyx has no sandbox for 10DLC registration, and every brand or campaign submitted to the real API is billed ($4.50 and $15). So in dev, Gather talks to a fake Telnyx instead ([lib/dev/telnyx_stub.ru](lib/dev/telnyx_stub.ru)). It keeps everything in memory and charges nothing. The Stripe side still runs, in test mode.
+
+1. Start the fake Telnyx and leave it running:
+
+   ```bash
+   bin/telnyx-stub
+   ```
+
+2. Point dev at it, and give it an opt-in screenshot URL (any URL will do), in `config/settings.local.yml`. Then restart the Rails server.
+
+   ```yaml
+   telnyx:
+     base_url: http://127.0.0.1:4010
+   messaging:
+     opt_in_screenshot_url: https://example.com/opt-in-screenshot.png
+   ```
+
+3. Turn on the flag in the console: `FeatureFlag.find_or_create_by!(name: "messaging").update!(status: true)`.
+
+4. Run a job worker (`bin/delayed_job run`). It submits the brand once the setup payment has gone through.
+
+5. Setup charges the community's Gather subscription in Stripe, so the community needs an active one with a payment method (a test card such as 4242 4242 4242 4242). Follow the Texting link in the page footer (admins only) and fill in the setup form.
+
+In dev, nothing checks pending registrations with Telnyx on a schedule. To have them checked, run:
+
+```bash
+bin/rails "jobs:enqueue[Messaging::AdvanceRegistrationsJob]"
+```
+
+### Test EINs
+
+Like Stripe's test cards, these EINs make the fake Telnyx fail on purpose. Any other EIN succeeds: the brand is verified at once, and the campaign is approved 2 minutes after it's submitted. Set `TELNYX_STUB_DELAY` (seconds) when starting the fake to change the wait.
+
+| EIN | What the fake Telnyx does | Where the registration ends up |
+| --- | --- | --- |
+| `00-0000001` | Refuses the brand (400) | Failed at once |
+| `00-0000002` | Server error (500) on every brand request | Stays waiting while the job retries |
+| `00-0000003` | Brand registration fails | Failed, with a reason |
+| `00-0000004` | Brand OK, but the EIN isn't verified | Failed, with a reason |
+| `00-0000005` | Brand pending for 2 minutes, then verified | Brand pending, then a normal campaign |
+| `00-0000006` | Refuses the campaign (400) | Failed after the brand is accepted |
+| `00-0000007` | Carriers reject the campaign after 2 minutes | Failed, with a reason |
+| `00-0000008` | The Campaign Registry fails the campaign after 2 minutes | Failed, with a reason |
+
+### Starting over
+
+To try setup again on the same community (with another test EIN, say), reset it:
+
+```bash
+bin/rails "dev:reset_texting[test-achok]"
+```
+
+This cancels the community's monthly texting package in Stripe and deletes its registration, package and texting ledger. It only runs in development with a Stripe test key.
+
+If you run several dev envs, give each its own port with `TELNYX_STUB_PORT` and match it in `base_url`.
+
 ## Mailman 3 Setup
 
 Only required if working on mailing list integration.

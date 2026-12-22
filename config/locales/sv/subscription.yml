@@ -31,6 +31,11 @@ sv:
     messaging_transactions:
       topup_credit: "Månatlig påfyllning för meddelanden" # MT
       topup_reversal: "Återföring av en påfyllning för meddelanden som inte betalades" # MT
+      setup_credit: "Startbetalning för sms" # MT
+      setup_reversal: "Återföring av en startbetalning för sms som inte betalades" # MT
+      brand_fee: "Operatörernas registrering av din organisation" # MT
+      review_fee: "Operatörernas granskning av ditt sms-program" # MT
+      campaign_prepaid: "Avgift för sms-programmet, de första 3 månaderna" # MT
     per_month: "%{amount}/månad" # MT
     every_months:
       one: "%{amount} var %{count}:e månad" # MT
@@ -90,6 +95,7 @@ sv:
         add: "Lägg till" # MT
         next_payment_date: "Nästa betalning" # MT
         status: "Status" # MT
+        set_up_texting: "Konfigurera sms" # MT
       messaging_topup_modal:
         title: "Månatlig påfyllning för meddelanden" # MT
         intro: "Välj hur mycket meddelandesaldo som ska fyllas på varje månad. Din sparade betalningsmetod debiteras automatiskt." # MT

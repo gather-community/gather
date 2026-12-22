@@ -31,6 +31,11 @@ es:
     messaging_transactions:
       topup_credit: "Recarga mensual de mensajería" # MT
       topup_reversal: "Anulación de una recarga de mensajería no cobrada" # MT
+      setup_credit: "Pago de alta de SMS" # MT
+      setup_reversal: "Anulación de un pago de alta de SMS no cobrado" # MT
+      brand_fee: "Registro de tu organización ante las operadoras" # MT
+      review_fee: "Revisión de tu programa de SMS por las operadoras" # MT
+      campaign_prepaid: "Cuota del programa de SMS, primeros 3 meses" # MT
     per_month: "%{amount}/mes" # MT
     every_months:
       one: "%{amount} cada %{count} mes" # MT
@@ -90,6 +95,7 @@ es:
         add: "Añadir" # MT
         next_payment_date: "Fecha del próximo pago" # MT
         status: "Estado" # MT
+        set_up_texting: "Configurar SMS" # MT
       messaging_topup_modal:
         title: "Recarga mensual de mensajería" # MT
         intro: "Elige cuánto crédito de mensajería añadir a tu saldo cada mes. Se cobra automáticamente a tu método de pago registrado." # MT

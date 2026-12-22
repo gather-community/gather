@@ -32,6 +32,11 @@ fi:
     messaging_transactions:
       topup_credit: "Kuukausittainen viestintäsaldon täydennys" # MT
       topup_reversal: "Perimättä jääneen viestintäsaldon täydennyksen peruutus" # MT
+      setup_credit: "Tekstiviestien käyttöönottomaksu" # MT
+      setup_reversal: "Perimättä jääneen tekstiviestien käyttöönottomaksun peruutus" # MT
+      brand_fee: "Organisaatiosi rekisteröinti operaattoreille" # MT
+      review_fee: "Operaattoreiden suorittama tekstiviestiohjelmasi tarkistus" # MT
+      campaign_prepaid: "Tekstiviestiohjelman maksu, ensimmäiset 3 kuukautta" # MT
     # e.g. "$5.00/month"
     per_month: "%{amount}/kk" # MT
     every_months:
@@ -94,6 +99,7 @@ fi:
         add: "Lisää" # MT
         next_payment_date: "Seuraava maksupäivä" # MT
         status: "Tila" # MT
+        set_up_texting: "Ota tekstiviestit käyttöön" # MT
       messaging_topup_modal:
         title: "Viestintäsaldon kuukausitäydennys" # MT
         intro: "Valitse, kuinka paljon viestintäsaldoa lisätään saldoosi joka kuukausi. Tallennettua maksutapaasi veloitetaan automaattisesti." # MT

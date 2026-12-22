@@ -83,6 +83,12 @@ es:
       wiki_page:
         comment: "Un comentario sobre este cambio." # MT
     hints:
+      messaging_registration:
+        legal_name: "Exactamente como está registrado en el IRS." # MT
+        display_name: "El nombre por el que se conoce a tu comunidad, si es distinto del nombre legal." # MT
+        ein: "El número de identificación patronal (Employer Identification Number) de 9 dígitos de tu comunidad, emitido por el IRS (la agencia tributaria de EE. UU.)." # MT
+        email: "Las operadoras pueden escribir a esta dirección sobre el registro." # MT
+        website: "El sitio web de tu comunidad o su dirección de Gather." # MT
       feature_flag:
         name: "El nombre que busca el código, p. ej. messaging para FeatureFlag.lookup(\"messaging\"). Letras minúsculas, números y guiones bajos. No se puede cambiar después." # MT
         user_ids: "Solo estos usuarios ven la función. Los cambios se aplican al guardar. Si guardas el indicador como desactivado o activado para todos, se quitan." # MT
@@ -210,6 +216,11 @@ es:
         round_duration: "¿Cuánto debe durar cada ronda? Debería haber el tiempo justo para que una persona media elija con calma." # MT
         job_copy_source_id: "Si quieres, elige un período del que copiar las tareas al crear este. Las tareas de comidas no se copiarán; deben sincronizarse (ver abajo)." # MT
     options:
+      messaging_registration:
+        entity_type:
+          NON_PROFIT: "Sin ánimo de lucro" # MT
+          PRIVATE_PROFIT: "Empresa privada (incluidas cooperativas y LLC)" # MT
+          GOVERNMENT: "Gobierno" # MT
       feature_flag:
         mode:
           "off": "Desactivado" # MT

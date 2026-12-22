@@ -94,6 +94,7 @@ ignore_unused:
   - "roles.index.descriptions.*"  # roles/index.html.erb, by role
   - "subscription.messaging_transactions.*"  # Messaging::Transaction#display_description, by kind
   - "sample_data.{calendars,shared_guidelines,groups,meals}.*"  # Utils::Generators::Generator#sample_text
+  - "messaging.{registration_statuses,registration_explanations}.*"  # by registration status
   - "calendars.drag.{confirm,confirm_occurrence}"  # calendar_view.js#confirmMove, by series scope
   - "calendars.drag.series.{occurrence,following,series}"  # calendar_view.js#promptForSeriesScope
   - "search.kinds.*"               # SearchHelper#search_result_kind_label, by result kind

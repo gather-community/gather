@@ -237,8 +237,8 @@ GEM
       database_cleaner-core (~> 2.0)
     database_cleaner-core (2.0.1)
     date (3.7.1)
-    debug (1.12.0)
-      irb (~> 1.10)
+    debug (1.13.1)
+      irb (~> 1.17)
       reline (>= 0.3.8)
     declarative (0.0.20)
     deep_merge (1.2.2)
@@ -611,7 +611,7 @@ GEM
       logger
       prism (>= 1.6.0)
       tsort
-    rdoc (8.1.0)
+    rdoc (8.2.0)
       erb
       prism (>= 1.6.0)
       rbs (>= 4.0.0)

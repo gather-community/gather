@@ -224,9 +224,9 @@ fi:
     options:
       messaging_registration:
         entity_type:
-          NON_PROFIT: "Voittoa tavoittelematon yhteisö" # MT
-          PRIVATE_PROFIT: "Yksityinen yritys (myös osuuskunnat ja LLC:t)" # MT
-          GOVERNMENT: "Julkinen viranomainen" # MT
+          NON_PROFIT: "Voittoa tavoittelematon yhteisö (501(c)(3) tai vastaava)" # MT
+          PRIVATE_PROFIT: "Yksityinen, voittoa tavoitteleva (yksityiset yritykset: LLC, Inc jne.)" # MT
+          GOVERNMENT: "Julkinen viranomainen (liittovaltion, osavaltion tai paikallinen)" # MT
       feature_flag:
         mode:
           "off": "Pois" # MT

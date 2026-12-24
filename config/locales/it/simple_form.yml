@@ -224,9 +224,9 @@ it:
     options:
       messaging_registration:
         entity_type:
-          NON_PROFIT: "Ente non profit" # MT
-          PRIVATE_PROFIT: "Azienda privata (incluse cooperative e LLC)" # MT
-          GOVERNMENT: "Ente pubblico" # MT
+          NON_PROFIT: "Ente non profit (501(c)(3) o equivalente)" # MT
+          PRIVATE_PROFIT: "Privato a scopo di lucro (aziende private: LLC, Inc, ecc.)" # MT
+          GOVERNMENT: "Ente pubblico (federale, statale o locale)" # MT
       feature_flag:
         mode:
           "off": "Disattivato" # MT

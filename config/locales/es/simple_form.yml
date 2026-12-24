@@ -218,9 +218,9 @@ es:
     options:
       messaging_registration:
         entity_type:
-          NON_PROFIT: "Sin ánimo de lucro" # MT
-          PRIVATE_PROFIT: "Empresa privada (incluidas cooperativas y LLC)" # MT
-          GOVERNMENT: "Gobierno" # MT
+          NON_PROFIT: "Sin ánimo de lucro (501(c)(3) o equivalente)" # MT
+          PRIVATE_PROFIT: "Privada con ánimo de lucro (empresas privadas: LLC, Inc, etc.)" # MT
+          GOVERNMENT: "Gobierno (federal, estatal o local)" # MT
       feature_flag:
         mode:
           "off": "Desactivado" # MT

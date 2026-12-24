@@ -216,9 +216,9 @@ en:
     options:
       messaging_registration:
         entity_type:
-          NON_PROFIT: "Nonprofit"
-          PRIVATE_PROFIT: "Private company (including co-ops and LLCs)"
-          GOVERNMENT: "Government"
+          NON_PROFIT: "Non-profit (501(c)(3) or equivalent)"
+          PRIVATE_PROFIT: "Private for-profit (private companies: LLC, Inc, etc.)"
+          GOVERNMENT: "Government (federal, state, or local government)"
       feature_flag:
         mode:
           "off": "Off"

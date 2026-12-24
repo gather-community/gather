@@ -224,7 +224,7 @@ fi:
     options:
       messaging_registration:
         entity_type:
-          NON_PROFIT: "Voittoa tavoittelematon yhteisö (501(c)(3) tai vastaava)" # MT
+          NON_PROFIT: "Voittoa tavoittelematon yhteisö (verovapaa, 501(c)(3) tai vastaava)" # MT
           PRIVATE_PROFIT: "Yksityiset yritykset (LLC, Inc, osuuskunta jne.)" # MT
           GOVERNMENT: "Julkinen viranomainen (liittovaltion, osavaltion tai paikallinen)" # MT
       feature_flag:

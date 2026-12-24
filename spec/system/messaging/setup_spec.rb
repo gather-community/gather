@@ -46,7 +46,7 @@ describe "texting setup" do
   def fill_in_organization
     fill_in("Legal name", with: "Sunny Hill Cohousing Association")
     fill_in("Name people know you by", with: "Sunny Hill")
-    select("Non-profit (501(c)(3) or equivalent)", from: "Type of organization")
+    select("Non-profit (tax exempt, 501(c)(3) or equivalent)", from: "Type of organization")
     fill_in("EIN", with: "12-3456789")
     fill_in("Street address", with: "1 Main St")
     fill_in("City", with: "Ithaca")

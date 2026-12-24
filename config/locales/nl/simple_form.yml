@@ -224,7 +224,7 @@ nl:
     options:
       messaging_registration:
         entity_type:
-          NON_PROFIT: "Non-profitorganisatie (501(c)(3) of gelijkwaardig)" # MT
+          NON_PROFIT: "Non-profitorganisatie (belastingvrijgesteld, 501(c)(3) of gelijkwaardig)" # MT
           PRIVATE_PROFIT: "Privébedrijven (LLC, Inc, coöperatie, enz.)" # MT
           GOVERNMENT: "Overheid (federale, staats- of lokale overheid)" # MT
       feature_flag:

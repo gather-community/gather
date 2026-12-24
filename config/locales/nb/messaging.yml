@@ -57,10 +57,10 @@ nb:
         per_100: "%{amount} per 100 (én SMS til 20 personer teller som 20)" # MT
         costs_hint: "Dette er avgiftene til operatørene og SMS-leverandøren vår, som vi videreformidler til kostpris. Oppstartsgebyret refunderes ikke, selv om operatørene ikke godkjenner registreringen din." # MT
         package: "Månedspakke" # MT
-        package_hint: "Pakken din belastes hver måned og legges til meldingssaldoen din. Faste kostnader på %{fixed} trekkes fra den hver måned, og resten betaler for SMS." # MT
+        package_hint: "Pakken din belastes hver måned og legges til meldingssaldoen din. Faste kostnader på %{fixed} trekkes fra den hver måned, og resten betaler for SMS. Hver person en SMS går til, teller som én SMS, så en SMS til en gruppe på 20 bruker 20. Lange SMS teller som to eller flere." # MT
         package_option:
-          one: "%{amount}/måned (omtrent %{count} SMS)" # MT
-          other: "%{amount}/måned (omtrent %{count} SMS)" # MT
+          one: "%{amount}/måned (omtrent %{count} SMS, hver mottaker telles)" # MT
+          other: "%{amount}/måned (omtrent %{count} SMS, hver mottaker telles)" # MT
         organization: "Organisasjonen din" # MT
         organization_hint: "Operatørene sjekker disse opplysningene mot registrene til IRS (de amerikanske skattemyndighetene), så skriv dem inn nøyaktig slik de står i fellesskapets skattedokumenter." # MT
         campaign: "Hva vi registrerer" # MT

@@ -56,10 +56,10 @@ de:
         per_100: "%{amount} pro 100 (eine SMS an 20 Personen zählt als 20)" # MT
         costs_hint: "Das sind die Gebühren der Mobilfunkanbieter und unseres SMS-Dienstleisters, die wir zum Selbstkostenpreis weitergeben. Die Einrichtungsgebühr wird nicht erstattet, auch wenn die Anbieter deine Registrierung nicht genehmigen." # MT
         package: "Monatspaket" # MT
-        package_hint: "Dein Paket wird jeden Monat berechnet und deinem Nachrichtenguthaben gutgeschrieben. Davon gehen jeden Monat Fixkosten von %{fixed} ab, der Rest bezahlt die SMS." # MT
+        package_hint: "Dein Paket wird jeden Monat berechnet und deinem Nachrichtenguthaben gutgeschrieben. Davon gehen jeden Monat Fixkosten von %{fixed} ab, der Rest bezahlt die SMS. Jede Person, die eine SMS bekommt, zählt als eine SMS, eine SMS an eine Gruppe von 20 verbraucht also 20. Lange SMS zählen als zwei oder mehr." # MT
         package_option:
-          one: "%{amount}/Monat (etwa %{count} SMS)" # MT
-          other: "%{amount}/Monat (etwa %{count} SMS)" # MT
+          one: "%{amount}/Monat (etwa %{count} SMS, pro Person gezählt)" # MT
+          other: "%{amount}/Monat (etwa %{count} SMS, pro Person gezählt)" # MT
         organization: "Deine Organisation" # MT
         organization_hint: "Die Mobilfunkanbieter gleichen diese Angaben mit den Unterlagen der IRS (der US-Steuerbehörde) ab. Gib sie also genau so ein, wie sie in den Steuerunterlagen deiner Gemeinschaft stehen." # MT
         campaign: "Was wir registrieren" # MT

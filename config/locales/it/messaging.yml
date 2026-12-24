@@ -57,10 +57,10 @@ it:
         per_100: "%{amount} ogni 100 (un SMS a 20 persone conta come 20)" # MT
         costs_hint: "Sono le tariffe degli operatori e del nostro fornitore di SMS, addebitate a prezzo di costo. Il costo di attivazione non è rimborsabile, anche se gli operatori non approvano la tua registrazione." # MT
         package: "Pacchetto mensile" # MT
-        package_hint: "Il tuo pacchetto viene addebitato ogni mese e aggiunto al tuo saldo messaggistica. Ogni mese ne vengono detratti costi fissi di %{fixed}, e il resto paga gli SMS." # MT
+        package_hint: "Il tuo pacchetto viene addebitato ogni mese e aggiunto al tuo saldo messaggistica. Ogni mese ne vengono detratti costi fissi di %{fixed}, e il resto paga gli SMS. Ogni persona che riceve un SMS conta come un SMS, quindi un SMS a un gruppo di 20 ne usa 20. Gli SMS lunghi contano come due o più." # MT
         package_option:
-          one: "%{amount}/mese (circa %{count} SMS)" # MT
-          other: "%{amount}/mese (circa %{count} SMS)" # MT
+          one: "%{amount}/mese (circa %{count} SMS, contando ogni persona)" # MT
+          other: "%{amount}/mese (circa %{count} SMS, contando ogni persona)" # MT
         organization: "La tua organizzazione" # MT
         organization_hint: "Gli operatori confrontano questi dati con i registri dell'IRS (il fisco statunitense), quindi inseriscili esattamente come compaiono nei documenti fiscali della tua comunità." # MT
         campaign: "Cosa registreremo" # MT

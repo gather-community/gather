@@ -57,10 +57,10 @@ nl:
         per_100: "%{amount} per 100 (een sms aan 20 personen telt als 20)" # MT
         costs_hint: "Dit zijn de kosten van de providers en van onze sms-dienst, die we tegen kostprijs doorberekenen. De instelkosten worden niet terugbetaald, ook niet als de providers je registratie niet goedkeuren." # MT
         package: "Maandpakket" # MT
-        package_hint: "Je pakket wordt elke maand in rekening gebracht en bij je berichtentegoed opgeteld. Elke maand gaat er %{fixed} aan vaste kosten af, en de rest betaalt de sms'jes." # MT
+        package_hint: "Je pakket wordt elke maand in rekening gebracht en bij je berichtentegoed opgeteld. Elke maand gaat er %{fixed} aan vaste kosten af, en de rest betaalt de sms'jes. Elke persoon die een sms krijgt, telt als één sms, dus een sms aan een groep van 20 gebruikt er 20. Lange sms'jes tellen als twee of meer." # MT
         package_option:
-          one: "%{amount}/maand (ongeveer %{count} sms)" # MT
-          other: "%{amount}/maand (ongeveer %{count} sms'jes)" # MT
+          one: "%{amount}/maand (ongeveer %{count} sms, elke ontvanger telt mee)" # MT
+          other: "%{amount}/maand (ongeveer %{count} sms'jes, elke ontvanger telt mee)" # MT
         organization: "Je organisatie" # MT
         organization_hint: "De providers controleren deze gegevens aan de hand van de gegevens van de IRS (de Amerikaanse belastingdienst), dus vul ze precies zo in als ze in de belastingdocumenten van je gemeenschap staan." # MT
         campaign: "Wat we registreren" # MT

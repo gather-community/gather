@@ -56,10 +56,10 @@ es:
         per_100: "%{amount} por cada 100 (un SMS a 20 personas cuenta como 20)" # MT
         costs_hint: "Son las tarifas de las operadoras y de nuestro proveedor de SMS, que repercutimos a precio de coste. La cuota de alta no es reembolsable, aunque las operadoras no aprueben tu registro." # MT
         package: "Paquete mensual" # MT
-        package_hint: "Tu paquete se cobra cada mes y se añade a tu saldo de mensajería. Cada mes se descuentan de él unos gastos fijos de %{fixed}, y el resto paga los SMS." # MT
+        package_hint: "Tu paquete se cobra cada mes y se añade a tu saldo de mensajería. Cada mes se descuentan de él unos gastos fijos de %{fixed}, y el resto paga los SMS. Cada persona que recibe un SMS cuenta como un SMS, así que un SMS a un grupo de 20 usa 20. Los SMS largos cuentan como dos o más." # MT
         package_option:
-          one: "%{amount}/mes (unos %{count} SMS)" # MT
-          other: "%{amount}/mes (unos %{count} SMS)" # MT
+          one: "%{amount}/mes (unos %{count} SMS, contando a cada persona)" # MT
+          other: "%{amount}/mes (unos %{count} SMS, contando a cada persona)" # MT
         organization: "Tu organización" # MT
         organization_hint: "Las operadoras cotejan estos datos con los registros del IRS (la agencia tributaria de EE. UU.), así que introdúcelos exactamente como aparecen en los documentos fiscales de tu comunidad." # MT
         campaign: "Lo que registraremos" # MT

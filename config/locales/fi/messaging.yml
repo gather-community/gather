@@ -56,10 +56,10 @@ fi:
         per_100: "%{amount} / 100 kpl (yksi tekstiviesti 20 henkilölle lasketaan 20 viestiksi)" # MT
         costs_hint: "Nämä ovat operaattoreiden ja tekstiviestipalvelumme maksuja, jotka veloitamme omakustannushintaan. Käyttöönottomaksua ei palauteta, vaikka operaattorit eivät hyväksyisi rekisteröintiäsi." # MT
         package: "Kuukausipaketti" # MT
-        package_hint: "Pakettisi veloitetaan joka kuukausi ja lisätään viestintäsaldoosi. Siitä vähennetään joka kuukausi %{fixed} kiinteitä kuluja, ja loput käytetään tekstiviesteihin." # MT
+        package_hint: "Pakettisi veloitetaan joka kuukausi ja lisätään viestintäsaldoosi. Siitä vähennetään joka kuukausi %{fixed} kiinteitä kuluja, ja loput käytetään tekstiviesteihin. Jokainen vastaanottaja lasketaan yhdeksi tekstiviestiksi, joten viesti 20 hengen ryhmälle kuluttaa 20. Pitkät viestit lasketaan kahdeksi tai useammaksi." # MT
         package_option:
-          one: "%{amount}/kk (noin %{count} tekstiviesti)" # MT
-          other: "%{amount}/kk (noin %{count} tekstiviestiä)" # MT
+          one: "%{amount}/kk (noin %{count} tekstiviesti, jokainen vastaanottaja lasketaan erikseen)" # MT
+          other: "%{amount}/kk (noin %{count} tekstiviestiä, jokainen vastaanottaja lasketaan erikseen)" # MT
         organization: "Organisaatiosi" # MT
         organization_hint: "Operaattorit vertaavat näitä tietoja IRS:n (Yhdysvaltain veroviranomaisen) rekistereihin, joten kirjoita ne täsmälleen niin kuin ne ovat yhteisösi veroasiakirjoissa." # MT
         campaign: "Mitä rekisteröimme" # MT

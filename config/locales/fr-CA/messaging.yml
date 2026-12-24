@@ -31,8 +31,8 @@ fr-CA:
         per_100_texts: "Textos" # MT
         per_100: "%{amount} les 100 (un texto envoyé à 20 personnes compte pour 20)" # MT
         costs_hint: "Il s'agit des frais des opérateurs et de notre fournisseur de textos, refacturés à prix coûtant. Les frais de mise en service ne sont pas remboursables, même si les opérateurs n'approuvent pas votre enregistrement." # MT
-        package_hint: "Votre forfait est facturé chaque mois et ajouté à votre solde de messagerie. Des coûts fixes de %{fixed} en sont déduits chaque mois, et le reste paie les textos." # MT
+        package_hint: "Votre forfait est facturé chaque mois et ajouté à votre solde de messagerie. Des coûts fixes de %{fixed} en sont déduits chaque mois, et le reste paie les textos. Chaque personne qui reçoit un texto compte pour un texto : un texto envoyé à un groupe de 20 en utilise donc 20. Les textos longs comptent pour deux ou plus." # MT
         package_option:
-          one: "%{amount}/mois (environ %{count} texto)" # MT
-          other: "%{amount}/mois (environ %{count} textos)" # MT
+          one: "%{amount}/mois (environ %{count} texto, en comptant chaque destinataire)" # MT
+          other: "%{amount}/mois (environ %{count} textos, en comptant chaque destinataire)" # MT
         campaign_hint: "Voici le programme de textos que nous enregistrerons pour votre communauté, dans les termes que les opérateurs examineront. Gather le rédige, vous n'avez donc pas besoin de le modifier." # MT

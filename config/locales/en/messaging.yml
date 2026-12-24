@@ -44,10 +44,10 @@ en:
         per_100: "%{amount} per 100 (a text to 20 people counts as 20)"
         costs_hint: "These are the carriers' and our texting provider's fees, passed on at cost. The setup fee isn't refundable, even if the carriers don't approve your registration."
         package: "Monthly Package"
-        package_hint: "Your package is charged every month and added to your messaging balance. Fixed costs of %{fixed} come out of it each month, and the rest pays for texts."
+        package_hint: "Your package is charged every month and added to your messaging balance. Fixed costs of %{fixed} come out of it each month, and the rest pays for texts. Each person a text goes to counts as one text, so a text to a group of 20 uses 20. Long texts count as two or more."
         package_option:
-          one: "%{amount}/month (about %{count} text)"
-          other: "%{amount}/month (about %{count} texts)"
+          one: "%{amount}/month (about %{count} text, counting each recipient)"
+          other: "%{amount}/month (about %{count} texts, counting each recipient)"
         organization: "Your Organization"
         organization_hint: "The carriers check these details against IRS records, so enter them exactly as they appear on your community's tax documents."
         campaign: "What We'll Register"

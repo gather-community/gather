@@ -219,7 +219,7 @@ de:
       messaging_registration:
         entity_type:
           NON_PROFIT: "Gemeinnützige Organisation (501(c)(3) oder gleichwertig)" # MT
-          PRIVATE_PROFIT: "Privat, gewinnorientiert (Privatunternehmen: LLC, Inc usw.)" # MT
+          PRIVATE_PROFIT: "Privatunternehmen (LLC, Inc, Genossenschaft usw.)" # MT
           GOVERNMENT: "Behörde (Bundes-, Landes- oder Kommunalbehörde)" # MT
       feature_flag:
         mode:

@@ -225,7 +225,7 @@ nb:
       messaging_registration:
         entity_type:
           NON_PROFIT: "Ideell organisasjon (501(c)(3) eller tilsvarende)" # MT
-          PRIVATE_PROFIT: "Privat, kommersiell (private selskaper: LLC, Inc osv.)" # MT
+          PRIVATE_PROFIT: "Private selskaper (LLC, Inc, samvirke osv.)" # MT
           GOVERNMENT: "Offentlig myndighet (føderal, delstatlig eller lokal)" # MT
       feature_flag:
         mode:

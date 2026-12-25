@@ -71,16 +71,9 @@ sv:
         title: "Konfigurera sms" # MT
         intro: "Amerikanska operatörer kräver att alla organisationer som skickar sms registrerar sig först. Gather registrerar din gemenskap åt dig med uppgifterna nedan och debiterar din betalningsmetod i Gather för operatörernas avgifter och din första månad med sms." # MT
         costs: "Vad det kostar" # MT
-        setup_costs: "Konfiguration" # MT
-        ongoing_costs: "Löpande kostnader" # MT
         setup_fee: "Startavgift (engångsavgift)" # MT
-        monthly_fixed: "Fasta månadskostnader (programavgift och telefonnummer)" # MT
-        per_month: "%{amount}/månad" # MT
-        per_100_texts: "Sms" # MT
-        per_100: "%{amount} per 100 (ett sms till 20 personer räknas som 20)" # MT
         costs_hint: "Det här är operatörernas och vår sms-leverantörs avgifter, som vi tar ut till självkostnadspris. Startavgiften återbetalas inte, även om operatörerna inte godkänner din registrering." # MT
-        package: "Månadspaket" # MT
-        package_hint: "Ditt paket debiteras varje månad och läggs till ditt meddelandesaldo. Fasta kostnader på %{fixed} dras från det varje månad, och resten betalar för sms. Varje person som får ett sms räknas som ett sms, så ett sms till en grupp på 20 använder 20. Långa sms räknas som två eller fler." # MT
+        package_hint_html: "Ditt paket debiteras varje månad och läggs till ditt meddelandesaldo. <strong>Fasta kostnader på %{fixed}</strong> dras från det varje månad, och resten betalar för sms. Varje person som får ett sms räknas som ett sms, så ett sms till en grupp på 20 använder 20. Långa sms räknas som två eller fler." # MT
         package_option:
           one: "%{amount}/månad (ungefär %{count} sms, varje mottagare räknas)" # MT
           other: "%{amount}/månad (ungefär %{count} sms, varje mottagare räknas)" # MT
@@ -95,9 +88,9 @@ sv:
         sample: "Exempelmeddelande %{number}" # MT
         help_reply: "Svar på HELP" # MT
         opt_out_reply: "Svar på STOP" # MT
-        payment: "Betalning" # MT
         payment_summary: "I dag debiterar vi din betalningsmetod i Gather %{setup_fee} för start plus din första månads paket, och sedan ditt paket varje månad." # MT
         accept_fees: "Jag förstår att startavgiften på %{setup_fee} inte återbetalas, även om operatörerna inte godkänner registreringen." # MT
+        choose_package: "Välj ett paket för att se totalen." # MT
         submit: "Konfigurera och betala" # MT
       create:
         success: "Tack! Vi registrerar din gemenskap hos operatörerna. Den här sidan visar hur det går." # MT

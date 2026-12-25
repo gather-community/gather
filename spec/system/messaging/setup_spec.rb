@@ -44,17 +44,17 @@ describe "texting setup" do
   end
 
   def fill_in_organization
-    fill_in("Legal name", with: "Sunny Hill Cohousing Association")
-    fill_in("Name people know you by", with: "Sunny Hill")
-    select("Non-profit (tax exempt, 501(c)(3) or equivalent)", from: "Type of organization")
+    fill_in("Legal Name", with: "Sunny Hill Cohousing Association")
+    fill_in("Common Name", with: "Sunny Hill")
+    select("Non-profit (tax exempt, 501(c)(3) or equivalent)", from: "Organization Type")
     fill_in("EIN", with: "12-3456789")
-    fill_in("Street address", with: "1 Main St")
+    fill_in("Street Address", with: "1 Main St")
     fill_in("City", with: "Ithaca")
     select("NY", from: "State")
-    fill_in("ZIP code", with: "14850")
-    fill_in("Contact email", with: "admin@example.com")
-    fill_in("Contact phone", with: "607-555-1234")
-    fill_in("Message prefix", with: "Sunny Hill")
+    fill_in("ZIP Code", with: "14850")
+    fill_in("Contact Email", with: "admin@example.com")
+    fill_in("Contact Phone", with: "607-555-1234")
+    fill_in("Message Prefix", with: "Sunny Hill")
   end
 
   it "sets up texting with one payment and shows the registration under way" do
@@ -89,6 +89,21 @@ describe "texting setup" do
     expect(Messaging::AdvanceRegistrationJob).to have_been_enqueued.with(registration.id)
   end
 
+  it "updates the total and the sample texts as the admin chooses", js: true do
+    visit(new_messaging_setup_path)
+    expect(page).to have_content("Choose a package to see the total.")
+    choose("$10.00/month", match: :prefer_exact)
+    expect(page).to have_content("$34.00") # the $24.00 setup fee plus the first month
+    expect(page).to have_content("[#{community.name}] You're unsubscribed")
+
+    fill_in("Message Prefix", with: "[Twelve Oaks]:")
+    expect(page).to have_content("[Twelve Oaks] You're unsubscribed")
+    expect(page).not_to have_content("[#{community.name}]")
+
+    fill_in("Message Prefix", with: "")
+    expect(page).to have_content("[#{community.name}] You're unsubscribed")
+  end
+
   it "keeps the details and shows the reason when the card is declined" do
     allow(Stripe::Subscription).to receive(:create)
       .and_raise(Stripe::CardError.new("Your card was declined.", nil))
@@ -99,7 +114,7 @@ describe "texting setup" do
     click_button("Set Up and Pay")
 
     expect(page).to have_content("Your payment didn't go through: Your card was declined.")
-    expect(page).to have_field("Legal name", with: "Sunny Hill Cohousing Association")
+    expect(page).to have_field("Legal Name", with: "Sunny Hill Cohousing Association")
   end
 
   it "explains what's missing when there's no payment method" do

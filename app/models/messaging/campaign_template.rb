@@ -13,7 +13,7 @@ module Messaging
     # to fix in campaign.yml, not something an admin can correct.
     class InvalidTemplateError < StandardError; end
 
-    attr_reader :community
+    attr_reader :community, :prefix
 
     def self.config
       @config ||= YAML.safe_load_file(PATH).freeze

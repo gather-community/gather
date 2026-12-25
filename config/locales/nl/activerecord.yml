@@ -17,7 +17,7 @@ nl:
       messaging/registration:
         package_cents: "Maandpakket" # MT
         legal_name: "Officiële naam" # MT
-        display_name: "Naam waaronder mensen jullie kennen" # MT
+        display_name: "Gangbare naam" # MT
         entity_type: "Soort organisatie" # MT
         ein: "EIN" # MT
         street: "Adres" # MT
@@ -29,6 +29,8 @@ nl:
         message_prefix: "Berichtvoorvoegsel" # MT
         website: "Website" # MT
         accept_fees: "Instelkosten" # MT
+        setup_fee: "Instellen" # MT
+        total_due: "Vandaag te betalen" # MT
       feature_flag:
         name: "Naam" # MT
         mode: "Status" # MT

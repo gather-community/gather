@@ -98,7 +98,7 @@ describe Messaging::SetupForm do
       params[:message_prefix] = "Zoë's Oaks"
       expect(form).not_to be_valid
       expect(form.errors.full_messages_for(:message_prefix).first)
-        .to start_with("Message prefix can only use")
+        .to start_with("Message Prefix can only use")
       params[:message_prefix] = "Café Oaks" # é is in the basic texting character set
       expect(described_class.new(community: community, user: admin, subscription: subscription,
         params: params)).to be_valid

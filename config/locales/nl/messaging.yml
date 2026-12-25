@@ -71,16 +71,9 @@ nl:
         title: "Sms instellen" # MT
         intro: "Amerikaanse providers eisen dat elke organisatie die sms'jes verstuurt zich eerst registreert. Gather registreert je gemeenschap voor je met de gegevens hieronder en brengt de kosten van de providers en je eerste maand sms in rekening bij je Gather-betaalmethode." # MT
         costs: "Wat het kost" # MT
-        setup_costs: "Instellen" # MT
-        ongoing_costs: "Doorlopende kosten" # MT
         setup_fee: "Instelkosten (eenmalig)" # MT
-        monthly_fixed: "Vaste maandelijkse kosten (programmakosten en telefoonnummer)" # MT
-        per_month: "%{amount}/maand" # MT
-        per_100_texts: "Sms" # MT
-        per_100: "%{amount} per 100 (een sms aan 20 personen telt als 20)" # MT
         costs_hint: "Dit zijn de kosten van de providers en van onze sms-dienst, die we tegen kostprijs doorberekenen. De instelkosten worden niet terugbetaald, ook niet als de providers je registratie niet goedkeuren." # MT
-        package: "Maandpakket" # MT
-        package_hint: "Je pakket wordt elke maand in rekening gebracht en bij je berichtentegoed opgeteld. Elke maand gaat er %{fixed} aan vaste kosten af, en de rest betaalt de sms'jes. Elke persoon die een sms krijgt, telt als één sms, dus een sms aan een groep van 20 gebruikt er 20. Lange sms'jes tellen als twee of meer." # MT
+        package_hint_html: "Je pakket wordt elke maand in rekening gebracht en bij je berichtentegoed opgeteld. Elke maand gaat er <strong>%{fixed} aan vaste kosten</strong> af, en de rest betaalt de sms'jes. Elke persoon die een sms krijgt, telt als één sms, dus een sms aan een groep van 20 gebruikt er 20. Lange sms'jes tellen als twee of meer." # MT
         package_option:
           one: "%{amount}/maand (ongeveer %{count} sms, elke ontvanger telt mee)" # MT
           other: "%{amount}/maand (ongeveer %{count} sms'jes, elke ontvanger telt mee)" # MT
@@ -95,9 +88,9 @@ nl:
         sample: "Voorbeeldbericht %{number}" # MT
         help_reply: "Antwoord op HELP" # MT
         opt_out_reply: "Antwoord op STOP" # MT
-        payment: "Betaling" # MT
         payment_summary: "We brengen vandaag %{setup_fee} voor het instellen plus het pakket van je eerste maand in rekening bij je Gather-betaalmethode, en daarna elke maand je pakket." # MT
         accept_fees: "Ik begrijp dat de instelkosten van %{setup_fee} niet worden terugbetaald, ook niet als de providers de registratie niet goedkeuren." # MT
+        choose_package: "Kies een pakket om het totaal te zien." # MT
         submit: "Instellen en betalen" # MT
       create:
         success: "Bedankt! We registreren je gemeenschap bij de providers. Op deze pagina zie je hoe het ervoor staat." # MT

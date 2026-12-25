@@ -20,22 +20,27 @@ module Messaging
       money(Fees.monthly_fixed_cents)
     end
 
-    # What 100 single-segment texts cost the community, e.g. "$1.08". One text costs about a cent, which
-    # money formatting would round to $0.01.
-    def price_per_100_texts
-      h.format_money(price_per_segment * 100, currency: Fees::CURRENCY)
-    end
-
-    # The package radio options, as [label, cents]. Each label says roughly how many texts are left for
-    # after the fixed monthly costs.
+    # The package radio options, as [label, cents, html_attributes]. Each label says roughly how many texts
+    # are left for after the fixed monthly costs. Each radio carries what's due today if it's chosen, for
+    # the messaging--setup controller to show.
     def package_collection
       package_options.map do |option|
         texts = texts_for(option[:cents])
-        [h.t("messaging.setups.new.package_option", amount: option[:label], count: texts), option[:cents]]
+        [h.t("messaging.setups.new.package_option", amount: option[:label], count: texts), option[:cents],
+          {data: {total: total_for(option[:cents])}}]
       end
     end
 
+    # What's charged today, setup plus the first month of the chosen package, or nil before one is chosen.
+    def total_due
+      total_for(package_cents) if package_cents.present?
+    end
+
     private
+
+    def total_for(cents)
+      money(Fees.setup_cents + cents)
+    end
 
     def money(cents)
       h.format_money(cents.to_d / 100, currency: Fees::CURRENCY)

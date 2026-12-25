@@ -70,16 +70,9 @@ es:
         title: "Configurar SMS" # MT
         intro: "Las operadoras de EE. UU. exigen que toda organización que envíe SMS se registre primero. Gather registra tu comunidad por ti con los datos de abajo y cobra a tu método de pago de Gather las tarifas de las operadoras y tu primer mes de SMS." # MT
         costs: "Lo que cuesta" # MT
-        setup_costs: "Configuración" # MT
-        ongoing_costs: "Costes continuos" # MT
         setup_fee: "Cuota de alta (pago único)" # MT
-        monthly_fixed: "Gastos fijos mensuales (cuota del programa y número de teléfono)" # MT
-        per_month: "%{amount}/mes" # MT
-        per_100_texts: "SMS" # MT
-        per_100: "%{amount} por cada 100 (un SMS a 20 personas cuenta como 20)" # MT
         costs_hint: "Son las tarifas de las operadoras y de nuestro proveedor de SMS, que repercutimos a precio de coste. La cuota de alta no es reembolsable, aunque las operadoras no aprueben tu registro." # MT
-        package: "Paquete mensual" # MT
-        package_hint: "Tu paquete se cobra cada mes y se añade a tu saldo de mensajería. Cada mes se descuentan de él unos gastos fijos de %{fixed}, y el resto paga los SMS. Cada persona que recibe un SMS cuenta como un SMS, así que un SMS a un grupo de 20 usa 20. Los SMS largos cuentan como dos o más." # MT
+        package_hint_html: "Tu paquete se cobra cada mes y se añade a tu saldo de mensajería. Cada mes se descuentan de él unos <strong>gastos fijos de %{fixed}</strong>, y el resto paga los SMS. Cada persona que recibe un SMS cuenta como un SMS, así que un SMS a un grupo de 20 usa 20. Los SMS largos cuentan como dos o más." # MT
         package_option:
           one: "%{amount}/mes (unos %{count} SMS, contando a cada persona)" # MT
           other: "%{amount}/mes (unos %{count} SMS, contando a cada persona)" # MT
@@ -94,9 +87,9 @@ es:
         sample: "Mensaje de ejemplo %{number}" # MT
         help_reply: "Respuesta a HELP" # MT
         opt_out_reply: "Respuesta a STOP" # MT
-        payment: "Pago" # MT
         payment_summary: "Hoy cobraremos a tu método de pago de Gather %{setup_fee} por el alta más el paquete de tu primer mes y, después, tu paquete cada mes." # MT
         accept_fees: "Entiendo que la cuota de alta de %{setup_fee} no es reembolsable, aunque las operadoras no aprueben el registro." # MT
+        choose_package: "Elige un paquete para ver el total." # MT
         submit: "Configurar y pagar" # MT
       create:
         success: "¡Gracias! Estamos registrando tu comunidad ante las operadoras. En esta página puedes ver cómo va." # MT

@@ -71,16 +71,9 @@ it:
         title: "Attiva gli SMS" # MT
         intro: "Gli operatori statunitensi richiedono che ogni organizzazione che invia SMS si registri prima. Gather registra la tua comunità per te, usando i dati qui sotto, e addebita sul tuo metodo di pagamento Gather le tariffe degli operatori e il tuo primo mese di SMS." # MT
         costs: "Quanto costa" # MT
-        setup_costs: "Configurazione" # MT
-        ongoing_costs: "Costi ricorrenti" # MT
         setup_fee: "Costo di attivazione (una tantum)" # MT
-        monthly_fixed: "Costi mensili fissi (tariffa del programma e numero di telefono)" # MT
-        per_month: "%{amount}/mese" # MT
-        per_100_texts: "SMS" # MT
-        per_100: "%{amount} ogni 100 (un SMS a 20 persone conta come 20)" # MT
         costs_hint: "Sono le tariffe degli operatori e del nostro fornitore di SMS, addebitate a prezzo di costo. Il costo di attivazione non è rimborsabile, anche se gli operatori non approvano la tua registrazione." # MT
-        package: "Pacchetto mensile" # MT
-        package_hint: "Il tuo pacchetto viene addebitato ogni mese e aggiunto al tuo saldo messaggistica. Ogni mese ne vengono detratti costi fissi di %{fixed}, e il resto paga gli SMS. Ogni persona che riceve un SMS conta come un SMS, quindi un SMS a un gruppo di 20 ne usa 20. Gli SMS lunghi contano come due o più." # MT
+        package_hint_html: "Il tuo pacchetto viene addebitato ogni mese e aggiunto al tuo saldo messaggistica. Ogni mese ne vengono detratti <strong>costi fissi di %{fixed}</strong>, e il resto paga gli SMS. Ogni persona che riceve un SMS conta come un SMS, quindi un SMS a un gruppo di 20 ne usa 20. Gli SMS lunghi contano come due o più." # MT
         package_option:
           one: "%{amount}/mese (circa %{count} SMS, contando ogni persona)" # MT
           other: "%{amount}/mese (circa %{count} SMS, contando ogni persona)" # MT
@@ -95,9 +88,9 @@ it:
         sample: "Messaggio di esempio %{number}" # MT
         help_reply: "Risposta a HELP" # MT
         opt_out_reply: "Risposta a STOP" # MT
-        payment: "Pagamento" # MT
         payment_summary: "Oggi addebiteremo sul tuo metodo di pagamento Gather %{setup_fee} per l'attivazione più il pacchetto del primo mese, poi il tuo pacchetto ogni mese." # MT
         accept_fees: "Ho capito che il costo di attivazione di %{setup_fee} non è rimborsabile, anche se gli operatori non approvano la registrazione." # MT
+        choose_package: "Scegli un pacchetto per vedere il totale." # MT
         submit: "Attiva e paga" # MT
       create:
         success: "Grazie! Stiamo registrando la tua comunità presso gli operatori. Questa pagina mostra come procede." # MT

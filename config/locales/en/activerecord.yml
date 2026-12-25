@@ -3,20 +3,22 @@ en:
     attributes:
       # Messaging::SetupForm, which takes Messaging::Registration's model name.
       messaging/registration:
-        package_cents: "Monthly package"
-        legal_name: "Legal name"
-        display_name: "Name people know you by"
-        entity_type: "Type of organization"
+        package_cents: "Monthly Package"
+        legal_name: "Legal Name"
+        display_name: "Common Name"
+        entity_type: "Organization Type"
         ein: "EIN"
-        street: "Street address"
+        street: "Street Address"
         city: "City"
         state: "State"
-        postal_code: "ZIP code"
-        email: "Contact email"
-        phone: "Contact phone"
-        message_prefix: "Message prefix"
+        postal_code: "ZIP Code"
+        email: "Contact Email"
+        phone: "Contact Phone"
+        message_prefix: "Message Prefix"
         website: "Website"
         accept_fees: "Setup fee"
+        setup_fee: "Setup"
+        total_due: "Total Due Today"
       # Admin::FeatureFlagForm, which takes FeatureFlag's model name.
       feature_flag:
         name: "Name"

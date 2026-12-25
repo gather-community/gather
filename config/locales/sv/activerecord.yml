@@ -17,7 +17,7 @@ sv:
       messaging/registration:
         package_cents: "Månadspaket" # MT
         legal_name: "Juridiskt namn" # MT
-        display_name: "Namn som folk känner er under" # MT
+        display_name: "Vanligt namn" # MT
         entity_type: "Typ av organisation" # MT
         ein: "EIN" # MT
         street: "Gatuadress" # MT
@@ -29,6 +29,8 @@ sv:
         message_prefix: "Meddelandeprefix" # MT
         website: "Webbplats" # MT
         accept_fees: "Startavgift" # MT
+        setup_fee: "Konfiguration" # MT
+        total_due: "Att betala i dag" # MT
       feature_flag:
         name: "Namn" # MT
         mode: "Läge" # MT

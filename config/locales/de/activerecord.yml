@@ -17,7 +17,7 @@ de:
       messaging/registration:
         package_cents: "Monatspaket" # MT
         legal_name: "Offizieller Name" # MT
-        display_name: "Name, unter dem man euch kennt" # MT
+        display_name: "Gebräuchlicher Name" # MT
         entity_type: "Art der Organisation" # MT
         ein: "EIN" # MT
         street: "Straße und Hausnummer" # MT
@@ -29,6 +29,8 @@ de:
         message_prefix: "Nachrichtenpräfix" # MT
         website: "Website" # MT
         accept_fees: "Einrichtungsgebühr" # MT
+        setup_fee: "Einrichtung" # MT
+        total_due: "Heute fällig" # MT
       feature_flag:
         name: "Name" # MT
         mode: "Status" # MT

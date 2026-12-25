@@ -37,7 +37,7 @@ it:
         private: "I siti Gather sono privati. A parte questa pagina, tutto ciò che si trova sul sito Gather di %{community} è visibile solo a chi accede. Questa pagina è pubblica perché chiunque possa vedere come funziona il programma SMS." # MT
         how_it_works: "Come funziona il programma SMS" # MT
         who: "Solo i residenti di %{community} con un account Gather possono iscriversi, dalle impostazioni delle notifiche in Gather. L'iscrizione è facoltativa e non serve per usare Gather." # MT
-        what: "Chi si iscrive riceve promemoria e aggiornamenti sui pasti a cui è iscritto o che cucina, promemoria sui propri turni di lavoro, avvisi quando l'estratto conto del proprio nucleo familiare è pronto o c'è un pagamento in scadenza, e messaggi che i membri della comunità inviano ai gruppi di cui fa parte. Gli SMS non sono mai pubblicità." # MT
+        what: "Chi si iscrive riceve promemoria e aggiornamenti sui pasti a cui è iscritto o che cucina, promemoria sui propri turni di lavoro, avvisi quando l'estratto conto del proprio nucleo familiare è pronto o c'è un pagamento in scadenza, e annunci inviati ai gruppi di cui fa parte. Gli annunci di gruppo sono a senso unico, e un amministratore della comunità decide quali gruppi possono inviarli. Gli SMS non sono mai pubblicità e le risposte non vengono lette." # MT
         frequency: "La frequenza dei messaggi varia. Potrebbero essere applicati costi per messaggi e dati." # MT
         help_stop: "Rispondi HELP a qualsiasi SMS per ricevere aiuto, o STOP per non ricevere più SMS. I residenti possono anche disattivare gli SMS in Gather in qualsiasi momento." # MT
         sharing: "I numeri di cellulare non vengono mai condivisi con terzi a fini di marketing." # MT

@@ -37,7 +37,7 @@ nb:
         private: "Gather-nettsteder er private. Bortsett fra denne siden kan alt på Gather-nettstedet til %{community} bare ses av folk som logger inn. Denne siden er offentlig, slik at alle kan se hvordan SMS-programmet fungerer." # MT
         how_it_works: "Slik fungerer SMS-programmet" # MT
         who: "Bare beboere i %{community} med en Gather-konto kan melde seg på, fra varslingsinnstillingene sine i Gather. Påmelding er frivillig og trengs ikke for å bruke Gather." # MT
-        what: "De som melder seg på, får påminnelser og oppdateringer om måltider de har meldt seg på eller lager, påminnelser om arbeidsvaktene sine, varsler når husstandens kontoutskrift er klar eller en betaling forfaller, og meldinger som medlemmer av fellesskapet sender til grupper de er med i. SMS-ene er aldri markedsføring." # MT
+        what: "De som melder seg på, får påminnelser og oppdateringer om måltider de har meldt seg på eller lager, påminnelser om arbeidsvaktene sine, varsler når husstandens kontoutskrift er klar eller en betaling forfaller, og kunngjøringer til grupper de er med i. Gruppekunngjøringer går bare én vei, og en administrator i fellesskapet bestemmer hvilke grupper som kan sende dem. SMS-ene er aldri markedsføring, og svar blir ikke lest." # MT
         frequency: "Hvor ofte det kommer meldinger, varierer. Det kan påløpe kostnader for meldinger og data." # MT
         help_stop: "Svar HELP på en SMS for å få hjelp, eller STOP for å slutte å få SMS. Beboere kan også slå av SMS i Gather når som helst." # MT
         sharing: "Mobilnumre deles aldri med tredjeparter til markedsføring." # MT

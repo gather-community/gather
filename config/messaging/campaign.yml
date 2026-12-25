@@ -30,10 +30,16 @@ description: >-
 
   Residents who opt in receive text messages from the community: reminders and updates about meals
   they've signed up for or are cooking, reminders about work shifts they've signed up for, notices
-  that their household's account statement is ready or payment is due, and short messages that
-  community members send to groups they belong to.
+  that their household's account statement is ready or payment is due, and announcements broadcast
+  to community groups they belong to, such as a committee's updates.
 
-  Messages go only to residents of %{community} who have opted in, and are never marketing.
+  Group broadcasts are one-way, not discussion. A community admin turns texting on for each group,
+  and each group sets who may send: its managers, its members, or any adult resident. Senders must
+  be signed-in, verified residents of %{community}.
+
+  Messages go only to residents of %{community} who have opted in, and are never marketing. Replies
+  aren't read or forwarded: anyone who replies gets an automatic text saying replies aren't
+  supported, apart from HELP, STOP and START.
 
 message_flow: >-
   Residents opt in on a page in their community's Gather site, reached from their notification

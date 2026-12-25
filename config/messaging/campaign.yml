@@ -8,7 +8,8 @@
 # Placeholders, filled in by Messaging::CampaignTemplate:
 #   %{community}   the community's name, e.g. "Sunny Hill Cohousing"
 #   %{program}     the program name members see when they opt in, e.g. "Sunny Hill Cohousing texts"
-#   %{opt_in_url}  the community's opt-in page
+#   %{prefix}      what every text starts with, in square brackets, chosen by the admin at setup, e.g.
+#                  "Twelve Oaks" for "[Twelve Oaks] Reminder: ..."
 #   %{program_url} the community's public page about the program, also the brand's website. It shows a
 #                  screenshot of the opt-in page, because reviewers can't sign in to see it.
 #   %{sample_url}  an example meal link in the community, for the sample messages
@@ -25,47 +26,55 @@ usecase: LOW_VOLUME
 
 description: >-
   %{community} is a residential cooperative community that uses Gather, a community management
-  platform, to organize shared meals, work shifts and community groups. Residents who opt in receive
-  text messages from the community: reminders and updates about meals they've signed up for or are
-  cooking, reminders about work shifts they've signed up for, and short messages that community
-  members send to groups they belong to. Messages go only to residents of %{community} who have opted
-  in, and are never marketing.
+  platform, to organize shared meals, work shifts and community groups.
+
+  Residents who opt in receive text messages from the community: reminders and updates about meals
+  they've signed up for or are cooking, reminders about work shifts they've signed up for, and short
+  messages that community members send to groups they belong to.
+
+  Messages go only to residents of %{community} who have opted in, and are never marketing.
 
 message_flow: >-
-  Residents opt in on a page in their community's Gather site (%{opt_in_url}), reached from their
-  notification preferences page or from a group's page. Only signed-in, verified residents of
-  %{community} can reach it. The page explains the program (%{program}), the types of messages sent,
-  that message frequency varies, that message and data rates may apply, that they can reply HELP for
-  help and STOP to cancel, and links to the Privacy Policy (%{privacy_url}). The resident checks an
-  unchecked box agreeing to receive texts and confirms their mobile number, and we text them a code
-  they enter to verify the number. That text also confirms the opt-in. Consent is never a condition of
-  using Gather, and mobile numbers are never shared with third parties for marketing. A public page
-  describes the program and shows a screenshot of the opt-in page: %{program_url}
+  Residents opt in on a page in their community's Gather site, reached from their notification
+  preferences page or from a group's page. Only signed-in, verified residents of
+  %{community} can reach it.
+
+  The page explains the program (%{program}), the types of messages sent, that message frequency
+  varies, that message and data rates may apply, that they can reply HELP for help and STOP to cancel,
+  and links to the Privacy Policy (%{privacy_url}).
+
+  The resident checks an unchecked box agreeing to receive texts and confirms their mobile number, and
+  we text them a code they enter to verify the number. That text also confirms the opt-in.
+
+  Consent is never a condition of using Gather, and mobile numbers are never shared with third parties
+  for marketing.
+
+  A public page describes the program and shows a screenshot of the opt-in page: %{program_url}
 
 samples:
   - >-
-    %{program}: Reminder: you're signed up for the community dinner tonight at 6:30pm. Reply STOP to
+    [%{prefix}] Reminder: you're signed up for the community dinner tonight at 6:30pm. Reply STOP to
     opt out. Details: %{sample_url}
   - >-
-    %{program}: Reminder: your work shift "Kitchen cleanup" starts tomorrow at 10:00am. Reply STOP
+    [%{prefix}] Reminder: your work shift "Kitchen cleanup" starts tomorrow at 10:00am. Reply STOP
     to opt out.
   - >-
-    %{program} (Garden Group, from Pat Lee): Seedlings arrived! Please pick yours up from the
+    [%{prefix}][Garden Group][From: Pat Lee] Seedlings arrived! Please pick yours up from the
     greenhouse by Saturday.
 
 # Telnyx sends this automatically when someone texts START. (The verification code sent from the
 # opt-in page is a separate text, written in Gather, that carries the same disclosures.)
 opt_in_message: >-
-  %{program}: You're subscribed to texts about meals, work shifts and community groups. Msg
+  [%{prefix}] You're subscribed to texts about meals, work shifts and community groups. Msg
   frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to cancel.
 
 # No community URL here: with the longest slug it would push this past Telnyx's 255 characters.
 help_message: >-
-  %{program}: Texts about meals, work shifts and groups from your community on Gather. Help:
+  [%{prefix}] Texts about meals, work shifts and groups from your community on Gather. Help:
   info@gather.coop. Msg & data rates may apply. Reply STOP to cancel.
 
 opt_out_message: >-
-  %{program}: You're unsubscribed and won't get any more texts. Reply START to resubscribe.
+  [%{prefix}] You're unsubscribed and won't get any more texts. Reply START to resubscribe.
 
 opt_in_keywords: START
 opt_out_keywords: STOP,UNSUBSCRIBE,CANCEL,END,QUIT,STOPALL

@@ -92,6 +92,7 @@ fi:
       messaging_registration:
         legal_name: "Täsmälleen niin kuin se on rekisteröity IRS:lle." # MT
         display_name: "Nimi, jolla yhteisösi tunnetaan, jos se poikkeaa virallisesta nimestä." # MT
+        message_prefix: "Tekstiviestien etuliite, josta yhteisön tunnistaa. Se näkyy jokaisen viestin alussa, esimerkiksi \"[Twelve Oaks]\". Valitse jotain lyhyttä, jonka kaikki tunnistavat ja yhdistävät yhteisöösi." # MT
         ein: "Yhteisösi 9-numeroinen Employer Identification Number (Y-tunnusta vastaava tunnus) IRS:ltä (Yhdysvaltain veroviranomaiselta)." # MT
         email: "Operaattorit voivat ottaa tähän osoitteeseen yhteyttä rekisteröintiin liittyen." # MT
       feature_flag:

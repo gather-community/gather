@@ -86,6 +86,7 @@ fr:
       messaging_registration:
         legal_name: "Exactement comme enregistré auprès de l'IRS." # MT
         display_name: "Le nom sous lequel votre communauté est connue, s'il diffère de la raison sociale." # MT
+        message_prefix: "Préfixe des SMS qui identifie la communauté. Il apparaîtra au début de chaque message, par exemple « [Twelve Oaks] ». Choisissez quelque chose de court que tout le monde reconnaîtra et associera à votre communauté." # MT
         ein: "Le numéro d'identification d'employeur (Employer Identification Number) à 9 chiffres de votre communauté, attribué par l'IRS (le fisc américain)." # MT
         email: "Les opérateurs peuvent contacter cette adresse au sujet de l'enregistrement." # MT
       feature_flag:

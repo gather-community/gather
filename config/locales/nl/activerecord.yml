@@ -26,6 +26,7 @@ nl:
         postal_code: "Postcode (ZIP)" # MT
         email: "Contact-e-mail" # MT
         phone: "Contacttelefoon" # MT
+        message_prefix: "Berichtvoorvoegsel" # MT
         website: "Website" # MT
         accept_fees: "Instelkosten" # MT
       feature_flag:
@@ -64,6 +65,8 @@ nl:
           attributes:
             base:
               payment_failed: "Je betaling is niet gelukt: %{reason}" # MT
+            message_prefix:
+              special_characters: "mag alleen letters, cijfers en gangbare leestekens bevatten. Emoji en letters zoals ë maken elke sms duurder." # MT
             ein:
               invalid: "moet uit 9 cijfers bestaan, zoals 12-3456789" # MT
             postal_code:

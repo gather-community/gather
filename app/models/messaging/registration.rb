@@ -23,6 +23,9 @@ module Messaging
 
     # Field lengths match Telnyx's limits for creating a brand.
     NAME_MAX = 100
+    # The prefix that starts every text, in square brackets ("[Twelve Oaks] "). Kept short: it's in every
+    # text, and texts are billed by length.
+    MESSAGE_PREFIX_MAX = 16
     ADDRESS_MAX = 100
     EMAIL_MAX = 100
     PHONE_MAX = 20

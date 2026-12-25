@@ -25,6 +25,7 @@ es:
         postal_code: "Código postal (ZIP)" # MT
         email: "Correo electrónico de contacto" # MT
         phone: "Teléfono de contacto" # MT
+        message_prefix: "Prefijo de los mensajes" # MT
         website: "Sitio web" # MT
         accept_fees: "Cuota de alta" # MT
       feature_flag:
@@ -61,6 +62,8 @@ es:
           attributes:
             base:
               payment_failed: "Tu pago no se completó: %{reason}" # MT
+            message_prefix:
+              special_characters: "solo puede usar letras, números y signos de puntuación comunes. Los emojis y letras como ë encarecen cada SMS." # MT
             ein:
               invalid: "debe tener 9 dígitos, como 12-3456789" # MT
             postal_code:

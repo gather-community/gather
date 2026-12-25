@@ -92,6 +92,7 @@ nb:
       messaging_registration:
         legal_name: "Nøyaktig slik det er registrert hos IRS." # MT
         display_name: "Navnet fellesskapet ditt er kjent under, hvis det er forskjellig fra det juridiske navnet." # MT
+        message_prefix: "Prefiks for SMS som viser hvilket fellesskap meldingen kommer fra. Det står først i alle meldinger, for eksempel «[Twelve Oaks]». Velg noe kort som alle kjenner igjen og forbinder med fellesskapet ditt." # MT
         ein: "Fellesskapets nisifrede Employer Identification Number (organisasjonsnummer) fra IRS (de amerikanske skattemyndighetene)." # MT
         email: "Operatørene kan kontakte denne adressen om registreringen." # MT
       feature_flag:

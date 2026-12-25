@@ -14,7 +14,7 @@ module Messaging
     # The setup form's fields (Messaging::SetupForm).
     def permitted_attributes
       %i[package_cents legal_name display_name entity_type ein street city state postal_code email phone
-        accept_fees]
+        message_prefix accept_fees]
     end
   end
 end

@@ -71,6 +71,8 @@ fr:
         title: "Configurer les SMS" # MT
         intro: "Les opérateurs américains exigent que toute organisation qui envoie des SMS s'enregistre au préalable. Gather enregistre votre communauté pour vous à l'aide des informations ci-dessous et débite votre moyen de paiement Gather des frais des opérateurs et de votre premier mois de SMS." # MT
         costs: "Coûts" # MT
+        setup_costs: "Mise en place" # MT
+        ongoing_costs: "Coûts récurrents" # MT
         setup_fee: "Frais de mise en service (une seule fois)" # MT
         monthly_fixed: "Coûts mensuels fixes (frais du programme et numéro de téléphone)" # MT
         per_month: "%{amount}/mois" # MT
@@ -87,6 +89,7 @@ fr:
         campaign: "Ce que nous enregistrerons" # MT
         campaign_hint: "Voici le programme SMS que nous enregistrerons pour votre communauté, dans les termes que les opérateurs examineront. Gather le rédige, vous n'avez donc pas besoin de le modifier." # MT
         website_hint: "Une page publique sur le programme SMS de votre communauté, créée par Gather, pour que les examinateurs des opérateurs voient qui envoie les SMS et comment fonctionne le programme. En configurant les SMS, vous acceptez que cette page soit publique. Gather n'y renvoie depuis aucun endroit public et demande aux moteurs de recherche de ne pas la référencer." # MT
+        opens_in_new_tab: "S'ouvre dans un nouvel onglet" # MT
         campaign_description: "Description" # MT
         message_flow: "Comment les membres s'inscrivent" # MT
         sample: "Exemple de message %{number}" # MT

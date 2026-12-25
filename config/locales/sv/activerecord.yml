@@ -26,6 +26,7 @@ sv:
         postal_code: "Postnummer (ZIP)" # MT
         email: "Kontakt-e-post" # MT
         phone: "Kontakttelefon" # MT
+        message_prefix: "Meddelandeprefix" # MT
         website: "Webbplats" # MT
         accept_fees: "Startavgift" # MT
       feature_flag:
@@ -64,6 +65,8 @@ sv:
           attributes:
             base:
               payment_failed: "Din betalning gick inte igenom: %{reason}" # MT
+            message_prefix:
+              special_characters: "får bara innehålla bokstäver, siffror och vanliga skiljetecken. Emojier och bokstäver som ë gör varje sms dyrare." # MT
             ein:
               invalid: "måste vara 9 siffror, till exempel 12-3456789" # MT
             postal_code:

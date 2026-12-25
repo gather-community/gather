@@ -26,6 +26,7 @@ it:
         postal_code: "CAP (ZIP code)" # MT
         email: "Email di contatto" # MT
         phone: "Telefono di contatto" # MT
+        message_prefix: "Prefisso dei messaggi" # MT
         website: "Sito web" # MT
         accept_fees: "Costo di attivazione" # MT
       feature_flag:
@@ -64,6 +65,8 @@ it:
           attributes:
             base:
               payment_failed: "Il pagamento non è andato a buon fine: %{reason}" # MT
+            message_prefix:
+              special_characters: "può contenere solo lettere, numeri e la punteggiatura comune. Emoji e lettere come ë rendono ogni SMS più costoso." # MT
             ein:
               invalid: "deve essere di 9 cifre, ad esempio 12-3456789" # MT
             postal_code:

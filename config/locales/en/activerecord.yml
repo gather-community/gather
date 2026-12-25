@@ -14,6 +14,7 @@ en:
         postal_code: "ZIP code"
         email: "Contact email"
         phone: "Contact phone"
+        message_prefix: "Message prefix"
         website: "Website"
         accept_fees: "Setup fee"
       # Admin::FeatureFlagForm, which takes FeatureFlag's model name.
@@ -53,6 +54,8 @@ en:
           attributes:
             base:
               payment_failed: "Your payment didn't go through: %{reason}"
+            message_prefix:
+              special_characters: "can only use letters, numbers and common punctuation. Emoji and letters like ë make every text cost more."
             ein:
               invalid: "must be 9 digits, like 12-3456789"
             postal_code:

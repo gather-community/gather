@@ -71,6 +71,8 @@ sv:
         title: "Konfigurera sms" # MT
         intro: "Amerikanska operatörer kräver att alla organisationer som skickar sms registrerar sig först. Gather registrerar din gemenskap åt dig med uppgifterna nedan och debiterar din betalningsmetod i Gather för operatörernas avgifter och din första månad med sms." # MT
         costs: "Vad det kostar" # MT
+        setup_costs: "Konfiguration" # MT
+        ongoing_costs: "Löpande kostnader" # MT
         setup_fee: "Startavgift (engångsavgift)" # MT
         monthly_fixed: "Fasta månadskostnader (programavgift och telefonnummer)" # MT
         per_month: "%{amount}/månad" # MT
@@ -87,6 +89,7 @@ sv:
         campaign: "Vad vi registrerar" # MT
         campaign_hint: "Det här är sms-programmet vi registrerar för din gemenskap, med de formuleringar som operatörerna granskar. Gather skriver det, så du behöver inte ändra något." # MT
         website_hint: "En offentlig sida om din gemenskaps sms-program, gjord av Gather, så att operatörernas granskare kan se vem som skickar sms:en och hur programmet fungerar. Genom att konfigurera sms godkänner du att den här sidan är offentlig. Gather länkar inte till den från något offentligt ställe och ber sökmotorer att inte ta med den." # MT
+        opens_in_new_tab: "Öppnas i en ny flik" # MT
         campaign_description: "Beskrivning" # MT
         message_flow: "Hur medlemmar anmäler sig" # MT
         sample: "Exempelmeddelande %{number}" # MT

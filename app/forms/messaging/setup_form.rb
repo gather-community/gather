@@ -15,7 +15,7 @@ module Messaging
     extend AttributeNormalizer::ClassMethods
 
     BRAND_FIELDS = %i[legal_name display_name entity_type ein street city state postal_code email
-      phone].freeze
+      phone message_prefix].freeze
 
     delegate(*BRAND_FIELDS, to: :registration)
     delegate(*BRAND_FIELDS.map { |f| :"#{f}=" }, to: :registration)
@@ -25,6 +25,11 @@ module Messaging
     attr_writer :package_cents
 
     normalize_attributes :legal_name, :display_name, :street, :city
+    # Gather puts the prefix in square brackets itself ("[Twelve Oaks] Reminder: ..."), so drop any
+    # brackets, or a colon at the end, that the admin typed.
+    normalize_attributes :message_prefix do |value|
+      value.is_a?(String) ? value.delete("[]").strip.sub(/\s*:+\z/, "").presence : value
+    end
     normalize_attributes :email, with: :email
     normalize_attributes :state, :postal_code
 
@@ -34,7 +39,9 @@ module Messaging
     before_validation :normalize_phone
 
     validates :legal_name, :display_name, :entity_type, :ein, :street, :city, :state, :postal_code, :email,
-      :phone, :package_cents, presence: true
+      :phone, :message_prefix, :package_cents, presence: true
+    validates :message_prefix, length: {maximum: Registration::MESSAGE_PREFIX_MAX}
+    validate :message_prefix_fits_plain_texts
     validates :legal_name, :display_name, length: {maximum: Registration::NAME_MAX}
     validates :street, :city, length: {maximum: Registration::ADDRESS_MAX}
     validates :email, length: {maximum: Registration::EMAIL_MAX}, format: {with: Devise.email_regexp},
@@ -62,7 +69,8 @@ module Messaging
     def initialize(community:, user:, subscription: nil, params: nil)
       @community = community
       @subscription = subscription
-      @registration = community.messaging_registration || Registration.new(community: community)
+      @registration = community.messaging_registration ||
+        Registration.new(community: community, message_prefix: default_message_prefix)
       return if params.blank?
       params = ActionController::Parameters.new(params) unless params.is_a?(ActionController::Parameters)
       permitted = params.permit(MessagingPolicy.new(user, community).permitted_attributes)
@@ -116,6 +124,19 @@ module Messaging
     private
 
     delegate :us_states, to: :class
+
+    # The community's name, when it's short enough to be the prefix.
+    def default_message_prefix
+      community.name if community.name.length <= Registration::MESSAGE_PREFIX_MAX
+    end
+
+    # One character outside the basic text character set (an emoji, or a letter like "ë") makes every text
+    # use an encoding that fits less than half as much per text, so most texts would cost twice as much.
+    def message_prefix_fits_plain_texts
+      return if message_prefix.blank?
+      return unless SmsTools::EncodingDetection.new(message_prefix).encoding == :unicode
+      errors.add(:message_prefix, :special_characters)
+    end
 
     # Stored as Telnyx shows EINs, "12-3456789", however the admin typed it.
     def normalize_ein

@@ -70,6 +70,8 @@ fi:
         title: "Ota tekstiviestit käyttöön" # MT
         intro: "Yhdysvaltalaiset operaattorit vaativat, että jokainen tekstiviestejä lähettävä organisaatio rekisteröityy ensin. Gather rekisteröi yhteisösi puolestasi alla olevilla tiedoilla ja veloittaa Gather-maksutavaltasi operaattoreiden maksut ja ensimmäisen tekstiviestikuukautesi." # MT
         costs: "Mitä se maksaa" # MT
+        setup_costs: "Käyttöönotto" # MT
+        ongoing_costs: "Jatkuvat kulut" # MT
         setup_fee: "Käyttöönottomaksu (kertamaksu)" # MT
         monthly_fixed: "Kiinteät kuukausikulut (ohjelmamaksu ja puhelinnumero)" # MT
         per_month: "%{amount}/kk" # MT
@@ -86,6 +88,7 @@ fi:
         campaign: "Mitä rekisteröimme" # MT
         campaign_hint: "Tämä on tekstiviestiohjelma, jonka rekisteröimme yhteisöllesi, siinä muodossa kuin operaattorit sen tarkistavat. Gather kirjoittaa sen, joten sitä ei tarvitse muuttaa." # MT
         website_hint: "Gatherin tekemä julkinen sivu yhteisösi tekstiviestiohjelmasta, jotta operaattoreiden tarkastajat näkevät, kuka viestit lähettää ja miten ohjelma toimii. Ottamalla tekstiviestit käyttöön hyväksyt, että tämä sivu on julkinen. Gather ei linkitä siihen mistään julkisesta paikasta ja pyytää hakukoneita jättämään sen pois hakutuloksista." # MT
+        opens_in_new_tab: "Avautuu uuteen välilehteen" # MT
         campaign_description: "Kuvaus" # MT
         message_flow: "Miten jäsenet liittyvät" # MT
         sample: "Esimerkkiviesti %{number}" # MT

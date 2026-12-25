@@ -1,10 +1,11 @@
 <% content_for(:title, t(".title")) %>
 <% costs = Messaging::SetupFormDecorator.new(@setup) %>
-<% template = Messaging::CampaignTemplate.new(current_community) %>
+<% template = Messaging::CampaignTemplate.new(current_community, prefix: @setup.message_prefix) %>
 
 <p><%= t(".intro") %></p>
 
 <h2><%= t(".costs") %></h2>
+<h3><%= t(".setup_costs") %></h3>
 <table class="key-value">
   <% costs.setup_fee_rows.each do |label, amount| %>
     <tr>
@@ -16,6 +17,10 @@
     <td><strong><%= t(".setup_fee") %></strong></td>
     <td><strong><%= costs.setup_fee %></strong></td>
   </tr>
+</table>
+
+<h3><%= t(".ongoing_costs") %></h3>
+<table class="key-value">
   <tr>
     <td><%= t(".monthly_fixed") %></td>
     <td><%= t(".per_month", amount: costs.monthly_fixed) %></td>
@@ -47,22 +52,27 @@
 
   <h2><%= t(".campaign") %></h2>
   <p class="hint"><%= t(".campaign_hint") %></p>
+  <%= f.input(:message_prefix, maxlength: Messaging::Registration::MESSAGE_PREFIX_MAX) %>
   <%# The campaign is submitted in English, word for word, whatever the page's language. %>
-  <table class="key-value key-value-wide" lang="en">
+  <table class="key-value key-value-full" lang="en">
     <tr>
       <td><%= Messaging::Registration.human_attribute_name(:website) %></td>
       <td>
-        <%= link_to(template.program_url, template.program_url, target: "_blank", rel: "noopener") %>
-        <div class="hint" lang="<%= I18n.locale %>"><%= t(".website_hint") %></div>
+        <p>
+          <%= link_to(template.program_url, target: "_blank", rel: "noopener") do %>
+            <%= template.program_url %> <%= icon_tag("external-link", title: t(".opens_in_new_tab")) %>
+          <% end %>
+        </p>
+        <p lang="<%= I18n.locale %>"><%= t(".website_hint") %></p>
       </td>
     </tr>
     <tr>
       <td><%= t(".campaign_description") %></td>
-      <td><%= template.description %></td>
+      <td><%= safe_join(template.description.split("\n").map { |para| tag.p(para) }) %></td>
     </tr>
     <tr>
       <td><%= t(".message_flow") %></td>
-      <td><%= template.message_flow %></td>
+      <td><%= safe_join(template.message_flow.split("\n").map { |para| tag.p(para) }) %></td>
     </tr>
     <% template.samples.each_with_index do |sample, i| %>
       <tr>

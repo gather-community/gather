@@ -19,8 +19,11 @@ module Messaging
       @config ||= YAML.safe_load_file(PATH).freeze
     end
 
-    def initialize(community)
+    # prefix is the one the texts start with. It defaults to the one on the community's registration, and
+    # the setup page passes the one being entered.
+    def initialize(community, prefix: nil)
       @community = community
+      @prefix = prefix.presence || community.messaging_registration&.message_prefix.presence || community.name
     end
 
     def version
@@ -128,7 +131,7 @@ module Messaging
       @placeholders ||= {
         community: community.name,
         program: program_name,
-        opt_in_url: url("#{community.slug}.#{Settings.url.host}", url_helpers.notification_preferences_path),
+        prefix: @prefix,
         sample_url: url("#{community.slug}.#{Settings.url.host}", url_helpers.meals_path),
         program_url: url("#{community.slug}.#{Settings.url.host}", url_helpers.texting_program_path),
         privacy_url: privacy_url

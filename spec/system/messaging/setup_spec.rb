@@ -54,6 +54,7 @@ describe "texting setup" do
     fill_in("ZIP code", with: "14850")
     fill_in("Contact email", with: "admin@example.com")
     fill_in("Contact phone", with: "607-555-1234")
+    fill_in("Message prefix", with: "Sunny Hill")
   end
 
   it "sets up texting with one payment and shows the registration under way" do

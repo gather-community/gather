@@ -14,6 +14,7 @@ FactoryBot.define do
     postal_code { "14850" }
     email { "admin@example.com" }
     phone { "+16075551234" }
+    message_prefix { "Sunny Hill" }
     website { "https://sunnyhill.example.com" }
 
     # Setup paid and the brand submitted to Telnyx.

@@ -6,15 +6,24 @@ describe Messaging::CampaignTemplate do
   let(:community) { create(:community, name: "Sunny Hill Cohousing", slug: "sunnyhill") }
   subject(:template) { described_class.new(community) }
 
-  it "fills in the community, its opt-in page, its program page and the privacy policy" do
+  it "fills in the community, its program page and the privacy policy" do
     expect(template.description).to start_with("Sunny Hill Cohousing is a residential cooperative community")
-    expect(template.message_flow).to include("sunnyhill.gatherdev.org:31337/notifications")
+    expect(template.message_flow).not_to include("/notifications") # reviewers can't sign in to see it
     expect(template.message_flow).to include("gatherdev.org:31337/about/privacy-policy")
     expect(template.message_flow).not_to include(Settings.messaging.opt_in_screenshot_url) # on the page
     expect(template.message_flow).to include("sunnyhill.gatherdev.org:31337/texting")
     expect(template.program_url).to eq("http://sunnyhill.gatherdev.org:31337/texting")
     expect(template.samples.size).to eq(3)
-    expect(template.samples).to all(start_with("Sunny Hill Cohousing texts"))
+    expect(template.samples).to all(start_with("[Sunny Hill Cohousing]"))
+  end
+
+  it "starts every text with the prefix on the registration, or the one being entered" do
+    create(:messaging_registration, community: community, message_prefix: "Sunny Hill")
+    expect(template.samples.first).to start_with("[Sunny Hill] Reminder:")
+    expect(template.samples.last).to start_with("[Sunny Hill][Garden Group][From: Pat Lee] ")
+    expect([template.opt_in_message, template.help_message, template.opt_out_message])
+      .to all(start_with("[Sunny Hill] "))
+    expect(described_class.new(community.reload, prefix: "SH").help_message).to start_with("[SH] ")
   end
 
   it "builds the Telnyx campaign body" do

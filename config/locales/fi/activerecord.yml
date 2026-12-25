@@ -26,6 +26,7 @@ fi:
         postal_code: "Postinumero (ZIP)" # MT
         email: "Yhteyssähköposti" # MT
         phone: "Yhteyspuhelin" # MT
+        message_prefix: "Viestien etuliite" # MT
         website: "Verkkosivusto" # MT
         accept_fees: "Käyttöönottomaksu" # MT
       feature_flag:
@@ -64,6 +65,8 @@ fi:
           attributes:
             base:
               payment_failed: "Maksusi ei mennyt läpi: %{reason}" # MT
+            message_prefix:
+              special_characters: "voi sisältää vain kirjaimia, numeroita ja tavallisia välimerkkejä. Emojit ja kirjaimet kuten ë tekevät jokaisesta viestistä kalliimman." # MT
             ein:
               invalid: "on oltava 9 numeroa, esim. 12-3456789" # MT
             postal_code:

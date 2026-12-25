@@ -26,6 +26,7 @@ nb:
         postal_code: "Postnummer (ZIP)" # MT
         email: "Kontakt-e-post" # MT
         phone: "Kontakttelefon" # MT
+        message_prefix: "Meldingsprefiks" # MT
         website: "Nettsted" # MT
         accept_fees: "Oppstartsgebyr" # MT
       feature_flag:
@@ -64,6 +65,8 @@ nb:
           attributes:
             base:
               payment_failed: "Betalingen din gikk ikke gjennom: %{reason}" # MT
+            message_prefix:
+              special_characters: "kan bare inneholde bokstaver, tall og vanlige skilletegn. Emojier og bokstaver som ë gjør hver SMS dyrere." # MT
             ein:
               invalid: "må være 9 sifre, som 12-3456789" # MT
             postal_code:

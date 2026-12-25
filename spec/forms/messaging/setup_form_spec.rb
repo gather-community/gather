@@ -15,7 +15,8 @@ describe Messaging::SetupForm do
   let(:params) do
     {package_cents: "1000", legal_name: " Sunny Hill Cohousing Association ", display_name: "Sunny Hill",
      entity_type: "NON_PROFIT", ein: "123456789", street: "1 Main St", city: "Ithaca", state: "ny",
-     postal_code: "14850", email: "Admin@Example.com", phone: "(607) 555-1234", accept_fees: "1"}
+     postal_code: "14850", email: "Admin@Example.com", phone: "(607) 555-1234", message_prefix: "Sunny Hill",
+     accept_fees: "1"}
   end
   subject(:form) {
     described_class.new(community: community, user: admin, subscription: subscription, params: params)
@@ -70,6 +71,37 @@ describe Messaging::SetupForm do
       params[:package_cents] = "200"
       expect(form).not_to be_valid
       expect(form.errors[:package_cents]).to be_present
+    end
+
+    it "suggests the community's name as the message prefix when it fits" do
+      short = create(:community, name: "Twelve Oaks")
+      expect(described_class.new(community: short, user: admin).message_prefix).to eq("Twelve Oaks")
+      long = create(:community, name: "Seventeen Oaks Co") # 17 characters
+      expect(described_class.new(community: long, user: admin).message_prefix).to be_nil
+    end
+
+    it "drops brackets or a colon typed around the message prefix, since Gather adds the brackets" do
+      params[:message_prefix] = " [Twelve Oaks] "
+      expect(form.message_prefix).to eq("Twelve Oaks")
+      params[:message_prefix] = "Twelve Oaks:"
+      expect(described_class.new(community: community, user: admin, params: params).message_prefix)
+        .to eq("Twelve Oaks")
+    end
+
+    it "limits the message prefix to 16 characters" do
+      params[:message_prefix] = "A" * 17
+      expect(form).not_to be_valid
+      expect(form.errors[:message_prefix]).to be_present
+    end
+
+    it "rejects a message prefix that would make every text cost more" do
+      params[:message_prefix] = "Zoë's Oaks"
+      expect(form).not_to be_valid
+      expect(form.errors.full_messages_for(:message_prefix).first)
+        .to start_with("Message prefix can only use")
+      params[:message_prefix] = "Café Oaks" # é is in the basic texting character set
+      expect(described_class.new(community: community, user: admin, subscription: subscription,
+        params: params)).to be_valid
     end
 
     it "rejects public companies and sole proprietors" do

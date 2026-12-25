@@ -89,6 +89,7 @@ fr:
         help_reply: "Réponse à HELP" # MT
         opt_out_reply: "Réponse à STOP" # MT
         payment_summary: "Aujourd'hui, nous débiterons votre moyen de paiement Gather de %{setup_fee} pour la mise en service plus le forfait de votre premier mois, puis de votre forfait chaque mois." # MT
+        payment_summary_package: "Aujourd'hui, nous débiterons votre moyen de paiement Gather de %{total} (%{setup_fee} pour la mise en service plus %{package} pour votre premier mois), puis de %{package} chaque mois." # MT
         accept_fees: "Je comprends que les frais de mise en service de %{setup_fee} ne sont pas remboursables, même si les opérateurs n'approuvent pas l'enregistrement." # MT
         choose_package: "Choisissez un forfait pour voir le total." # MT
         submit: "Configurer et payer" # MT

@@ -27,7 +27,7 @@
         label_method: :first, value_method: :second,
         hint: t(".package_hint_html", fixed: costs.monthly_fixed),
         wrapper_html: {data: {action: "change->messaging--setup#updateTotal"}}) %>
-  <%= f.input(:total_due, required: false, hint: t(".payment_summary", setup_fee: costs.setup_fee)) do %>
+  <%= f.input(:total_due, required: false, hint: tag.span(costs.payment_summary, data: {"messaging--setup-target": "summary"})) do %>
     <div class="total-due">
       <strong data-messaging--setup-target="total"><%= costs.total_due || t(".choose_package") %></strong>
     </div>

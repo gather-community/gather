@@ -89,6 +89,7 @@ sv:
         help_reply: "Svar på HELP" # MT
         opt_out_reply: "Svar på STOP" # MT
         payment_summary: "I dag debiterar vi din betalningsmetod i Gather %{setup_fee} för start plus din första månads paket, och sedan ditt paket varje månad." # MT
+        payment_summary_package: "I dag debiterar vi din betalningsmetod i Gather %{total} (%{setup_fee} för start plus %{package} för din första månad), och sedan %{package} varje månad." # MT
         accept_fees: "Jag förstår att startavgiften på %{setup_fee} inte återbetalas, även om operatörerna inte godkänner registreringen." # MT
         choose_package: "Välj ett paket för att se totalen." # MT
         submit: "Konfigurera och betala" # MT

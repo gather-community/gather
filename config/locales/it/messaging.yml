@@ -89,6 +89,7 @@ it:
         help_reply: "Risposta a HELP" # MT
         opt_out_reply: "Risposta a STOP" # MT
         payment_summary: "Oggi addebiteremo sul tuo metodo di pagamento Gather %{setup_fee} per l'attivazione più il pacchetto del primo mese, poi il tuo pacchetto ogni mese." # MT
+        payment_summary_package: "Oggi addebiteremo sul tuo metodo di pagamento Gather %{total} (%{setup_fee} per l'attivazione più %{package} per il primo mese), poi %{package} ogni mese." # MT
         accept_fees: "Ho capito che il costo di attivazione di %{setup_fee} non è rimborsabile, anche se gli operatori non approvano la registrazione." # MT
         choose_package: "Scegli un pacchetto per vedere il totale." # MT
         submit: "Attiva e paga" # MT

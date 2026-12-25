@@ -89,6 +89,7 @@ nl:
         help_reply: "Antwoord op HELP" # MT
         opt_out_reply: "Antwoord op STOP" # MT
         payment_summary: "We brengen vandaag %{setup_fee} voor het instellen plus het pakket van je eerste maand in rekening bij je Gather-betaalmethode, en daarna elke maand je pakket." # MT
+        payment_summary_package: "We brengen vandaag %{total} in rekening bij je Gather-betaalmethode (%{setup_fee} voor het instellen plus %{package} voor je eerste maand), en daarna elke maand %{package}." # MT
         accept_fees: "Ik begrijp dat de instelkosten van %{setup_fee} niet worden terugbetaald, ook niet als de providers de registratie niet goedkeuren." # MT
         choose_package: "Kies een pakket om het totaal te zien." # MT
         submit: "Instellen en betalen" # MT

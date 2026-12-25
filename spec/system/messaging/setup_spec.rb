@@ -94,6 +94,10 @@ describe "texting setup" do
     expect(page).to have_content("Choose a package to see the total.")
     choose("$10.00/month", match: :prefer_exact)
     expect(page).to have_content("$34.00") # the $24.00 setup fee plus the first month
+    expect(page).to have_content("$34.00 today ($24.00 for setup plus $10.00 for your first month), " \
+      "then $10.00 every month")
+    choose("$20.00/month", match: :prefer_exact)
+    expect(page).to have_content("$44.00 today ($24.00 for setup plus $20.00 for your first month)")
     expect(page).to have_content("[#{community.name}] You're unsubscribed")
 
     fill_in("Message Prefix", with: "[Twelve Oaks]:")

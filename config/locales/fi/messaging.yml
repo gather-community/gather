@@ -88,6 +88,7 @@ fi:
         help_reply: "Vastaus HELP-viestiin" # MT
         opt_out_reply: "Vastaus STOP-viestiin" # MT
         payment_summary: "Veloitamme Gather-maksutavaltasi tänään %{setup_fee} käyttöönotosta sekä ensimmäisen kuukauden paketin ja sen jälkeen pakettisi joka kuukausi." # MT
+        payment_summary_package: "Veloitamme Gather-maksutavaltasi tänään %{total} (%{setup_fee} käyttöönotosta ja %{package} ensimmäisestä kuukaudesta) ja sen jälkeen %{package} joka kuukausi." # MT
         accept_fees: "Ymmärrän, että %{setup_fee} käyttöönottomaksua ei palauteta, vaikka operaattorit eivät hyväksyisi rekisteröintiä." # MT
         choose_package: "Valitse paketti, niin näet summan." # MT
         submit: "Ota käyttöön ja maksa" # MT

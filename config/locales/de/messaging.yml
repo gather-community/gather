@@ -88,6 +88,7 @@ de:
         help_reply: "Antwort auf HELP" # MT
         opt_out_reply: "Antwort auf STOP" # MT
         payment_summary: "Wir belasten deine Gather-Zahlungsmethode heute mit %{setup_fee} für die Einrichtung plus dem Paket für deinen ersten Monat und danach jeden Monat mit deinem Paket." # MT
+        payment_summary_package: "Wir belasten deine Gather-Zahlungsmethode heute mit %{total} (%{setup_fee} für die Einrichtung plus %{package} für deinen ersten Monat) und danach jeden Monat mit %{package}." # MT
         accept_fees: "Mir ist klar, dass die Einrichtungsgebühr von %{setup_fee} nicht erstattet wird, auch wenn die Anbieter die Registrierung nicht genehmigen." # MT
         choose_package: "Wähle ein Paket, um den Gesamtbetrag zu sehen." # MT
         submit: "Einrichten und bezahlen" # MT

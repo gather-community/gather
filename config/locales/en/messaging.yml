@@ -76,6 +76,7 @@ en:
         help_reply: "Reply to HELP"
         opt_out_reply: "Reply to STOP"
         payment_summary: "We'll charge your Gather payment method %{setup_fee} for setup plus your first month's package today, then your package every month."
+        payment_summary_package: "We'll charge your Gather payment method %{total} today (%{setup_fee} for setup plus %{package} for your first month), then %{package} every month."
         accept_fees: "I understand the %{setup_fee} setup fee isn't refundable, even if the carriers don't approve the registration."
         choose_package: "Choose a package to see the total."
         submit: "Set Up and Pay"

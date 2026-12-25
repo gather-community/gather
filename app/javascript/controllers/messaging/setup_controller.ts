@@ -2,14 +2,16 @@ import {Controller} from "@hotwired/stimulus";
 
 /*
  * The texting setup form. Shows what's due today for the chosen package (each package radio carries
- * its total in data-total, formatted by the server), and rewrites the sample texts as the admin types
- * a message prefix, so they show what members will actually get.
+ * its total and payment sentence in data-total and data-summary, written by the server), and
+ * rewrites the sample texts as the admin types a message prefix, so they show what members will
+ * actually get.
  */
 export default class extends Controller {
-  static targets = ["total", "message", "prefixInput"];
+  static targets = ["total", "summary", "message", "prefixInput"];
   static values = {prefix: String};
 
   declare readonly totalTarget: HTMLElement;
+  declare readonly summaryTarget: HTMLElement;
   declare readonly messageTargets: HTMLElement[];
   declare readonly prefixInputTarget: HTMLInputElement;
   declare prefixValue: string;
@@ -22,9 +24,12 @@ export default class extends Controller {
   }
 
   updateTotal(event: Event): void {
-    const total = (event.target as HTMLInputElement).dataset.total;
+    const {total, summary} = (event.target as HTMLInputElement).dataset;
     if (total) {
       this.totalTarget.textContent = total;
+    }
+    if (summary) {
+      this.summaryTarget.textContent = summary;
     }
   }
 

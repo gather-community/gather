@@ -88,6 +88,7 @@ es:
         help_reply: "Respuesta a HELP" # MT
         opt_out_reply: "Respuesta a STOP" # MT
         payment_summary: "Hoy cobraremos a tu método de pago de Gather %{setup_fee} por el alta más el paquete de tu primer mes y, después, tu paquete cada mes." # MT
+        payment_summary_package: "Hoy cobraremos a tu método de pago de Gather %{total} (%{setup_fee} por el alta más %{package} por tu primer mes) y, después, %{package} cada mes." # MT
         accept_fees: "Entiendo que la cuota de alta de %{setup_fee} no es reembolsable, aunque las operadoras no aprueben el registro." # MT
         choose_package: "Elige un paquete para ver el total." # MT
         submit: "Configurar y pagar" # MT

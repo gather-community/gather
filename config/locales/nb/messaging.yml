@@ -89,6 +89,7 @@ nb:
         help_reply: "Svar på HELP" # MT
         opt_out_reply: "Svar på STOP" # MT
         payment_summary: "I dag belaster vi betalingsmåten din i Gather med %{setup_fee} for oppstart pluss pakken for den første måneden, og deretter pakken din hver måned." # MT
+        payment_summary_package: "I dag belaster vi betalingsmåten din i Gather med %{total} (%{setup_fee} for oppstart pluss %{package} for den første måneden), og deretter %{package} hver måned." # MT
         accept_fees: "Jeg forstår at oppstartsgebyret på %{setup_fee} ikke refunderes, selv om operatørene ikke godkjenner registreringen." # MT
         choose_package: "Velg en pakke for å se totalen." # MT
         submit: "Sett opp og betal" # MT

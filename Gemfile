@@ -4,11 +4,11 @@ source "https://rubygems.org"
 
 gem "active_model_serializers", "~> 0.10.16"
 gem "acts_as_list", "~> 1.2"
-gem "acts_as_tenant", "~> 2.2"
+gem "acts_as_tenant", "~> 2.3"
 gem "attribute_normalizer", "~> 1.2"
-gem "aws-sdk-s3", "~> 1.245", require: false
+gem "aws-sdk-s3", "~> 1.249", require: false
 gem "babosa", "~> 2.1"
-gem "bootsnap", "~> 1.26"
+gem "bootsnap", "~> 1.27"
 gem "bootstrap-kaminari-views", "~> 0.0"
 gem "bootstrap-sass", "~> 3.4"
 gem "browser", "~> 6"
@@ -32,14 +32,14 @@ gem "exception_notification", "~> 5.0"
 gem "factory_bot_rails", "~> 6.5"
 gem "faker", "~> 3.8"
 gem "font-awesome-sass", "~> 6.7"
-gem "google-apis-drive_v3", "~> 0.89"
-gem "googleauth", "~> 1.17"
+gem "google-apis-drive_v3", "~> 0.92"
+gem "googleauth", "~> 1.18"
 gem "hcaptcha", "~> 7.1"
 gem "hirb", "~> 0.7"
 gem "i18n-js", "~> 4.2"
 gem "icalendar", "~> 2.13"
-gem "ice_cube", "~> 0.16"
-gem "image_processing", "~> 2.2"
+gem "ice_cube", "~> 0.18"
+gem "image_processing", "~> 2.3"
 gem "inline_svg", "~> 1.8"
 gem "jquery-rails", "~> 4.6"
 gem "jsbundling-rails", "~> 1.3"
@@ -52,7 +52,7 @@ gem "omniauth-rails_csrf_protection", "~> 2.0" # Related to CVE 2015 9284
 gem "pg", "~> 1.7"
 gem "phony_rails", "~> 0.12"
 gem "psych", "< 6"
-gem "puma", "~> 8.1"
+gem "puma", "~> 8.2"
 gem "pundit", "~> 2.5"
 gem "rails", "~> 8.1.4"
 gem "rails-backbone", "~> 1.2"
@@ -64,8 +64,8 @@ gem "rolify", "~> 6.0"
 # image_processing 2.0 made the variant processor a soft dependency; we use the :vips
 # processor (see config/application.rb), so ruby-vips must be declared explicitly.
 gem "ruby-vips", "~> 2.0"
-gem "sentry-ruby", "~> 5.4"
-gem "sentry-rails", "~> 5.4"
+gem "sentry-ruby", "~> 7.3"
+gem "sentry-rails", "~> 7.3"
 gem "sassc-rails", "~> 2.1"
 gem "serviceworker-rails", "~> 0.7"
 gem "simple_form", "~> 5.0"
@@ -102,6 +102,7 @@ group :development, :test do
   gem "erb_lint", "~> 0.9", require: false
   gem "i18n-tasks", "~> 1.2", require: false
   gem "launchy", "~> 3.1" # For opening screenshots
+  gem "parallel_tests", "~> 5.9"
   gem "pry-nav", "~> 1.0"
   gem "pry-rails", "~> 0.3"
   gem "pry", "~> 0.14"
@@ -113,7 +114,7 @@ group :development, :test do
   gem "standard", "~> 1.53"
   gem "thin", "~> 2.0"
   gem "vcr", "~> 6.4"
-  gem "webmock", "~> 3.42"
+  gem "webmock", "~> 4.0"
 
   # Great for debugging i18n paths. Uncomment temporarily when neeeded.
   # Adds a lot of junk to the log when not needed, so only uncomment if needed.
@@ -128,13 +129,13 @@ group :test do
   gem "rspec-github", require: false
 end
 
-gem "stripe", "~> 20.1"
+gem "stripe", "~> 21.1"
 
 # GSM-7/UCS-2 encoding detection and SMS segment counting, for pricing outbound SMS.
 gem "smstools", "~> 0.2"
 
 gem "turbo-rails", "~> 2.0"
 
-gem "money", "~> 7.1"
+gem "money", "~> 7.2"
 
 gem "logtail-rails", "~> 0.3.1"

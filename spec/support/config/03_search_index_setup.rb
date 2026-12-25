@@ -6,7 +6,7 @@
 RSpec.configure do |config|
   config.before(search: true) do |example|
     Array.wrap(example.metadata[:search]).each do |m|
-      m.__elasticsearch__.index_name = "#{m.model_name.param_key}_test"
+      m.__elasticsearch__.index_name = "#{m.model_name.param_key}_test#{ENV["TEST_ENV_NUMBER"]}"
       m.__elasticsearch__.create_index!(force: true)
     end
   end

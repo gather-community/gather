@@ -23,12 +23,12 @@ describe "nav menu" do
       scenario "no customizations" do
         main_nav_test(match:
           [
-            ["People", "http://foo.gatherdev.org:31337/users"],
-            ["Groups", "http://foo.gatherdev.org:31337/groups"],
-            ["Meals", "http://foo.gatherdev.org:31337/meals"],
-            ["Work", "http://foo.gatherdev.org:31337/work/signups"],
-            ["Calendars", "http://foo.gatherdev.org:31337/calendars/events"],
-            ["Wiki", "http://foo.gatherdev.org:31337/wiki"]
+            ["People", "http://foo.gatherdev.org:#{Settings.url.port}/users"],
+            ["Groups", "http://foo.gatherdev.org:#{Settings.url.port}/groups"],
+            ["Meals", "http://foo.gatherdev.org:#{Settings.url.port}/meals"],
+            ["Work", "http://foo.gatherdev.org:#{Settings.url.port}/work/signups"],
+            ["Calendars", "http://foo.gatherdev.org:#{Settings.url.port}/calendars/events"],
+            ["Wiki", "http://foo.gatherdev.org:#{Settings.url.port}/wiki"]
           ])
       end
     end
@@ -39,10 +39,10 @@ describe "nav menu" do
       scenario "change one link, disable one, add another" do
         main_nav_test(match:
           [
-            ["People", "http://foo.gatherdev.org:31337/users"],
-            ["Groups", "http://foo.gatherdev.org:31337/groups"],
-            ["Meals", "http://foo.gatherdev.org:31337/meals"],
-            ["Work", "http://foo.gatherdev.org:31337/work/signups"],
+            ["People", "http://foo.gatherdev.org:#{Settings.url.port}/users"],
+            ["Groups", "http://foo.gatherdev.org:#{Settings.url.port}/groups"],
+            ["Meals", "http://foo.gatherdev.org:#{Settings.url.port}/meals"],
+            ["Work", "http://foo.gatherdev.org:#{Settings.url.port}/work/signups"],
             ["Wiki", "http://wikipedia.org"],
             ["Google", "http://google.com"]
           ])
@@ -57,7 +57,8 @@ describe "nav menu" do
 
     scenario "keeps same subdomain" do
       visit("/users")
-      expect(find(".main-nav ul.nav li a", text: "People")["href"]).to eq("http://bar.gatherdev.org:31337/users")
+      expect(find(".main-nav ul.nav li a", text: "People")["href"])
+        .to eq("http://bar.gatherdev.org:#{Settings.url.port}/users")
     end
   end
 

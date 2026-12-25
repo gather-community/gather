@@ -37,7 +37,7 @@ it:
         private: "I siti Gather sono privati. A parte questa pagina, tutto ciò che si trova sul sito Gather di %{community} è visibile solo a chi accede. Questa pagina è pubblica perché chiunque possa vedere come funziona il programma SMS." # MT
         how_it_works: "Come funziona il programma SMS" # MT
         who: "Solo i residenti di %{community} con un account Gather possono iscriversi, dalle impostazioni delle notifiche in Gather. L'iscrizione è facoltativa e non serve per usare Gather." # MT
-        what: "Chi si iscrive riceve promemoria e aggiornamenti sui pasti a cui è iscritto o che cucina, promemoria sui propri turni di lavoro e messaggi che i membri della comunità inviano ai gruppi di cui fa parte. Gli SMS non sono mai pubblicità." # MT
+        what: "Chi si iscrive riceve promemoria e aggiornamenti sui pasti a cui è iscritto o che cucina, promemoria sui propri turni di lavoro, avvisi quando l'estratto conto del proprio nucleo familiare è pronto o c'è un pagamento in scadenza, e messaggi che i membri della comunità inviano ai gruppi di cui fa parte. Gli SMS non sono mai pubblicità." # MT
         frequency: "La frequenza dei messaggi varia. Potrebbero essere applicati costi per messaggi e dati." # MT
         help_stop: "Rispondi HELP a qualsiasi SMS per ricevere aiuto, o STOP per non ricevere più SMS. I residenti possono anche disattivare gli SMS in Gather in qualsiasi momento." # MT
         sharing: "I numeri di cellulare non vengono mai condivisi con terzi a fini di marketing." # MT
@@ -60,7 +60,7 @@ it:
         submitted_on: "Inviato" # MT
         approved_on: "Approvato" # MT
         balance: "Saldo messaggistica" # MT
-        not_set_up: "Gli SMS permettono alla tua comunità di inviare messaggi su pasti, turni di lavoro e gruppi. Non sono ancora attivi." # MT
+        not_set_up: "Gli SMS permettono alla tua comunità di inviare messaggi su pasti, turni di lavoro, gruppi e fatturazione. Non sono ancora attivi." # MT
         set_up: "Attiva gli SMS" # MT
         unsupported: "Per ora gli SMS sono disponibili solo per le comunità negli Stati Uniti." # MT
         no_subscription_html: "Per attivare gli SMS, la tua comunità ha bisogno di un abbonamento Gather attivo con un metodo di pagamento. Vai alla %{link} per aggiungerne uno." # MT

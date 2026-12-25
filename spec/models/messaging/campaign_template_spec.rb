@@ -13,14 +13,14 @@ describe Messaging::CampaignTemplate do
     expect(template.message_flow).not_to include(Settings.messaging.opt_in_screenshot_url) # on the page
     expect(template.message_flow).to include("sunnyhill.gatherdev.org:31337/texting")
     expect(template.program_url).to eq("http://sunnyhill.gatherdev.org:31337/texting")
-    expect(template.samples.size).to eq(3)
+    expect(template.samples.size).to eq(4) # meals, work, a group and billing
     expect(template.samples).to all(start_with("[Sunny Hill Cohousing]"))
   end
 
   it "starts every text with the prefix on the registration, or the one being entered" do
     create(:messaging_registration, community: community, message_prefix: "Sunny Hill")
     expect(template.samples.first).to start_with("[Sunny Hill] Reminder:")
-    expect(template.samples.last).to start_with("[Sunny Hill][Garden Group][From: Pat Lee] ")
+    expect(template.samples[2]).to start_with("[Sunny Hill][Garden Group][From: Pat Lee] ")
     expect([template.opt_in_message, template.help_message, template.opt_out_message])
       .to all(start_with("[Sunny Hill] "))
     expect(described_class.new(community.reload, prefix: "SH").help_message).to start_with("[SH] ")
@@ -31,7 +31,7 @@ describe Messaging::CampaignTemplate do
     expect(body).to include(brandId: "b1", usecase: "LOW_VOLUME",
       optoutKeywords: "STOP,UNSUBSCRIBE,CANCEL,END,QUIT,STOPALL",
       helpKeywords: "HELP,INFO", embeddedLink: true, referenceId: "gather-community-#{community.id}")
-    expect(body.keys).to include(:sample1, :sample2, :sample3, :messageFlow, :helpMessage, :optoutMessage)
+    expect(body.keys).to include(:sample1, :sample2, :sample3, :sample4, :messageFlow, :helpMessage, :optoutMessage)
   end
 
   it "keeps every field within Telnyx's limits even for the longest community name and slug" do

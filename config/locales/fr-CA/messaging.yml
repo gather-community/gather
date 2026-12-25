@@ -22,14 +22,14 @@ fr-CA:
         gather: "Gather est une plateforme de gestion communautaire pour l'habitat participatif et les autres communautés résidentielles. %{community} l'utilise pour organiser des repas partagés, des quarts de travail, des groupes et plus encore." # MT
         private: "Les sites Gather sont privés. À part cette page, tout le contenu du site Gather de %{community} n'est visible que par les personnes connectées. Cette page est publique afin que chacun puisse voir comment fonctionne le programme de textos." # MT
         how_it_works: "Fonctionnement du programme de textos" # MT
-        what: "Les inscrits reçoivent des rappels et des nouvelles sur les repas auxquels ils sont inscrits ou qu'ils cuisinent, des rappels de leurs quarts de travail et les messages que les membres de la communauté envoient aux groupes dont ils font partie. Les textos ne sont jamais publicitaires." # MT
+        what: "Les inscrits reçoivent des rappels et des nouvelles sur les repas auxquels ils sont inscrits ou qu'ils cuisinent, des rappels de leurs quarts de travail, des avis quand le relevé de compte de leur foyer est prêt ou qu'un paiement est dû, et les messages que les membres de la communauté envoient aux groupes dont ils font partie. Les textos ne sont jamais publicitaires." # MT
         help_stop: "Répondez HELP à n'importe quel texto pour obtenir de l'aide, ou STOP pour ne plus en recevoir. Les résidents peuvent aussi désactiver les textos dans Gather à tout moment." # MT
         screenshot_alt: "Capture d'écran de la page d'inscription aux textos dans Gather" # MT
         privacy_policy_html: "Les textos sont couverts par la %{link} de Gather. C'est la même politique que celle qui s'applique à toutes les personnes qui utilisent Gather." # MT
     settings:
       show:
         title: "Textos" # MT
-        not_set_up: "Les textos permettent à votre communauté d'envoyer des messages au sujet des repas, des quarts de travail et des groupes. Ils ne sont pas encore configurés." # MT
+        not_set_up: "Les textos permettent à votre communauté d'envoyer des messages au sujet des repas, des quarts de travail, des groupes et de la facturation. Ils ne sont pas encore configurés." # MT
         set_up: "Configurer les textos" # MT
         unsupported: "Les textos ne sont disponibles pour l'instant que pour les communautés situées aux États-Unis." # MT
         no_subscription_html: "Pour configurer les textos, votre communauté doit avoir un abonnement Gather actif avec un moyen de paiement. Rendez-vous sur la %{link} pour en ajouter un." # MT

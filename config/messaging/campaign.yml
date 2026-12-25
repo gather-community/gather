@@ -26,11 +26,12 @@ usecase: LOW_VOLUME
 
 description: >-
   %{community} is a residential cooperative community that uses Gather, a community management
-  platform, to organize shared meals, work shifts and community groups.
+  platform, to organize shared meals, work shifts, community groups and household billing.
 
   Residents who opt in receive text messages from the community: reminders and updates about meals
-  they've signed up for or are cooking, reminders about work shifts they've signed up for, and short
-  messages that community members send to groups they belong to.
+  they've signed up for or are cooking, reminders about work shifts they've signed up for, notices
+  that their household's account statement is ready or payment is due, and short messages that
+  community members send to groups they belong to.
 
   Messages go only to residents of %{community} who have opted in, and are never marketing.
 
@@ -61,16 +62,19 @@ samples:
   - >-
     [%{prefix}][Garden Group][From: Pat Lee] Seedlings arrived! Please pick yours up from the
     greenhouse by Saturday.
+  - >-
+    [%{prefix}] Your household's account statement is ready. Balance due: $142.50 by April 15.
+    Reply STOP to opt out.
 
 # Telnyx sends this automatically when someone texts START. (The verification code sent from the
 # opt-in page is a separate text, written in Gather, that carries the same disclosures.)
 opt_in_message: >-
-  [%{prefix}] You're subscribed to texts about meals, work shifts and community groups. Msg
+  [%{prefix}] You're subscribed to texts about meals, work shifts, groups and billing. Msg
   frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to cancel.
 
 # No community URL here: with the longest slug it would push this past Telnyx's 255 characters.
 help_message: >-
-  [%{prefix}] Texts about meals, work shifts and groups from your community on Gather. Help:
+  [%{prefix}] Texts about meals, work shifts, groups and billing from your community on Gather. Help:
   info@gather.coop. Msg & data rates may apply. Reply STOP to cancel.
 
 opt_out_message: >-

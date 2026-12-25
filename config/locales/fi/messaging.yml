@@ -36,7 +36,7 @@ fi:
         private: "Gather-sivustot ovat yksityisiä. Tätä sivua lukuun ottamatta kaikki yhteisön %{community} Gather-sivustolla näkyy vain kirjautuneille. Tämä sivu on julkinen, jotta kuka tahansa voi nähdä, miten tekstiviestiohjelma toimii." # MT
         how_it_works: "Näin tekstiviestiohjelma toimii" # MT
         who: "Vain yhteisön %{community} asukkaat, joilla on Gather-tili, voivat liittyä, Gatherin ilmoitusasetuksista. Liittyminen on vapaaehtoista, eikä sitä tarvita Gatherin käyttämiseen." # MT
-        what: "Liittyneet saavat muistutuksia ja tietoja aterioista, joille he ovat ilmoittautuneet tai joita he kokkaavat, muistutuksia työvuoroistaan sekä viestejä, joita yhteisön jäsenet lähettävät heidän ryhmilleen. Tekstiviestit eivät ole koskaan markkinointia." # MT
+        what: "Liittyneet saavat muistutuksia ja tietoja aterioista, joille he ovat ilmoittautuneet tai joita he kokkaavat, muistutuksia työvuoroistaan, ilmoituksia, kun kotitalouden tiliote on valmis tai maksu erääntyy, sekä viestejä, joita yhteisön jäsenet lähettävät heidän ryhmilleen. Tekstiviestit eivät ole koskaan markkinointia." # MT
         frequency: "Viestien määrä vaihtelee. Viesti- ja datamaksuja voi tulla." # MT
         help_stop: "Vastaa mihin tahansa tekstiviestiin HELP saadaksesi apua tai STOP lopettaaksesi tekstiviestit. Asukkaat voivat myös poistaa tekstiviestit käytöstä Gatherissa milloin tahansa." # MT
         sharing: "Matkapuhelinnumeroita ei koskaan luovuteta kolmansille osapuolille markkinointia varten." # MT
@@ -59,7 +59,7 @@ fi:
         submitted_on: "Lähetetty" # MT
         approved_on: "Hyväksytty" # MT
         balance: "Viestintäsaldo" # MT
-        not_set_up: "Tekstiviestien avulla yhteisösi voi lähettää viestejä aterioista, työvuoroista ja ryhmistä. Tekstiviestejä ei ole vielä otettu käyttöön." # MT
+        not_set_up: "Tekstiviestien avulla yhteisösi voi lähettää viestejä aterioista, työvuoroista, ryhmistä ja laskutuksesta. Tekstiviestejä ei ole vielä otettu käyttöön." # MT
         set_up: "Ota tekstiviestit käyttöön" # MT
         unsupported: "Tekstiviestit ovat toistaiseksi käytettävissä vain Yhdysvalloissa toimiville yhteisöille." # MT
         no_subscription_html: "Jotta voit ottaa tekstiviestit käyttöön, yhteisölläsi on oltava voimassa oleva Gather-tilaus ja maksutapa. Lisää maksutapa %{link}." # MT

@@ -37,7 +37,7 @@ nl:
         private: "Gather-sites zijn privé. Behalve deze pagina is alles op de Gather-site van %{community} alleen zichtbaar voor mensen die inloggen. Deze pagina is openbaar, zodat iedereen kan zien hoe het sms-programma werkt." # MT
         how_it_works: "Zo werkt het sms-programma" # MT
         who: "Alleen bewoners van %{community} met een Gather-account kunnen zich aanmelden, via hun meldingsinstellingen in Gather. Aanmelden is vrijwillig en niet nodig om Gather te gebruiken." # MT
-        what: "Wie zich aanmeldt, krijgt herinneringen en updates over maaltijden waarvoor hij zich heeft aangemeld of waarvoor hij kookt, herinneringen aan zijn werkdiensten en berichten die leden van de gemeenschap sturen aan groepen waar hij lid van is. De sms'jes zijn nooit reclame." # MT
+        what: "Wie zich aanmeldt, krijgt herinneringen en updates over maaltijden waarvoor hij zich heeft aangemeld of waarvoor hij kookt, herinneringen aan zijn werkdiensten, berichten wanneer het rekeningoverzicht van het huishouden klaarstaat of er een betaling openstaat, en berichten die leden van de gemeenschap sturen aan groepen waar hij lid van is. De sms'jes zijn nooit reclame." # MT
         frequency: "Hoe vaak er berichten komen, verschilt. Er kunnen kosten voor berichten en data gelden." # MT
         help_stop: "Antwoord HELP op een sms voor hulp, of STOP om geen sms'jes meer te krijgen. Bewoners kunnen sms'jes ook op elk moment uitzetten in Gather." # MT
         sharing: "Mobiele nummers worden nooit met derden gedeeld voor marketing." # MT
@@ -60,7 +60,7 @@ nl:
         submitted_on: "Ingediend" # MT
         approved_on: "Goedgekeurd" # MT
         balance: "Berichtentegoed" # MT
-        not_set_up: "Met sms kan je gemeenschap berichten sturen over maaltijden, diensten en groepen. Het is nog niet ingesteld." # MT
+        not_set_up: "Met sms kan je gemeenschap berichten sturen over maaltijden, diensten, groepen en facturering. Het is nog niet ingesteld." # MT
         set_up: "Sms instellen" # MT
         unsupported: "Sms is voorlopig alleen beschikbaar voor gemeenschappen in de VS." # MT
         no_subscription_html: "Om sms in te stellen heeft je gemeenschap een actief Gather-abonnement met een betaalmethode nodig. Ga naar de %{link} om er een toe te voegen." # MT

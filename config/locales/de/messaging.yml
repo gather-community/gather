@@ -40,6 +40,9 @@ de:
         frequency: "Wie oft SMS kommen, ist unterschiedlich. Es können Kosten für Nachrichten und Daten anfallen." # MT
         help_stop: "Antworte auf eine SMS mit HELP, um Hilfe zu bekommen, oder mit STOP, um keine SMS mehr zu erhalten. Bewohnerinnen und Bewohner können SMS außerdem jederzeit in Gather abschalten." # MT
         sharing: "Handynummern werden nie zu Werbezwecken an Dritte weitergegeben." # MT
+        signing_up: "So sieht die Anmeldung aus" # MT
+        signing_up_explanation: "Bewohnerinnen und Bewohner melden sich auf dieser Seite in Gather an, die nur angemeldete Bewohnerinnen und Bewohner von %{community} sehen können." # MT
+        screenshot_alt: "Screenshot der Anmeldeseite für SMS in Gather" # MT
         contact: "Kontakt" # MT
         contact_community_html: "%{community} erreichst du unter %{email}." # MT
         contact_gather_html: "Gather erreichst du unter %{email}." # MT

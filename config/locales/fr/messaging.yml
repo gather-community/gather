@@ -41,6 +41,9 @@ fr:
         frequency: "La fréquence des messages varie. Des frais de messagerie et de données peuvent s'appliquer." # MT
         help_stop: "Répondez HELP à n'importe quel SMS pour obtenir de l'aide, ou STOP pour ne plus en recevoir. Les résidents peuvent aussi désactiver les SMS dans Gather à tout moment." # MT
         sharing: "Les numéros de mobile ne sont jamais communiqués à des tiers à des fins commerciales." # MT
+        signing_up: "À quoi ressemble l'inscription" # MT
+        signing_up_explanation: "Les résidents s'inscrivent sur cette page de Gather, que seuls les résidents de %{community} connectés peuvent voir." # MT
+        screenshot_alt: "Capture d'écran de la page d'inscription aux SMS dans Gather" # MT
         contact: "Contact" # MT
         contact_community_html: "Pour joindre %{community}, écrivez à %{email}." # MT
         contact_gather_html: "Pour joindre Gather, écrivez à %{email}." # MT

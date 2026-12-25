@@ -17,6 +17,12 @@
   <li><%= t(".sharing") %></li>
 </ul>
 
+<% if Settings.messaging.opt_in_screenshot_url.present? %>
+  <h2><%= t(".signing_up") %></h2>
+  <p><%= t(".signing_up_explanation", community: community) %></p>
+  <p><%= image_tag(Settings.messaging.opt_in_screenshot_url, alt: t(".screenshot_alt"), class: "img-responsive") %></p>
+<% end %>
+
 <h2><%= t(".contact") %></h2>
 <% if @registration&.email.present? %>
   <p><%= t(".contact_community_html", community: community, email: mail_to(@registration.email)) %></p>

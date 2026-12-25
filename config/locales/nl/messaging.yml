@@ -41,6 +41,9 @@ nl:
         frequency: "Hoe vaak er berichten komen, verschilt. Er kunnen kosten voor berichten en data gelden." # MT
         help_stop: "Antwoord HELP op een sms voor hulp, of STOP om geen sms'jes meer te krijgen. Bewoners kunnen sms'jes ook op elk moment uitzetten in Gather." # MT
         sharing: "Mobiele nummers worden nooit met derden gedeeld voor marketing." # MT
+        signing_up: "Zo ziet aanmelden eruit" # MT
+        signing_up_explanation: "Bewoners melden zich aan op deze pagina in Gather, die alleen ingelogde bewoners van %{community} kunnen zien." # MT
+        screenshot_alt: "Schermafbeelding van de aanmeldpagina voor sms in Gather" # MT
         contact: "Contact" # MT
         contact_community_html: "Je bereikt %{community} via %{email}." # MT
         contact_gather_html: "Je bereikt Gather via %{email}." # MT

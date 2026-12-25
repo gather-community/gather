@@ -46,6 +46,13 @@ module Messaging
       placeholders[:program_url]
     end
 
+    # A public screenshot of the opt-in page, shown on the program page because carrier reviewers can't
+    # sign in to see the page itself. The message flow promises it, so submitting without one raises.
+    def screenshot_url
+      Settings.messaging.opt_in_screenshot_url.presence ||
+        raise(InvalidTemplateError, "Settings.messaging.opt_in_screenshot_url is not set")
+    end
+
     def message_flow
       render("message_flow", max: MESSAGE_FLOW_MAX)
     end
@@ -68,6 +75,7 @@ module Messaging
 
     # The body for Telnyx's campaignBuilder endpoint, field names as the API spells them.
     def to_telnyx(brand_id:)
+      screenshot_url # The program page must be able to show it before carriers are told it does.
       samples.each_with_index.to_h { |sample, i| [:"sample#{i + 1}", sample] }.merge(
         brandId: brand_id,
         usecase: usecase,
@@ -123,14 +131,8 @@ module Messaging
         opt_in_url: url("#{community.slug}.#{Settings.url.host}", url_helpers.notification_preferences_path),
         sample_url: url("#{community.slug}.#{Settings.url.host}", url_helpers.meals_path),
         program_url: url("#{community.slug}.#{Settings.url.host}", url_helpers.texting_program_path),
-        screenshot_url: screenshot_url,
         privacy_url: privacy_url
       }
-    end
-
-    def screenshot_url
-      Settings.messaging.opt_in_screenshot_url.presence ||
-        raise(InvalidTemplateError, "Settings.messaging.opt_in_screenshot_url is not set")
     end
 
     def privacy_url

@@ -1,0 +1,8 @@
+// The texts shown on the setup page (samples and auto-replies), set apart from the descriptive text
+// around them. Wrapped, since a text is one long line.
+pre.campaign-message {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: normal;
+  overflow-wrap: break-word;
+}

@@ -23,6 +23,8 @@ describe "texting program page" do
       expect(page).to have_content("Reply HELP to any text for help, or STOP")
       expect(page).to have_link("texts@sunnyhill.example", href: "mailto:texts@sunnyhill.example")
       expect(page).to have_link("Privacy Policy", href: "/about/privacy-policy")
+      expect(page).to have_css("img[src='#{Settings.messaging.opt_in_screenshot_url}']" \
+        "[alt='Screenshot of the texting sign-up page in Gather']")
       expect(page).not_to have_content("Sign in")
     end
 

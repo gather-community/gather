@@ -41,6 +41,9 @@ sv:
         frequency: "Hur ofta meddelanden kommer varierar. Avgifter för meddelanden och data kan tillkomma." # MT
         help_stop: "Svara HELP på ett sms för att få hjälp, eller STOP för att sluta få sms. Boende kan också stänga av sms i Gather när som helst." # MT
         sharing: "Mobilnummer delas aldrig med tredje part för marknadsföring." # MT
+        signing_up: "Så ser anmälan ut" # MT
+        signing_up_explanation: "Boende anmäler sig på den här sidan i Gather, som bara inloggade boende i %{community} kan se." # MT
+        screenshot_alt: "Skärmbild av anmälningssidan för sms i Gather" # MT
         contact: "Kontakt" # MT
         contact_community_html: "Du når %{community} på %{email}." # MT
         contact_gather_html: "Du når Gather på %{email}." # MT

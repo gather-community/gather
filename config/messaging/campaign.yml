@@ -9,8 +9,8 @@
 #   %{community}   the community's name, e.g. "Sunny Hill Cohousing"
 #   %{program}     the program name members see when they opt in, e.g. "Sunny Hill Cohousing texts"
 #   %{opt_in_url}  the community's opt-in page
-#   %{program_url} the community's public page about the program, also the brand's website
-#   %{screenshot_url}  a public screenshot of the opt-in page (reviewers can't sign in)
+#   %{program_url} the community's public page about the program, also the brand's website. It shows a
+#                  screenshot of the opt-in page, because reviewers can't sign in to see it.
 #   %{sample_url}  an example meal link in the community, for the sample messages
 #   %{privacy_url} Gather's Privacy Policy
 #
@@ -39,8 +39,8 @@ message_flow: >-
   help and STOP to cancel, and links to the Privacy Policy (%{privacy_url}). The resident checks an
   unchecked box agreeing to receive texts and confirms their mobile number, and we text them a code
   they enter to verify the number. That text also confirms the opt-in. Consent is never a condition of
-  using Gather, and mobile numbers are never shared with third parties for marketing. Screenshot of the
-  opt-in page: %{screenshot_url}. A public page describes the program: %{program_url}
+  using Gather, and mobile numbers are never shared with third parties for marketing. A public page
+  describes the program and shows a screenshot of the opt-in page: %{program_url}
 
 samples:
   - >-

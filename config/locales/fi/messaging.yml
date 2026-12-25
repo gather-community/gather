@@ -40,6 +40,9 @@ fi:
         frequency: "Viestien määrä vaihtelee. Viesti- ja datamaksuja voi tulla." # MT
         help_stop: "Vastaa mihin tahansa tekstiviestiin HELP saadaksesi apua tai STOP lopettaaksesi tekstiviestit. Asukkaat voivat myös poistaa tekstiviestit käytöstä Gatherissa milloin tahansa." # MT
         sharing: "Matkapuhelinnumeroita ei koskaan luovuteta kolmansille osapuolille markkinointia varten." # MT
+        signing_up: "Miltä liittyminen näyttää" # MT
+        signing_up_explanation: "Asukkaat liittyvät tällä Gatherin sivulla, jonka näkevät vain yhteisön %{community} kirjautuneet asukkaat." # MT
+        screenshot_alt: "Kuvakaappaus Gatherin tekstiviestien liittymissivusta" # MT
         contact: "Yhteystiedot" # MT
         contact_community_html: "Yhteisön %{community} tavoitat osoitteesta %{email}." # MT
         contact_gather_html: "Gatherin tavoitat osoitteesta %{email}." # MT

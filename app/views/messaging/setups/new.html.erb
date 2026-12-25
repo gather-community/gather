@@ -67,16 +67,16 @@
     <% template.samples.each_with_index do |sample, i| %>
       <tr>
         <td><%= t(".sample", number: i + 1) %></td>
-        <td><%= sample %></td>
+        <td><pre class="campaign-message"><%= sample %></pre></td>
       </tr>
     <% end %>
     <tr>
       <td><%= t(".help_reply") %></td>
-      <td><%= template.help_message %></td>
+      <td><pre class="campaign-message"><%= template.help_message %></pre></td>
     </tr>
     <tr>
       <td><%= t(".opt_out_reply") %></td>
-      <td><%= template.opt_out_message %></td>
+      <td><pre class="campaign-message"><%= template.opt_out_message %></pre></td>
     </tr>
   </table>
 

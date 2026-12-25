@@ -6,5 +6,6 @@ FactoryBot.define do
     subject { "Scheduled maintenance this weekend" }
     body { "Gather will be down for about an hour on Saturday morning while we upgrade the servers." }
     signature { Admin::Announcement.signature_for(sender) }
+    recipient_roles { Admin::Announcement::DEFAULT_RECIPIENT_ROLES }
   end
 end

@@ -82,7 +82,7 @@ module Admin
     end
 
     def prepare_form
-      @recipient_count = @form.announcement.recipients.size
+      @role_counts = Announcement.recipient_role_counts
       test_mode_warning(@form.announcement)
     end
 

@@ -33,15 +33,20 @@ describe Notifications::Catalog do
     end
   end
 
-  describe "gather_announcement" do
-    let(:kind) { described_class.find(:gather_announcement) }
+  describe "Gather announcements" do
+    let(:functionality) { described_class.find(:gather_functionality) }
+    let(:legal) { described_class.find(:gather_legal) }
 
-    it "is shown only to admins of every kind" do
-      expect(kind.visible_to?(create(:user))).to be(false)
-      expect(kind.visible_to?(create(:biller))).to be(false)
-      expect(kind.visible_to?(create(:admin))).to be(true)
-      expect(kind.visible_to?(create(:cluster_admin))).to be(true)
-      expect(kind.visible_to?(create(:super_admin))).to be(true)
+    it "are shown to everyone, in the Gather section" do
+      user = create(:user)
+      expect(functionality.visible_to?(user)).to be(true)
+      expect(legal.visible_to?(user)).to be(true)
+      expect([functionality.section, legal.section]).to eq(%i[gather gather])
+    end
+
+    it "lets people turn off functionality announcements but not legal ones" do
+      expect(functionality).to be_configurable
+      expect(legal).to be_required
     end
   end
 end

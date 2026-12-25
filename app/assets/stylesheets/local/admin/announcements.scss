@@ -18,6 +18,31 @@
     font-weight: $medium-bold;
   }
 
+  // The body box and the gray text the email adds below it read as one box, like the [TEST] prefix
+  // on the subject box (a Bootstrap input-group addon).
+  textarea.announcement-body {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .announcement-footer-preview {
+    padding: 8px 12px;
+    border: 1px solid $input-border;
+    border-top: none;
+    border-radius: 0 0 $border-radius-base $border-radius-base;
+    background-color: $input-group-addon-bg;
+    color: $text-muted;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+  }
+
+  // Bootstrap pads radios in a horizontal form 7px down to line up with text boxes, which put the
+  // first Type choice below its label. Gather already zeroes this for checkboxes (bootstrap_overrides).
+  .admin_announcement_kind .radio {
+    padding-top: 0;
+  }
+
   textarea.announcement-body {
     min-height: 210px;
     font-family: $font-family-sans-serif;

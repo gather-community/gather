@@ -20,6 +20,7 @@ fi:
         work: "Työ" # MT
         billing: "Laskutus" # MT
         community: "Yhteisö" # MT
+        gather: "Gather" # MT
       kinds:
         meal_reminder: "Muistutukset aterioista, joille kotitalouteni on ilmoittautunut" # MT
         meal_role_reminder: "Muistutukset ateriavuoroistani" # MT
@@ -33,7 +34,8 @@ fi:
         statement_notice: "Tiliotteet" # MT
         gdrive_migration_request: "Pyynnöt auttaa yhteisöni Google Drive -tiedostojen siirrossa" # MT
         community_inactivity: "Varoitukset siitä, että yhteisöni saatetaan poistaa käyttämättömyyden vuoksi" # MT
-        gather_announcement: "Tiedotteet Gather-ohjelmistosta (vain ylläpitäjille)" # MT
+        gather_functionality: "Tärkeät tiedotteet Gatherin toimintojen muutoksista" # MT
+        gather_legal: "Muutokset tietosuojakäytäntöön, käyttöehtoihin tai muihin oikeudellisiin asioihin" # MT
       show:
         title: "Ilmoitukset" # MT
         intro: "Valitse, mitä sähköposteja Gather lähettää sinulle asioista, joihin osallistut. Harmaana näkyvät ovat välttämättömiä, eikä niitä voi kieltää." # MT

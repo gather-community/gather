@@ -1,15 +1,15 @@
 # frozen_string_literal: true
 
 module Admin
-  # Sends an announcement (see Admin::Announcement): first the forum post, then the emails, one per admin,
-  # each with a link to the post.
+  # Sends an announcement (see Admin::Announcement): first the forum post, then the emails, one per
+  # person, each with a link to the post.
   #
   # Any failure stops the send and marks the announcement as an error:
   # - If the forum post fails, no emails go out, so nothing has been announced yet.
-  # - If an email fails, the forum post is up and admins earlier in the list may already have got the
+  # - If an email fails, the forum post is up and people earlier in the list may already have got the
   #   email. error_message says how many.
   #
-  # Doesn't retry. Retrying after a failure partway through would post twice or email some admins twice.
+  # Doesn't retry. Retrying after a failure partway through would post twice or email some people twice.
   class AnnouncementJob < ApplicationJob
     def perform(announcement_id)
       announcement = Announcement.find(announcement_id)
@@ -45,7 +45,8 @@ module Admin
       recipients = announcement.recipients
       recipients.each_with_index do |user, i|
         ActsAsTenant.with_tenant(user.cluster) do
-          AnnouncementMailer.with(recipient: user).announcement(announcement).deliver_now
+          # The mailer has an action per kind ("functionality", "legal"), set by the kind enum.
+          AnnouncementMailer.with(recipient: user).public_send(announcement.kind, announcement).deliver_now
         end
       rescue => e
         Gather::ErrorReporter.instance.report(e, data: {announcement_id: announcement.id, user_id: user.id})

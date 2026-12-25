@@ -93,6 +93,8 @@ ignore_unused:
   - "admin.domains.index.{smtp2go_statuses,record_kinds,record_titles}.*"
   - "admin.domains.lenses.*"              # Admin::ListsLens option names
   - "admin.announcements.statuses.*"      # Admin::AnnouncementDecorator#status_label, by status
+  - "admin.announcements.kinds.*"         # Admin::AnnouncementDecorator#kind_text, by kind
+  - "admin.announcements.email.why.*"     # Admin::Announcement#email_footer, by kind
   - "calendars.{all,community,my}_*"      # system calendar names
   - "calendars/protocol.durations.*"
   - "roles.index.descriptions.*"  # roles/index.html.erb, by role

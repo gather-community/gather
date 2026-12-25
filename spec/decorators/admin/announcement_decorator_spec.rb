@@ -15,10 +15,36 @@ describe Admin::AnnouncementDecorator do
   end
 
   describe "#to_text" do
-    it "counts the admins, or names the sender in test mode" do
-      expect(build(:admin_announcement, sender: sender).decorate.to_text(45)).to eq("45 admins")
+    it "counts the people and names the roles, or names the sender in test mode" do
+      announcement = build(:admin_announcement, sender: sender)
+      expect(announcement.decorate.to_text(45)).to eq("45 people (Super Admin, Cluster Admin, Admin)")
+      expect(announcement.decorate.to_text(nil)).to eq("Super Admin, Cluster Admin, Admin")
+      announcement.recipient_roles = [Admin::Announcement::ALL_USERS]
+      expect(announcement.decorate.to_text(1)).to eq("1 person (All users)")
       expect(build(:admin_announcement, sender: sender, test_mode: true).decorate.to_text(1))
         .to eq("Only you (ada@admin.test), because this is test mode")
+    end
+  end
+
+  describe "#recipient_role_options" do
+    it "labels each option with its count" do
+      counts = Admin::Announcement::RECIPIENT_ROLE_OPTIONS.index_with { 2 }.merge("admin" => 12)
+      options = build(:admin_announcement, sender: sender).decorate.recipient_role_options(counts)
+      expect(options.first).to eq(["All users (2)", "all_users"])
+      expect(options).to include(["Admin (12)", "admin"])
+    end
+  end
+
+  describe "#footer_preview" do
+    it "shows what the email adds for each kind, without changing the announcement" do
+      announcement = build(:admin_announcement, sender: sender)
+      decorated = announcement.decorate
+      expect(decorated.footer_preview("functionality"))
+        .to include("turn them off in your notification settings")
+      legal = decorated.footer_preview("legal")
+      expect(legal).to include("can't be turned off")
+      expect(legal).to end_with("Gather notification settings: [each person's own link]")
+      expect(announcement.kind).to eq("functionality")
     end
   end
 end

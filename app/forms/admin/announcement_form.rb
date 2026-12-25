@@ -1,16 +1,17 @@
 # frozen_string_literal: true
 
 module Admin
-  # Form for writing an announcement (see Announcement). Saving it saves a draft, which the operator
-  # previews before sending. Test mode is chosen when the draft is first created and can't be changed after.
+  # Form for writing an announcement (see Announcement): who gets it, what kind it is, and its text. Saving it
+  # saves a draft, which the operator previews before sending. Test mode is chosen when the draft is first
+  # created and can't be changed after.
   class AnnouncementForm
     include ActiveModel::Conversion
     include ActiveModel::Validations
     include ActiveModel::Validations::Callbacks
     extend AttributeNormalizer::ClassMethods
 
-    delegate :subject, :subject=, :body, :test_mode, :test_mode=, :test_mode?, :persisted?,
-      :new_record?, :id, :to_param, to: :@announcement
+    delegate :subject, :subject=, :body, :kind, :recipient_roles, :test_mode, :test_mode=, :test_mode?,
+      :persisted?, :new_record?, :id, :to_param, to: :@announcement
 
     attr_reader :announcement
 
@@ -28,14 +29,30 @@ module Admin
     validates :body, presence: true
     validates :body, length: {minimum: Announcement::BODY_MIN_LENGTH,
                               maximum: Announcement::BODY_MAX_LENGTH}, allow_blank: true
+    # Test mode sends only to the sender, so the roles don't matter there.
+    validates :recipient_roles, presence: true, unless: :test_mode?
 
     # `sender` is only used for a new announcement: whoever writes it sends it.
     def initialize(announcement: nil, sender: nil, params: nil, permitted: [])
       @announcement = announcement ||
-        Announcement.new(sender: sender, signature: sender && Announcement.signature_for(sender))
+        Announcement.new(sender: sender, signature: sender && Announcement.signature_for(sender),
+          recipient_roles: Announcement::DEFAULT_RECIPIENT_ROLES)
       return if params.blank?
       params = ActionController::Parameters.new(params) unless params.is_a?(ActionController::Parameters)
       params.permit(permitted).each { |attr, value| send(:"#{attr}=", value) }
+    end
+
+    # Checkboxes arrive as strings, with a blank entry that lets an emptied list still be sent. "All users"
+    # covers every role, so it replaces any roles chosen with it. Unknown values are dropped.
+    def recipient_roles=(values)
+      roles = Array.wrap(values).map(&:to_s) & Announcement::RECIPIENT_ROLE_OPTIONS
+      roles = [Announcement::ALL_USERS] if roles.include?(Announcement::ALL_USERS)
+      @announcement.recipient_roles = roles
+    end
+
+    # Ignores a value that isn't a kind, which would otherwise raise.
+    def kind=(value)
+      @announcement.kind = value if Announcement.kinds.key?(value.to_s)
     end
 
     # Strips trailing whitespace but keeps leading spaces, which may be indenting the first line.

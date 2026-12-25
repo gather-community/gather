@@ -36,7 +36,9 @@ module Admin
 
     # Test mode is chosen when the draft is created; it can't be switched on or off after previewing.
     def permitted_attributes
-      (record.is_a?(Announcement) && record.persisted?) ? %i[subject body] : %i[subject body test_mode]
+      attrs = %i[subject body kind]
+      attrs << :test_mode unless record.is_a?(Announcement) && record.persisted?
+      attrs << {recipient_roles: []}
     end
 
     private

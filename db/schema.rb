@@ -67,6 +67,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_18_120000) do
     t.text "body", null: false
     t.string "status", default: "draft", null: false
     t.boolean "test_mode", default: false, null: false
+    t.string "kind", default: "functionality", null: false
+    t.string "recipient_roles", default: [], null: false, array: true
     t.bigint "sender_id"
     t.string "signature", limit: 255, null: false
     t.integer "recipient_count"
@@ -76,6 +78,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_18_120000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["sender_id"], name: "index_admin_announcements_on_sender_id"
+    t.check_constraint "kind::text = ANY (ARRAY['functionality'::character varying, 'legal'::character varying]::text[])", name: "admin_announcements_kind_enum"
     t.check_constraint "length(body) <= 20000", name: "admin_announcements_body_length"
     t.check_constraint "status::text = ANY (ARRAY['draft'::character varying, 'pending'::character varying, 'sent'::character varying, 'error'::character varying]::text[])", name: "admin_announcements_status_enum"
   end

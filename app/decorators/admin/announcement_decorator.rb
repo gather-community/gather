@@ -11,10 +11,42 @@ module Admin
         class: "label label-#{STATUS_LABEL_CLASSES.fetch(status.to_sym)} status-#{status}")
     end
 
-    # Who it goes to, given how many recipients there are. In test mode that's only the sender.
+    # Who it goes to, given how many recipients there are: the count and the roles chosen. In test mode
+    # that's only the sender. With no count (a draft's show page), just the roles.
     def to_text(count)
-      return h.t("admin.announcements.to", count: count) unless test_mode?
-      h.t("admin.announcements.to_test", email: sender&.email)
+      return h.t("admin.announcements.to_test", email: sender&.email) if test_mode?
+      return roles_text if count.nil?
+      h.t("admin.announcements.to", count: count, roles: roles_text)
+    end
+
+    # The roles chosen, e.g. "Admin, Cluster Admin, Super Admin", or "All users".
+    def roles_text
+      return h.t("admin.announcements.all_users") if all_users?
+      recipient_roles.map { |role| h.t("roles.#{role}") }.join(", ")
+    end
+
+    def kind_text
+      h.t("admin.announcements.kinds.#{kind}")
+    end
+
+    # [label, value] pairs for the To checkboxes, e.g. "Admin (12)". `counts` is
+    # Announcement.recipient_role_counts.
+    def recipient_role_options(counts)
+      Announcement::RECIPIENT_ROLE_OPTIONS.map do |role|
+        name = (role == Announcement::ALL_USERS) ? h.t("admin.announcements.all_users") : h.t("roles.#{role}")
+        [h.t("admin.announcements.form.role_option", role: name, count: counts[role]), role]
+      end
+    end
+
+    # [label, value] pairs for the Type radio buttons.
+    def kind_options
+      Announcement.kinds.keys.map { |kind| [h.t("admin.announcements.kinds.#{kind}"), kind] }
+    end
+
+    # Everything the email adds below the body if the announcement were of the given kind, for the form.
+    def footer_preview(kind)
+      copy = object.dup.tap { |a| a.kind = kind }
+      [copy.email_footer, copy.settings_footer_preview].join("\n\n")
     end
 
     def date_time_formatted

@@ -3,7 +3,8 @@ en:
     attributes:
       # Admin::AnnouncementForm, which takes Admin::Announcement's model name. Operator page, English only.
       admin/announcement:
-        to: "To"
+        recipient_roles: "To"
+        kind: "Type"
         subject: "Subject"
         body: "Body"
       # Admin::FeatureFlagForm, which takes FeatureFlag's model name.

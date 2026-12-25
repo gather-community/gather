@@ -33,9 +33,9 @@ describe Admin::AnnouncementPolicy do
 
     it "allows test mode only when creating" do
       new_attributes = described_class.new(actor, Admin::Announcement).permitted_attributes
-      expect(new_attributes).to eq(%i[subject body test_mode])
+      expect(new_attributes).to eq([:subject, :body, :kind, :test_mode, {recipient_roles: []}])
       draft_attributes = described_class.new(actor, create(:admin_announcement)).permitted_attributes
-      expect(draft_attributes).to eq(%i[subject body])
+      expect(draft_attributes).to eq([:subject, :body, :kind, {recipient_roles: []}])
     end
   end
 

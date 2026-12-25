@@ -56,6 +56,31 @@ describe Admin::AnnouncementJob do
     end
   end
 
+  context "for a legal announcement" do
+    let!(:announcement) { create(:admin_announcement, sender: sender, status: :pending, kind: "legal") }
+
+    it "sends the required kind of email, which can't be unsubscribed from" do
+      perform_job
+      expect(ActionMailer::Base.deliveries.size).to eq(3)
+      expect(ActionMailer::Base.deliveries.map { |m| m.header["List-Unsubscribe"] }).to all(be_nil)
+      expect(announcement.reload).to be_sent
+    end
+  end
+
+  context "when someone turned off functionality announcements" do
+    before do
+      admin.set_notification_pref(:gather_functionality, false)
+      admin.save!
+    end
+
+    it "leaves them out" do
+      perform_job
+      expect(ActionMailer::Base.deliveries.map(&:to)).to contain_exactly([sender.email],
+        [other_cluster_admin.email])
+      expect(announcement.reload.recipient_count).to eq(2)
+    end
+  end
+
   context "when the forum post fails" do
     before { allow(client).to receive(:post_topic).and_raise(SupportForum::Error, "422: Title is too short") }
 

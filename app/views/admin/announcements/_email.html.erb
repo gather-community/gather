@@ -23,5 +23,8 @@
       <dd><%= announcement.full_subject %></dd>
     </div>
   </dl>
-  <div class="announcement-email-body"><%= announcement.email_body %></div>
+  <%# The mailer layout adds the settings link below the body (layouts/mailer.text.erb). %>
+  <div class="announcement-email-body"><%= announcement.email_body %>
+
+<%= announcement.settings_footer_preview %></div>
 </div>

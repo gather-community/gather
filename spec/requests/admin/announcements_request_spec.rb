@@ -37,6 +37,15 @@ describe "announcements request" do
       expect(announcement.sender).to eq(actor)
     end
 
+    it "saves the chosen roles and kind" do
+      post admin_announcements_path,
+        params: {admin_announcement: {subject: "Hello there admins", body: "A body that is long enough.",
+                                      kind: "legal", recipient_roles: ["", "biller", "admin"]}}
+      announcement = Admin::Announcement.last
+      expect(announcement.recipient_roles).to eq(%w[biller admin])
+      expect(announcement).to be_kind_legal
+    end
+
     it "doesn't let test mode change after the draft is created" do
       announcement = create(:admin_announcement, sender: actor)
       patch admin_announcement_path(announcement),

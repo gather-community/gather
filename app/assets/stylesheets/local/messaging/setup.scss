@@ -6,3 +6,23 @@ pre.campaign-message {
   word-break: normal;
   overflow-wrap: break-word;
 }
+
+.messaging--registration-form {
+  // The setup fee breakdown, shown as the Setup field's value.
+  .messaging_registration_setup_fee table {
+    margin-bottom: 10px;
+
+    td {
+      white-space: nowrap;
+    }
+
+    // Its first line sits level with the field's label.
+    tr:first-child td {
+      padding-top: 0;
+    }
+  }
+
+  .form-actions {
+    margin-top: 20px;
+  }
+}

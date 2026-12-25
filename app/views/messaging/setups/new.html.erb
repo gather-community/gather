@@ -28,9 +28,9 @@
         hint: t(".package_hint_html", fixed: costs.monthly_fixed),
         wrapper_html: {data: {action: "change->messaging--setup#updateTotal"}}) %>
   <%= f.input(:total_due, required: false, hint: t(".payment_summary", setup_fee: costs.setup_fee)) do %>
-    <p class="form-control-static">
+    <div class="total-due">
       <strong data-messaging--setup-target="total"><%= costs.total_due || t(".choose_package") %></strong>
-    </p>
+    </div>
   <% end %>
   <%= f.input(:accept_fees, as: :boolean, label: t(".accept_fees", setup_fee: costs.setup_fee)) %>
 
@@ -52,46 +52,28 @@
 
   <h2><%= t(".campaign") %></h2>
   <p class="hint"><%= t(".campaign_hint") %></p>
-  <%# The campaign is submitted in English, word for word, whatever the page's language. %>
-  <table class="key-value key-value-full" lang="en">
-    <tr>
-      <td><%= Messaging::Registration.human_attribute_name(:website) %></td>
-      <td>
-        <p>
-          <%= link_to(template.program_url, target: "_blank", rel: "noopener") do %>
-            <%= template.program_url %> <%= icon_tag("external-link", title: t(".opens_in_new_tab")) %>
-          <% end %>
-        </p>
-        <p lang="<%= I18n.locale %>"><%= t(".website_hint") %></p>
-      </td>
-    </tr>
-    <tr>
-      <td><%= t(".campaign_description") %></td>
-      <td><%= safe_join(template.description.split("\n").map { |para| tag.p(para) }) %></td>
-    </tr>
-    <tr>
-      <td><%= t(".message_flow") %></td>
-      <td><%= safe_join(template.message_flow.split("\n").map { |para| tag.p(para) }) %></td>
-    </tr>
+  <%# The campaign is submitted in English, word for word, whatever the page's language. Its rows use the
+      form's grid so the names line up with the field labels above. %>
+  <% website = capture do %>
+    <p class="form-control-static">
+      <%= link_to(template.program_url, target: "_blank", rel: "noopener") do %>
+        <%= template.program_url %> <%= icon_tag("external-link", title: t(".opens_in_new_tab")) %>
+      <% end %>
+    </p>
+    <p lang="<%= I18n.locale %>"><%= t(".website_hint") %></p>
+  <% end %>
+  <% message = ->(text) { tag.pre(text, class: "campaign-message", data: {"messaging--setup-target": "message"}) } %>
+  <% paragraphs = ->(text) { safe_join(text.split("\n").map { |para| tag.p(para) }) } %>
+  <div class="campaign" lang="en">
+    <%= render("campaign_row", name: Messaging::Registration.human_attribute_name(:website), value: website) %>
+    <%= render("campaign_row", name: t(".campaign_description"), value: paragraphs.call(template.description)) %>
+    <%= render("campaign_row", name: t(".message_flow"), value: paragraphs.call(template.message_flow)) %>
     <% template.samples.each_with_index do |sample, i| %>
-      <tr>
-        <td><%= t(".sample", number: i + 1) %></td>
-        <td><pre class="campaign-message" data-messaging--setup-target="message"><%= sample %></pre></td>
-      </tr>
+      <%= render("campaign_row", name: t(".sample", number: i + 1), value: message.call(sample)) %>
     <% end %>
-    <tr>
-      <td><%= t(".help_reply") %></td>
-      <td>
-        <pre class="campaign-message" data-messaging--setup-target="message"><%= template.help_message %></pre>
-      </td>
-    </tr>
-    <tr>
-      <td><%= t(".opt_out_reply") %></td>
-      <td>
-        <pre class="campaign-message" data-messaging--setup-target="message"><%= template.opt_out_message %></pre>
-      </td>
-    </tr>
-  </table>
+    <%= render("campaign_row", name: t(".help_reply"), value: message.call(template.help_message)) %>
+    <%= render("campaign_row", name: t(".opt_out_reply"), value: message.call(template.opt_out_message)) %>
+  </div>
 
   <%= form_actions do %>
     <%= f.button(:primary, t(".submit")) %>

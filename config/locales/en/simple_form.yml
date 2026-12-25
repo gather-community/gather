@@ -77,6 +77,8 @@ en:
       wiki_page:
         comment: "A comment about this change."
     hints:
+      admin_announcement:
+        body: "The gray text is added below the body in the email. The forum post gets only your signature, not the forum link or the note about why people are getting the email."
       feature_flag:
         name: >-
           The name the code looks up, e.g. messaging for FeatureFlag.lookup("messaging"). Lowercase

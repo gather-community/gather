@@ -1,0 +1,13 @@
+<% announcement = @announcement.decorate %>
+<% content_for(:title, t(".title")) %>
+
+<div class="admin--announcements">
+  <%= render("email", announcement: announcement, rows: [[t(".type"), announcement.kind_text]],
+        to: announcement.to_text(@recipient_count)) %>
+
+  <div class="announcement-preview-actions">
+    <%= link_to(t(".make_changes"), edit_admin_announcement_path(announcement), class: "btn btn-default") %>
+    <%= link_to(icon_tag("paper-plane") << " " << t(".send"), deliver_admin_announcement_path(announcement),
+          method: :post, class: "btn btn-primary") %>
+  </div>
+</div>

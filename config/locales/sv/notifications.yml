@@ -20,6 +20,7 @@ sv:
         work: "Arbete" # MT
         billing: "Fakturering" # MT
         community: "Gemenskap" # MT
+        gather: "Gather" # MT
       kinds:
         meal_reminder: "Påminnelser om måltider som mitt hushåll har anmält sig till" # MT
         meal_role_reminder: "Påminnelser om mina måltidspass" # MT
@@ -33,6 +34,8 @@ sv:
         statement_notice: "Kontoutdrag" # MT
         gdrive_migration_request: "Förfrågningar om att hjälpa till att flytta min gemenskaps filer i Google Drive" # MT
         community_inactivity: "Varningar om att min gemenskap kan raderas på grund av inaktivitet" # MT
+        gather_functionality: "Viktiga meddelanden om ändringar i Gathers funktioner" # MT
+        gather_legal: "Ändringar i integritetspolicyn, användarvillkoren eller andra juridiska frågor" # MT
       show:
         title: "Aviseringar" # MT
         intro: "Välj vilka mejl Gather skickar dig om saker du är involverad i. Gråmarkerade är nödvändiga och går inte att välja bort." # MT

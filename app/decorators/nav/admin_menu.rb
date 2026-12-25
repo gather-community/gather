@@ -42,6 +42,12 @@ module Nav
           path: h.admin_signups_path,
           permitted: signups_permitted?,
           icon: "inbox"
+        }, {
+          name: :announcements,
+          parents: %i[admin communities],
+          path: h.admin_announcements_path,
+          permitted: h.policy(Admin::Announcement).index?,
+          icon: "bullhorn"
         }
       ]
     end

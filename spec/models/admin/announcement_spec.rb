@@ -1,0 +1,124 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+describe Admin::Announcement do
+  let(:sender) { create(:super_admin, first_name: "Tom", last_name: "Smyth") }
+  let(:announcement) {
+    create(:admin_announcement, sender: sender, subject: "Big news for admins", body: "Hello admins.\n\n")
+  }
+
+  describe ".signature_for" do
+    it "is the first name and last initial" do
+      expect(described_class.signature_for(sender)).to eq("Tom S.")
+    end
+  end
+
+  describe "#email_body" do
+    it "has the body, the signature, the forum link and why the person is getting it" do
+      announcement.forum_post_url = "https://forum.example.com/t/big-news/42"
+      expect(announcement.email_body).to eq(<<~TEXT.chomp)
+        Hello admins.
+
+        -- Tom S. for the Gather team
+
+        This announcement is viewable on the support forum at https://forum.example.com/t/big-news/42
+
+        You are receiving this message because you have a Gather account. To stop receiving announcements about changes in Gather functionality, turn them off in your notification settings.
+      TEXT
+    end
+
+    it "says legal notices can't be turned off" do
+      announcement.kind = "legal"
+      expect(announcement.email_body).to end_with("Notices about our privacy policy, terms of use, and " \
+        "other legal matters can't be turned off.")
+    end
+
+    it "says where the link will go before there's a forum post" do
+      expect(announcement.email_body)
+        .to include("viewable on the support forum at [link to the forum post, added when sent]")
+    end
+  end
+
+  describe "#settings_footer_preview" do
+    it "shows the settings link the mailer layout adds, with a placeholder for each person's link" do
+      expect(announcement.settings_footer_preview)
+        .to eq("-- \nGather notification settings: [each person's own link]")
+    end
+  end
+
+  describe "#notification_kind" do
+    it "matches the kind of announcement" do
+      expect(announcement.notification_kind).to eq(:gather_functionality)
+      announcement.kind = "legal"
+      expect(announcement.notification_kind).to eq(:gather_legal)
+    end
+  end
+
+  describe "#forum_body" do
+    it "has the body and signature but not the opt-out note" do
+      expect(announcement.forum_body).to eq("Hello admins.\n\n-- Tom S. for the Gather team")
+    end
+  end
+
+  describe "#full_subject" do
+    it "is the subject, prefixed in test mode" do
+      expect(announcement.full_subject).to eq("Big news for admins")
+      announcement.test_mode = true
+      expect(announcement.full_subject).to eq("[TEST] Big news for admins")
+    end
+  end
+
+  describe ".recipient_role_counts" do
+    let!(:admin) { create(:admin) }
+    let!(:inactive_admin) { create(:admin, :inactive) }
+
+    it "counts active, real users for each option" do
+      counts = described_class.recipient_role_counts
+      expect(counts.keys).to eq(described_class::RECIPIENT_ROLE_OPTIONS)
+      expect(counts["admin"]).to eq(1)
+      expect(counts["biller"]).to eq(0)
+      expect(counts[described_class::ALL_USERS]).to eq(User.active.real.non_placeholder.count)
+    end
+  end
+
+  describe "#recipients" do
+    let!(:admin) { create(:admin) }
+    let!(:cluster_admin) { create(:cluster_admin) }
+    let!(:inactive_admin) { create(:admin, :inactive) }
+    let!(:fake_admin) { create(:admin, fake: true) }
+    let!(:member) { create(:user) }
+    let!(:biller) { create(:biller) }
+    let!(:other_cluster_admin) do
+      with_tenant(create(:cluster)) { create(:admin, community: create(:community)) }
+    end
+
+    it "includes active, real admins of every kind in every cluster" do
+      expect(announcement.recipients).to contain_exactly(sender, admin, cluster_admin, other_cluster_admin)
+    end
+
+    it "includes only the chosen roles" do
+      announcement.recipient_roles = %w[biller]
+      expect(announcement.recipients).to eq([biller])
+    end
+
+    it "includes every active, real user for all users" do
+      announcement.recipient_roles = [described_class::ALL_USERS]
+      expect(announcement.recipients)
+        .to contain_exactly(sender, admin, cluster_admin, other_cluster_admin, member, biller)
+    end
+
+    it "leaves out people who turned off functionality announcements, but not legal ones" do
+      admin.set_notification_pref(:gather_functionality, false)
+      admin.save!
+      expect(announcement.recipients).not_to include(admin)
+      announcement.kind = "legal"
+      expect(announcement.recipients).to include(admin)
+    end
+
+    it "is only the sender in test mode" do
+      announcement.test_mode = true
+      expect(announcement.recipients).to eq([sender])
+    end
+  end
+end

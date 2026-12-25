@@ -20,6 +20,7 @@ fr:
         work: "Travail" # MT
         billing: "Facturation" # MT
         community: "Communauté" # MT
+        gather: "Gather" # MT
       kinds:
         meal_reminder: "Rappels pour les repas auxquels mon foyer est inscrit" # MT
         meal_role_reminder: "Rappels pour mes créneaux de repas" # MT
@@ -33,6 +34,8 @@ fr:
         statement_notice: "Relevés de compte" # MT
         gdrive_migration_request: "Demandes d'aide pour déplacer les fichiers Google Drive de ma communauté" # MT
         community_inactivity: "Avertissements indiquant que ma communauté pourrait être supprimée pour inactivité" # MT
+        gather_functionality: "Annonces importantes sur les changements apportés aux fonctionnalités de Gather" # MT
+        gather_legal: "Mises à jour de la politique de confidentialité, des conditions d'utilisation ou d'autres questions juridiques" # MT
       show:
         title: "Notifications" # MT
         intro: "Choisissez les e-mails que Gather vous envoie au sujet de ce qui vous concerne. Ceux qui sont grisés sont essentiels et ne peuvent pas être désactivés." # MT

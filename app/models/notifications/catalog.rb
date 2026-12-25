@@ -20,7 +20,7 @@ module Notifications
   # Labels live in notifications.yml under notifications.preferences.kinds.
   class Catalog
     TYPES = %i[configurable required internal].freeze
-    SECTIONS = %i[account meals work billing community].freeze
+    SECTIONS = %i[account meals work billing community gather].freeze
     CHANNELS = %i[email].freeze
 
     INCLUDE_INACTIVE_OPTIONS = %i[never if_no_active always].freeze
@@ -86,6 +86,12 @@ module Notifications
       Kind.new(key: :community_inactivity, type: :required, section: :community,
         mailer_actions: %w[Communities::InactivityMailer#warning],
         audience: ->(user) { user.global_role?(:admin) }),
+
+      # Announcements from the Gather team (Admin::Announcement), to everyone or to chosen roles.
+      Kind.new(key: :gather_functionality, type: :configurable, section: :gather,
+        mailer_actions: %w[Admin::AnnouncementMailer#functionality]),
+      Kind.new(key: :gather_legal, type: :required, section: :gather,
+        mailer_actions: %w[Admin::AnnouncementMailer#legal]),
 
       Kind.new(key: :community_signup, type: :internal,
         mailer_actions: %w[Communities::SignupMailer#notify_approvers

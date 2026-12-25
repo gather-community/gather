@@ -1,0 +1,53 @@
+<div class="admin--announcements" data-controller="admin--announcement-form">
+  <p><%= t("admin.announcements.form.intro_html",
+         link: forum_link(t("admin.announcements.form.announcements_category"), test_mode: false)) %></p>
+
+  <%= gather_form_for(form, url: form.persisted? ? admin_announcement_path(form) : admin_announcements_path,
+        width: :full) do |f| %>
+    <%= f.hidden_field :test_mode unless form.persisted? %>
+    <% if form.test_mode? %>
+      <%= f.input :recipient_roles do %>
+        <p class="form-control-static announcement-to">
+          <%= form.announcement.decorate.to_text(1) %>
+        </p>
+      <% end %>
+    <% else %>
+      <%# Counts are before opt-outs and shared addresses are merged; the preview gives the exact count. %>
+      <%= f.input :recipient_roles, as: :check_boxes,
+            collection: form.announcement.decorate.recipient_role_options(role_counts) %>
+    <% end %>
+    <%= f.input :kind, as: :radio_buttons, include_blank: false,
+          collection: form.announcement.decorate.kind_options,
+          input_html: {data: {action: "change->admin--announcement-form#showFooter"}} %>
+    <% if form.test_mode? %>
+      <%# The prefix isn't part of the subject that's saved: Admin::Announcement#full_subject adds it. %>
+      <%= f.input :subject do %>
+        <div class="input-group">
+          <span class="input-group-addon"><%= t("admin.announcements.form.test_prefix") %></span>
+          <%= f.input_field :subject, class: "form-control", maxlength: Admin::Announcement::SUBJECT_MAX_LENGTH,
+                autocomplete: "off" %>
+        </div>
+      <% end %>
+    <% else %>
+      <%= f.input :subject, maxlength: Admin::Announcement::SUBJECT_MAX_LENGTH, input_html: {autocomplete: "off"} %>
+    <% end %>
+    <%= f.input :body do %>
+      <%= f.input_field :body, as: :text, rows: 10, maxlength: Admin::Announcement::BODY_MAX_LENGTH,
+            class: "form-control announcement-body" %>
+      <%# What the email adds below the body, one block per kind; the Type choice shows the matching one. %>
+      <% Admin::Announcement.kinds.each_key do |kind| %>
+        <div class="announcement-footer-preview <%= "hidden" unless kind == form.kind %>"
+             data-admin--announcement-form-target="footer" data-kind="<%= kind %>"><%= form.announcement.decorate.footer_preview(kind) %></div>
+      <% end %>
+    <% end %>
+    <%= form_actions do %>
+      <%= f.button :primary, t("admin.announcements.form.preview") %>
+    <% end %>
+  <% end %>
+</div>
+
+<% unless form.test_mode? || form.persisted? %>
+  <footer id="local-footer" class="footer-links">
+    <%= link_to(t("admin.announcements.form.test_mode"), new_admin_announcement_path(test: 1)) %>
+  </footer>
+<% end %>

@@ -1,0 +1,32 @@
+// Bootstrap labels, for statuses and tags. Roomier than Bootstrap's, and not bold. The colors are set in
+// bootstrap_variables.scss ($label-*-bg).
+.label {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 1.2rem;
+  font-weight: normal;
+  border-radius: 5px;
+  border: 1px solid transparent;
+}
+
+// White text is unreadable on the light orange (about 2.2:1), so warnings use dark text (about 6.5:1).
+.label-warning,
+a.label-warning:hover,
+a.label-warning:focus {
+  color: $gray-dark;
+}
+
+// An outlined label, for tags such as a person's roles and groups.
+.label-outline {
+  color: $theme-main;
+  border-color: $theme-main;
+  background-color: transparent;
+}
+
+a.label-outline {
+  &:hover,
+  &:focus {
+    color: $link-hover-color;
+    border-color: $link-hover-color;
+  }
+}

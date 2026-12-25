@@ -63,7 +63,10 @@ ignore_missing:
   # config/initializers/faker.rb).
   - "random_data.unisex_names"
   # Operator pages (AdminController) always render in English, so their strings are English-only.
-  - "admin.{communities,signups,feature_flags,domains}.*"
+  - "admin.{communities,signups,feature_flags,domains,announcements}.*"
+  - "activemodel.attributes.admin/announcement.*"
+  - "simple_form.hints.admin_announcement.*"
+  - "action_labels.admin/announcement.*"
   - "nav_links.admin.{communities,domains,flags}"
   - "nav_links.admin.communities.*"
   - "layouts.application.admin_label"
@@ -89,6 +92,9 @@ ignore_unused:
   # Built from DomainMail::Status state values in app/views/admin/domains/index.html.erb
   - "admin.domains.index.{smtp2go_statuses,record_kinds,record_titles}.*"
   - "admin.domains.lenses.*"              # Admin::ListsLens option names
+  - "admin.announcements.statuses.*"      # Admin::AnnouncementDecorator#status_label, by status
+  - "admin.announcements.kinds.*"         # Admin::AnnouncementDecorator#kind_text, by kind
+  - "admin.announcements.email.why.*"     # Admin::Announcement#email_footer, by kind
   - "calendars.{all,community,my}_*"      # system calendar names
   - "calendars/protocol.durations.*"
   - "roles.index.descriptions.*"  # roles/index.html.erb, by role

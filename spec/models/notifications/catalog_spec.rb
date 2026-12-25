@@ -32,4 +32,21 @@ describe Notifications::Catalog do
       expect(described_class::SECTIONS).to include(kind.section)
     end
   end
+
+  describe "Gather announcements" do
+    let(:functionality) { described_class.find(:gather_functionality) }
+    let(:legal) { described_class.find(:gather_legal) }
+
+    it "are shown to everyone, in the Gather section" do
+      user = create(:user)
+      expect(functionality.visible_to?(user)).to be(true)
+      expect(legal.visible_to?(user)).to be(true)
+      expect([functionality.section, legal.section]).to eq(%i[gather gather])
+    end
+
+    it "lets people turn off functionality announcements but not legal ones" do
+      expect(functionality).to be_configurable
+      expect(legal).to be_required
+    end
+  end
 end

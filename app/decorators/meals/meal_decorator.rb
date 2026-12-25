@@ -35,9 +35,9 @@ module Meals
         auto_close_time > Time.current && auto_close_time - Time.current < 1.day
     end
 
-    def closing_soon_pill
+    def closing_soon_label
       safe_str << nbsp <<
-        h.link_to(h.t("meals.closes_soon"), h.meal_path(object), class: "pill pill-emphasis pill-small")
+        h.link_to(h.t("meals.closes_soon"), h.meal_path(object), class: "label label-success")
     end
 
     def nonempty_menu_items

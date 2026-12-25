@@ -21,6 +21,12 @@ describe "notification preferences", js: true do
     expect(page).to have_checked_field("Reminders when a payment is due")
     expect(page).to have_checked_field("Messages and cancellation notices from a meal team", disabled: true)
     expect(page).not_to have_content("Warnings that my community may be deleted")
+    # Announcements from the Gather team, in their own section after Community: everyone gets them, and
+    # only the functionality ones can be turned off.
+    expect(page).to have_css("h3", text: "Gather")
+    expect(page).to have_checked_field("Important announcements about changes in Gather functionality")
+    expect(page).to have_checked_field("Updates to privacy policy, terms of use, or other legal matters",
+      disabled: true)
 
     uncheck("Reminders for my meal shifts")
     click_button("Save")

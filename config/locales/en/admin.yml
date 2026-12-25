@@ -207,3 +207,75 @@ en:
           dkim: "DKIM"
           return_path: "Return"
           tracking: "Tracking"
+    announcements:
+      queued: "Your announcement is being sent. This page shows its status; reload to update it."
+      test_category: "Testing category"
+      test_mode_warning_html: "Test mode: Email will actually go to your address only and forum post will actually go to the admin-only %{link} on the support forum."
+      deleted_sender: "Deleted user"
+      # E.g. "45 people (Admin, Cluster Admin, Super Admin)".
+      to:
+        one: "%{count} person (%{roles})"
+        other: "%{count} people (%{roles})"
+      all_users: "All users"
+      to_test: "Only you (%{email}), because this is test mode"
+      kinds:
+        functionality: "Changes in Gather functionality"
+        legal: "Privacy policy, terms of use, or other legal matters"
+      statuses:
+        draft: "Draft"
+        pending: "Sending"
+        sent: "Sent"
+        error: "Error"
+      email:
+        from: "From:"
+        to: "To:"
+        subject: "Subject:"
+        # Added to the subject of an announcement sent in test mode.
+        test_subject: "[TEST] %{subject}"
+        # The sign-off below the body, e.g. "-- Tom S. for the Gather team".
+        signature: "-- %{name} for the Gather team"
+        forum_link: "This announcement is viewable on the support forum at %{url}"
+        # Stands in for the forum post's URL in the preview, since the post is made when sending.
+        forum_link_placeholder: "[link to the forum post, added when sent]"
+        # Why the person is getting the email, by kind of announcement.
+        why:
+          functionality: "You are receiving this message because you have a Gather account. To stop receiving announcements about changes in Gather functionality, turn them off in your notification settings."
+          legal: "You are receiving this message because you have a Gather account. Notices about our privacy policy, terms of use, and other legal matters can't be turned off."
+        # Stands in for the settings link in previews, since each person gets their own.
+        settings_link_placeholder: "[each person's own link]"
+      errors:
+        email: "Email to %{email} failed after %{sent} of %{total} were sent: %{error}"
+        forum: "Forum post failed: %{error}"
+      form:
+        intro_html: "Announcements are emailed to the active Gather users with the roles you choose below, and posted to the support forum %{link} under your username. Use them only for important matters. People can turn off announcements about changes in Gather functionality, but not ones about legal matters."
+        # A To checkbox, e.g. "Admin (12)": how many users have the role, before opt-outs.
+        role_option: "%{role} (%{count})"
+        announcements_category: "Announcements category"
+        # Shown in front of the subject box in test mode, matching email.test_subject.
+        test_prefix: "[TEST]"
+        test_mode: "Test mode"
+        preview: "Preview Message"
+      index:
+        title: "Announcements"
+        send: "Send"
+        none_found: "No announcements have been sent yet."
+        date_time: "Date/Time"
+        status: "Status"
+        sender: "Sender"
+        subject: "Subject"
+      show:
+        date_time: "Date/Time:"
+        sender: "Sender:"
+        status: "Status:"
+        type: "Type:"
+        forum_post: "Forum post:"
+        error: "Error:"
+      new:
+        title: "Send Announcement"
+      edit:
+        title: "Send Announcement"
+      preview:
+        title: "Preview Announcement"
+        type: "Type:"
+        make_changes: "Make Changes"
+        send: "Send Announcement"

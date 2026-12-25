@@ -88,7 +88,6 @@ de:
         display_name: "Der Name, unter dem deine Gemeinschaft bekannt ist, falls er vom offiziellen Namen abweicht." # MT
         ein: "Die 9-stellige Employer Identification Number (Steuernummer) deiner Gemeinschaft, von der IRS (der US-Steuerbehörde)." # MT
         email: "Die Mobilfunkanbieter melden sich eventuell unter dieser Adresse wegen der Registrierung." # MT
-        website: "Die Website deiner Gemeinschaft oder ihre Gather-Adresse." # MT
       feature_flag:
         name: "Der Name, den der Code abfragt, z. B. messaging für FeatureFlag.lookup(\"messaging\"). Kleinbuchstaben, Ziffern und Unterstriche. Er kann später nicht geändert werden." # MT
         user_ids: "Nur diese Benutzer sehen die Funktion. Änderungen werden beim Speichern wirksam. Wenn du das Flag als aus oder für alle an speicherst, werden sie entfernt." # MT

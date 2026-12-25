@@ -82,7 +82,6 @@ en:
         display_name: "The name your community goes by, if it's different from the legal name."
         ein: "Your community's 9-digit Employer Identification Number, from the IRS."
         email: "The carriers may contact this address about the registration."
-        website: "Your community's website, or its Gather address."
       feature_flag:
         name: >-
           The name the code looks up, e.g. messaging for FeatureFlag.lookup("messaging"). Lowercase

@@ -94,7 +94,6 @@ nb:
         display_name: "Navnet fellesskapet ditt er kjent under, hvis det er forskjellig fra det juridiske navnet." # MT
         ein: "Fellesskapets nisifrede Employer Identification Number (organisasjonsnummer) fra IRS (de amerikanske skattemyndighetene)." # MT
         email: "Operatørene kan kontakte denne adressen om registreringen." # MT
-        website: "Fellesskapets nettsted, eller Gather-adressen." # MT
       feature_flag:
         name: "Navnet koden slår opp, f.eks. messaging for FeatureFlag.lookup(\"messaging\"). Små bokstaver, tall og understreker. Det kan ikke endres senere." # MT
         user_ids: "Bare disse brukerne ser funksjonen. Endringene trer i kraft når du lagrer. Hvis du lagrer flagget som av eller på for alle, fjernes de." # MT

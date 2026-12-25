@@ -23,6 +23,10 @@
 <% local_viewport = yield(:local_viewport).presence %>
 <meta name="viewport" content="width=device-width, initial-scale=1<%= local_viewport && ", #{local_viewport}" %>">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<%# Pages that are public but shouldn't show up in search engines set this, e.g. to "noindex, nofollow". %>
+<% if content_for?(:robots) %>
+  <meta name="robots" content="<%= yield(:robots) %>">
+<% end %>
 
 <%= stylesheet_link_tag("application", media: "all") %>
 <%= javascript_include_tag("legacy") %>

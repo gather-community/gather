@@ -299,6 +299,9 @@ Rails.application.routes.draw do
     resource :setup, only: %i[new create]
   end
 
+  # The public texting program page, linked from the community's 10DLC registration.
+  get "/texting", to: "messaging/programs#show", as: :texting_program
+
   namespace :gdrive do
     get "/", to: "browse#index", as: :home
     get "item/:item_id", to: "browse#index", as: :browse

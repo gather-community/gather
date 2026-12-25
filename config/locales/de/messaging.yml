@@ -28,6 +28,24 @@ de:
       campaign_pending: "Die Mobilfunkanbieter prüfen dein SMS-Programm. Das dauert meist 1 bis 3 Wochen. Wir schicken dir eine E-Mail, sobald sie fertig sind." # MT
       approved: "Die Mobilfunkanbieter haben dein SMS-Programm genehmigt." # MT
       failed: "Die Mobilfunkanbieter haben deine Registrierung nicht genehmigt. Bitte wende dich an den Gather-Support, damit wir das klären können." # MT
+    programs:
+      show:
+        intro: "%{community} nutzt Gather, um SMS an Bewohnerinnen und Bewohner zu schicken, die das möchten. Diese Seite erklärt, wie das SMS-Programm funktioniert." # MT
+        about_gather: "Über Gather" # MT
+        gather: "Gather ist eine Plattform zur Verwaltung von Gemeinschaften für Cohousing und andere Wohnprojekte. %{community} organisiert damit gemeinsame Mahlzeiten, Arbeitsschichten, Gruppen und mehr." # MT
+        private: "Gather-Seiten sind privat. Außer dieser Seite ist alles auf der Gather-Seite von %{community} nur für Personen sichtbar, die sich anmelden. Diese Seite ist öffentlich, damit alle sehen können, wie das SMS-Programm funktioniert." # MT
+        how_it_works: "So funktioniert das SMS-Programm" # MT
+        who: "Nur Bewohnerinnen und Bewohner von %{community} mit einem Gather-Konto können sich anmelden, in ihren Benachrichtigungseinstellungen in Gather. Die Anmeldung ist freiwillig und für die Nutzung von Gather nicht nötig." # MT
+        what: "Wer sich anmeldet, bekommt Erinnerungen und Neuigkeiten zu Mahlzeiten, für die er sich eingetragen hat oder bei denen er kocht, Erinnerungen an die eigenen Arbeitsschichten und Nachrichten, die Mitglieder der Gemeinschaft an ihre Gruppen schicken. Die SMS sind nie Werbung." # MT
+        frequency: "Wie oft SMS kommen, ist unterschiedlich. Es können Kosten für Nachrichten und Daten anfallen." # MT
+        help_stop: "Antworte auf eine SMS mit HELP, um Hilfe zu bekommen, oder mit STOP, um keine SMS mehr zu erhalten. Bewohnerinnen und Bewohner können SMS außerdem jederzeit in Gather abschalten." # MT
+        sharing: "Handynummern werden nie zu Werbezwecken an Dritte weitergegeben." # MT
+        contact: "Kontakt" # MT
+        contact_community_html: "%{community} erreichst du unter %{email}." # MT
+        contact_gather_html: "Gather erreichst du unter %{email}." # MT
+        privacy: "Datenschutz" # MT
+        privacy_policy_html: "Für SMS gilt die %{link} von Gather. Sie gilt für alle, die Gather nutzen, genauso." # MT
+        privacy_policy_link: "Datenschutzerklärung" # MT
     settings:
       show:
         title: "SMS" # MT
@@ -64,6 +82,7 @@ de:
         organization_hint: "Die Mobilfunkanbieter gleichen diese Angaben mit den Unterlagen der IRS (der US-Steuerbehörde) ab. Gib sie also genau so ein, wie sie in den Steuerunterlagen deiner Gemeinschaft stehen." # MT
         campaign: "Was wir registrieren" # MT
         campaign_hint: "Das ist das SMS-Programm, das wir für deine Gemeinschaft registrieren, in dem Wortlaut, den die Anbieter prüfen. Gather schreibt es, du musst also nichts ändern." # MT
+        website_hint: "Eine öffentliche Seite über das SMS-Programm deiner Gemeinschaft, von Gather erstellt, damit die Prüfer der Anbieter sehen, wer die SMS schickt und wie das Programm funktioniert. Wenn du SMS einrichtest, bist du damit einverstanden, dass diese Seite öffentlich ist. Gather verlinkt sie nirgends öffentlich und bittet Suchmaschinen, sie nicht aufzunehmen." # MT
         campaign_description: "Beschreibung" # MT
         message_flow: "Wie sich Mitglieder anmelden" # MT
         sample: "Beispielnachricht %{number}" # MT

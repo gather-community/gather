@@ -29,6 +29,24 @@ sv:
       campaign_pending: "Operatörerna granskar ditt sms-program. Det tar oftast 1 till 3 veckor. Vi skickar ett mejl till dig när de är klara." # MT
       approved: "Operatörerna har godkänt ditt sms-program." # MT
       failed: "Operatörerna godkände inte din registrering. Kontakta Gathers support så att vi kan reda ut det." # MT
+    programs:
+      show:
+        intro: "%{community} använder Gather för att skicka sms till boende som vill ha dem. Den här sidan förklarar hur sms-programmet fungerar." # MT
+        about_gather: "Om Gather" # MT
+        gather: "Gather är en plattform för att driva bogemenskaper som kollektivhus. %{community} använder den för att ordna gemensamma måltider, arbetspass, grupper och mer." # MT
+        private: "Gather-webbplatser är privata. Förutom den här sidan kan allt på %{community}s Gather-webbplats bara ses av den som loggar in. Den här sidan är offentlig så att vem som helst kan se hur sms-programmet fungerar." # MT
+        how_it_works: "Så fungerar sms-programmet" # MT
+        who: "Bara boende i %{community} med ett Gather-konto kan anmäla sig, från sina aviseringsinställningar i Gather. Anmälan är frivillig och behövs inte för att använda Gather." # MT
+        what: "De som anmäler sig får påminnelser och uppdateringar om måltider de har anmält sig till eller lagar, påminnelser om sina arbetspass och meddelanden som medlemmar i gemenskapen skickar till grupper de är med i. Sms:en är aldrig marknadsföring." # MT
+        frequency: "Hur ofta meddelanden kommer varierar. Avgifter för meddelanden och data kan tillkomma." # MT
+        help_stop: "Svara HELP på ett sms för att få hjälp, eller STOP för att sluta få sms. Boende kan också stänga av sms i Gather när som helst." # MT
+        sharing: "Mobilnummer delas aldrig med tredje part för marknadsföring." # MT
+        contact: "Kontakt" # MT
+        contact_community_html: "Du når %{community} på %{email}." # MT
+        contact_gather_html: "Du når Gather på %{email}." # MT
+        privacy: "Integritet" # MT
+        privacy_policy_html: "Sms omfattas av Gathers %{link}. Det är samma policy som gäller för alla som använder Gather." # MT
+        privacy_policy_link: "integritetspolicy" # MT
     settings:
       show:
         title: "Sms" # MT
@@ -65,6 +83,7 @@ sv:
         organization_hint: "Operatörerna jämför de här uppgifterna med IRS:s register (den amerikanska skattemyndigheten), så ange dem exakt som de står i din gemenskaps skattehandlingar." # MT
         campaign: "Vad vi registrerar" # MT
         campaign_hint: "Det här är sms-programmet vi registrerar för din gemenskap, med de formuleringar som operatörerna granskar. Gather skriver det, så du behöver inte ändra något." # MT
+        website_hint: "En offentlig sida om din gemenskaps sms-program, gjord av Gather, så att operatörernas granskare kan se vem som skickar sms:en och hur programmet fungerar. Genom att konfigurera sms godkänner du att den här sidan är offentlig. Gather länkar inte till den från något offentligt ställe och ber sökmotorer att inte ta med den." # MT
         campaign_description: "Beskrivning" # MT
         message_flow: "Hur medlemmar anmäler sig" # MT
         sample: "Exempelmeddelande %{number}" # MT

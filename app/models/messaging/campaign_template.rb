@@ -41,6 +41,11 @@ module Messaging
       render("description")
     end
 
+    # The community's public texting program page, which is also the brand's website.
+    def program_url
+      placeholders[:program_url]
+    end
+
     def message_flow
       render("message_flow", max: MESSAGE_FLOW_MAX)
     end
@@ -117,6 +122,7 @@ module Messaging
         program: program_name,
         opt_in_url: url("#{community.slug}.#{Settings.url.host}", url_helpers.notification_preferences_path),
         sample_url: url("#{community.slug}.#{Settings.url.host}", url_helpers.meals_path),
+        program_url: url("#{community.slug}.#{Settings.url.host}", url_helpers.texting_program_path),
         screenshot_url: screenshot_url,
         privacy_url: privacy_url
       }

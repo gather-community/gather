@@ -44,12 +44,18 @@
   <%= f.input(:postal_code, maxlength: Messaging::Registration::POSTAL_CODE_MAX) %>
   <%= f.input(:email, maxlength: Messaging::Registration::EMAIL_MAX) %>
   <%= f.input(:phone, as: :tel, maxlength: Messaging::Registration::PHONE_MAX) %>
-  <%= f.input(:website, maxlength: Messaging::Registration::WEBSITE_MAX) %>
 
   <h2><%= t(".campaign") %></h2>
   <p class="hint"><%= t(".campaign_hint") %></p>
   <%# The campaign is submitted in English, word for word, whatever the page's language. %>
   <table class="key-value key-value-wide" lang="en">
+    <tr>
+      <td><%= Messaging::Registration.human_attribute_name(:website) %></td>
+      <td>
+        <%= link_to(template.program_url, template.program_url, target: "_blank", rel: "noopener") %>
+        <div class="hint" lang="<%= I18n.locale %>"><%= t(".website_hint") %></div>
+      </td>
+    </tr>
     <tr>
       <td><%= t(".campaign_description") %></td>
       <td><%= template.description %></td>

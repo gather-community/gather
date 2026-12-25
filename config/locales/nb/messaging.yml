@@ -29,6 +29,24 @@ nb:
       campaign_pending: "Operatørene går gjennom SMS-programmet ditt. Dette tar vanligvis 1 til 3 uker. Vi sender deg en e-post når de er ferdige." # MT
       approved: "Operatørene har godkjent SMS-programmet ditt." # MT
       failed: "Operatørene godkjente ikke registreringen din. Kontakt Gather-støtte, så kan vi ordne det." # MT
+    programs:
+      show:
+        intro: "%{community} bruker Gather til å sende SMS til beboere som ber om det. Denne siden forklarer hvordan SMS-programmet fungerer." # MT
+        about_gather: "Om Gather" # MT
+        gather: "Gather er en plattform for å drive bofellesskap og andre boligfellesskap. %{community} bruker den til å organisere felles måltider, arbeidsvakter, grupper og mer." # MT
+        private: "Gather-nettsteder er private. Bortsett fra denne siden kan alt på Gather-nettstedet til %{community} bare ses av folk som logger inn. Denne siden er offentlig, slik at alle kan se hvordan SMS-programmet fungerer." # MT
+        how_it_works: "Slik fungerer SMS-programmet" # MT
+        who: "Bare beboere i %{community} med en Gather-konto kan melde seg på, fra varslingsinnstillingene sine i Gather. Påmelding er frivillig og trengs ikke for å bruke Gather." # MT
+        what: "De som melder seg på, får påminnelser og oppdateringer om måltider de har meldt seg på eller lager, påminnelser om arbeidsvaktene sine og meldinger som medlemmer av fellesskapet sender til grupper de er med i. SMS-ene er aldri markedsføring." # MT
+        frequency: "Hvor ofte det kommer meldinger, varierer. Det kan påløpe kostnader for meldinger og data." # MT
+        help_stop: "Svar HELP på en SMS for å få hjelp, eller STOP for å slutte å få SMS. Beboere kan også slå av SMS i Gather når som helst." # MT
+        sharing: "Mobilnumre deles aldri med tredjeparter til markedsføring." # MT
+        contact: "Kontakt" # MT
+        contact_community_html: "Du når %{community} på %{email}." # MT
+        contact_gather_html: "Du når Gather på %{email}." # MT
+        privacy: "Personvern" # MT
+        privacy_policy_html: "SMS er omfattet av Gathers %{link}. Det er den samme erklæringen som gjelder for alle som bruker Gather." # MT
+        privacy_policy_link: "personvernerklæring" # MT
     settings:
       show:
         title: "SMS" # MT
@@ -65,6 +83,7 @@ nb:
         organization_hint: "Operatørene sjekker disse opplysningene mot registrene til IRS (de amerikanske skattemyndighetene), så skriv dem inn nøyaktig slik de står i fellesskapets skattedokumenter." # MT
         campaign: "Hva vi registrerer" # MT
         campaign_hint: "Dette er SMS-programmet vi registrerer for fellesskapet ditt, med ordlyden operatørene skal vurdere. Gather skriver det, så du trenger ikke endre det." # MT
+        website_hint: "En offentlig side om SMS-programmet til fellesskapet ditt, laget av Gather, slik at operatørenes kontrollører kan se hvem som sender SMS-ene og hvordan programmet fungerer. Når du setter opp SMS, godtar du at denne siden er offentlig. Gather lenker ikke til den fra noe offentlig sted, og ber søkemotorer om ikke å ta den med." # MT
         campaign_description: "Beskrivelse" # MT
         message_flow: "Hvordan medlemmer melder seg på" # MT
         sample: "Eksempelmelding %{number}" # MT

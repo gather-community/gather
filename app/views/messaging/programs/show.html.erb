@@ -1,0 +1,27 @@
+<% content_for(:title, @template.program_name) %>
+<% content_for(:robots, "noindex, nofollow") %>
+<% community = current_community.name %>
+
+<p><%= t(".intro", community: community) %></p>
+
+<h2><%= t(".about_gather") %></h2>
+<p><%= t(".gather", community: community) %></p>
+<p><%= t(".private", community: community) %></p>
+
+<h2><%= t(".how_it_works") %></h2>
+<ul>
+  <li><%= t(".who", community: community) %></li>
+  <li><%= t(".what") %></li>
+  <li><%= t(".frequency") %></li>
+  <li><%= t(".help_stop") %></li>
+  <li><%= t(".sharing") %></li>
+</ul>
+
+<h2><%= t(".contact") %></h2>
+<% if @registration&.email.present? %>
+  <p><%= t(".contact_community_html", community: community, email: mail_to(@registration.email)) %></p>
+<% end %>
+<p><%= t(".contact_gather_html", email: mail_to("info@gather.coop")) %></p>
+
+<h2><%= t(".privacy") %></h2>
+<p><%= t(".privacy_policy_html", link: link_to(t(".privacy_policy_link"), "/about/privacy-policy")) %></p>

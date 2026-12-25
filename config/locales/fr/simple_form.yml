@@ -88,7 +88,6 @@ fr:
         display_name: "Le nom sous lequel votre communauté est connue, s'il diffère de la raison sociale." # MT
         ein: "Le numéro d'identification d'employeur (Employer Identification Number) à 9 chiffres de votre communauté, attribué par l'IRS (le fisc américain)." # MT
         email: "Les opérateurs peuvent contacter cette adresse au sujet de l'enregistrement." # MT
-        website: "Le site web de votre communauté, ou son adresse Gather." # MT
       feature_flag:
         name: "Le nom que le code consulte, p. ex. messaging pour FeatureFlag.lookup(\"messaging\"). Lettres minuscules, chiffres et tirets bas. Il ne pourra pas être modifié par la suite." # MT
         user_ids: "Seuls ces utilisateurs voient la fonctionnalité. Les modifications prennent effet à l'enregistrement. Enregistrer l'indicateur comme désactivé ou activé pour tout le monde les retire." # MT

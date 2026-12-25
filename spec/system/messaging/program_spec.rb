@@ -1,0 +1,63 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+# The public texting program page, which is the website on a community's 10DLC registration. Carrier
+# reviewers can't sign in, so it has to work without a user.
+describe "texting program page" do
+  let(:community) { Defaults.community }
+
+  before { use_subdomain(community.slug) }
+
+  context "once the community has paid for setup" do
+    let!(:registration) do
+      create(:messaging_registration, community: community, status: "awaiting_payment",
+        email: "texts@sunnyhill.example")
+    end
+
+    it "shows how the program works to anyone, without signing in" do
+      visit("/texting")
+      expect(page).to have_title("#{community.name} texts")
+      expect(page).to have_content("#{community.name} uses Gather to send text messages")
+      expect(page).to have_content("can only be seen by people who sign in")
+      expect(page).to have_content("Reply HELP to any text for help, or STOP")
+      expect(page).to have_link("texts@sunnyhill.example", href: "mailto:texts@sunnyhill.example")
+      expect(page).to have_link("Privacy Policy", href: "/about/privacy-policy")
+      expect(page).not_to have_content("Sign in")
+    end
+
+    it "asks search engines not to index it" do
+      visit("/texting")
+      expect(page).to have_css('meta[name="robots"][content="noindex, nofollow"]', visible: false)
+      expect(page.response_headers["X-Robots-Tag"]).to eq("noindex, nofollow")
+    end
+  end
+
+  context "before setup" do
+    it "is not found for the public" do
+      visit("/texting")
+      expect(page).to be_not_found
+    end
+
+    it "is not found for the public while the setup payment hasn't gone through" do
+      create(:messaging_registration, community: community, status: "draft")
+      visit("/texting")
+      expect(page).to be_not_found
+    end
+
+    it "can be previewed by someone the texting flag is on for" do
+      create(:feature_flag, name: "messaging", status: true)
+      login_as(create(:admin, community: community), scope: :user)
+      visit("/texting")
+      expect(page).to have_content("How the Texting Program Works")
+      expect(page).not_to have_content("To reach #{community.name}") # no contact email until setup
+    end
+  end
+
+  it "is not found outside the US" do
+    community.update!(country_code: "CA")
+    create(:messaging_registration, community: community, status: "approved")
+    visit("/texting")
+    expect(page).to be_not_found
+  end
+end

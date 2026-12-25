@@ -88,7 +88,6 @@ sv:
         display_name: "Namnet som din gemenskap går under, om det skiljer sig från det juridiska namnet." # MT
         ein: "Din gemenskaps niosiffriga Employer Identification Number (organisationsnummer) från IRS (den amerikanska skattemyndigheten)." # MT
         email: "Operatörerna kan kontakta den här adressen om registreringen." # MT
-        website: "Din gemenskaps webbplats, eller dess Gather-adress." # MT
       feature_flag:
         name: "Namnet som koden slår upp, t.ex. messaging för FeatureFlag.lookup(\"messaging\"). Små bokstäver, siffror och understreck. Det kan inte ändras senare." # MT
         user_ids: "Bara de här användarna ser funktionen. Ändringarna gäller när du sparar. Om du sparar flaggan som av eller på för alla tas de bort." # MT

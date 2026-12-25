@@ -14,8 +14,8 @@ module Messaging
     include ActiveModel::Validations::Callbacks
     extend AttributeNormalizer::ClassMethods
 
-    BRAND_FIELDS = %i[legal_name display_name entity_type ein street city state postal_code email phone
-      website].freeze
+    BRAND_FIELDS = %i[legal_name display_name entity_type ein street city state postal_code email
+      phone].freeze
 
     delegate(*BRAND_FIELDS, to: :registration)
     delegate(*BRAND_FIELDS.map { |f| :"#{f}=" }, to: :registration)
@@ -24,7 +24,7 @@ module Messaging
     attr_accessor :accept_fees
     attr_writer :package_cents
 
-    normalize_attributes :legal_name, :display_name, :street, :city, :website
+    normalize_attributes :legal_name, :display_name, :street, :city
     normalize_attributes :email, with: :email
     normalize_attributes :state, :postal_code
 
@@ -39,7 +39,6 @@ module Messaging
     validates :street, :city, length: {maximum: Registration::ADDRESS_MAX}
     validates :email, length: {maximum: Registration::EMAIL_MAX}, format: {with: Devise.email_regexp},
       allow_blank: true
-    validates :website, length: {maximum: Registration::WEBSITE_MAX}
     validates :entity_type, inclusion: {in: Registration::ENTITY_TYPES}, allow_blank: true
     validates :state, inclusion: {in: ->(_) { us_states }}, allow_blank: true
     validates :postal_code, format: {with: /\A\d{5}(-\d{4})?\z/}, allow_blank: true
@@ -63,8 +62,7 @@ module Messaging
     def initialize(community:, user:, subscription: nil, params: nil)
       @community = community
       @subscription = subscription
-      @registration = community.messaging_registration ||
-        Registration.new(community: community, website: default_website)
+      @registration = community.messaging_registration || Registration.new(community: community)
       return if params.blank?
       params = ActionController::Parameters.new(params) unless params.is_a?(ActionController::Parameters)
       permitted = params.permit(MessagingPolicy.new(user, community).permitted_attributes)
@@ -93,6 +91,10 @@ module Messaging
     def save
       return false unless valid?
       registration.status = "draft"
+      # The brand's website is always the community's public texting page (Messaging::ProgramsController),
+      # which says who sends the texts and how the program works. Most communities have no site of their own
+      # that does.
+      registration.website = CampaignTemplate.new(community).program_url
       registration.save!
       invoice = Subscription::MessagingTopupManager.new(community: community, subscription: subscription)
         .start_with_setup!(package_cents, setup_cents: setup_cents)
@@ -114,10 +116,6 @@ module Messaging
     private
 
     delegate :us_states, to: :class
-
-    def default_website
-      "#{Settings.url.protocol}://#{community.slug}.#{Settings.url.host}"
-    end
 
     # Stored as Telnyx shows EINs, "12-3456789", however the admin typed it.
     def normalize_ein

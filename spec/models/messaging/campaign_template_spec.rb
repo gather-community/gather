@@ -6,11 +6,13 @@ describe Messaging::CampaignTemplate do
   let(:community) { create(:community, name: "Sunny Hill Cohousing", slug: "sunnyhill") }
   subject(:template) { described_class.new(community) }
 
-  it "fills in the community, its opt-in page and the privacy policy" do
+  it "fills in the community, its opt-in page, its program page and the privacy policy" do
     expect(template.description).to start_with("Sunny Hill Cohousing is a residential cooperative community")
     expect(template.message_flow).to include("sunnyhill.gatherdev.org:31337/notifications")
     expect(template.message_flow).to include("gatherdev.org:31337/about/privacy-policy")
     expect(template.message_flow).to include(Settings.messaging.opt_in_screenshot_url)
+    expect(template.message_flow).to include("sunnyhill.gatherdev.org:31337/texting")
+    expect(template.program_url).to eq("http://sunnyhill.gatherdev.org:31337/texting")
     expect(template.samples.size).to eq(3)
     expect(template.samples).to all(start_with("Sunny Hill Cohousing texts"))
   end

@@ -15,7 +15,7 @@ describe Messaging::SetupForm do
   let(:params) do
     {package_cents: "1000", legal_name: " Sunny Hill Cohousing Association ", display_name: "Sunny Hill",
      entity_type: "NON_PROFIT", ein: "123456789", street: "1 Main St", city: "Ithaca", state: "ny",
-     postal_code: "14850", email: "Admin@Example.com", phone: "(607) 555-1234", website: "", accept_fees: "1"}
+     postal_code: "14850", email: "Admin@Example.com", phone: "(607) 555-1234", accept_fees: "1"}
   end
   subject(:form) {
     described_class.new(community: community, user: admin, subscription: subscription, params: params)
@@ -91,6 +91,7 @@ describe Messaging::SetupForm do
       expect(registration.stripe_invoice_id).to eq("in_setup")
       expect(registration.paid_at).to be_present
       expect(registration.ein).to eq("12-3456789")
+      expect(registration.website).to eq("http://#{community.slug}.gatherdev.org:31337/texting")
       expect(community.messaging_account.balance_cents).to eq(3400)
       expect(community.messaging_account.transactions.pluck(:kind))
         .to contain_exactly("topup_credit", "setup_credit")

@@ -16,6 +16,24 @@ en:
       campaign_pending: "The carriers are reviewing your texting program. This usually takes 1 to 3 weeks. We'll email you when they're done."
       approved: "The carriers have approved your texting program."
       failed: "The carriers didn't approve your registration. Please contact Gather support so we can sort it out."
+    programs:
+      show:
+        intro: "%{community} uses Gather to send text messages to residents who ask for them. This page explains how the texting program works."
+        about_gather: "About Gather"
+        gather: "Gather is a community management platform for cohousing and other residential communities. %{community} uses it to organize shared meals, work shifts, groups and more."
+        private: "Gather sites are private. Apart from this page, everything on %{community}'s Gather site can only be seen by people who sign in. This page is public so that anyone can see how the texting program works."
+        how_it_works: "How the Texting Program Works"
+        who: "Only residents of %{community} with a Gather account can sign up, from their notification settings in Gather. Signing up is optional, and isn't needed to use Gather."
+        what: "Residents who sign up get reminders and updates about meals they've signed up for or are cooking, reminders about their work shifts, and messages that community members send to groups they belong to. The texts are never marketing."
+        frequency: "Message frequency varies. Message and data rates may apply."
+        help_stop: "Reply HELP to any text for help, or STOP to stop getting texts. Residents can also turn texts off in Gather at any time."
+        sharing: "Mobile numbers are never shared with third parties for marketing."
+        contact: "Contact"
+        contact_community_html: "To reach %{community}, email %{email}."
+        contact_gather_html: "To reach Gather, email %{email}."
+        privacy: "Privacy"
+        privacy_policy_html: "Texting is covered by Gather's %{link}. It's the same policy that applies to everyone who uses Gather."
+        privacy_policy_link: "Privacy Policy"
     settings:
       show:
         title: "Texting"
@@ -52,6 +70,7 @@ en:
         organization_hint: "The carriers check these details against IRS records, so enter them exactly as they appear on your community's tax documents."
         campaign: "What We'll Register"
         campaign_hint: "This is the texting program we'll register for your community, in the words carriers will review. Gather writes it, so it doesn't need changing."
+        website_hint: "A public page about your community's texting program, made by Gather, so carrier reviewers can see who sends the texts and how the program works. By setting up texting, you agree to this page being public. Gather doesn't link to it anywhere public, and asks search engines not to list it."
         campaign_description: "Description"
         message_flow: "How members sign up"
         sample: "Sample message %{number}"

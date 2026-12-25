@@ -94,7 +94,6 @@ fi:
         display_name: "Nimi, jolla yhteisösi tunnetaan, jos se poikkeaa virallisesta nimestä." # MT
         ein: "Yhteisösi 9-numeroinen Employer Identification Number (Y-tunnusta vastaava tunnus) IRS:ltä (Yhdysvaltain veroviranomaiselta)." # MT
         email: "Operaattorit voivat ottaa tähän osoitteeseen yhteyttä rekisteröintiin liittyen." # MT
-        website: "Yhteisösi verkkosivusto tai sen Gather-osoite." # MT
       feature_flag:
         name: "Nimi, jolla koodi hakee lipun, esim. messaging kutsussa FeatureFlag.lookup(\"messaging\"). Pieniä kirjaimia, numeroita ja alaviivoja. Nimeä ei voi muuttaa myöhemmin." # MT
         user_ids: "Vain nämä käyttäjät näkevät ominaisuuden. Muutokset tulevat voimaan, kun tallennat. Jos tallennat lipun pois päältä tai päällä kaikille, heidät poistetaan." # MT

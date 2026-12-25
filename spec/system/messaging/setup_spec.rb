@@ -72,6 +72,9 @@ describe "texting setup" do
     expect(page).to have_content("$24.00")
     expect(page).not_to have_content("$2.00/month")
     expect(page).to have_content("Reply STOP to opt out") # the sample messages, as they'll be submitted
+    expect(page).to have_link("#{community.slug}.", href: %r{/texting\z}) # the website, set by Gather
+    expect(page).not_to have_field("Website")
+    expect(page).to have_content("you agree to this page being public")
     choose("$10.00/month", match: :prefer_exact)
     fill_in_organization
     check("I understand the $24.00 setup fee isn't refundable")

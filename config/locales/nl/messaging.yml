@@ -29,6 +29,24 @@ nl:
       campaign_pending: "De providers beoordelen je sms-programma. Dit duurt meestal 1 tot 3 weken. We sturen je een e-mail als ze klaar zijn." # MT
       approved: "De providers hebben je sms-programma goedgekeurd." # MT
       failed: "De providers hebben je registratie niet goedgekeurd. Neem contact op met Gather-support, dan lossen we het op." # MT
+    programs:
+      show:
+        intro: "%{community} gebruikt Gather om sms'jes te sturen naar bewoners die daarom vragen. Op deze pagina lees je hoe het sms-programma werkt." # MT
+        about_gather: "Over Gather" # MT
+        gather: "Gather is een platform voor het beheren van woongemeenschappen, zoals cohousing. %{community} gebruikt het om gezamenlijke maaltijden, werkdiensten, groepen en meer te organiseren." # MT
+        private: "Gather-sites zijn privé. Behalve deze pagina is alles op de Gather-site van %{community} alleen zichtbaar voor mensen die inloggen. Deze pagina is openbaar, zodat iedereen kan zien hoe het sms-programma werkt." # MT
+        how_it_works: "Zo werkt het sms-programma" # MT
+        who: "Alleen bewoners van %{community} met een Gather-account kunnen zich aanmelden, via hun meldingsinstellingen in Gather. Aanmelden is vrijwillig en niet nodig om Gather te gebruiken." # MT
+        what: "Wie zich aanmeldt, krijgt herinneringen en updates over maaltijden waarvoor hij zich heeft aangemeld of waarvoor hij kookt, herinneringen aan zijn werkdiensten en berichten die leden van de gemeenschap sturen aan groepen waar hij lid van is. De sms'jes zijn nooit reclame." # MT
+        frequency: "Hoe vaak er berichten komen, verschilt. Er kunnen kosten voor berichten en data gelden." # MT
+        help_stop: "Antwoord HELP op een sms voor hulp, of STOP om geen sms'jes meer te krijgen. Bewoners kunnen sms'jes ook op elk moment uitzetten in Gather." # MT
+        sharing: "Mobiele nummers worden nooit met derden gedeeld voor marketing." # MT
+        contact: "Contact" # MT
+        contact_community_html: "Je bereikt %{community} via %{email}." # MT
+        contact_gather_html: "Je bereikt Gather via %{email}." # MT
+        privacy: "Privacy" # MT
+        privacy_policy_html: "Voor sms'jes geldt het %{link} van Gather. Dat is hetzelfde beleid dat geldt voor iedereen die Gather gebruikt." # MT
+        privacy_policy_link: "privacybeleid" # MT
     settings:
       show:
         title: "Sms" # MT
@@ -65,6 +83,7 @@ nl:
         organization_hint: "De providers controleren deze gegevens aan de hand van de gegevens van de IRS (de Amerikaanse belastingdienst), dus vul ze precies zo in als ze in de belastingdocumenten van je gemeenschap staan." # MT
         campaign: "Wat we registreren" # MT
         campaign_hint: "Dit is het sms-programma dat we voor je gemeenschap registreren, in de bewoording die de providers beoordelen. Gather schrijft het, dus je hoeft het niet aan te passen." # MT
+        website_hint: "Een openbare pagina over het sms-programma van je gemeenschap, gemaakt door Gather, zodat de beoordelaars van de providers kunnen zien wie de sms'jes stuurt en hoe het programma werkt. Door sms in te stellen, ga je ermee akkoord dat deze pagina openbaar is. Gather linkt er nergens openbaar naar en vraagt zoekmachines om haar niet op te nemen." # MT
         campaign_description: "Beschrijving" # MT
         message_flow: "Hoe leden zich aanmelden" # MT
         sample: "Voorbeeldbericht %{number}" # MT

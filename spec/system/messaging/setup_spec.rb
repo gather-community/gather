@@ -130,6 +130,20 @@ describe "texting setup" do
     expect(page).not_to have_link("Set Up Texting")
   end
 
+  it "links a rejected registration to the support forum" do
+    create(:messaging_registration, :paid, community: community, status: "failed")
+    visit(messaging_settings_path)
+    expect(page).to have_content("The carriers didn't approve your registration. Please contact Gather support")
+    expect(page).to have_link("Gather support", href: "https://support.forum.gather.coop")
+    expect(find_link("Gather support")[:target]).to eq("_blank")
+  end
+
+  it "has a Support link in the footer that opens the forum in a new tab" do
+    visit(root_path)
+    expect(find("#global-footer").find_link("Support", href: "https://support.forum.gather.coop")[:target])
+      .to eq("_blank")
+  end
+
   context "in a community outside the US" do
     before { community.update_column(:country_code, "CA") }
 

@@ -29,6 +29,7 @@ nb:
     footer:
       privacy_policy: "Personvernerklæring" # MT
       credits: "Bidragsytere" # MT
+      support: "Hjelp" # MT
       admin: "Admin" # MT
       settings: "Innstillinger" # MT
       subscription: "Abonnement" # MT

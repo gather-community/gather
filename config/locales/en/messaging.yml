@@ -15,7 +15,9 @@ en:
       brand_pending: "We've registered your organization with the carriers, and they're verifying it. This usually takes a few minutes, but can take a day or two."
       campaign_pending: "The carriers are reviewing your texting program. This usually takes 1 to 3 weeks. We'll email you when they're done."
       approved: "The carriers have approved your texting program."
-      failed: "The carriers didn't approve your registration. Please contact Gather support so we can sort it out."
+      failed_html: "The carriers didn't approve your registration. Please contact %{support} so we can sort it out."
+      # The link text in failed_html.
+      support_link: "Gather support"
     programs:
       show:
         intro: "%{community} uses Gather to send text messages to residents who ask for them. This page explains how the texting program works."

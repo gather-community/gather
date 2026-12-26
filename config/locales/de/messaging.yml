@@ -27,7 +27,9 @@ de:
       brand_pending: "Wir haben deine Organisation bei den Mobilfunkanbietern registriert, und sie wird jetzt geprüft. Das dauert meist ein paar Minuten, kann aber auch ein bis zwei Tage dauern." # MT
       campaign_pending: "Die Mobilfunkanbieter prüfen dein SMS-Programm. Das dauert meist 1 bis 3 Wochen. Wir schicken dir eine E-Mail, sobald sie fertig sind." # MT
       approved: "Die Mobilfunkanbieter haben dein SMS-Programm genehmigt." # MT
-      failed: "Die Mobilfunkanbieter haben deine Registrierung nicht genehmigt. Bitte wende dich an den Gather-Support, damit wir das klären können." # MT
+      failed_html: "Die Mobilfunkanbieter haben deine Registrierung nicht genehmigt. Bitte wende dich an den %{support}, damit wir das klären können." # MT
+      # The link text in failed_html.
+      support_link: "Gather-Support" # MT
     programs:
       show:
         intro: "%{community} nutzt Gather, um SMS an Bewohnerinnen und Bewohner zu schicken, die das möchten. Diese Seite erklärt, wie das SMS-Programm funktioniert." # MT

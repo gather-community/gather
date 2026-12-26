@@ -116,6 +116,8 @@ smtp2go:
 logtail:
   source_token:
   ingesting_host:
+# Gather's support forum, linked from the footer and from messages that ask people to contact support.
+support_url: "https://support.forum.gather.coop"
 # Where the "translated automatically" notice sends people who want to help improve a translation.
 # Blank shows the notice without a link.
 translation_help_url: ""

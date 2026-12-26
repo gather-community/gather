@@ -28,6 +28,7 @@ fr:
     footer:
       privacy_policy: "Politique de confidentialité" # MT
       credits: "Crédits" # MT
+      support: "Assistance" # MT
       admin: "Administration" # MT
       settings: "Paramètres" # MT
       subscription: "Abonnement" # MT

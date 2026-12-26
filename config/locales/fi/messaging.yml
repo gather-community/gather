@@ -27,7 +27,9 @@ fi:
       brand_pending: "Olemme rekisteröineet organisaatiosi operaattoreille, ja ne vahvistavat sitä parhaillaan. Tämä vie yleensä muutaman minuutin, mutta voi kestää päivän tai kaksi." # MT
       campaign_pending: "Operaattorit tarkistavat tekstiviestiohjelmaasi. Tämä kestää yleensä 1–3 viikkoa. Lähetämme sinulle sähköpostia, kun tarkistus on valmis." # MT
       approved: "Operaattorit ovat hyväksyneet tekstiviestiohjelmasi." # MT
-      failed: "Operaattorit eivät hyväksyneet rekisteröintiäsi. Ota yhteyttä Gatherin tukeen, niin selvitämme asian." # MT
+      failed_html: "Operaattorit eivät hyväksyneet rekisteröintiäsi. Ota yhteyttä %{support}, niin selvitämme asian." # MT
+      # The link text in failed_html.
+      support_link: "Gatherin tukeen" # MT
     programs:
       show:
         intro: "%{community} käyttää Gatheria tekstiviestien lähettämiseen asukkaille, jotka niitä haluavat. Tällä sivulla kerrotaan, miten tekstiviestiohjelma toimii." # MT

@@ -29,6 +29,9 @@
         <% end %>
       <% end %>
 
+      &nbsp;
+      <%= link_to(t(".support"), Settings.support_url, target: "_blank", rel: "noopener") %>
+
       <% if current_user && policy(%i[admin home]).show? %>
         &nbsp;
         <%= link_to(t(".admin"), admin_home_url(host: Settings.url.host)) %>

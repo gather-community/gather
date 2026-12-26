@@ -29,6 +29,7 @@ it:
     footer:
       privacy_policy: "Informativa sulla privacy" # MT
       credits: "Riconoscimenti" # MT
+      support: "Assistenza" # MT
       admin: "Admin" # MT
       settings: "Impostazioni" # MT
       subscription: "Abbonamento" # MT

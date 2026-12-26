@@ -9,9 +9,15 @@ module Messaging
       h.t("messaging.registration_statuses.#{display_status}")
     end
 
-    # A sentence explaining the status and what happens next.
+    # A sentence explaining the status and what happens next. A failed registration links to support.
     def status_explanation
-      h.t("messaging.registration_explanations.#{display_status}")
+      if display_status == "failed"
+        support = h.link_to(h.t("messaging.registration_explanations.support_link"), Settings.support_url,
+          target: "_blank", rel: "noopener")
+        h.t("messaging.registration_explanations.failed_html", support: support)
+      else
+        h.t("messaging.registration_explanations.#{display_status}")
+      end
     end
 
     private

@@ -28,7 +28,9 @@ nb:
       brand_pending: "Vi har registrert organisasjonen din hos operatørene, og de bekrefter den nå. Dette tar vanligvis noen minutter, men kan ta en dag eller to." # MT
       campaign_pending: "Operatørene går gjennom SMS-programmet ditt. Dette tar vanligvis 1 til 3 uker. Vi sender deg en e-post når de er ferdige." # MT
       approved: "Operatørene har godkjent SMS-programmet ditt." # MT
-      failed: "Operatørene godkjente ikke registreringen din. Kontakt Gather-støtte, så kan vi ordne det." # MT
+      failed_html: "Operatørene godkjente ikke registreringen din. Kontakt %{support}, så kan vi ordne det." # MT
+      # The link text in failed_html.
+      support_link: "Gather-støtte" # MT
     programs:
       show:
         intro: "%{community} bruker Gather til å sende SMS til beboere som ber om det. Denne siden forklarer hvordan SMS-programmet fungerer." # MT

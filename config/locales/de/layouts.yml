@@ -29,6 +29,7 @@ de:
     footer:
       privacy_policy: "Datenschutzerklärung" # MT
       credits: "Danksagungen" # MT
+      support: "Hilfe" # MT
       admin: "Admin" # MT
       settings: "Einstellungen" # MT
       subscription: "Abo" # MT

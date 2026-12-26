@@ -27,7 +27,9 @@ es:
       brand_pending: "Hemos registrado tu organización ante las operadoras y la están verificando. Suele tardar unos minutos, pero puede llevar uno o dos días." # MT
       campaign_pending: "Las operadoras están revisando tu programa de SMS. Suele tardar de 1 a 3 semanas. Te enviaremos un correo electrónico cuando terminen." # MT
       approved: "Las operadoras han aprobado tu programa de SMS." # MT
-      failed: "Las operadoras no aprobaron tu registro. Ponte en contacto con el soporte de Gather para que podamos solucionarlo." # MT
+      failed_html: "Las operadoras no aprobaron tu registro. Ponte en contacto con el %{support} para que podamos solucionarlo." # MT
+      # The link text in failed_html.
+      support_link: "soporte de Gather" # MT
     programs:
       show:
         intro: "%{community} usa Gather para enviar SMS a los residentes que lo piden. Esta página explica cómo funciona el programa de SMS." # MT

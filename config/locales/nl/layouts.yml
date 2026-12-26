@@ -29,6 +29,7 @@ nl:
     footer:
       privacy_policy: "Privacybeleid" # MT
       credits: "Credits" # MT
+      support: "Ondersteuning" # MT
       admin: "Beheer" # MT
       settings: "Instellingen" # MT
       subscription: "Abonnement" # MT

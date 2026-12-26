@@ -29,6 +29,7 @@ sv:
     footer:
       privacy_policy: "Integritetspolicy" # MT
       credits: "Tack till" # MT
+      support: "Hjälp" # MT
       admin: "Admin" # MT
       settings: "Inställningar" # MT
       subscription: "Abonnemang" # MT

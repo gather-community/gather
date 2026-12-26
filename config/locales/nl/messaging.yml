@@ -28,7 +28,9 @@ nl:
       brand_pending: "We hebben je organisatie bij de providers geregistreerd en zij verifiëren die nu. Dit duurt meestal een paar minuten, maar kan een dag of twee duren." # MT
       campaign_pending: "De providers beoordelen je sms-programma. Dit duurt meestal 1 tot 3 weken. We sturen je een e-mail als ze klaar zijn." # MT
       approved: "De providers hebben je sms-programma goedgekeurd." # MT
-      failed: "De providers hebben je registratie niet goedgekeurd. Neem contact op met Gather-support, dan lossen we het op." # MT
+      failed_html: "De providers hebben je registratie niet goedgekeurd. Neem contact op met %{support}, dan lossen we het op." # MT
+      # The link text in failed_html.
+      support_link: "Gather-support" # MT
     programs:
       show:
         intro: "%{community} gebruikt Gather om sms'jes te sturen naar bewoners die daarom vragen. Op deze pagina lees je hoe het sms-programma werkt." # MT

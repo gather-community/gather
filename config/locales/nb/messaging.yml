@@ -60,7 +60,7 @@ nb:
         submitted_on: "Sendt inn" # MT
         approved_on: "Godkjent" # MT
         balance: "Meldingssaldo" # MT
-        not_set_up: "Med SMS kan fellesskapet ditt sende meldinger om måltider, vakter, grupper og fakturering. Det er ikke satt opp ennå." # MT
+        not_set_up: "Med SMS kan fellesskapet ditt sende gruppeutsendelser og påminnelser om måltider, oppgaver og fakturering på tekstmelding. Det er ikke satt opp ennå." # MT
         set_up: "Sett opp SMS" # MT
         unsupported: "SMS er foreløpig bare tilgjengelig for fellesskap i USA." # MT
         no_subscription_html: "For å sette opp SMS må fellesskapet ditt ha et aktivt Gather-abonnement med en betalingsmåte. Gå til %{link} for å legge til en." # MT

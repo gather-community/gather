@@ -60,7 +60,7 @@ sv:
         submitted_on: "Skickad" # MT
         approved_on: "Godkänd" # MT
         balance: "Meddelandesaldo" # MT
-        not_set_up: "Med sms kan din gemenskap skicka meddelanden om måltider, arbetspass, grupper och fakturering. Det är inte konfigurerat än." # MT
+        not_set_up: "Med sms kan din gemenskap skicka grupputskick och påminnelser om måltider, uppgifter och fakturering via sms. Det är inte konfigurerat än." # MT
         set_up: "Konfigurera sms" # MT
         unsupported: "Sms finns för närvarande bara för gemenskaper i USA." # MT
         no_subscription_html: "För att konfigurera sms behöver din gemenskap ett aktivt Gather-abonnemang med en betalningsmetod. Gå till %{link} för att lägga till en." # MT

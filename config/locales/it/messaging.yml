@@ -60,7 +60,7 @@ it:
         submitted_on: "Inviato" # MT
         approved_on: "Approvato" # MT
         balance: "Saldo messaggistica" # MT
-        not_set_up: "Gli SMS permettono alla tua comunità di inviare messaggi su pasti, turni di lavoro, gruppi e fatturazione. Non sono ancora attivi." # MT
+        not_set_up: "Gli SMS permettono alla tua comunità di inviare via SMS comunicazioni ai gruppi e promemoria per pasti, incarichi e fatturazione. Non sono ancora attivi." # MT
         set_up: "Attiva gli SMS" # MT
         unsupported: "Per ora gli SMS sono disponibili solo per le comunità negli Stati Uniti." # MT
         no_subscription_html: "Per attivare gli SMS, la tua comunità ha bisogno di un abbonamento Gather attivo con un metodo di pagamento. Vai alla %{link} per aggiungerne uno." # MT

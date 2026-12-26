@@ -60,7 +60,7 @@ nl:
         submitted_on: "Ingediend" # MT
         approved_on: "Goedgekeurd" # MT
         balance: "Berichtentegoed" # MT
-        not_set_up: "Met sms kan je gemeenschap berichten sturen over maaltijden, diensten, groepen en facturering. Het is nog niet ingesteld." # MT
+        not_set_up: "Met sms kan je gemeenschap groepsberichten en herinneringen voor maaltijden, taken en facturering per sms versturen. Het is nog niet ingesteld." # MT
         set_up: "Sms instellen" # MT
         unsupported: "Sms is voorlopig alleen beschikbaar voor gemeenschappen in de VS." # MT
         no_subscription_html: "Om sms in te stellen heeft je gemeenschap een actief Gather-abonnement met een betaalmethode nodig. Ga naar de %{link} om er een toe te voegen." # MT

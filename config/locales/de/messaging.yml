@@ -59,7 +59,7 @@ de:
         submitted_on: "Eingereicht" # MT
         approved_on: "Genehmigt" # MT
         balance: "Nachrichtenguthaben" # MT
-        not_set_up: "Mit SMS kann deine Gemeinschaft Nachrichten zu Mahlzeiten, Schichten, Gruppen und Abrechnungen verschicken. SMS sind noch nicht eingerichtet." # MT
+        not_set_up: "Mit SMS kann deine Gemeinschaft Gruppenrundschreiben sowie Erinnerungen zu Mahlzeiten, Aufgaben und Abrechnungen per SMS verschicken. SMS sind noch nicht eingerichtet." # MT
         set_up: "SMS einrichten" # MT
         unsupported: "SMS gibt es vorerst nur für Gemeinschaften in den USA." # MT
         no_subscription_html: "Um SMS einzurichten, braucht deine Gemeinschaft ein aktives Gather-Abo mit einer Zahlungsmethode. Auf der %{link} kannst du eine hinzufügen." # MT

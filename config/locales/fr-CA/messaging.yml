@@ -29,7 +29,7 @@ fr-CA:
     settings:
       show:
         title: "Textos" # MT
-        not_set_up: "Les textos permettent à votre communauté d'envoyer des messages au sujet des repas, des quarts de travail, des groupes et de la facturation. Ils ne sont pas encore configurés." # MT
+        not_set_up: "Les textos permettent à votre communauté d'envoyer par texto des annonces aux groupes et des rappels pour les repas, les tâches et la facturation. Ils ne sont pas encore configurés." # MT
         set_up: "Configurer les textos" # MT
         unsupported: "Les textos ne sont disponibles pour l'instant que pour les communautés situées aux États-Unis." # MT
         no_subscription_html: "Pour configurer les textos, votre communauté doit avoir un abonnement Gather actif avec un moyen de paiement. Rendez-vous sur la %{link} pour en ajouter un." # MT

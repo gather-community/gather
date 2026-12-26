@@ -47,7 +47,7 @@ en:
         submitted_on: "Submitted"
         approved_on: "Approved"
         balance: "Messaging balance"
-        not_set_up: "Texting lets your community send texts about meals, work shifts, groups and billing. It isn't set up yet."
+        not_set_up: "Texting lets your community send group broadcasts and reminders for meals, jobs, and billing via text message. It isn't set up yet."
         set_up: "Set Up Texting"
         unsupported: "Texting is only available to communities in the US for now."
         no_subscription_html: "To set up texting, your community needs an active Gather subscription with a payment method. Visit the %{link} to add one."

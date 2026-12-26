@@ -60,7 +60,7 @@ fr:
         submitted_on: "Soumis" # MT
         approved_on: "Approuvé" # MT
         balance: "Solde de messagerie" # MT
-        not_set_up: "Les SMS permettent à votre communauté d'envoyer des messages au sujet des repas, des créneaux de travail, des groupes et de la facturation. Ils ne sont pas encore configurés." # MT
+        not_set_up: "Les SMS permettent à votre communauté d'envoyer par SMS des annonces aux groupes et des rappels pour les repas, les tâches et la facturation. Ils ne sont pas encore configurés." # MT
         set_up: "Configurer les SMS" # MT
         unsupported: "Les SMS ne sont disponibles pour l'instant que pour les communautés situées aux États-Unis." # MT
         no_subscription_html: "Pour configurer les SMS, votre communauté doit avoir un abonnement Gather actif avec un moyen de paiement. Rendez-vous sur la %{link} pour en ajouter un." # MT

@@ -72,6 +72,7 @@ fi:
       _self: "Laskutus" # MT
       accounts: "Tilit" # MT
       templates: "Pohjat" # MT
+      settings: "Asetukset" # MT
     personal:
       profile: "Profiili" # MT
       accounts: "Tilit" # MT

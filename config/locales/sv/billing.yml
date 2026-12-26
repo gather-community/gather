@@ -191,6 +191,18 @@ sv:
   billing:
     # Description of the transaction LateFeeApplier creates.
     late_fee_description: "Förseningsavgift" # MT
+    settings:
+      edit:
+        title: "Faktureringsinställningar" # MT
+        danger_zone:
+          title: "Riskzon" # MT
+          intro: "Om du raderar alla faktureringskonton tas alla kontoutdrag och transaktioner bort permanent för alla hushåll i den här gemenskapen. Nya, tomma konton skapas för varje hushåll." # MT
+          delete_accounts: "Radera alla faktureringskonton" # MT
+      destroy_accounts:
+        prompt_title: "Radera alla faktureringskonton" # MT
+        prompt_message: "Detta raderar permanent alla faktureringskonton, kontoutdrag och transaktioner för den här gemenskapen och kan inte ångras. Skriv gemenskapens slug för att bekräfta: <strong>%{token}</strong>" # MT
+        confirmation_mismatch: "Bekräftelsetexten stämde inte, så inga konton raderades." # MT
+        success: "Alla faktureringskonton raderades och skapades på nytt." # MT
     templates:
       created: "Mallen har skapats." # MT
       updated: "Mallen har uppdaterats." # MT

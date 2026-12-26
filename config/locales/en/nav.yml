@@ -66,6 +66,7 @@ en:
       _self: "Billing"
       accounts: "Accounts"
       templates: "Templates"
+      settings: "Settings"
     personal:
       profile: "Profile"
       accounts: "Accounts"

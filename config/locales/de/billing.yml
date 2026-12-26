@@ -191,6 +191,18 @@ de:
   billing:
     # Description of the transaction LateFeeApplier creates.
     late_fee_description: "Säumnisgebühr" # MT
+    settings:
+      edit:
+        title: "Abrechnungseinstellungen" # MT
+        danger_zone:
+          title: "Gefahrenzone" # MT
+          intro: "Wenn du alle Abrechnungskonten löschst, werden alle Kontoauszüge und Buchungen für alle Haushalte in dieser Gemeinschaft endgültig entfernt. Für jeden Haushalt werden neue, leere Konten angelegt." # MT
+          delete_accounts: "Alle Abrechnungskonten löschen" # MT
+      destroy_accounts:
+        prompt_title: "Alle Abrechnungskonten löschen" # MT
+        prompt_message: "Dadurch werden alle Abrechnungskonten, Kontoauszüge und Buchungen für diese Gemeinschaft endgültig gelöscht und können nicht wiederhergestellt werden. Gib zur Bestätigung den Slug der Gemeinschaft ein: <strong>%{token}</strong>" # MT
+        confirmation_mismatch: "Der Bestätigungstext stimmte nicht überein, deshalb wurden keine Konten gelöscht." # MT
+        success: "Alle Abrechnungskonten wurden gelöscht und neu angelegt." # MT
     templates:
       created: "Vorlage erstellt." # MT
       updated: "Vorlage aktualisiert." # MT

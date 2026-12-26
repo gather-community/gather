@@ -25,4 +25,9 @@ class SettingsPolicy < ApplicationPolicy
   def reset_sso_secret?
     active_admin?
   end
+
+  # Deleting and recreating all billing accounts is destructive, so it is admin-only.
+  def destroy_accounts?
+    active_admin?
+  end
 end

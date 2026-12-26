@@ -25,6 +25,8 @@ module AppSettings
 
     def settings_params
       permitted = params.require(:community).permit(@community.settings.permitted)
+      # Billing settings have their own page and controller.
+      permitted[:settings]&.delete(:billing)
       # The default language only matters once other languages are turned on, and isn't shown until then.
       permitted[:settings]&.delete(:locale) unless Gather::Locales.enabled?(current_user)
       permitted

@@ -188,6 +188,18 @@ es:
 
   billing:
     late_fee_description: "Recargo por pago tardío" # MT
+    settings:
+      edit:
+        title: "Ajustes de facturación" # MT
+        danger_zone:
+          title: "Zona de peligro" # MT
+          intro: "Eliminar todas las cuentas de facturación borra definitivamente todos los estados de cuenta y movimientos de todos los hogares de esta comunidad. Se crearán cuentas nuevas y vacías para cada hogar." # MT
+          delete_accounts: "Eliminar todas las cuentas de facturación" # MT
+      destroy_accounts:
+        prompt_title: "Eliminar todas las cuentas de facturación" # MT
+        prompt_message: "Esto elimina definitivamente todas las cuentas de facturación, estados de cuenta y movimientos de esta comunidad y no se puede deshacer. Para confirmar, escribe el slug de la comunidad: <strong>%{token}</strong>" # MT
+        confirmation_mismatch: "El texto de confirmación no coincidía, así que no se eliminó ninguna cuenta." # MT
+        success: "Se eliminaron y volvieron a crear todas las cuentas de facturación." # MT
     templates:
       created: "Plantilla creada." # MT
       updated: "Plantilla actualizada." # MT

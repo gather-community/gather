@@ -71,6 +71,7 @@ fr:
       _self: "Facturation" # MT
       accounts: "Comptes" # MT
       templates: "Modèles" # MT
+      settings: "Paramètres" # MT
     personal:
       profile: "Profil" # MT
       accounts: "Comptes" # MT

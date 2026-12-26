@@ -15,6 +15,7 @@ describe "every module in every locale" do
     "households" => :households_path, "birthdays" => :people_birthdays_path,
     "member types" => :people_member_types_path, "groups" => :groups_groups_path, "roles" => :roles_path,
     "domains" => :domains_path, "wiki" => :wiki_pages_path, "accounts" => :accounts_path,
+    "billing settings" => :edit_billing_settings_path,
     "notification settings" => :notification_preferences_path,
     "meal" => -> { meal_path(meal) }
   }

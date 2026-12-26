@@ -54,8 +54,10 @@ de:
       prorated_credit: "Du bekommst jetzt eine Gutschrift von %{credit} auf deine nächste Rechnung, danach %{amount} pro Monat ab %{date}." # MT
       prorated_charge: "Deine hinterlegte Zahlungsmethode wird heute mit etwa %{charge} belastet (anteilig), danach %{amount} pro Monat ab %{date}." # MT
       error_default: "Etwas ist schiefgelaufen, und deine Aufladung wurde nicht geändert." # MT
-      error_with_reference: "%{reason} Referenz: %{reference}. (Versuch um %{time}.) Wenn das wieder passiert, wende dich bitte mit dieser Referenz und Uhrzeit an den Gather-Support." # MT
-      error: "%{reason} (Versuch um %{time}.) Wenn das wieder passiert, wende dich bitte mit dieser Uhrzeit an den Gather-Support." # MT
+      error_with_reference: "%{reason} Referenz: %{reference}. (Versuch um %{time}.) Wenn das wieder passiert, wende dich bitte mit dieser Referenz und Uhrzeit an den %{support}." # MT
+      error: "%{reason} (Versuch um %{time}.) Wenn das wieder passiert, wende dich bitte mit dieser Uhrzeit an den %{support}." # MT
+      # The link text in error and error_with_reference.
+      support_link: "Gather-Support" # MT
     subscriptions:
       show:
         title: "Abo" # MT

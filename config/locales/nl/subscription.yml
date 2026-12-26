@@ -58,8 +58,10 @@ nl:
       prorated_credit: "Je krijgt nu een tegoed van %{credit} op je volgende factuur, daarna betaal je vanaf %{date} %{amount} per maand." # MT
       prorated_charge: "Vandaag wordt ongeveer %{charge} (naar rato) van je opgeslagen betaalmethode afgeschreven, daarna vanaf %{date} %{amount} per maand." # MT
       error_default: "Er is iets misgegaan en je opwaardering is niet gewijzigd." # MT
-      error_with_reference: "%{reason} Referentie: %{reference}. (Geprobeerd: %{time}.) Blijft dit gebeuren, neem dan contact op met de ondersteuning van Gather en vermeld die referentie en dat tijdstip." # MT
-      error: "%{reason} (Geprobeerd: %{time}.) Blijft dit gebeuren, neem dan contact op met de ondersteuning van Gather en vermeld die referentie en dat tijdstip." # MT
+      error_with_reference: "%{reason} Referentie: %{reference}. (Geprobeerd: %{time}.) Blijft dit gebeuren, neem dan contact op met de %{support} en vermeld die referentie en dat tijdstip." # MT
+      error: "%{reason} (Geprobeerd: %{time}.) Blijft dit gebeuren, neem dan contact op met de %{support} en vermeld dat tijdstip." # MT
+      # The link text in error and error_with_reference.
+      support_link: "ondersteuning van Gather" # MT
     subscriptions:
       show:
         title: "Abonnement" # MT

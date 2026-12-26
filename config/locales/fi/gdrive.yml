@@ -372,7 +372,9 @@ fi:
         # Shared by the dashboard pages.
         title: "Google Driven siirto" # MT
         synopsis:
-          not_begun_contact: "Tiedostojen läpikäynti ei ole alkanut. Ota yhteyttä Gatherin tukeen." # MT
+          not_begun_contact_html: "Tiedostojen läpikäynti ei ole alkanut. Ota yhteyttä %{support}." # MT
+          # The link text in not_begun_contact_html.
+          support_link: "Gatherin tukeen" # MT
           not_begun_wait: "Tiedostojen läpikäynti ei ole alkanut. Odota hetki ja päivitä sivu." # MT
           in_progress: "Tiedostojen läpikäynti käynnissä. Tähän mennessä käyty läpi %{count} tiedostoa." # MT
           complete: "Tiedostojen läpikäynti on valmis. Muutoksia seurataan." # MT

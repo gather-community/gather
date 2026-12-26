@@ -11,7 +11,8 @@
      data-messaging-topup-preview-url-value="<%= subscription_messaging_topup_preview_path %>"
      data-messaging-topup-update-url-value="<%= subscription_messaging_topup_path %>"
      data-messaging-topup-current-cents-value="<%= selected_cents || 0 %>"
-     data-messaging-topup-has-topup-value="<%= topup.present? %>">
+     data-messaging-topup-has-topup-value="<%= topup.present? %>"
+     data-messaging-topup-support-url-value="<%= Settings.support_url %>">
   <h2><%= t(".title") %></h2>
   <p>
     <table class="key-value">

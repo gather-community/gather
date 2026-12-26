@@ -360,7 +360,9 @@ en:
         # Shared by the dashboard pages.
         title: "Google Drive Migration"
         synopsis:
-          not_begun_contact: "File scan has not begun. Please contact Gather Support."
+          not_begun_contact_html: "File scan has not begun. Please contact %{support}."
+          # The link text in not_begun_contact_html.
+          support_link: "Gather support"
           not_begun_wait: "File scan has not begun. Please wait a moment, then refresh the page."
           in_progress: "File scan in progress. %{count} files scanned so far."
           complete: "File scan is complete. Monitoring for changes."

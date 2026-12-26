@@ -46,8 +46,10 @@ en:
       prorated_credit: "Now you'll receive a credit of %{credit} toward your next invoice, then %{amount} per month from %{date}."
       prorated_charge: "Now your payment method on file will be charged about %{charge} today (prorated), then %{amount} per month from %{date}."
       error_default: "Something went wrong and your topup was not changed."
-      error_with_reference: "%{reason} Reference: %{reference}. (Attempted %{time}.) If this keeps happening, please contact Gather support with that reference and time."
-      error: "%{reason} (Attempted %{time}.) If this keeps happening, please contact Gather support with that reference and time."
+      error_with_reference: "%{reason} Reference: %{reference}. (Attempted %{time}.) If this keeps happening, please contact %{support} with that reference and time."
+      error: "%{reason} (Attempted %{time}.) If this keeps happening, please contact %{support} with that time."
+      # The link text in error and error_with_reference.
+      support_link: "Gather support"
     subscriptions:
       show:
         title: "Subscription"

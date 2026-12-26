@@ -45,7 +45,8 @@ module CustomFields
 
       def translate(type)
         key = i18n_key(type.to_s.pluralize)
-        result = I18n.translate!(key)
+        # support_url is for hints that link to the support forum. Strings that don't use it ignore it.
+        result = I18n.translate!(key, support_url: Settings.support_url)
       rescue I18n::MissingTranslationData
         nil
       end

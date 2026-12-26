@@ -58,8 +58,10 @@ fi:
       prorated_credit: "Saat nyt %{credit} hyvitystä seuraavaan laskuusi ja sen jälkeen veloitus on %{amount} kuukaudessa alkaen %{date}." # MT
       prorated_charge: "Tallennettua maksutapaasi veloitetaan nyt tänään noin %{charge} (suhteutettuna) ja sen jälkeen %{amount} kuukaudessa alkaen %{date}." # MT
       error_default: "Jokin meni vikaan, eikä täydennystäsi muutettu." # MT
-      error_with_reference: "%{reason} Viite: %{reference}. (Yritetty: %{time}.) Jos tämä toistuu, ota yhteyttä Gatherin tukeen ja kerro viite ja aika." # MT
-      error: "%{reason} (Yritetty: %{time}.) Jos tämä toistuu, ota yhteyttä Gatherin tukeen ja kerro viite ja aika." # MT
+      error_with_reference: "%{reason} Viite: %{reference}. (Yritetty: %{time}.) Jos tämä toistuu, ota yhteyttä %{support} ja kerro viite ja aika." # MT
+      error: "%{reason} (Yritetty: %{time}.) Jos tämä toistuu, ota yhteyttä %{support} ja kerro aika." # MT
+      # The link text in error and error_with_reference.
+      support_link: "Gatherin tukeen" # MT
     subscriptions:
       show:
         title: "Tilaus" # MT

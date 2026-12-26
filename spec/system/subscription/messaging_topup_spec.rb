@@ -110,6 +110,24 @@ describe "messaging monthly topup", js: true do
     )
   end
 
+  scenario "a Stripe failure says what went wrong and links to support" do
+    allow(Stripe::Price).to receive(:list).and_return(double(data: []))
+    allow(Stripe::Price).to receive(:create).and_return(double(id: "price_1"))
+    allow(Stripe::Subscription).to receive(:create)
+      .and_raise(Stripe::CardError.new("Your card was declined.", nil))
+
+    visit(subscription_path)
+    click_link("Add")
+    find("label", text: "$5.00/month").click
+    click_button("Save")
+
+    within(".messaging-topup-notice--error") do
+      expect(page).to have_content("Your card was declined.")
+      expect(page).to have_content("If this keeps happening, please contact Gather support with that time.")
+      expect(find_link("Gather support", href: "https://support.forum.gather.coop")[:target]).to eq("_blank")
+    end
+  end
+
   context "when a topup already exists" do
     let!(:topup) { create(:messaging_topup, community: actor.community, stripe_id: "sub_topup1") }
 

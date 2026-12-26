@@ -58,8 +58,10 @@ nb:
       prorated_credit: "Nå får du en kreditering på %{credit} på neste faktura, og deretter %{amount} per måned fra og med %{date}." # MT
       prorated_charge: "Nå blir den lagrede betalingsmåten din belastet omtrent %{charge} i dag (forholdsmessig), og deretter %{amount} per måned fra og med %{date}." # MT
       error_default: "Noe gikk galt, og påfyllingen din ble ikke endret." # MT
-      error_with_reference: "%{reason} Referanse: %{reference}. (Forsøkt %{time}.) Hvis dette fortsetter å skje, kontakt Gather-brukerstøtten og oppgi referansen og tidspunktet." # MT
-      error: "%{reason} (Forsøkt %{time}.) Hvis dette fortsetter å skje, kontakt Gather-brukerstøtten og oppgi tidspunktet." # MT
+      error_with_reference: "%{reason} Referanse: %{reference}. (Forsøkt %{time}.) Hvis dette fortsetter å skje, kontakt %{support} og oppgi referansen og tidspunktet." # MT
+      error: "%{reason} (Forsøkt %{time}.) Hvis dette fortsetter å skje, kontakt %{support} og oppgi tidspunktet." # MT
+      # The link text in error and error_with_reference.
+      support_link: "Gather-brukerstøtten" # MT
     subscriptions:
       show:
         title: "Abonnement" # MT

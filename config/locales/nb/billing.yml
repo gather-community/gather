@@ -191,6 +191,18 @@ nb:
   billing:
     # Description of the transaction LateFeeApplier creates.
     late_fee_description: "Gebyr for sen betaling" # MT
+    settings:
+      edit:
+        title: "Faktureringsinnstillinger" # MT
+        danger_zone:
+          title: "Faresone" # MT
+          intro: "Hvis du sletter alle faktureringskontoer, fjernes alle kontoutskrifter og transaksjoner for alle husstander i dette fellesskapet permanent. Nye, tomme kontoer opprettes for hver husstand." # MT
+          delete_accounts: "Slett alle faktureringskontoer" # MT
+      destroy_accounts:
+        prompt_title: "Slett alle faktureringskontoer" # MT
+        prompt_message: "Dette sletter permanent alle faktureringskontoer, kontoutskrifter og transaksjoner for dette fellesskapet og kan ikke angres. Skriv inn fellesskapets slug for å bekrefte: <strong>%{token}</strong>" # MT
+        confirmation_mismatch: "Bekreftelsesteksten stemte ikke, så ingen kontoer ble slettet." # MT
+        success: "Alle faktureringskontoer ble slettet og opprettet på nytt." # MT
     templates:
       created: "Malen er opprettet." # MT
       updated: "Malen er oppdatert." # MT

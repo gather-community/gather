@@ -72,6 +72,7 @@ it:
       _self: "Fatturazione" # MT
       accounts: "Conti" # MT
       templates: "Modelli" # MT
+      settings: "Impostazioni" # MT
     personal:
       profile: "Profilo" # MT
       accounts: "Conti" # MT

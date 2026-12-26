@@ -71,6 +71,7 @@ es:
       _self: "Facturación" # MT
       accounts: "Cuentas" # MT
       templates: "Plantillas" # MT
+      settings: "Ajustes" # MT
     personal:
       profile: "Perfil" # MT
       accounts: "Cuentas" # MT

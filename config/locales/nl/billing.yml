@@ -191,6 +191,18 @@ nl:
   billing:
     # Description of the transaction LateFeeApplier creates.
     late_fee_description: "Boete voor late betaling" # MT
+    settings:
+      edit:
+        title: "Facturatie-instellingen" # MT
+        danger_zone:
+          title: "Gevarenzone" # MT
+          intro: "Als je alle facturatierekeningen verwijdert, worden alle afschriften en transacties van alle huishoudens in deze gemeenschap definitief verwijderd. Voor elk huishouden worden nieuwe, lege rekeningen aangemaakt." # MT
+          delete_accounts: "Alle facturatierekeningen verwijderen" # MT
+      destroy_accounts:
+        prompt_title: "Alle facturatierekeningen verwijderen" # MT
+        prompt_message: "Hiermee worden alle facturatierekeningen, afschriften en transacties van deze gemeenschap definitief verwijderd en dit kan niet ongedaan worden gemaakt. Voer de slug van de gemeenschap in om te bevestigen: <strong>%{token}</strong>" # MT
+        confirmation_mismatch: "De bevestigingstekst kwam niet overeen, dus er zijn geen rekeningen verwijderd." # MT
+        success: "Alle facturatierekeningen zijn verwijderd en opnieuw aangemaakt." # MT
     templates:
       created: "Sjabloon aangemaakt." # MT
       updated: "Sjabloon bijgewerkt." # MT

@@ -257,6 +257,16 @@ describe "messaging monthly topup", js: true do
     end
   end
 
+  context "in a community outside the US" do
+    before { actor.community.update_column(:country_code, "CA") }
+
+    scenario "the Messaging section is hidden entirely" do
+      visit(subscription_path)
+      expect(page).to have_content("App Subscription")
+      expect(page).to have_no_content("Current Balance")
+    end
+  end
+
   context "with the messaging feature flag off" do
     before { FeatureFlag.find_by(name: "messaging").update!(status: false) }
 

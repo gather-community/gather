@@ -22,7 +22,7 @@
           &nbsp;
           <%= link_to(t(".billing"), accounts_url) %>
         <% end %>
-        <% if FeatureFlag.lookup("messaging").on?(current_user) &&
+        <% if FeatureFlag.lookup("messaging").on?(current_user) && current_community.messaging_supported? &&
               Messaging::MessagingPolicy.new(current_user, current_community).administer? %>
           &nbsp;
           <%= link_to(t(".texting"), messaging_settings_url) %>

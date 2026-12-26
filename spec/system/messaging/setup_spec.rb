@@ -130,6 +130,18 @@ describe "texting setup" do
     expect(page).not_to have_link("Set Up Texting")
   end
 
+  context "in a community outside the US" do
+    before { community.update_column(:country_code, "CA") }
+
+    it "shows no texting links, and the settings page says why if visited directly" do
+      visit(root_path)
+      expect(page).not_to have_link("Texting")
+      visit(messaging_settings_path)
+      expect(page).to have_content("Texting is only available to communities in the US for now.")
+      expect(page).not_to have_link("Set Up Texting")
+    end
+  end
+
   context "as a regular member" do
     let(:actor) { create(:user) }
 

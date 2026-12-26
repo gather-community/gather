@@ -15,6 +15,8 @@ describe Messaging::CampaignTemplate do
     expect(template.program_url).to eq("http://sunnyhill.gatherdev.org:31337/texting")
     expect(template.samples.size).to eq(4) # meals, work, a group and billing
     expect(template.samples).to all(start_with("[Sunny Hill Cohousing]"))
+    # Carriers look for opt-out wording in every sample, last so it reads as the sign-off.
+    expect(template.samples).to all(end_with("Reply STOP to opt out."))
   end
 
   it "starts every text with the prefix on the registration, or the one being entered" do

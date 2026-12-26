@@ -60,14 +60,14 @@ message_flow: >-
 
 samples:
   - >-
-    [%{prefix}] Reminder: you're signed up for the community dinner tonight at 6:30pm. Reply STOP to
-    opt out. Details: %{sample_url}
+    [%{prefix}] Reminder: you're signed up for the community dinner tonight at 6:30pm. Details:
+    %{sample_url} Reply STOP to opt out.
   - >-
     [%{prefix}] Reminder: your work shift "Kitchen cleanup" starts tomorrow at 10:00am. Reply STOP
     to opt out.
   - >-
     [%{prefix}][Garden Group][From: Pat Lee] Seedlings arrived! Please pick yours up from the
-    greenhouse by Saturday.
+    greenhouse by Saturday. Reply STOP to opt out.
   - >-
     [%{prefix}] Your household's account statement is ready. Balance due: $142.50 by April 15.
     Reply STOP to opt out.

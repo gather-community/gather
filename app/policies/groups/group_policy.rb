@@ -42,13 +42,13 @@ module Groups
       active? && group.active? && appropriate_admin?
     end
 
+    # Nobody joins or leaves an 'everybody' group. People can opt out of its email list instead.
     def join?
-      record_tied_to_user_community? && ((group.everybody? && membership&.opt_out?) || (group.open? && membership.nil?))
+      record_tied_to_user_community? && group.open? && membership.nil?
     end
 
     def leave?
-      (record_tied_to_user_community? && group.everybody? && (membership.nil? || !membership.opt_out?)) ||
-        (!group.everybody? && !membership.nil?)
+      !group.everybody? && !membership.nil?
     end
 
     def destroy?

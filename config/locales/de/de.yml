@@ -461,8 +461,6 @@ de:
       close: "Schließen" # MT
       join: "Beitreten" # MT
       leave: "Verlassen" # MT
-      opt_out: "Abmelden" # MT
-      rejoin: "Wieder beitreten" # MT
       reopen: "Wieder öffnen" # MT
       rescan: "Neu scannen" # MT
       summary: "Übersicht" # MT

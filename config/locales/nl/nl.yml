@@ -461,8 +461,6 @@ nl:
       close: "Sluiten" # MT
       join: "Lid worden" # MT
       leave: "Verlaten" # MT
-      opt_out: "Afmelden" # MT
-      rejoin: "Opnieuw lid worden" # MT
       reopen: "Heropenen" # MT
       rescan: "Opnieuw scannen" # MT
       summary: "Overzicht" # MT

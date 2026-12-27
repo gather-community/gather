@@ -17,6 +17,8 @@ fi:
     joined: "Liityit ryhmään ”%{name}”." # MT
     left: "Erosit ryhmästä ”%{name}”." # MT
     list_sync_started: "Listan synkronointi aloitettu. Odota hetki, että se valmistuu, ja päivitä sivu." # MT
+    list_opted_out: "Olet lopettanut listan %{address} tilauksen. Olet yhä ryhmässä ja voit yhä lähettää listalle." # MT
+    list_opted_in: "Olet taas listan %{address} tilaaja." # MT
     # E.g. "Knitting Club (Inactive, Hidden)".
     name_with_suffixes: "%{name} (%{suffixes})"
     show_more: "Näytä %{count} lisää" # MT
@@ -61,7 +63,7 @@ fi:
         archives: "Listan arkisto" # MT
         panel: "Listan paneeli" # MT
         all_can_send: "Koko yhteisö voi lähettää?" # MT
-        additional_members_note: "Kaikki yllä olevat ryhmän jäsenet ovat automaattisesti listan jäseniä. Myös nämä osoitteet ovat jäseniä." # MT
+        additional_members_note: "Kaikki yllä olevat ryhmän jäsenet saavat listan sähköpostit, paitsi tilauksen lopettaneet. Myös nämä osoitteet saavat ne." # MT
         additional_senders_note: "Nämä muut lähettäjät voivat lähettää listalle, mutta eivät saa listan viestejä." # MT
         last_sync_time: "Viimeisin synkronointi" # MT
         sync_note: "Gatherissa tehdyt muutokset synkronoidaan postituslistajärjestelmään automaattisesti, mutta postituslistan paneelissa tehtyjä muutoksia ei synkronoida automaattisesti." # MT
@@ -69,13 +71,20 @@ fi:
         sync_now_html: "%{link}, niin saat tuoreimmat tiedot." # MT
         sync_now: "Synkronoi nyt" # MT
         no_list: "Tähän ryhmään ei ole liitetty sähköpostilistaa." # MT
+        your_subscription: "Tilauksesi" # MT
+        subscribed: "Saat tämän listan sähköpostit." # MT
+        opt_out: "Lopeta tilaus" # MT
+        opted_out: "Olet lopettanut tilauksen, joten et saa tämän listan sähköposteja. Voit yhä lähettää listalle." # MT
+        opt_in: "Tilaa uudelleen" # MT
+        opted_out_members: "Tilauksen lopettaneet jäsenet" # MT
+        opted_out_members_note: "Nämä ryhmän jäsenet eivät saa listan sähköposteja, mutta voivat yhä lähettää listalle." # MT
     # Templates that Mailman fetches for list emails. $listname and similar are Mailman placeholders,
     # which must be kept as is.
     mailman:
       templates:
         footer:
           list_name: "$listname, Gather-ryhmän sähköpostilista" # MT
-          unsubscribe: "Voit lopettaa tilauksen ryhmän sivulla eroamalla ryhmästä tai kieltäytymällä listasta." # MT
+          unsubscribe: "Voit lopettaa tilauksen ryhmän sivulla napsauttamalla ”Lopeta tilaus”." # MT
         list_admin_action_post:
           body: |- # MT
             Listan ylläpitäjänä sinua pyydetään hyväksymään seuraava
@@ -96,12 +105,12 @@ fi:
         open: "Kuka tahansa yhteisöstä voi nähdä tämän ryhmän ja liittyä siihen." # MT
         closed: "Kuka tahansa yhteisöstä voi nähdä tämän ryhmän, mutta vain yhteisön ylläpitäjät ja ryhmän vastaavat voivat lisätä siihen ihmisiä." # MT
         hidden: "Vain yhteisön ylläpitäjät ja ryhmän vastaavat voivat nähdä tämän ryhmän ja lisätä siihen ihmisiä." # MT
-        "everybody": "Kaikki yhteisössä voivat nähdä tämän ryhmän ja ovat oletuksena sen jäseniä. Halutessaan voi kieltäytyä." # MT
+        "everybody": "Kaikki yhteisössä voivat nähdä tämän ryhmän ja ovat sen jäseniä. Jos et halua ryhmän sähköposteja, voit lopettaa sen listan tilauksen." # MT
       multi_community:
         open: "Kuka tahansa yllä olevista yhteisöistä voi nähdä tämän ryhmän ja liittyä siihen." # MT
         closed: "Kuka tahansa yllä olevista yhteisöistä voi nähdä tämän ryhmän, mutta vain ylläpitäjät ja ryhmän vastaavat voivat lisätä siihen ihmisiä." # MT
         hidden: "Vain ryhmän vastaavat ja yllä olevien yhteisöjen ylläpitäjät voivat nähdä tämän ryhmän ja lisätä siihen ihmisiä." # MT
-        everybody: "Kaikki yllä olevissa yhteisöissä voivat nähdä tämän ryhmän ja ovat oletuksena sen jäseniä. Halutessaan voi kieltäytyä." # MT
+        everybody: "Kaikki yllä olevissa yhteisöissä voivat nähdä tämän ryhmän ja ovat sen jäseniä. Jos et halua ryhmän sähköposteja, voit lopettaa sen listan tilauksen." # MT
   domains:
     created: "Verkkotunnus luotu." # MT
     index:

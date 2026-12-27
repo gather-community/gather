@@ -461,8 +461,6 @@ sv:
       close: "Stäng" # MT
       join: "Gå med" # MT
       leave: "Lämna" # MT
-      opt_out: "Välj bort" # MT
-      rejoin: "Gå med igen" # MT
       reopen: "Öppna igen" # MT
       rescan: "Sök igenom igen" # MT
       summary: "Sammanfattning" # MT

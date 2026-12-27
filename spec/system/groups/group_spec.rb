@@ -66,7 +66,9 @@ describe "groups", js: true do
       click_link("Add Member")
       within(all(".nested-fields")[1]) do
         select2(user2.name, from: find("select.user_select"))
-        select("Opt Out", from: "Kind")
+        # Everybody is a member of an everybody group, so the only kind to add is Manager.
+        expect(page).to have_select("Kind", options: ["Manager"])
+        select("Manager", from: "Kind")
       end
 
       click_button("Save")
@@ -179,16 +181,43 @@ describe "groups", js: true do
       expect(page).to have_alert(/successfully left/)
       expect(page).not_to have_css(".user-list-member", text: actor.decorate.full_name)
 
+    end
+
+    scenario "can't leave an everybody group, but can opt out of its email list" do
+      create(:group_mailman_list, group: group3, name: "allhands", last_synced_at: Time.current)
       visit(groups_groups_path)
       click_link("All Hands")
-
-      click_link("Opt-Out")
-      expect(page).to have_alert(/successfully left/)
-      expect(page).to have_css(".user-list-opt-out", text: actor.decorate.full_name)
-
-      click_link("Re-Join")
-      expect(page).to have_alert(/successfully joined/)
       expect(page).to have_css(".user-list-member", text: actor.decorate.full_name)
+      expect(page).to have_content("You get this list's email.")
+      expect(page).not_to have_link("Leave")
+      expect(page).not_to have_link("Join")
+
+      click_link("Unsubscribe")
+      expect(page).to have_alert(/unsubscribed from allhands@/)
+      expect(page).to have_content("You've unsubscribed")
+      expect(page).to have_css(".user-list-opted-out", text: actor.decorate.full_name)
+      # Still in the group.
+      expect(page).to have_css(".user-list-member", text: actor.decorate.full_name)
+
+      click_link("Resubscribe")
+      expect(page).to have_alert(/subscribed to allhands@.+ again/)
+      expect(page).to have_content("You get this list's email.")
+      expect(page).not_to have_css(".user-list-opted-out")
+    end
+
+    scenario "can opt out of the email list of a group they joined" do
+      create(:group_mailman_list, group: group1, name: "knitting", last_synced_at: Time.current)
+      visit(groups_groups_path)
+      click_link("Knitting Club")
+      expect(page).not_to have_link("Unsubscribe")
+
+      click_link("Join")
+      click_link("Unsubscribe")
+      expect(page).to have_alert(/unsubscribed from knitting@/)
+
+      click_link("Leave")
+      expect(page).to have_alert(/successfully left/)
+      expect(page).not_to have_link("Resubscribe")
     end
   end
 end

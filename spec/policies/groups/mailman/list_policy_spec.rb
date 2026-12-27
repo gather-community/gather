@@ -45,5 +45,54 @@ describe Groups::Mailman::ListPolicy do
         expect(subject).to permit(user_cmtyB, list)
       end
     end
+
+    describe "opting out and back in" do
+      let(:joiner) { create(:group_membership, group: group, kind: "joiner").user }
+      let(:opted_out_joiner) do
+        create(:group_membership, group: group, kind: "joiner").user.tap do |u|
+          create(:group_mailman_opt_out, list: list, user: u)
+        end
+      end
+      let(:list) { create(:group_mailman_list, group: group) }
+
+      permissions :opt_out? do
+        it "permits members who haven't opted out" do
+          expect(subject).to permit(joiner, list)
+          expect(subject).to permit(manager, list)
+          expect(subject).not_to permit(opted_out_joiner, list)
+          expect(subject).not_to permit(user, list)
+          expect(subject).not_to permit(admin, list)
+        end
+
+        context "with unsaved list" do
+          let(:list) { build(:group_mailman_list, group: group) }
+          it { is_expected.not_to permit(manager, list) }
+        end
+
+        context "with inactive group" do
+          let(:group) { create(:group, :inactive, availability: "open", communities: communities) }
+          it { is_expected.not_to permit(joiner, list) }
+        end
+
+        context "with everybody group" do
+          let(:group) { create(:group, availability: "everybody", communities: [community]) }
+
+          it "permits full-access users in the group's communities" do
+            expect(subject).to permit(user, list)
+            expect(subject).not_to permit(user_cmtyB, list)
+            expect(subject).not_to permit(inactive_user, list)
+            expect(subject).not_to permit(child, list)
+          end
+        end
+      end
+
+      permissions :opt_in? do
+        it "permits only people who have opted out" do
+          expect(subject).to permit(opted_out_joiner, list)
+          expect(subject).not_to permit(joiner, list)
+          expect(subject).not_to permit(user, list)
+        end
+      end
+    end
   end
 end

@@ -17,6 +17,8 @@ nl:
     joined: "Je bent lid geworden van de groep “%{name}”." # MT
     left: "Je hebt de groep “%{name}” verlaten." # MT
     list_sync_started: "Synchroniseren van de lijst is gestart. Wacht even tot het klaar is en vernieuw de pagina." # MT
+    list_opted_out: "Je bent afgemeld voor %{address}. Je zit nog steeds in de groep en kunt nog steeds naar de lijst mailen." # MT
+    list_opted_in: "Je bent weer aangemeld voor %{address}." # MT
     # E.g. "Knitting Club (Inactive, Hidden)".
     name_with_suffixes: "%{name} (%{suffixes})"
     show_more: "Nog %{count} tonen" # MT
@@ -61,7 +63,7 @@ nl:
         archives: "Archief van de lijst" # MT
         panel: "Paneel van de lijst" # MT
         all_can_send: "Kan de hele gemeenschap mailen?" # MT
-        additional_members_note: "Alle groepsleden hierboven zijn automatisch lid van de lijst. Deze adressen zijn ook lid." # MT
+        additional_members_note: "Alle groepsleden hierboven ontvangen de e-mails van de lijst, behalve wie zich heeft afgemeld. Deze adressen ontvangen ze ook." # MT
         additional_senders_note: "Deze extra afzenders kunnen naar de lijst mailen, maar ontvangen geen mail van de lijst." # MT
         last_sync_time: "Laatst gesynchroniseerd" # MT
         sync_note: "Wijzigingen in Gather worden automatisch met het mailinglijstsysteem gesynchroniseerd, maar wijzigingen in het paneel van de mailinglijst worden niet automatisch gesynchroniseerd." # MT
@@ -69,13 +71,20 @@ nl:
         sync_now_html: "%{link} voor de meest actuele informatie." # MT
         sync_now: "Nu synchroniseren" # MT
         no_list: "Deze groep heeft geen gekoppelde mailinglijst." # MT
+        your_subscription: "Je abonnement" # MT
+        subscribed: "Je ontvangt de e-mails van deze lijst." # MT
+        opt_out: "Afmelden" # MT
+        opted_out: "Je bent afgemeld en ontvangt de e-mails van deze lijst niet. Je kunt nog steeds naar de lijst mailen." # MT
+        opt_in: "Opnieuw aanmelden" # MT
+        opted_out_members: "Afgemelde leden" # MT
+        opted_out_members_note: "Deze groepsleden ontvangen de e-mails van de lijst niet, maar kunnen er nog steeds naar mailen." # MT
     # Templates that Mailman fetches for list emails. $listname and similar are Mailman placeholders,
     # which must be kept as is.
     mailman:
       templates:
         footer:
           list_name: "$listname, een mailinglijst van een Gather-groep" # MT
-          unsubscribe: "Ga naar de pagina van de groep en verlaat de groep of meld je af om je uit te schrijven." # MT
+          unsubscribe: "Ga naar de pagina van de groep en klik op 'Afmelden' om je af te melden." # MT
         list_admin_action_post:
           body: |- # MT
             Als beheerder van de lijst wordt je gevraagd het volgende bericht
@@ -96,12 +105,12 @@ nl:
         open: "Iedereen in de gemeenschap kan deze groep zien en er lid van worden." # MT
         closed: "Iedereen in de gemeenschap kan deze groep zien, maar alleen beheerders van de gemeenschap en de groepsleiders kunnen mensen toevoegen." # MT
         hidden: "Alleen beheerders van de gemeenschap en de groepsleiders kunnen deze groep zien en mensen toevoegen." # MT
-        "everybody": "Iedereen in de gemeenschap kan deze groep zien en is standaard lid. Wie wil, kan zich afmelden." # MT
+        "everybody": "Iedereen in de gemeenschap kan deze groep zien en is er lid van. Wie de e-mails van de groep niet wil ontvangen, kan zich afmelden voor de lijst." # MT
       multi_community:
         open: "Iedereen in de gemeenschappen hierboven kan deze groep zien en er lid van worden." # MT
         closed: "Iedereen in de gemeenschappen hierboven kan deze groep zien, maar alleen beheerders en de groepsleiders kunnen mensen toevoegen." # MT
         hidden: "Alleen de groepsleiders en de beheerders van de gemeenschappen hierboven kunnen deze groep zien en mensen toevoegen." # MT
-        everybody: "Iedereen in de gemeenschappen hierboven kan deze groep zien en is standaard lid. Wie wil, kan zich afmelden." # MT
+        everybody: "Iedereen in de gemeenschappen hierboven kan deze groep zien en is er lid van. Wie de e-mails van de groep niet wil ontvangen, kan zich afmelden voor de lijst." # MT
   domains:
     created: "Domein aangemaakt." # MT
     index:

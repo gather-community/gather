@@ -283,7 +283,6 @@ it:
           kind:
             joiner: "Membro" # MT
             manager: "Responsabile" # MT
-            opt_out: "Escluso su richiesta" # MT
         sort:
           name: "Per nome" # MT
           type: "Per tipo" # MT

@@ -452,8 +452,6 @@ es:
       close: "Cerrar" # MT
       join: "Unirme" # MT
       leave: "Salir" # MT
-      opt_out: "Darme de baja" # MT
-      rejoin: "Volver a unirme" # MT
       reopen: "Reabrir" # MT
       rescan: "Volver a analizar" # MT
       summary: "Resumen" # MT

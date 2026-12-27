@@ -17,7 +17,7 @@ module Groups
   class Membership < ApplicationRecord
     include Wisper.model
 
-    KINDS = %i[manager joiner opt_out].freeze
+    KINDS = %i[manager joiner].freeze
 
     acts_as_tenant :cluster
 
@@ -26,7 +26,6 @@ module Groups
 
     scope :managers, -> { where(kind: "manager") }
     scope :joiners, -> { where(kind: "joiner") }
-    scope :opt_outs, -> { where(kind: "opt_out") }
     scope :including_users_and_communities, -> { includes(:user).merge(::User.including_communities) }
     scope :by_kind_and_user_name, lambda {
       whens = KINDS.each_with_index.map { |k, i| "WHEN '#{k}' THEN #{i}" }.join(" ")
@@ -39,6 +38,9 @@ module Groups
     validates :kind, presence: true
     validate :from_affiliated_community
 
+    # Someone who leaves a group gets its list's mail again if they rejoin.
+    after_destroy :destroy_list_opt_out
+
     delegate :name, to: :group, prefix: true
 
     def joiner?
@@ -49,11 +51,11 @@ module Groups
       kind == "manager"
     end
 
-    def opt_out?
-      kind == "opt_out"
-    end
-
     private
+
+    def destroy_list_opt_out
+      group.mailman_list&.opt_outs&.where(user_id: user_id)&.destroy_all
+    end
 
     def from_affiliated_community
       return if group.communities.empty?

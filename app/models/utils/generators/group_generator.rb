@@ -39,9 +39,7 @@ module Utils
         generate_everybody_group unless Groups::Group.where(availability: "everybody").exists?
         group = Groups::Group.find_by(availability: "everybody")
         group.memberships.create!(user: users[user_index], kind: "manager")
-        group.memberships.create!(user: users[user_index + 1], kind: "opt_out")
-        group.memberships.create!(user: users[user_index + 2], kind: "opt_out")
-        self.user_index += 3
+        self.user_index += 1
       end
 
       def generate_and_populate_closed_group

@@ -16,15 +16,13 @@ Gather.Views.Groups.GroupFormView = Backbone.View.extend({
     const everybody = this.everybody();
     this.$(".groups_group_memberships .nested-fields").each(function() {
       const kind = $(this).find(".groups_group_memberships_kind select").val();
-      $(this).toggle((everybody && (kind !== "joiner")) || (!everybody && (kind !== "opt_out")));
+      $(this).toggle(!everybody || (kind !== "joiner"));
     });
   },
 
   handleMembershipRowInserted(event, row) {
     if (this.everybody()) {
       row.find("option[value=joiner]").remove();
-    } else {
-      row.find("option[value=opt_out]").remove();
     }
   },
 

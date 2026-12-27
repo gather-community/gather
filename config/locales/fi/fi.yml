@@ -461,8 +461,6 @@ fi:
       close: "Sulje" # MT
       join: "Liity" # MT
       leave: "Eroa" # MT
-      opt_out: "Kieltäydy" # MT
-      rejoin: "Liity uudelleen" # MT
       reopen: "Avaa uudelleen" # MT
       rescan: "Käy läpi uudelleen" # MT
       summary: "Yhteenveto" # MT

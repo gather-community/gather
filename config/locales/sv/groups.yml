@@ -17,6 +17,8 @@ sv:
     joined: "Du har gått med i gruppen ”%{name}”." # MT
     left: "Du har lämnat gruppen ”%{name}”." # MT
     list_sync_started: "Synkroniseringen av listan har startat. Vänta en stund tills den är klar och ladda om sidan." # MT
+    list_opted_out: "Du har avslutat prenumerationen på %{address}. Du är fortfarande med i gruppen och kan fortfarande skicka till listan." # MT
+    list_opted_in: "Du prenumererar på %{address} igen." # MT
     # E.g. "Knitting Club (Inactive, Hidden)".
     name_with_suffixes: "%{name} (%{suffixes})"
     show_more: "Visa %{count} till" # MT
@@ -61,7 +63,7 @@ sv:
         archives: "Listarkiv" # MT
         panel: "Listpanel" # MT
         all_can_send: "Hela gemenskapen får skicka?" # MT
-        additional_members_note: "Alla gruppmedlemmar ovan är automatiskt medlemmar i listan. De här adresserna är också medlemmar." # MT
+        additional_members_note: "Alla gruppmedlemmar ovan får listans e-post, utom de som har avslutat prenumerationen. De här adresserna får den också." # MT
         additional_senders_note: "De här extra avsändarna får skicka till listan men får inga mejl från den." # MT
         last_sync_time: "Senaste synkronisering" # MT
         sync_note: "Ändringar i Gather synkroniseras automatiskt till e-postlistsystemet, men ändringar i listpanelen synkroniseras inte automatiskt." # MT
@@ -69,13 +71,20 @@ sv:
         sync_now_html: "%{link} för att få den senaste informationen." # MT
         sync_now: "Synkronisera nu" # MT
         no_list: "Gruppen har ingen kopplad e-postlista." # MT
+        your_subscription: "Din prenumeration" # MT
+        subscribed: "Du får e-post från den här listan." # MT
+        opt_out: "Avsluta prenumeration" # MT
+        opted_out: "Du har avslutat prenumerationen och får inte listans e-post. Du kan fortfarande skicka till den." # MT
+        opt_in: "Prenumerera igen" # MT
+        opted_out_members: "Medlemmar som avslutat prenumerationen" # MT
+        opted_out_members_note: "De här gruppmedlemmarna får inte listans e-post, men kan fortfarande skicka till den." # MT
     # Templates that Mailman fetches for list emails. $listname and similar are Mailman placeholders,
     # which must be kept as is.
     mailman:
       templates:
         footer:
           list_name: "$listname, en e-postlista för en grupp i Gather" # MT
-          unsubscribe: "För att avsluta prenumerationen, gå till gruppens sida och lämna eller välj bort gruppen." # MT
+          unsubscribe: "För att avsluta prenumerationen, gå till gruppens sida och klicka på ”Avsluta prenumeration”." # MT
         list_admin_action_post:
           body: |- # MT
             Som listadministratör ombeds du godkänna följande inlägg
@@ -96,12 +105,12 @@ sv:
         open: "Alla i gemenskapen kan se och gå med i gruppen." # MT
         closed: "Alla i gemenskapen kan se gruppen, men bara gemenskapens administratörer och gruppens ledare kan lägga till personer." # MT
         hidden: "Bara gemenskapens administratörer och gruppens ledare kan se gruppen och lägga till personer." # MT
-        "everybody": "Alla i gemenskapen kan se gruppen och är medlemmar som standard. Den som vill kan välja bort den." # MT
+        "everybody": "Alla i gemenskapen kan se gruppen och är medlemmar i den. Den som inte vill få gruppens e-post kan avsluta prenumerationen på dess lista." # MT
       multi_community:
         open: "Alla i gemenskaperna ovan kan se och gå med i gruppen." # MT
         closed: "Alla i gemenskaperna ovan kan se gruppen, men bara administratörer och gruppens ledare kan lägga till personer." # MT
         hidden: "Bara gruppens ledare och administratörerna för gemenskaperna ovan kan se gruppen och lägga till personer." # MT
-        everybody: "Alla i gemenskaperna ovan kan se gruppen och är medlemmar som standard. Den som vill kan välja bort den." # MT
+        everybody: "Alla i gemenskaperna ovan kan se gruppen och är medlemmar i den. Den som inte vill få gruppens e-post kan avsluta prenumerationen på dess lista." # MT
   domains:
     created: "Domänen har skapats." # MT
     index:

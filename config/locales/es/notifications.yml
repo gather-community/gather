@@ -38,7 +38,7 @@ es:
         intro: "Elige qué correos te envía Gather sobre las cosas en las que participas. Los que aparecen en gris son esenciales y no se pueden desactivar." # MT
         essential: "Esencial, no se puede desactivar" # MT
         email_lists: "Listas de correo" # MT
-        email_lists_hint: "Estás en estas listas a través de tus grupos. Para dejar de recibir los correos de una lista, date de baja o sal del grupo en su página." # MT
+        email_lists_hint: "Estás en estas listas a través de tus grupos. Para dejar de recibir los correos de una lista, date de baja en la página de su grupo o sal del grupo." # MT
         view: "Ver" # MT
         no_email_lists: "No estás en ninguna lista de correo." # MT
     unsubscribes:

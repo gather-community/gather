@@ -27,7 +27,7 @@ describe GDrive::UserPermissionSyncJob do
   let!(:group2) { create(:group, joiners: [user]) }
   let!(:group3) { create(:group, joiners: [user]) }
   let!(:group4) { create(:group, joiners: [user]) }
-  let!(:group5) { create(:group, availability: "everybody", opt_outs: [user]) }
+  let!(:group5) { create(:group) }
   let!(:group6) { create(:group, :inactive, joiners: [user]) }
   let!(:item0) { create(:gdrive_item, gdrive_config: config, external_id: "0hd6aQjz3f_N3yX-8sMh9_U69Y6k5lU5qMl8Ql6Ml8Q") }
   let!(:item1) { create(:gdrive_item, gdrive_config: config, external_id: "1pAl7FvP0ud4KarSE1ags5nG2zta-61Zp6_q91Wh4y1A") }
@@ -58,7 +58,7 @@ describe GDrive::UserPermissionSyncJob do
   let!(:item_grp4) { create(:gdrive_item_group, item: item4, group: group4, access_level: "writer") }
   let!(:synced_permission3) { create_synced_permission(item4, "12363746022515177322", "reader") }
 
-  # User is opted out of group5, so permission should not be created.
+  # User isn't in group5, so permission should not be created.
   let!(:item_grp5) { create(:gdrive_item_group, item: item5, group: group5, access_level: "fileOrganizer") }
 
   # This ItemGroup's Group is disabled so it should be ignored.
@@ -103,9 +103,8 @@ describe GDrive::UserPermissionSyncJob do
     let!(:user) { create(:user, google_email: "main_user@example.com") }
     let!(:user_with_inherited) { create(:user, google_email: "inherited_user@example.com") }
 
-    # Opt user_with_inherited out of the everybody group to keep the test focused on the
-    # three items created below.
-    let!(:group5) { create(:group, availability: "everybody", opt_outs: [user, user_with_inherited]) }
+    # Keep user_with_inherited out of group5 to keep the test focused on the three items created below.
+    let!(:group5) { create(:group) }
 
     # Scenario 1: inherited_access_level non-nil, no applicable ItemGroup (direct level nil).
     # access_level resets to inherited "reader" from "writer" in DB. No group grants access,

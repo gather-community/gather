@@ -63,6 +63,7 @@ module Groups
 
       belongs_to :domain
       belongs_to :group, inverse_of: :mailman_list
+      has_many :opt_outs, class_name: "Groups::Mailman::OptOut", inverse_of: :list, dependent: :destroy
 
       normalize_attributes :name
 
@@ -82,8 +83,12 @@ module Groups
       end
 
       def list_memberships
+        # Loaded once per sync so we don't query for each member. Not kept after, so it can't go stale.
+        @opted_out_user_ids_for_sync = opted_out_user_ids.to_set
         regular = owner_moderator_memberships + normal_memberships
         regular + community_sender_memberships(regular)
+      ensure
+        @opted_out_user_ids_for_sync = nil
       end
 
       def syncable?
@@ -94,8 +99,19 @@ module Groups
         remote_id.present?
       end
 
+      def opted_out?(user)
+        return @opted_out_user_ids_for_sync.include?(user.id) if @opted_out_user_ids_for_sync
+        persisted? && opt_outs.exists?(user_id: user.id)
+      end
+
+      def opted_out_user_ids
+        opt_outs.pluck(:user_id)
+      end
+
       def list_memberships_for_group_membership_and_mm_user(mship, mm_user)
-        roles = ["member"]
+        # A group member who opted out of the list doesn't get its mail but can still send to it,
+        # so we make them a nonmember whose posts are accepted. Managers keep their other roles.
+        roles = [opted_out?(mship.user) ? "nonmember" : "member"]
         if mship.manager?
           roles << "owner" if managers_can_administer?
           roles << "moderator" if managers_can_moderate?
@@ -107,7 +123,7 @@ module Groups
             role: role,
             # Mailman automatically sets owners & moderators to "accept", so we match that here
             # to avoid spurious diff mismatches during sync.
-            moderation_action: %w[owner moderator].include?(role) ? "accept" : nil
+            moderation_action: (role == "member") ? nil : "accept"
           )
         end
       end
@@ -149,10 +165,9 @@ module Groups
 
       def normal_memberships
         group.computed_memberships(user_eager_load: :group_mailman_user).flat_map do |mship|
-          next if mship.opt_out?
           mm_user = find_or_initialize_mm_user_for(mship.user)
           list_memberships_for_group_membership_and_mm_user(mship, mm_user)
-        end.compact
+        end
       end
 
       # Returns nonmember ListMemberships (with moderation_action: "accept") for all active community

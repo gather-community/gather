@@ -38,7 +38,7 @@ nb:
         intro: "Velg hvilke e-poster Gather sender deg om ting du er involvert i. De som er nedtonet, er nødvendige og kan ikke velges bort." # MT
         essential: "Nødvendig og kan ikke velges bort" # MT
         email_lists: "E-postlister" # MT
-        email_lists_hint: "Du står på disse listene gjennom gruppene dine. Hvis du ikke vil få e-post fra en liste, kan du velge den bort eller forlate gruppen på gruppesiden." # MT
+        email_lists_hint: "Du står på disse listene gjennom gruppene dine. Hvis du ikke vil få e-post fra en liste, kan du melde deg av på gruppesiden eller forlate gruppen." # MT
         view: "Vis" # MT
         no_email_lists: "Du står ikke på noen e-postlister." # MT
     unsubscribes:

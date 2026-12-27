@@ -97,6 +97,12 @@ module Groups
         sync_memberships_for_groups_in_same_communities_if_admin_or_mod_perms(membership.group)
       end
 
+      def groups_mailman_opt_out_committed(opt_out)
+        # The list may have been destroyed along with its opt-outs.
+        return unless ::Groups::Mailman::List.where(id: opt_out.list_id).where.not(remote_id: nil).exists?
+        enqueue_list_membership_sync(opt_out.list_id)
+      end
+
       def groups_affiliation_committed(affiliation)
         sync_memberships_for_group_list(affiliation.group)
         sync_memberships_for_groups_in_same_communities_if_admin_or_mod_perms(affiliation.group)

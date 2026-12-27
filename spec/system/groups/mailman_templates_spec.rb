@@ -10,7 +10,7 @@ describe "mailman templates" do
 
     scenario do
       visit("/groups/mailman/templates/list:member:regular:footer/foo.example.com/en")
-      expect(page).to have_content("To unsubscribe, visit the Group page and leave or opt-out.")
+      expect(page).to have_content("To unsubscribe, visit the Group page and click Unsubscribe.")
       expect(page).to have_content("http://gatherdev.org:#{Settings.url.port}/groups/#{list.group_id}")
     end
 
@@ -33,7 +33,7 @@ describe "mailman templates" do
   context "no matching list" do
     scenario do
       visit("/groups/mailman/templates/list:member:regular:footer/foo.example.com/en")
-      expect(page).to have_content("To unsubscribe, visit the Group page and leave or opt-out.")
+      expect(page).to have_content("To unsubscribe, visit the Group page and click Unsubscribe.")
       expect(page).not_to have_content("http://")
     end
   end

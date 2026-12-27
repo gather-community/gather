@@ -5,6 +5,8 @@ en:
     joined: "You have successfully joined the group \"%{name}\"."
     left: "You have successfully left the group \"%{name}\"."
     list_sync_started: "List sync started. Please wait a few moments for it to complete and refresh the page."
+    list_opted_out: "You've unsubscribed from %{address}. You're still in the group and can still send to the list."
+    list_opted_in: "You're subscribed to %{address} again."
     # E.g. "Knitting Club (Inactive, Hidden)".
     name_with_suffixes: "%{name} (%{suffixes})"
     show_more: "Show %{count} more"
@@ -49,7 +51,7 @@ en:
         archives: "List Archives"
         panel: "List Panel"
         all_can_send: "All Community Can Send?"
-        additional_members_note: "All group members above are automatically members of the list. These addresses are also members."
+        additional_members_note: "All group members above get the list's email unless they've unsubscribed. These addresses also get it."
         additional_senders_note: "These additional senders can send to the list but don't receive mail from it."
         last_sync_time: "Last Sync Time"
         sync_note: "Changes in Gather automatically sync to the mailing list system, but changes made in the mailing list panel do not sync automatically."
@@ -57,13 +59,20 @@ en:
         sync_now_html: "%{link} to get the freshest information."
         sync_now: "Sync Now"
         no_list: "This group has no attached email list."
+        your_subscription: "Your Subscription"
+        subscribed: "You get this list's email."
+        opt_out: "Unsubscribe"
+        opted_out: "You've unsubscribed, so you don't get this list's email. You can still send to it."
+        opt_in: "Resubscribe"
+        opted_out_members: "Unsubscribed Members"
+        opted_out_members_note: "These group members don't get the list's email, but they can still send to it."
     # Templates that Mailman fetches for list emails. $listname and similar are Mailman placeholders,
     # which must be kept as is.
     mailman:
       templates:
         footer:
           list_name: "$listname, a Gather Group Email List"
-          unsubscribe: "To unsubscribe, visit the Group page and leave or opt-out."
+          unsubscribe: "To unsubscribe, visit the Group page and click Unsubscribe."
         list_admin_action_post:
           body: |-
             As list administrator, your authorization is requested for the
@@ -84,12 +93,12 @@ en:
         open: "Anybody in the community can see and join this group."
         closed: "Anybody in the community can see this group but only community admins and the group's managers can add people to it."
         hidden: "Only community admins and the group's managers can see and add people to this group."
-        "everybody": "Everybody in the community can see this group, and is a member by default. People can chose to opt out if they wish."
+        "everybody": "Everybody in the community can see this group and is a member of it. People who don't want its email can unsubscribe from its list."
       multi_community:
         open: "Anybody in the above communities can see and join this group."
         closed: "Anybody in the above communities can see this group but only admins and the group's managers can add people to it."
         hidden: "Only the group's managers and admins for the above communities and can see and add people to this group."
-        everybody: "Everybody in the above communities can see this group, and is a member by default. People can chose to opt out if they wish."
+        everybody: "Everybody in the above communities can see this group and is a member of it. People who don't want its email can unsubscribe from its list."
   domains:
     created: "Domain created successfully."
     index:

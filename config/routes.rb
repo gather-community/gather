@@ -154,6 +154,8 @@ Rails.application.routes.draw do
       resources :lists, only: [] do
         member do
           post :sync
+          put :opt_out
+          put :opt_in
         end
       end
     end

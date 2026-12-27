@@ -52,7 +52,6 @@ sv:
           verify: "Gather skickar en kod med sms till numret, och de anger den för att visa att numret är deras." # MT
           preferences: "Tillbaka i aviseringsinställningarna kan de slå på eller av varje sorts sms, eller stänga av sms helt." # MT
         contact: "Kontakt" # MT
-        contact_community_html: "Du når %{community} på %{email}." # MT
         contact_gather_html: "Du når Gather på %{email}." # MT
         privacy: "Integritet" # MT
         privacy_policy_html: "Sms omfattas av Gathers %{link}. Det är samma policy som gäller för alla som använder Gather." # MT

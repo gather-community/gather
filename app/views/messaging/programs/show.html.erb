@@ -34,9 +34,6 @@
 <% end %>
 
 <h2><%= t(".contact") %></h2>
-<% if @registration&.email.present? %>
-  <p><%= t(".contact_community_html", community: community, email: mail_to(@registration.email)) %></p>
-<% end %>
 <p><%= t(".contact_gather_html", email: mail_to("info@gather.coop")) %></p>
 
 <h2><%= t(".privacy") %></h2>

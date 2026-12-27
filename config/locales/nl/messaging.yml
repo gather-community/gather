@@ -52,7 +52,6 @@ nl:
           verify: "Gather stuurt een code per sms naar dat nummer, en ze vullen die in om te laten zien dat het nummer van hen is." # MT
           preferences: "Terug in hun meldingsinstellingen kunnen ze elk soort sms aan- of uitzetten, of sms'jes helemaal uitzetten." # MT
         contact: "Contact" # MT
-        contact_community_html: "Je bereikt %{community} via %{email}." # MT
         contact_gather_html: "Je bereikt Gather via %{email}." # MT
         privacy: "Privacy" # MT
         privacy_policy_html: "Voor sms'jes geldt het %{link} van Gather. Dat is hetzelfde beleid dat geldt voor iedereen die Gather gebruikt." # MT

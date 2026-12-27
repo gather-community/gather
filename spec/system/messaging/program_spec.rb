@@ -21,7 +21,9 @@ describe "texting program page" do
       expect(page).to have_content("#{community.name} uses Gather to send text messages")
       expect(page).to have_content("can only be seen by people who sign in")
       expect(page).to have_content("Reply HELP to any text for help, or STOP")
-      expect(page).to have_link("texts@sunnyhill.example", href: "mailto:texts@sunnyhill.example")
+      # The community's contact email is often a person's own, so the public page leaves it off.
+      expect(page).not_to have_content("texts@sunnyhill.example")
+      expect(page).to have_link("info@gather.coop", href: "mailto:info@gather.coop")
       expect(page).to have_link("Privacy Policy", href: "/about/privacy-policy")
       within(".opt-in-screenshots") do
         expect(page).to have_css("li img", count: 4)

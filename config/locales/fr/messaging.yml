@@ -52,7 +52,6 @@ fr:
           verify: "Gather envoie un code par SMS à ce numéro, et le résident le saisit pour montrer que le numéro est bien le sien." # MT
           preferences: "De retour dans ses paramètres de notification, il peut activer ou désactiver chaque type de SMS, ou arrêter complètement les SMS." # MT
         contact: "Contact" # MT
-        contact_community_html: "Pour joindre %{community}, écrivez à %{email}." # MT
         contact_gather_html: "Pour joindre Gather, écrivez à %{email}." # MT
         privacy: "Confidentialité" # MT
         privacy_policy_html: "Les SMS sont couverts par la %{link} de Gather. C'est la même politique que celle qui s'applique à toutes les personnes qui utilisent Gather." # MT

@@ -16,7 +16,6 @@ module Messaging
       # does the same; the header also covers clients that don't parse HTML.
       response.headers["X-Robots-Tag"] = "noindex, nofollow"
       @template = CampaignTemplate.new(current_community)
-      @registration = current_community.messaging_registration
     end
 
     private

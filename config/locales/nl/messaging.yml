@@ -69,6 +69,28 @@ nl:
         privacy_policy_html: "Voor sms'jes geldt het %{link} van Gather. Dat is hetzelfde beleid dat geldt voor iedereen die Gather gebruikt." # MT
         privacy_policy_link: "privacybeleid" # MT
     settings:
+      # The progress bar at the top of the settings page (_progress.html.erb).
+      progress:
+        label: "Voortgang van de instelling" # MT
+        steps:
+          payment:
+            name: "Betaling" # MT
+            wait: "Direct met een kaart, tot 4 werkdagen vanaf een bankrekening" # MT
+          brand:
+            name: "Controle van de organisatie" # MT
+            wait: "Meestal een paar minuten, tot 2 dagen" # MT
+          campaign:
+            name: "Beoordeling door de providers" # MT
+            wait: "Meestal 1 tot 3 weken" # MT
+          approved:
+            name: "Goedgekeurd" # MT
+            wait: "Klaar om sms'jes te versturen" # MT
+        # For screen readers, after each step's name.
+        states:
+          done: "Klaar" # MT
+          current: "Huidige stap" # MT
+          failed: "Niet gelukt" # MT
+          upcoming: "Nog niet begonnen" # MT
       show:
         title: "Sms" # MT
         status: "Status" # MT

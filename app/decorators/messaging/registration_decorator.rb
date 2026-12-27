@@ -20,7 +20,42 @@ module Messaging
       end
     end
 
+    PROGRESS_STEPS = %i[payment brand campaign approved].freeze
+    Step = Struct.new(:key, :state, keyword_init: true)
+
+    # The steps of registration for the progress bar on the settings page, each :done, :current,
+    # :failed or :upcoming. A rejection is shown on the step that failed: the campaign once the brand
+    # was verified (even if Telnyx refused the campaign outright), otherwise the brand.
+    def progress_steps
+      current = current_progress_step
+      PROGRESS_STEPS.map do |key|
+        index = PROGRESS_STEPS.index(key)
+        state =
+          if approved? || index < PROGRESS_STEPS.index(current) then :done
+          elsif index > PROGRESS_STEPS.index(current) then :upcoming
+          elsif failed? then :failed
+          else :current
+          end
+        Step.new(key: key, state: state)
+      end
+    end
+
     private
+
+    def current_progress_step
+      case display_status
+      when "draft", "awaiting_payment" then :payment
+      when "submitting", "brand_pending" then :brand
+      when "campaign_pending" then :campaign
+      when "approved" then :approved
+      when "failed" then brand_verified? ? :campaign : :brand
+      end
+    end
+
+    def brand_verified?
+      telnyx_campaign_id.present? ||
+        RegistrationSubmitter::VERIFIED_IDENTITIES.include?(brand_identity_status)
+    end
 
     # Paid but not yet sent to Telnyx reads as "submitting", not "waiting for payment". It only lasts until
     # the next job run.

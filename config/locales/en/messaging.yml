@@ -56,6 +56,28 @@ en:
         privacy_policy_html: "Texting is covered by Gather's %{link}. It's the same policy that applies to everyone who uses Gather."
         privacy_policy_link: "Privacy Policy"
     settings:
+      # The progress bar at the top of the settings page (_progress.html.erb).
+      progress:
+        label: "Setup progress"
+        steps:
+          payment:
+            name: "Payment"
+            wait: "Instant by card, up to 4 business days by bank"
+          brand:
+            name: "Organization Verification"
+            wait: "Usually minutes, up to 2 days"
+          campaign:
+            name: "Carrier Review"
+            wait: "Usually 1 to 3 weeks"
+          approved:
+            name: "Approved"
+            wait: "Ready to send texts"
+        # For screen readers, after each step's name.
+        states:
+          done: "Done"
+          current: "Current step"
+          failed: "Didn't go through"
+          upcoming: "Not started"
       show:
         title: "Texting"
         status: "Status"

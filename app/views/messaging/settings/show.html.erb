@@ -2,6 +2,7 @@
 
 <% if @registration&.paid? %>
   <% registration = @registration.decorate %>
+  <%= render("progress", registration: registration) %>
   <p><%= registration.status_explanation %></p>
   <table class="key-value">
     <tr>

@@ -68,6 +68,28 @@ es:
         privacy_policy_html: "Los SMS están cubiertos por la %{link} de Gather. Es la misma política que se aplica a todas las personas que usan Gather." # MT
         privacy_policy_link: "Política de privacidad" # MT
     settings:
+      # The progress bar at the top of the settings page (_progress.html.erb).
+      progress:
+        label: "Progreso de la configuración" # MT
+        steps:
+          payment:
+            name: "Pago" # MT
+            wait: "Al instante con tarjeta, hasta 4 días hábiles desde una cuenta bancaria" # MT
+          brand:
+            name: "Verificación de la organización" # MT
+            wait: "Normalmente minutos, hasta 2 días" # MT
+          campaign:
+            name: "Revisión de las operadoras" # MT
+            wait: "Normalmente de 1 a 3 semanas" # MT
+          approved:
+            name: "Aprobado" # MT
+            wait: "Listo para enviar SMS" # MT
+        # For screen readers, after each step's name.
+        states:
+          done: "Hecho" # MT
+          current: "Paso actual" # MT
+          failed: "No salió bien" # MT
+          upcoming: "Sin empezar" # MT
       show:
         title: "SMS" # MT
         status: "Estado" # MT

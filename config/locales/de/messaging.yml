@@ -68,6 +68,28 @@ de:
         privacy_policy_html: "Für SMS gilt die %{link} von Gather. Sie gilt für alle, die Gather nutzen, genauso." # MT
         privacy_policy_link: "Datenschutzerklärung" # MT
     settings:
+      # The progress bar at the top of the settings page (_progress.html.erb).
+      progress:
+        label: "Fortschritt der Einrichtung" # MT
+        steps:
+          payment:
+            name: "Zahlung" # MT
+            wait: "Sofort per Karte, bis zu 4 Werktage per Bankkonto" # MT
+          brand:
+            name: "Prüfung der Organisation" # MT
+            wait: "Meist ein paar Minuten, bis zu 2 Tage" # MT
+          campaign:
+            name: "Prüfung durch die Mobilfunkanbieter" # MT
+            wait: "Meist 1 bis 3 Wochen" # MT
+          approved:
+            name: "Genehmigt" # MT
+            wait: "Bereit zum Versenden von SMS" # MT
+        # For screen readers, after each step's name.
+        states:
+          done: "Erledigt" # MT
+          current: "Aktueller Schritt" # MT
+          failed: "Nicht geklappt" # MT
+          upcoming: "Noch nicht begonnen" # MT
       show:
         title: "SMS" # MT
         status: "Status" # MT

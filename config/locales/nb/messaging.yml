@@ -69,6 +69,28 @@ nb:
         privacy_policy_html: "SMS er omfattet av Gathers %{link}. Det er den samme erklæringen som gjelder for alle som bruker Gather." # MT
         privacy_policy_link: "personvernerklæring" # MT
     settings:
+      # The progress bar at the top of the settings page (_progress.html.erb).
+      progress:
+        label: "Fremdrift for oppsettet" # MT
+        steps:
+          payment:
+            name: "Betaling" # MT
+            wait: "Umiddelbart med kort, opptil 4 virkedager fra bankkonto" # MT
+          brand:
+            name: "Bekreftelse av organisasjonen" # MT
+            wait: "Vanligvis minutter, opptil 2 dager" # MT
+          campaign:
+            name: "Gjennomgang hos operatørene" # MT
+            wait: "Vanligvis 1 til 3 uker" # MT
+          approved:
+            name: "Godkjent" # MT
+            wait: "Klar til å sende SMS" # MT
+        # For screen readers, after each step's name.
+        states:
+          done: "Ferdig" # MT
+          current: "Nåværende trinn" # MT
+          failed: "Gikk ikke gjennom" # MT
+          upcoming: "Ikke startet" # MT
       show:
         title: "SMS" # MT
         status: "Status" # MT

@@ -1,0 +1,21 @@
+<%# Where the registration is in the setup process, with rough waits. Text-only state labels are for
+    screen readers; sighted users get the icons and colors. %>
+<ol class="messaging-progress" aria-label="<%= t(".label") %>">
+  <% registration.progress_steps.each_with_index do |step, i| %>
+    <li class="messaging-progress-step messaging-progress-<%= step.state %>"
+        <%= "aria-current=step" if step.state == :current %>>
+      <span class="messaging-progress-marker" aria-hidden="true">
+        <% if step.state == :done %>
+          <%= icon_tag("check") %>
+        <% elsif step.state == :failed %>
+          <%= icon_tag("times") %>
+        <% else %>
+          <%= i + 1 %>
+        <% end %>
+      </span>
+      <span class="messaging-progress-name"><%= t(".steps.#{step.key}.name") %></span>
+      <span class="messaging-progress-wait"><%= t(".steps.#{step.key}.wait") %></span>
+      <span class="sr-only"><%= t(".states.#{step.state}") %></span>
+    </li>
+  <% end %>
+</ol>

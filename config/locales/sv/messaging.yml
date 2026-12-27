@@ -69,6 +69,28 @@ sv:
         privacy_policy_html: "Sms omfattas av Gathers %{link}. Det är samma policy som gäller för alla som använder Gather." # MT
         privacy_policy_link: "integritetspolicy" # MT
     settings:
+      # The progress bar at the top of the settings page (_progress.html.erb).
+      progress:
+        label: "Förlopp för konfigurationen" # MT
+        steps:
+          payment:
+            name: "Betalning" # MT
+            wait: "Direkt med kort, upp till 4 bankdagar från ett bankkonto" # MT
+          brand:
+            name: "Verifiering av organisationen" # MT
+            wait: "Oftast några minuter, upp till 2 dagar" # MT
+          campaign:
+            name: "Granskning av operatörerna" # MT
+            wait: "Oftast 1 till 3 veckor" # MT
+          approved:
+            name: "Godkänt" # MT
+            wait: "Redo att skicka sms" # MT
+        # For screen readers, after each step's name.
+        states:
+          done: "Klart" # MT
+          current: "Aktuellt steg" # MT
+          failed: "Gick inte igenom" # MT
+          upcoming: "Inte påbörjat" # MT
       show:
         title: "Sms" # MT
         status: "Status" # MT

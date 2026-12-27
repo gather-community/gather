@@ -82,7 +82,8 @@ module Messaging
     def submit_campaign
       template = CampaignTemplate.new(registration.community)
       response = refusable {
-        client.create_campaign(**template.to_telnyx(brand_id: registration.telnyx_brand_id))
+        client.create_campaign(**template.to_telnyx(brand_id: registration.telnyx_brand_id),
+          webhookURL: webhook_url)
       }
       return if response.nil?
       debit(:review_fee, Fees::CAMPAIGN_REVIEW_CENTS)
@@ -119,8 +120,16 @@ module Messaging
         state: registration.state,
         postalCode: registration.postal_code,
         website: registration.website.presence,
-        vertical: VERTICAL
+        vertical: VERTICAL,
+        webhookURL: webhook_url
       }.compact
+    end
+
+    # Where Telnyx sends status updates for the brand and campaign (Telnyx::WebhooksController), so a
+    # step can start as soon as the last one finishes rather than at the next poll.
+    def webhook_url
+      Rails.application.routes.url_helpers.telnyx_webhooks_url(**Settings.url.to_h.slice(:host, :port,
+        :protocol))
     end
 
     # Runs a Telnyx create call. A 4xx means Telnyx refused this request, which retrying won't change,

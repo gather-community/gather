@@ -24,6 +24,11 @@ Rails.application.routes.draw do
     post "webhooks", to: "webhooks#create"
   end
 
+  # Telnyx's 10DLC status webhooks, on the apex domain like Stripe's. See Telnyx::WebhooksController.
+  namespace :telnyx do
+    post "webhooks", to: "webhooks#create"
+  end
+
   resources :domains, only: %i[index show new create destroy]
 
   namespace :people do

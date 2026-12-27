@@ -99,6 +99,9 @@ telnyx:
   api_key:
   # No trailing slash. Includes the API version. Overridable so dev can point at a local stub.
   base_url: https://api.telnyx.com/v2
+  # The account's public key for checking webhook signatures (Mission Control portal > Keys &
+  # Credentials > Public Key). Not a secret. Webhooks are refused while it's blank.
+  public_key:
 
 # SMTP2GO API key, for the mail domain migration page (reads sender domain verification status
 # from the SMTP2GO API). Deliberately blank here; set per environment (config/settings.local.yml

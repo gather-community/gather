@@ -30,7 +30,8 @@ describe Messaging::RegistrationSubmitter do
     it "submits the brand details and debits the brand fee" do
       expect(client).to receive(:create_brand).with(hash_including(
         entityType: "NON_PROFIT", companyName: "Sunny Hill Cohousing Association", ein: "12-3456789",
-        country: "US", phone: "+16075551234", vertical: "REAL_ESTATE"
+        country: "US", phone: "+16075551234", vertical: "REAL_ESTATE",
+        webhookURL: end_with("/telnyx/webhooks")
       )).and_return("brandId" => "b1", "status" => "REGISTRATION_PENDING", "identityStatus" => "UNVERIFIED")
       submitter.advance
       registration.reload
@@ -70,7 +71,8 @@ describe Messaging::RegistrationSubmitter do
 
     it "submits the campaign once the brand is verified, debiting the review fee and 3 months" do
       expect(client).to receive(:brand).and_return("status" => "OK", "identityStatus" => "VERIFIED")
-      expect(client).to receive(:create_campaign).with(hash_including(brandId: "b1", usecase: "LOW_VOLUME"))
+      expect(client).to receive(:create_campaign)
+        .with(hash_including(brandId: "b1", usecase: "LOW_VOLUME", webhookURL: end_with("/telnyx/webhooks")))
         .and_return("campaignId" => "c1", "campaignStatus" => "TCR_PENDING")
       submitter.advance
       registration.reload

@@ -332,6 +332,10 @@ Like Stripe's test cards, these EINs make the fake Telnyx fail on purpose. Any o
 | `00-0000007` | Carriers reject the campaign after 2 minutes | Failed, with a reason |
 | `00-0000008` | The Campaign Registry fails the campaign after 2 minutes | Failed, with a reason |
 
+Once the campaign is approved, the next check buys the community a number from the fake Telnyx and links it to the campaign, which approves the registration and emails the admins. The fake has numbers in every area code except `555`. Request 555 to see the fallback to a number in the community's state.
+
+The fake Telnyx sends no status webhooks, so `telnyx.public_key` can stay blank in dev. Real Telnyx sends them to `/telnyx/webhooks`, signed with the account's key (see [Telnyx::WebhooksController](app/controllers/telnyx/webhooks_controller.rb)).
+
 ### Starting over
 
 To try setup again on the same community (with another test EIN, say), reset it:

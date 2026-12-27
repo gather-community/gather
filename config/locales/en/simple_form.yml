@@ -80,6 +80,7 @@ en:
       messaging_registration:
         legal_name: "Exactly as registered with the IRS."
         display_name: "The name your community goes by, if it's different from the legal name."
+        community_website: "Your community's public website, if it has one. Your texting page links to it, which helps the carriers see that your community is real."
         message_prefix: "Text message prefix that identifies the community. Will appear at the beginning of all messages like \"[Twelve Oaks]\". Pick something that is brief but that everyone will recognize and associate with your community."
         ein: "Your community's 9-digit Employer Identification Number, from the IRS."
         email: "The carriers may contact this address about the registration."

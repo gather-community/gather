@@ -86,6 +86,7 @@ de:
       messaging_registration:
         legal_name: "Genau so, wie bei der IRS registriert." # MT
         display_name: "Der Name, unter dem deine Gemeinschaft bekannt ist, falls er vom offiziellen Namen abweicht." # MT
+        community_website: "Die öffentliche Website deiner Gemeinschaft, falls es eine gibt. Deine SMS-Seite verlinkt darauf, und das hilft den Mobilfunkanbietern zu sehen, dass es deine Gemeinschaft wirklich gibt." # MT
         message_prefix: "SMS-Präfix, der deine Gemeinschaft erkennbar macht. Er steht am Anfang jeder Nachricht, etwa „[Twelve Oaks]“. Wähle etwas Kurzes, das alle erkennen und mit deiner Gemeinschaft verbinden." # MT
         ein: "Die 9-stellige Employer Identification Number (Steuernummer) deiner Gemeinschaft, von der IRS (der US-Steuerbehörde)." # MT
         email: "Die Mobilfunkanbieter melden sich eventuell unter dieser Adresse wegen der Registrierung." # MT

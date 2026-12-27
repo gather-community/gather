@@ -18,6 +18,7 @@ nb:
         package_cents: "Månedspakke" # MT
         legal_name: "Juridisk navn" # MT
         display_name: "Vanlig navn" # MT
+        community_website: "Fellesskapets nettsted" # MT
         entity_type: "Organisasjonstype" # MT
         ein: "EIN" # MT
         street: "Gateadresse" # MT
@@ -73,6 +74,8 @@ nb:
               invalid: "må være 9 sifre, som 12-3456789" # MT
             postal_code:
               invalid: "må være et femsifret postnummer (ZIP)" # MT
+            community_website:
+              invalid: "må være en nettadresse, for eksempel https://sunnyhill.org" # MT
         feature_flag:
           attributes:
             name:

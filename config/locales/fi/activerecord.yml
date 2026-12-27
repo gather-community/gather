@@ -18,6 +18,7 @@ fi:
         package_cents: "Kuukausipaketti" # MT
         legal_name: "Virallinen nimi" # MT
         display_name: "Tunnettu nimi" # MT
+        community_website: "Yhteisön verkkosivusto" # MT
         entity_type: "Organisaation tyyppi" # MT
         ein: "EIN" # MT
         street: "Katuosoite" # MT
@@ -73,6 +74,8 @@ fi:
               invalid: "on oltava 9 numeroa, esim. 12-3456789" # MT
             postal_code:
               invalid: "on oltava 5-numeroinen postinumero (ZIP)" # MT
+            community_website:
+              invalid: "on oltava verkko-osoite, esimerkiksi https://sunnyhill.org" # MT
         feature_flag:
           attributes:
             name:

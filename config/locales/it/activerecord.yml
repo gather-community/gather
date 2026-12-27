@@ -18,6 +18,7 @@ it:
         package_cents: "Pacchetto mensile" # MT
         legal_name: "Ragione sociale" # MT
         display_name: "Nome comune" # MT
+        community_website: "Sito web della comunità" # MT
         entity_type: "Tipo di organizzazione" # MT
         ein: "EIN" # MT
         street: "Indirizzo" # MT
@@ -73,6 +74,8 @@ it:
               invalid: "deve essere di 9 cifre, ad esempio 12-3456789" # MT
             postal_code:
               invalid: "deve essere un CAP (ZIP code) di 5 cifre" # MT
+            community_website:
+              invalid: "deve essere un indirizzo web, ad esempio https://sunnyhill.org" # MT
         feature_flag:
           attributes:
             name:

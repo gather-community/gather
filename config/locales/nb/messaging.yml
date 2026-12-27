@@ -52,6 +52,7 @@ nb:
           verify: "Gather sender en kode på SMS til nummeret, og de skriver den inn for å vise at nummeret er deres." # MT
           preferences: "Tilbake i varslingsinnstillingene kan de slå hver type SMS av eller på, eller slå av SMS helt." # MT
         contact: "Kontakt" # MT
+        website_html: "Nettstedet til %{community} er %{link}." # MT
         contact_gather_html: "Du når Gather på %{email}." # MT
         privacy: "Personvern" # MT
         privacy_policy_html: "SMS er omfattet av Gathers %{link}. Det er den samme erklæringen som gjelder for alle som bruker Gather." # MT

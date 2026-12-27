@@ -104,6 +104,36 @@ describe Messaging::SetupForm do
         params: params)).to be_valid
     end
 
+    describe "community website" do
+      def form_with(website)
+        described_class.new(community: community, user: admin, subscription: subscription,
+          params: params.merge(community_website: website))
+      end
+
+      it "is optional" do
+        expect(form_with(" ")).to be_valid
+        expect(form_with(" ").community_website).to be_nil
+      end
+
+      it "adds https:// when the admin leaves it off" do
+        expect(form_with(" sunnyhill.org ").community_website).to eq("https://sunnyhill.org")
+        expect(form_with("http://sunnyhill.org").community_website).to eq("http://sunnyhill.org")
+      end
+
+      it "rejects anything that isn't a web address" do
+        ["sunnyhill", "javascript:alert(1)", "ftp://sunnyhill.org", "https://sunny hill.org"].each do |bad|
+          form = form_with(bad)
+          expect(form).not_to be_valid, "expected #{bad.inspect} to be rejected"
+          expect(form.errors.full_messages_for(:community_website).first)
+            .to eq("Community Website must be a web address, like https://sunnyhill.org")
+        end
+      end
+
+      it "limits it to 100 characters" do
+        expect(form_with("https://#{"a" * 90}.org")).not_to be_valid
+      end
+    end
+
     it "rejects public companies and sole proprietors" do
       params[:entity_type] = "SOLE_PROPRIETOR"
       expect(form).not_to be_valid

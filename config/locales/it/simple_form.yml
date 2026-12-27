@@ -92,6 +92,7 @@ it:
       messaging_registration:
         legal_name: "Esattamente come registrato presso l'IRS." # MT
         display_name: "Il nome con cui è conosciuta la tua comunità, se diverso dalla ragione sociale." # MT
+        community_website: "Il sito web pubblico della tua comunità, se ne ha uno. La tua pagina SMS lo collega, e questo aiuta gli operatori a vedere che la tua comunità esiste davvero." # MT
         message_prefix: "Prefisso degli SMS che identifica la comunità. Comparirà all'inizio di ogni messaggio, ad esempio \"[Twelve Oaks]\". Scegli qualcosa di breve che tutti riconoscano e associno alla tua comunità." # MT
         ein: "L'Employer Identification Number (codice fiscale) a 9 cifre della tua comunità, rilasciato dall'IRS (il fisco statunitense)." # MT
         email: "Gli operatori potrebbero contattare questo indirizzo riguardo alla registrazione." # MT

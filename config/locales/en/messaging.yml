@@ -39,6 +39,7 @@ en:
           verify: "Gather texts a code to that number, and they enter it to show the number is theirs."
           preferences: "Back in their notification settings, they can turn each kind of text on or off, or turn texting off altogether."
         contact: "Contact"
+        website_html: "%{community}'s website is %{link}."
         contact_gather_html: "To reach Gather, email %{email}."
         privacy: "Privacy"
         privacy_policy_html: "Texting is covered by Gather's %{link}. It's the same policy that applies to everyone who uses Gather."

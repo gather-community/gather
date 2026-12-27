@@ -38,6 +38,7 @@
   <p class="hint"><%= t(".organization_hint") %></p>
   <%= f.input(:legal_name, maxlength: Messaging::Registration::NAME_MAX) %>
   <%= f.input(:display_name, maxlength: Messaging::Registration::NAME_MAX) %>
+  <%= f.input(:community_website, as: :url, maxlength: Messaging::Registration::COMMUNITY_WEBSITE_MAX) %>
   <%= f.input(:entity_type, collection: Messaging::Registration::ENTITY_TYPES.map(&:to_sym)) %>
   <%= f.input(:ein, maxlength: Messaging::Registration::EIN_MAX) %>
   <%= f.input(:street, maxlength: Messaging::Registration::ADDRESS_MAX) %>

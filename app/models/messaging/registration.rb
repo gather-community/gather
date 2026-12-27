@@ -30,6 +30,7 @@ module Messaging
     EMAIL_MAX = 100
     PHONE_MAX = 20
     WEBSITE_MAX = 100
+    COMMUNITY_WEBSITE_MAX = 100
     POSTAL_CODE_MAX = 10
     EIN_MAX = 20
 

@@ -51,6 +51,7 @@ fi:
           verify: "Gather lähettää numeroon koodin tekstiviestillä, ja hän syöttää sen osoittaakseen, että numero on hänen." # MT
           preferences: "Ilmoitusasetuksissaan hän voi kytkeä jokaisen viestityypin päälle tai pois tai lopettaa tekstiviestit kokonaan." # MT
         contact: "Yhteystiedot" # MT
+        website_html: "Yhteisön %{community} verkkosivusto on %{link}." # MT
         contact_gather_html: "Gatherin tavoitat osoitteesta %{email}." # MT
         privacy: "Tietosuoja" # MT
         privacy_policy_html: "Tekstiviestejä koskee Gatherin %{link}. Se on sama seloste, joka koskee kaikkia Gatherin käyttäjiä." # MT

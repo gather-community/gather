@@ -12,7 +12,7 @@ describe "texting program page" do
   context "once the community has paid for setup" do
     let!(:registration) do
       create(:messaging_registration, community: community, status: "awaiting_payment",
-        email: "texts@sunnyhill.example")
+        email: "texts@sunnyhill.example", community_website: "https://sunnyhill.example")
     end
 
     it "shows how the program works to anyone, without signing in" do
@@ -24,6 +24,8 @@ describe "texting program page" do
       # The community's contact email is often a person's own, so the public page leaves it off.
       expect(page).not_to have_content("texts@sunnyhill.example")
       expect(page).to have_link("info@gather.coop", href: "mailto:info@gather.coop")
+      expect(page).to have_content("#{community.name}'s website is https://sunnyhill.example.")
+      expect(page).to have_link("https://sunnyhill.example", href: "https://sunnyhill.example")
       expect(page).to have_link("Privacy Policy", href: "/about/privacy-policy")
       within(".opt-in-screenshots") do
         expect(page).to have_css("li img", count: 4)

@@ -18,6 +18,7 @@ sv:
         package_cents: "Månadspaket" # MT
         legal_name: "Juridiskt namn" # MT
         display_name: "Vanligt namn" # MT
+        community_website: "Gemenskapens webbplats" # MT
         entity_type: "Typ av organisation" # MT
         ein: "EIN" # MT
         street: "Gatuadress" # MT
@@ -73,6 +74,8 @@ sv:
               invalid: "måste vara 9 siffror, till exempel 12-3456789" # MT
             postal_code:
               invalid: "måste vara ett femsiffrigt postnummer (ZIP)" # MT
+            community_website:
+              invalid: "måste vara en webbadress, till exempel https://sunnyhill.org" # MT
         feature_flag:
           attributes:
             name:

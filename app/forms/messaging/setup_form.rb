@@ -14,8 +14,8 @@ module Messaging
     include ActiveModel::Validations::Callbacks
     extend AttributeNormalizer::ClassMethods
 
-    BRAND_FIELDS = %i[legal_name display_name entity_type ein street city state postal_code email
-      phone message_prefix].freeze
+    BRAND_FIELDS = %i[legal_name display_name community_website entity_type ein street city state
+      postal_code email phone message_prefix].freeze
 
     delegate(*BRAND_FIELDS, to: :registration)
     delegate(*BRAND_FIELDS.map { |f| :"#{f}=" }, to: :registration)
@@ -32,6 +32,11 @@ module Messaging
     end
     normalize_attributes :email, with: :email
     normalize_attributes :state, :postal_code
+    # Admins often type "sunnyhill.org", so a missing scheme becomes https://.
+    normalize_attributes :community_website do |value|
+      value = value.strip.presence if value.is_a?(String)
+      (value.nil? || value.match?(%r{\A[a-z][a-z0-9+.-]*://}i)) ? value : "https://#{value}"
+    end
 
     before_validation { self.state = state&.upcase }
 
@@ -46,6 +51,8 @@ module Messaging
     validates :street, :city, length: {maximum: Registration::ADDRESS_MAX}
     validates :email, length: {maximum: Registration::EMAIL_MAX}, format: {with: Devise.email_regexp},
       allow_blank: true
+    validates :community_website, length: {maximum: Registration::COMMUNITY_WEBSITE_MAX}
+    validate :community_website_is_web_address
     validates :entity_type, inclusion: {in: Registration::ENTITY_TYPES}, allow_blank: true
     validates :state, inclusion: {in: ->(_) { us_states }}, allow_blank: true
     validates :postal_code, format: {with: /\A\d{5}(-\d{4})?\z/}, allow_blank: true
@@ -136,6 +143,16 @@ module Messaging
       return if message_prefix.blank?
       return unless SmsTools::EncodingDetection.new(message_prefix).encoding == :unicode
       errors.add(:message_prefix, :special_characters)
+    end
+
+    # An http(s) address with a real-looking host, so the texting page's link goes somewhere.
+    def community_website_is_web_address
+      return if community_website.blank?
+      uri = URI.parse(community_website)
+      return if uri.is_a?(URI::HTTP) && uri.host.to_s.include?(".")
+      errors.add(:community_website, :invalid)
+    rescue URI::InvalidURIError
+      errors.add(:community_website, :invalid)
     end
 
     # Stored as Telnyx shows EINs, "12-3456789", however the admin typed it.

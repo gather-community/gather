@@ -51,6 +51,7 @@ es:
           verify: "Gather envía un código por SMS a ese número, y el residente lo introduce para demostrar que el número es suyo." # MT
           preferences: "De vuelta en sus ajustes de notificaciones, puede activar o desactivar cada tipo de SMS, o dejar de recibir SMS por completo." # MT
         contact: "Contacto" # MT
+        website_html: "El sitio web de %{community} es %{link}." # MT
         contact_gather_html: "Para contactar con Gather, escribe a %{email}." # MT
         privacy: "Privacidad" # MT
         privacy_policy_html: "Los SMS están cubiertos por la %{link} de Gather. Es la misma política que se aplica a todas las personas que usan Gather." # MT

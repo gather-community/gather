@@ -17,6 +17,7 @@ fr:
         package_cents: "Forfait mensuel" # MT
         legal_name: "Raison sociale" # MT
         display_name: "Nom usuel" # MT
+        community_website: "Site web de la communauté" # MT
         entity_type: "Type d'organisation" # MT
         ein: "EIN" # MT
         street: "Adresse" # MT
@@ -70,6 +71,8 @@ fr:
               invalid: "doit comporter 9 chiffres, par exemple 12-3456789" # MT
             postal_code:
               invalid: "doit être un code postal (ZIP) à 5 chiffres" # MT
+            community_website:
+              invalid: "doit être une adresse web, comme https://sunnyhill.org" # MT
         feature_flag:
           attributes:
             name:

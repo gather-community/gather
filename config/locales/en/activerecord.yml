@@ -6,6 +6,7 @@ en:
         package_cents: "Monthly Package"
         legal_name: "Legal Name"
         display_name: "Common Name"
+        community_website: "Community Website"
         entity_type: "Organization Type"
         ein: "EIN"
         street: "Street Address"
@@ -62,6 +63,8 @@ en:
               invalid: "must be 9 digits, like 12-3456789"
             postal_code:
               invalid: "must be a 5-digit ZIP code"
+            community_website:
+              invalid: "must be a web address, like https://sunnyhill.org"
         feature_flag:
           attributes:
             name:

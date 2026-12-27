@@ -46,6 +46,7 @@ describe "texting setup" do
   def fill_in_organization
     fill_in("Legal Name", with: "Sunny Hill Cohousing Association")
     fill_in("Common Name", with: "Sunny Hill")
+    fill_in("Community Website", with: "sunnyhill.org")
     select("Non-profit (tax exempt, 501(c)(3) or equivalent)", from: "Organization Type")
     fill_in("EIN", with: "12-3456789")
     fill_in("Street Address", with: "1 Main St")
@@ -74,7 +75,7 @@ describe "texting setup" do
     expect(page).not_to have_content("$2.00/month")
     expect(page).to have_content("Reply STOP to opt out") # the sample messages, as they'll be submitted
     expect(page).to have_link("#{community.slug}.", href: %r{/texting\z}) # the website, set by Gather
-    expect(page).not_to have_field("Website")
+    expect(page).not_to have_field("Website", exact: true) # the brand's website is the texting page
     expect(page).to have_content("you agree to this page being public")
     choose("$10.00/month", match: :prefer_exact)
     fill_in_organization
@@ -86,6 +87,7 @@ describe "texting setup" do
     expect(page).to have_content("$34.00") # the setup fee and first month, credited
     registration = with_default_tenant { community.reload.messaging_registration }
     expect(registration.paid_at).to be_present
+    expect(registration.community_website).to eq("https://sunnyhill.org")
     expect(Messaging::AdvanceRegistrationJob).to have_been_enqueued.with(registration.id)
   end
 

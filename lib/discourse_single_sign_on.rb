@@ -39,6 +39,13 @@ class DiscourseSingleSignOn
     "#{return_url}#{return_url.include?('?') ? '&' : '?'}#{return_payload}"
   end
 
+  # The signed payload as params, for Discourse's sync_sso API, which creates or updates a user
+  # without them signing in.
+  def signed_params
+    payload = Base64.strict_encode64(unsigned_return_payload)
+    {sso: payload, sig: sign(payload)}
+  end
+
   private
 
   def process_payload(payload, signature)
@@ -86,8 +93,8 @@ class DiscourseSingleSignOn
   end
 
   def return_payload
-    payload = Base64.strict_encode64(unsigned_return_payload)
-    "sso=#{CGI.escape(payload)}&sig=#{sign(payload)}"
+    params = signed_params
+    "sso=#{CGI.escape(params[:sso])}&sig=#{params[:sig]}"
   end
 
   def unsigned_return_payload

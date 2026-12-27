@@ -5,6 +5,8 @@
 <% end -%>
 <% if @notification_preferences_url -%>
 
+<% unless @footer_started -%>
 -- 
+<% end -%>
 <%= t("layouts.mailer.notification_settings", url: @notification_preferences_url) %>
 <% end -%>

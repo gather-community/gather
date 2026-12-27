@@ -45,7 +45,8 @@ describe Messaging::RegistrationSubmitter do
     it "fails without charging when Telnyx refuses the brand" do
       expect(client).to receive(:create_brand).and_raise(refused(422))
       expect(Gather::ErrorReporter.instance).to receive(:report)
-      submitter.advance
+      expect { submitter.advance }
+        .to have_enqueued_job(Messaging::RegistrationNoticeJob).with(registration.id, "failed")
       expect(registration.reload).to be_failed
       expect(registration.failure_reason).to include("Bad EIN")
       expect(balance_cents).to eq(0)
@@ -86,7 +87,8 @@ describe Messaging::RegistrationSubmitter do
     it "fails when Telnyx can't verify the brand" do
       expect(client).to receive(:brand)
         .and_return("status" => "OK", "identityStatus" => "UNVERIFIED", "failureReasons" => "EIN mismatch")
-      submitter.advance
+      expect { submitter.advance }
+        .to have_enqueued_job(Messaging::RegistrationNoticeJob).with(registration.id, "failed")
       expect(registration.reload).to be_failed
       expect(registration.failure_reason).to eq("EIN mismatch")
     end

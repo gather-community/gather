@@ -17,7 +17,8 @@ every 5.minutes do
   ].join(","))
 end
 
-every 15.minutes do
+# A backstop: Telnyx's status webhooks start each texting setup step as soon as the last one finishes.
+every 1.hour do
   enqueue("Messaging::AdvanceRegistrationsJob")
 end
 

@@ -7,11 +7,10 @@ describe Messaging::RegistrationNoticeJob do
 
   let(:community) { Defaults.community }
   let!(:registration) { create(:messaging_registration, community: community, status: "failed") }
-  let!(:admin) { create(:user, community: community).tap { |u| u.add_role(:admin, community) } }
-  let!(:other_admin) do
-    other = create(:community)
-    create(:user, community: other).tap { |u| u.add_role(:admin, other) }
-  end
+  # Admin is a global role on the user, which belongs to one community through their household.
+  let!(:admin) { create(:user, community: community).tap { |u| u.add_role(:admin) } }
+  # Another community in the same cluster.
+  let!(:other_admin) { create(:user, community: create(:community)).tap { |u| u.add_role(:admin) } }
   let!(:member) { create(:user, community: community) }
   subject(:job) { described_class.new(registration.id, "failed") }
 

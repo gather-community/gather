@@ -8,10 +8,10 @@ describe Messaging::RegistrationDecorator do
       registration = build(:messaging_registration, community_website: nil, phone: "+16075551234").decorate
       rows = registration.detail_rows.to_h
       expect(rows.keys).to eq(["Legal Name", "Common Name", "Organization Type", "EIN", "Address",
-        "Contact Email", "Contact Phone", "Message Prefix", "Area Code"])
+        "Contact Email", "Contact Phone", "Message Prefix", "Requested Area Code"])
       expect(rows["Contact Phone"]).to eq("(607) 555-1234")
       expect(rows["Address"]).to include("<br>")
-      expect(rows["Area Code"]).to eq("607")
+      expect(rows["Requested Area Code"]).to eq("607")
     end
   end
 

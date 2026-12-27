@@ -101,8 +101,7 @@ it:
         status: "Stato" # MT
         failure_reason: "Motivo" # MT
         address: "Indirizzo" # MT
-        submitted_on: "Inviato" # MT
-        approved_on: "Approvato" # MT
+        requested_area_code: "Prefisso richiesto" # MT
         balance: "Saldo messaggistica" # MT
         not_set_up: "Gli SMS permettono alla tua comunità di inviare via SMS comunicazioni ai gruppi e promemoria per pasti, incarichi e fatturazione. Non sono ancora attivi." # MT
         set_up: "Attiva gli SMS" # MT

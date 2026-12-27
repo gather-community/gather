@@ -100,8 +100,7 @@ es:
         status: "Estado" # MT
         failure_reason: "Motivo" # MT
         address: "Dirección" # MT
-        submitted_on: "Enviado" # MT
-        approved_on: "Aprobado" # MT
+        requested_area_code: "Código de área solicitado" # MT
         balance: "Saldo de mensajería" # MT
         not_set_up: "Los SMS permiten a tu comunidad enviar por mensaje de texto avisos a grupos y recordatorios de comidas, tareas y facturación. Todavía no están configurados." # MT
         set_up: "Configurar SMS" # MT

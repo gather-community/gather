@@ -100,8 +100,7 @@ de:
         status: "Status" # MT
         failure_reason: "Grund" # MT
         address: "Adresse" # MT
-        submitted_on: "Eingereicht" # MT
-        approved_on: "Genehmigt" # MT
+        requested_area_code: "Gewünschte Vorwahl" # MT
         balance: "Nachrichtenguthaben" # MT
         not_set_up: "Mit SMS kann deine Gemeinschaft Gruppenrundschreiben sowie Erinnerungen zu Mahlzeiten, Aufgaben und Abrechnungen per SMS verschicken. SMS sind noch nicht eingerichtet." # MT
         set_up: "SMS einrichten" # MT

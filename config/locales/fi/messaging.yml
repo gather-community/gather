@@ -100,8 +100,7 @@ fi:
         status: "Tila" # MT
         failure_reason: "Syy" # MT
         address: "Osoite" # MT
-        submitted_on: "Lähetetty" # MT
-        approved_on: "Hyväksytty" # MT
+        requested_area_code: "Pyydetty suuntanumero" # MT
         balance: "Viestintäsaldo" # MT
         not_set_up: "Tekstiviestien avulla yhteisösi voi lähettää tekstiviestillä ryhmätiedotteita sekä muistutuksia aterioista, tehtävistä ja laskutuksesta. Tekstiviestejä ei ole vielä otettu käyttöön." # MT
         set_up: "Ota tekstiviestit käyttöön" # MT

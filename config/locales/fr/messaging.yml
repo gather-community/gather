@@ -101,8 +101,7 @@ fr:
         status: "État" # MT
         failure_reason: "Motif" # MT
         address: "Adresse" # MT
-        submitted_on: "Soumis" # MT
-        approved_on: "Approuvé" # MT
+        requested_area_code: "Indicatif régional demandé" # MT
         balance: "Solde de messagerie" # MT
         not_set_up: "Les SMS permettent à votre communauté d'envoyer par SMS des annonces aux groupes et des rappels pour les repas, les tâches et la facturation. Ils ne sont pas encore configurés." # MT
         set_up: "Configurer les SMS" # MT

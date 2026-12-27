@@ -21,18 +21,6 @@
         <td><%= value %></td>
       </tr>
     <% end %>
-    <% if registration.submitted_on %>
-      <tr>
-        <td><%= t(".submitted_on") %></td>
-        <td><%= registration.submitted_on %></td>
-      </tr>
-    <% end %>
-    <% if registration.approved_on %>
-      <tr>
-        <td><%= t(".approved_on") %></td>
-        <td><%= registration.approved_on %></td>
-      </tr>
-    <% end %>
     <tr>
       <td><%= t(".balance") %></td>
       <td><%= format_money(@account ? @account.balance.to_d : 0) %></td>

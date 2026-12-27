@@ -65,8 +65,12 @@ module Messaging
     end
 
     def detail_label(attr)
-      return h.t("messaging.settings.show.address") if attr == :address
-      h.t("activemodel.attributes.messaging/registration.#{attr}")
+      case attr
+      when :address then h.t("messaging.settings.show.address")
+      # The number is bought later and may not be in this area code, so here it reads as a request.
+      when :area_code then h.t("messaging.settings.show.requested_area_code")
+      else h.t("activemodel.attributes.messaging/registration.#{attr}")
+      end
     end
 
     def progress_time(key)
@@ -127,12 +131,6 @@ module Messaging
       h.t("simple_form.options.messaging_registration.entity_type.#{entity_type}")
     end
 
-    def submitted_on
-      h.l(submitted_at.to_date) if submitted_at
-    end
 
-    def approved_on
-      h.l(approved_at.to_date) if approved_at
-    end
   end
 end

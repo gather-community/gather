@@ -101,8 +101,7 @@ nb:
         status: "Status" # MT
         failure_reason: "Årsak" # MT
         address: "Adresse" # MT
-        submitted_on: "Sendt inn" # MT
-        approved_on: "Godkjent" # MT
+        requested_area_code: "Ønsket retningsnummer" # MT
         balance: "Meldingssaldo" # MT
         not_set_up: "Med SMS kan fellesskapet ditt sende gruppeutsendelser og påminnelser om måltider, oppgaver og fakturering på tekstmelding. Det er ikke satt opp ennå." # MT
         set_up: "Sett opp SMS" # MT

@@ -46,19 +46,21 @@ describe "user show" do
   context "with everybody groups" do
     let(:user) { create(:user) }
     let!(:everybody_group) { create(:group, name: "All Residents", availability: "everybody") }
-    let!(:opted_out_group) { create(:group, name: "Social Committee", availability: "everybody") }
+    let!(:unsubscribed_group) { create(:group, name: "Social Committee", availability: "everybody") }
+    let!(:unsubscribed_list) { create(:group_mailman_list, group: unsubscribed_group) }
     let!(:inactive_group) { create(:group, :inactive, name: "Old Committee", availability: "everybody") }
     let!(:open_group) { create(:group, name: "Book Club", availability: "open") }
 
     before do
-      opted_out_group.memberships.create!(user: user, kind: "opt_out")
+      create(:group_mailman_opt_out, list: unsubscribed_list, user: user)
       open_group.memberships.create!(user: user, kind: "joiner")
     end
 
-    scenario "shows everybody groups unless opted out or inactive, sorted by name" do
+    scenario "shows active everybody groups, including unsubscribed ones, sorted by name" do
       visit(user_path(user))
       expect(page).to have_link("All Residents")
-      expect(page).not_to have_content("Social Committee")
+      # Unsubscribing from a group's email list doesn't take them out of the group.
+      expect(page).to have_link("Social Committee")
       expect(page).not_to have_content("Old Committee")
       expect(page.body.index("All Residents")).to be < page.body.index("Book Club")
     end

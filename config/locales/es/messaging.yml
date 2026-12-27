@@ -46,7 +46,9 @@ es:
           US: "en Estados Unidos" # MT
         how_it_works: "Cómo funciona el programa de SMS" # MT
         who: "Solo los residentes de %{community} con una cuenta de Gather pueden apuntarse, desde su configuración de notificaciones en Gather. Apuntarse es opcional y no hace falta para usar Gather." # MT
-        what: "Quienes se apuntan reciben recordatorios y novedades sobre las comidas en las que se han inscrito o que cocinan, recordatorios de sus turnos de trabajo, avisos cuando el estado de cuenta de su hogar está listo o hay un pago pendiente, y anuncios enviados a los grupos a los que pertenecen. Los anuncios de grupo son unidireccionales, y un administrador de la comunidad decide qué grupos pueden enviarlos. Los SMS nunca son publicidad y las respuestas no se leen." # MT
+        what: "Quienes se apuntan reciben recordatorios y novedades sobre las comidas en las que se han inscrito o que cocinan, recordatorios de sus turnos de trabajo, avisos cuando el estado de cuenta de su hogar está listo o hay un pago pendiente, y anuncios enviados a los grupos a los que pertenecen." # MT
+        broadcasts: "Los anuncios de grupo son unidireccionales, y un administrador de la comunidad decide qué grupos pueden enviarlos." # MT
+        never_marketing: "Los SMS nunca son publicidad y las respuestas no se leen." # MT
         frequency: "La frecuencia de los mensajes varía. Pueden aplicarse tarifas de mensajes y datos." # MT
         help_stop: "Responde HELP a cualquier SMS para obtener ayuda, o STOP para dejar de recibir SMS. Los residentes también pueden desactivar los SMS en Gather en cualquier momento." # MT
         sharing: "Los números de móvil nunca se comparten con terceros con fines de marketing." # MT

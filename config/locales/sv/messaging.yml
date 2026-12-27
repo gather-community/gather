@@ -47,7 +47,9 @@ sv:
           US: "i USA" # MT
         how_it_works: "Så fungerar sms-programmet" # MT
         who: "Bara boende i %{community} med ett Gather-konto kan anmäla sig, från sina aviseringsinställningar i Gather. Anmälan är frivillig och behövs inte för att använda Gather." # MT
-        what: "De som anmäler sig får påminnelser och uppdateringar om måltider de har anmält sig till eller lagar, påminnelser om sina arbetspass, meddelanden när hushållets kontoutdrag är klart eller en betalning förfaller, och utskick till grupper de är med i. Gruppernas utskick går bara åt ett håll, och en administratör i gemenskapen bestämmer vilka grupper som får skicka dem. Sms:en är aldrig marknadsföring, och svar läses inte." # MT
+        what: "De som anmäler sig får påminnelser och uppdateringar om måltider de har anmält sig till eller lagar, påminnelser om sina arbetspass, meddelanden när hushållets kontoutdrag är klart eller en betalning förfaller, och utskick till grupper de är med i." # MT
+        broadcasts: "Gruppernas utskick går bara åt ett håll, och en administratör i gemenskapen bestämmer vilka grupper som får skicka dem." # MT
+        never_marketing: "Sms:en är aldrig marknadsföring, och svar läses inte." # MT
         frequency: "Hur ofta meddelanden kommer varierar. Avgifter för meddelanden och data kan tillkomma." # MT
         help_stop: "Svara HELP på ett sms för att få hjälp, eller STOP för att sluta få sms. Boende kan också stänga av sms i Gather när som helst." # MT
         sharing: "Mobilnummer delas aldrig med tredje part för marknadsföring." # MT

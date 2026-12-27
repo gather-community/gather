@@ -22,7 +22,8 @@ fr-CA:
         gather: "Gather est une plateforme de gestion communautaire pour l'habitat participatif et les autres communautés résidentielles. %{community} l'utilise pour organiser des repas partagés, des quarts de travail, des groupes et plus encore." # MT
         private: "Les sites Gather sont privés. À part cette page, tout le contenu du site Gather de %{community} n'est visible que par les personnes connectées. Cette page est publique afin que chacun puisse voir comment fonctionne le programme de textos." # MT
         how_it_works: "Fonctionnement du programme de textos" # MT
-        what: "Les inscrits reçoivent des rappels et des nouvelles sur les repas auxquels ils sont inscrits ou qu'ils cuisinent, des rappels de leurs quarts de travail, des avis quand le relevé de compte de leur foyer est prêt ou qu'un paiement est dû, et les annonces diffusées aux groupes dont ils font partie. Les annonces de groupe sont à sens unique, et un administrateur de la communauté décide quels groupes peuvent en envoyer. Les textos ne sont jamais publicitaires et les réponses ne sont pas lues." # MT
+        what: "Les inscrits reçoivent des rappels et des nouvelles sur les repas auxquels ils sont inscrits ou qu'ils cuisinent, des rappels de leurs quarts de travail, des avis quand le relevé de compte de leur foyer est prêt ou qu'un paiement est dû, et les annonces diffusées aux groupes dont ils font partie." # MT
+        never_marketing: "Les textos ne sont jamais publicitaires et les réponses ne sont pas lues." # MT
         help_stop: "Répondez HELP à n'importe quel texto pour obtenir de l'aide, ou STOP pour ne plus en recevoir. Les résidents peuvent aussi désactiver les textos dans Gather à tout moment." # MT
         screenshots:
           find: "Dans ses paramètres de notification, le résident choisit de recevoir des textos. Personne ne reçoit de textos sans s'inscrire." # MT

@@ -46,7 +46,9 @@ fi:
           US: "Yhdysvalloissa" # MT
         how_it_works: "Näin tekstiviestiohjelma toimii" # MT
         who: "Vain yhteisön %{community} asukkaat, joilla on Gather-tili, voivat liittyä, Gatherin ilmoitusasetuksista. Liittyminen on vapaaehtoista, eikä sitä tarvita Gatherin käyttämiseen." # MT
-        what: "Liittyneet saavat muistutuksia ja tietoja aterioista, joille he ovat ilmoittautuneet tai joita he kokkaavat, muistutuksia työvuoroistaan, ilmoituksia, kun kotitalouden tiliote on valmis tai maksu erääntyy, sekä tiedotteita ryhmiltä, joihin he kuuluvat. Ryhmätiedotteet ovat yksisuuntaisia, ja yhteisön ylläpitäjä päättää, mitkä ryhmät voivat lähettää niitä. Tekstiviestit eivät ole koskaan markkinointia, eikä vastauksia lueta." # MT
+        what: "Liittyneet saavat muistutuksia ja tietoja aterioista, joille he ovat ilmoittautuneet tai joita he kokkaavat, muistutuksia työvuoroistaan, ilmoituksia, kun kotitalouden tiliote on valmis tai maksu erääntyy, sekä tiedotteita ryhmiltä, joihin he kuuluvat." # MT
+        broadcasts: "Ryhmätiedotteet ovat yksisuuntaisia, ja yhteisön ylläpitäjä päättää, mitkä ryhmät voivat lähettää niitä." # MT
+        never_marketing: "Tekstiviestit eivät ole koskaan markkinointia, eikä vastauksia lueta." # MT
         frequency: "Viestien määrä vaihtelee. Viesti- ja datamaksuja voi tulla." # MT
         help_stop: "Vastaa mihin tahansa tekstiviestiin HELP saadaksesi apua tai STOP lopettaaksesi tekstiviestit. Asukkaat voivat myös poistaa tekstiviestit käytöstä Gatherissa milloin tahansa." # MT
         sharing: "Matkapuhelinnumeroita ei koskaan luovuteta kolmansille osapuolille markkinointia varten." # MT

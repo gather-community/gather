@@ -47,7 +47,9 @@ fr:
           US: "aux États-Unis" # MT
         how_it_works: "Fonctionnement du programme SMS" # MT
         who: "Seuls les résidents de %{community} ayant un compte Gather peuvent s'inscrire, depuis leurs paramètres de notification dans Gather. L'inscription est facultative et n'est pas nécessaire pour utiliser Gather." # MT
-        what: "Les inscrits reçoivent des rappels et des nouvelles sur les repas auxquels ils sont inscrits ou qu'ils cuisinent, des rappels de leurs créneaux de travail, des avis quand le relevé de compte de leur foyer est prêt ou qu'un paiement est dû, et les annonces diffusées aux groupes dont ils font partie. Les annonces de groupe sont à sens unique, et un administrateur de la communauté décide quels groupes peuvent en envoyer. Les SMS ne sont jamais publicitaires et les réponses ne sont pas lues." # MT
+        what: "Les inscrits reçoivent des rappels et des nouvelles sur les repas auxquels ils sont inscrits ou qu'ils cuisinent, des rappels de leurs créneaux de travail, des avis quand le relevé de compte de leur foyer est prêt ou qu'un paiement est dû, et les annonces diffusées aux groupes dont ils font partie." # MT
+        broadcasts: "Les annonces de groupe sont à sens unique, et un administrateur de la communauté décide quels groupes peuvent en envoyer." # MT
+        never_marketing: "Les SMS ne sont jamais publicitaires et les réponses ne sont pas lues." # MT
         frequency: "La fréquence des messages varie. Des frais de messagerie et de données peuvent s'appliquer." # MT
         help_stop: "Répondez HELP à n'importe quel SMS pour obtenir de l'aide, ou STOP pour ne plus en recevoir. Les résidents peuvent aussi désactiver les SMS dans Gather à tout moment." # MT
         sharing: "Les numéros de mobile ne sont jamais communiqués à des tiers à des fins commerciales." # MT

@@ -15,7 +15,6 @@ module Messaging
       # Public so carrier reviewers can read it, but not for search engines. The meta tag in the page
       # does the same; the header also covers clients that don't parse HTML.
       response.headers["X-Robots-Tag"] = "noindex, nofollow"
-      @template = CampaignTemplate.new(current_community)
     end
 
     private

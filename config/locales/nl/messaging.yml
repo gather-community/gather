@@ -33,6 +33,7 @@ nl:
       support_link: "Gather-support" # MT
     programs:
       show:
+        title: "Sms'jes van %{community}" # MT
         intro: "%{community} gebruikt Gather om sms'jes te sturen naar bewoners die daarom vragen. Op deze pagina lees je hoe het sms-programma werkt." # MT
         about_gather: "Over Gather" # MT
         gather: "Gather is een platform voor het beheren van woongemeenschappen, zoals cohousing. %{community} gebruikt het om gezamenlijke maaltijden, werkdiensten, groepen en meer te organiseren." # MT

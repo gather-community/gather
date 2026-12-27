@@ -33,6 +33,7 @@ fr:
       support_link: "assistance Gather" # MT
     programs:
       show:
+        title: "SMS de %{community}" # MT
         intro: "%{community} utilise Gather pour envoyer des SMS aux résidents qui le demandent. Cette page explique le fonctionnement du programme SMS." # MT
         about_gather: "À propos de Gather" # MT
         gather: "Gather est une plateforme de gestion communautaire pour l'habitat participatif et les autres communautés résidentielles. %{community} l'utilise pour organiser des repas partagés, des créneaux de travail, des groupes et plus encore." # MT

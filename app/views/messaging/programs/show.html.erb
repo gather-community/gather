@@ -1,6 +1,6 @@
-<% content_for(:title, @template.program_name) %>
 <% content_for(:robots, "noindex, nofollow") %>
 <% community = current_community.name %>
+<% content_for(:title, t(".title", community: community)) %>
 <% website = current_community.messaging_registration&.community_website %>
 <% website_link = link_to(website, website, rel: "noopener") if website.present? %>
 <% country = current_community.decorate.country_name %>

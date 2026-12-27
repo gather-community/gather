@@ -18,6 +18,7 @@ fr-CA:
       approved: "Les opérateurs ont approuvé votre programme de textos." # MT
     programs:
       show:
+        title: "Textos de %{community}" # MT
         intro: "%{community} utilise Gather pour envoyer des textos aux résidents qui le demandent. Cette page explique le fonctionnement du programme de textos." # MT
         gather: "Gather est une plateforme de gestion communautaire pour l'habitat participatif et les autres communautés résidentielles. %{community} l'utilise pour organiser des repas partagés, des quarts de travail, des groupes et plus encore." # MT
         private: "Les sites Gather sont privés. À part cette page, tout le contenu du site Gather de %{community} n'est visible que par les personnes connectées. Cette page est publique afin que chacun puisse voir comment fonctionne le programme de textos." # MT

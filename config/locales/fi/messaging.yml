@@ -32,6 +32,7 @@ fi:
       support_link: "Gatherin tukeen" # MT
     programs:
       show:
+        title: "Yhteisön %{community} tekstiviestit" # MT
         intro: "%{community} käyttää Gatheria tekstiviestien lähettämiseen asukkaille, jotka niitä haluavat. Tällä sivulla kerrotaan, miten tekstiviestiohjelma toimii." # MT
         about_gather: "Tietoa Gatherista" # MT
         gather: "Gather on yhteisöjen hallintaan tarkoitettu alusta yhteisöasumiseen ja muihin asuinyhteisöihin. %{community} järjestää sillä yhteisiä aterioita, työvuoroja, ryhmiä ja muuta." # MT

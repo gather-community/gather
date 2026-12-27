@@ -33,6 +33,7 @@ nb:
       support_link: "Gather-støtte" # MT
     programs:
       show:
+        title: "SMS fra %{community}" # MT
         intro: "%{community} bruker Gather til å sende SMS til beboere som ber om det. Denne siden forklarer hvordan SMS-programmet fungerer." # MT
         about_gather: "Om Gather" # MT
         gather: "Gather er en plattform for å drive bofellesskap og andre boligfellesskap. %{community} bruker den til å organisere felles måltider, arbeidsvakter, grupper og mer." # MT

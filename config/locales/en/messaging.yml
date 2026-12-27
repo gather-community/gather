@@ -20,6 +20,7 @@ en:
       support_link: "Gather support"
     programs:
       show:
+        title: "%{community} Texts"
         intro: "%{community} uses Gather to send text messages to residents who ask for them. This page explains how the texting program works."
         about_gather: "About Gather"
         gather: "Gather is a community management platform for cohousing and other residential communities. %{community} uses it to organize shared meals, work shifts, groups and more."

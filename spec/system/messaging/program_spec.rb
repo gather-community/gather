@@ -17,7 +17,7 @@ describe "texting program page" do
 
     it "shows how the program works to anyone, without signing in" do
       visit("/texting")
-      expect(page).to have_title("#{community.name} texts")
+      expect(page).to have_title("#{community.name} Texts")
       expect(page).to have_content("#{community.name} uses Gather to send text messages")
       expect(page).to have_content("can only be seen by people who sign in")
       expect(page).to have_content("Reply HELP to any text for help, or STOP")

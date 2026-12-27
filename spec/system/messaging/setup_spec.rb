@@ -135,7 +135,8 @@ describe "texting setup" do
   it "links a rejected registration to the support forum" do
     create(:messaging_registration, :paid, community: community, status: "failed")
     visit(messaging_settings_path)
-    expect(page).to have_content("The carriers didn't approve your registration. Please contact Gather support")
+    expect(page).to have_content("The carriers didn't approve your registration. " \
+      "Please contact Gather support")
     expect(page).to have_link("Gather support", href: "https://support.forum.gather.coop")
     expect(find_link("Gather support")[:target]).to eq("_blank")
   end

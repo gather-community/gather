@@ -88,6 +88,7 @@ fr:
         display_name: "Le nom sous lequel votre communauté est connue, s'il diffère de la raison sociale." # MT
         community_website: "Le site web public de votre communauté, s'il en a un. Votre page SMS y renvoie, ce qui aide les opérateurs à voir que votre communauté existe vraiment." # MT
         message_prefix: "Préfixe des SMS qui identifie la communauté. Il apparaîtra au début de chaque message, par exemple « [Twelve Oaks] ». Choisissez quelque chose de court que tout le monde reconnaîtra et associera à votre communauté." # MT
+        area_code: "L'indicatif régional du numéro SMS de votre communauté, que nous obtiendrons une fois l'accord des opérateurs. Choisissez-en un que vos membres reconnaîtront comme local. S'il n'y a plus de numéros libres, nous en choisirons un ailleurs dans votre État." # MT
         ein: "Le numéro d'identification d'employeur (Employer Identification Number) à 9 chiffres de votre communauté, attribué par l'IRS (le fisc américain)." # MT
         email: "Les opérateurs peuvent contacter cette adresse au sujet de l'enregistrement." # MT
       feature_flag:

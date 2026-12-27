@@ -28,6 +28,7 @@ nb:
         email: "Kontakt-e-post" # MT
         phone: "Kontakttelefon" # MT
         message_prefix: "Meldingsprefiks" # MT
+        area_code: "Retningsnummer" # MT
         website: "Nettsted" # MT
         accept_fees: "Oppstartsgebyr" # MT
         setup_fee: "Oppsett" # MT
@@ -76,6 +77,8 @@ nb:
               invalid: "må være et femsifret postnummer (ZIP)" # MT
             community_website:
               invalid: "må være en nettadresse, for eksempel https://sunnyhill.org" # MT
+            area_code:
+              invalid: "må være et tresifret amerikansk retningsnummer, for eksempel 734" # MT
         feature_flag:
           attributes:
             name:

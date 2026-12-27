@@ -28,6 +28,7 @@ it:
         email: "Email di contatto" # MT
         phone: "Telefono di contatto" # MT
         message_prefix: "Prefisso dei messaggi" # MT
+        area_code: "Prefisso" # MT
         website: "Sito web" # MT
         accept_fees: "Costo di attivazione" # MT
         setup_fee: "Configurazione" # MT
@@ -76,6 +77,8 @@ it:
               invalid: "deve essere un CAP (ZIP code) di 5 cifre" # MT
             community_website:
               invalid: "deve essere un indirizzo web, ad esempio https://sunnyhill.org" # MT
+            area_code:
+              invalid: "deve essere un prefisso statunitense di 3 cifre, ad esempio 734" # MT
         feature_flag:
           attributes:
             name:

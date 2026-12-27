@@ -31,6 +31,7 @@ module Messaging
     PHONE_MAX = 20
     WEBSITE_MAX = 100
     COMMUNITY_WEBSITE_MAX = 100
+    AREA_CODE_LENGTH = 3
     POSTAL_CODE_MAX = 10
     EIN_MAX = 20
 

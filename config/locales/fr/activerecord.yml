@@ -27,6 +27,7 @@ fr:
         email: "E-mail de contact" # MT
         phone: "Téléphone de contact" # MT
         message_prefix: "Préfixe des messages" # MT
+        area_code: "Indicatif régional" # MT
         website: "Site web" # MT
         accept_fees: "Frais de mise en service" # MT
         setup_fee: "Mise en place" # MT
@@ -73,6 +74,8 @@ fr:
               invalid: "doit être un code postal (ZIP) à 5 chiffres" # MT
             community_website:
               invalid: "doit être une adresse web, comme https://sunnyhill.org" # MT
+            area_code:
+              invalid: "doit être un indicatif régional américain à 3 chiffres, comme 734" # MT
         feature_flag:
           attributes:
             name:

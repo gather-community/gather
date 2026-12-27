@@ -94,6 +94,7 @@ nl:
         display_name: "De naam waaronder je gemeenschap bekend is, als die afwijkt van de officiële naam." # MT
         community_website: "De openbare website van je gemeenschap, als die er een heeft. Je sms-pagina linkt ernaar, en dat helpt de providers te zien dat je gemeenschap echt bestaat." # MT
         message_prefix: "Voorvoegsel voor sms'jes waaraan je de gemeenschap herkent. Het staat aan het begin van elk bericht, zoals \"[Twelve Oaks]\". Kies iets korts dat iedereen herkent en met je gemeenschap verbindt." # MT
+        area_code: "Het netnummer voor het sms-nummer van je gemeenschap, dat we regelen zodra de providers akkoord zijn. Kies er een dat je leden als lokaal herkennen. Als daar geen nummers vrij zijn, kiezen we er een elders in je staat." # MT
         ein: "Het 9-cijferige Employer Identification Number (fiscaal nummer) van je gemeenschap, van de IRS (de Amerikaanse belastingdienst)." # MT
         email: "De providers kunnen over de registratie contact opnemen met dit adres." # MT
       feature_flag:

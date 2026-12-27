@@ -28,6 +28,7 @@ fi:
         email: "Yhteyssähköposti" # MT
         phone: "Yhteyspuhelin" # MT
         message_prefix: "Viestien etuliite" # MT
+        area_code: "Suuntanumero" # MT
         website: "Verkkosivusto" # MT
         accept_fees: "Käyttöönottomaksu" # MT
         setup_fee: "Käyttöönotto" # MT
@@ -76,6 +77,8 @@ fi:
               invalid: "on oltava 5-numeroinen postinumero (ZIP)" # MT
             community_website:
               invalid: "on oltava verkko-osoite, esimerkiksi https://sunnyhill.org" # MT
+            area_code:
+              invalid: "on oltava 3-numeroinen yhdysvaltalainen suuntanumero, esimerkiksi 734" # MT
         feature_flag:
           attributes:
             name:

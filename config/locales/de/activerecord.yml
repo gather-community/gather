@@ -28,6 +28,7 @@ de:
         email: "Kontakt-E-Mail" # MT
         phone: "Kontakttelefon" # MT
         message_prefix: "Nachrichtenpräfix" # MT
+        area_code: "Vorwahl" # MT
         website: "Website" # MT
         accept_fees: "Einrichtungsgebühr" # MT
         setup_fee: "Einrichtung" # MT
@@ -76,6 +77,8 @@ de:
               invalid: "muss eine 5-stellige Postleitzahl (ZIP-Code) sein" # MT
             community_website:
               invalid: "muss eine Webadresse sein, z. B. https://sunnyhill.org" # MT
+            area_code:
+              invalid: "muss eine 3-stellige US-Vorwahl sein, z. B. 734" # MT
         feature_flag:
           attributes:
             name:

@@ -28,6 +28,7 @@ nl:
         email: "Contact-e-mail" # MT
         phone: "Contacttelefoon" # MT
         message_prefix: "Berichtvoorvoegsel" # MT
+        area_code: "Netnummer" # MT
         website: "Website" # MT
         accept_fees: "Instelkosten" # MT
         setup_fee: "Instellen" # MT
@@ -76,6 +77,8 @@ nl:
               invalid: "moet een postcode (ZIP) van 5 cijfers zijn" # MT
             community_website:
               invalid: "moet een webadres zijn, zoals https://sunnyhill.org" # MT
+            area_code:
+              invalid: "moet een Amerikaans netnummer van 3 cijfers zijn, zoals 734" # MT
         feature_flag:
           attributes:
             name:

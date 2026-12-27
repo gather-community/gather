@@ -28,6 +28,7 @@ sv:
         email: "Kontakt-e-post" # MT
         phone: "Kontakttelefon" # MT
         message_prefix: "Meddelandeprefix" # MT
+        area_code: "Riktnummer" # MT
         website: "Webbplats" # MT
         accept_fees: "Startavgift" # MT
         setup_fee: "Konfiguration" # MT
@@ -76,6 +77,8 @@ sv:
               invalid: "måste vara ett femsiffrigt postnummer (ZIP)" # MT
             community_website:
               invalid: "måste vara en webbadress, till exempel https://sunnyhill.org" # MT
+            area_code:
+              invalid: "måste vara ett tresiffrigt amerikanskt riktnummer, till exempel 734" # MT
         feature_flag:
           attributes:
             name:

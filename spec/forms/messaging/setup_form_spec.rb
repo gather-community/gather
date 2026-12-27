@@ -16,7 +16,7 @@ describe Messaging::SetupForm do
     {package_cents: "1000", legal_name: " Sunny Hill Cohousing Association ", display_name: "Sunny Hill",
      entity_type: "NON_PROFIT", ein: "123456789", street: "1 Main St", city: "Ithaca", state: "ny",
      postal_code: "14850", email: "Admin@Example.com", phone: "(607) 555-1234", message_prefix: "Sunny Hill",
-     accept_fees: "1"}
+     area_code: "607", accept_fees: "1"}
   end
   subject(:form) {
     described_class.new(community: community, user: admin, subscription: subscription, params: params)
@@ -102,6 +102,30 @@ describe Messaging::SetupForm do
       params[:message_prefix] = "Café Oaks" # é is in the basic texting character set
       expect(described_class.new(community: community, user: admin, subscription: subscription,
         params: params)).to be_valid
+    end
+
+    describe "area code" do
+      def form_with(area_code)
+        described_class.new(community: community, user: admin, subscription: subscription,
+          params: params.merge(area_code: area_code))
+      end
+
+      it "is required" do
+        expect(form_with("")).not_to be_valid
+      end
+
+      it "keeps only the digits" do
+        expect(form_with(" (734) ").area_code).to eq("734")
+      end
+
+      it "rejects anything that isn't a real area code" do
+        %w[73 7345 034 134 911 411].each do |bad|
+          form = form_with(bad)
+          expect(form).not_to be_valid, "expected #{bad.inspect} to be rejected"
+          expect(form.errors.full_messages_for(:area_code).first)
+            .to eq("Area Code must be a 3-digit US area code, like 734")
+        end
+      end
     end
 
     describe "community website" do

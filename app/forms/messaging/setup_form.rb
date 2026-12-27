@@ -15,7 +15,7 @@ module Messaging
     extend AttributeNormalizer::ClassMethods
 
     BRAND_FIELDS = %i[legal_name display_name community_website entity_type ein street city state
-      postal_code email phone message_prefix].freeze
+      postal_code email phone message_prefix area_code].freeze
 
     delegate(*BRAND_FIELDS, to: :registration)
     delegate(*BRAND_FIELDS.map { |f| :"#{f}=" }, to: :registration)
@@ -32,6 +32,10 @@ module Messaging
     end
     normalize_attributes :email, with: :email
     normalize_attributes :state, :postal_code
+    # Admins may type "(734)".
+    normalize_attributes :area_code do |value|
+      value.is_a?(String) ? value.gsub(/\D/, "").presence : value
+    end
     # Admins often type "sunnyhill.org", so a missing scheme becomes https://.
     normalize_attributes :community_website do |value|
       value = value.strip.presence if value.is_a?(String)
@@ -44,7 +48,7 @@ module Messaging
     before_validation :normalize_phone
 
     validates :legal_name, :display_name, :entity_type, :ein, :street, :city, :state, :postal_code, :email,
-      :phone, :message_prefix, :package_cents, presence: true
+      :phone, :message_prefix, :area_code, :package_cents, presence: true
     validates :message_prefix, length: {maximum: Registration::MESSAGE_PREFIX_MAX}
     validate :message_prefix_fits_plain_texts
     validates :legal_name, :display_name, length: {maximum: Registration::NAME_MAX}
@@ -52,6 +56,9 @@ module Messaging
     validates :email, length: {maximum: Registration::EMAIL_MAX}, format: {with: Devise.email_regexp},
       allow_blank: true
     validates :community_website, length: {maximum: Registration::COMMUNITY_WEBSITE_MAX}
+    # A North American area code: three digits, not starting with 0 or 1, and not a service code like 911.
+    validates :area_code, format: {with: /\A[2-9]\d{2}\z/}, allow_blank: true
+    validate :area_code_not_service_code
     validate :community_website_is_web_address
     validates :entity_type, inclusion: {in: Registration::ENTITY_TYPES}, allow_blank: true
     validates :state, inclusion: {in: ->(_) { us_states }}, allow_blank: true
@@ -143,6 +150,10 @@ module Messaging
       return if message_prefix.blank?
       return unless SmsTools::EncodingDetection.new(message_prefix).encoding == :unicode
       errors.add(:message_prefix, :special_characters)
+    end
+
+    def area_code_not_service_code
+      errors.add(:area_code, :invalid) if area_code.to_s.match?(/\A[2-9]11\z/)
     end
 
     # An http(s) address with a real-looking host, so the texting page's link goes somewhere.

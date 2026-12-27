@@ -82,6 +82,7 @@ en:
         display_name: "The name your community goes by, if it's different from the legal name."
         community_website: "Your community's public website, if it has one. Your texting page links to it, which helps the carriers see that your community is real."
         message_prefix: "Text message prefix that identifies the community. Will appear at the beginning of all messages like \"[Twelve Oaks]\". Pick something that is brief but that everyone will recognize and associate with your community."
+        area_code: "The area code for your community's texting number, which we'll get once the carriers approve. Pick one your members will recognize as local. If no numbers are free there, we'll choose one elsewhere in your state."
         ein: "Your community's 9-digit Employer Identification Number, from the IRS."
         email: "The carriers may contact this address about the registration."
       feature_flag:

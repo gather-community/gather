@@ -56,6 +56,7 @@ describe "texting setup" do
     fill_in("Contact Email", with: "admin@example.com")
     fill_in("Contact Phone", with: "607-555-1234")
     fill_in("Message Prefix", with: "Sunny Hill")
+    fill_in("Area Code", with: "607")
   end
 
   it "sets up texting with one payment and shows the registration under way" do
@@ -88,6 +89,7 @@ describe "texting setup" do
     registration = with_default_tenant { community.reload.messaging_registration }
     expect(registration.paid_at).to be_present
     expect(registration.community_website).to eq("https://sunnyhill.org")
+    expect(registration.area_code).to eq("607")
     expect(Messaging::AdvanceRegistrationJob).to have_been_enqueued.with(registration.id)
   end
 

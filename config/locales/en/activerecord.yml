@@ -16,6 +16,7 @@ en:
         email: "Contact Email"
         phone: "Contact Phone"
         message_prefix: "Message Prefix"
+        area_code: "Area Code"
         website: "Website"
         accept_fees: "Setup fee"
         setup_fee: "Setup"
@@ -65,6 +66,8 @@ en:
               invalid: "must be a 5-digit ZIP code"
             community_website:
               invalid: "must be a web address, like https://sunnyhill.org"
+            area_code:
+              invalid: "must be a 3-digit US area code, like 734"
         feature_flag:
           attributes:
             name:

@@ -50,6 +50,8 @@
   <%= f.input(:message_prefix, maxlength: Messaging::Registration::MESSAGE_PREFIX_MAX,
         input_html: {data: {action: "input->messaging--setup#updatePrefix change->messaging--setup#updatePrefix",
                             "messaging--setup-target": "prefixInput"}}) %>
+  <%= f.input(:area_code, maxlength: Messaging::Registration::AREA_CODE_LENGTH,
+        input_html: {inputmode: "numeric", class: "area-code"}) %>
 
   <h2><%= t(".campaign") %></h2>
   <p class="hint"><%= t(".campaign_hint") %></p>

@@ -15,6 +15,7 @@ FactoryBot.define do
     email { "admin@example.com" }
     phone { "+16075551234" }
     message_prefix { "Sunny Hill" }
+    area_code { "607" }
     website { "https://sunnyhill.example.com" }
 
     # Setup paid and the brand submitted to Telnyx.

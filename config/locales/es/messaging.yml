@@ -43,8 +43,13 @@ es:
         help_stop: "Responde HELP a cualquier SMS para obtener ayuda, o STOP para dejar de recibir SMS. Los residentes también pueden desactivar los SMS en Gather en cualquier momento." # MT
         sharing: "Los números de móvil nunca se comparten con terceros con fines de marketing." # MT
         signing_up: "Cómo es apuntarse" # MT
-        signing_up_explanation: "Los residentes se apuntan en esta página de Gather, que solo pueden ver los residentes de %{community} que han iniciado sesión." # MT
-        screenshot_alt: "Captura de pantalla de la página para apuntarse a los SMS en Gather" # MT
+        signing_up_explanation: "Los residentes se apuntan en Gather, en páginas que solo pueden ver los residentes de %{community} que han iniciado sesión. Estas capturas muestran cada paso." # MT
+        # Captions for the opt-in screenshots (Messaging::OptInScreenshots::STEPS), also their alt text.
+        screenshots:
+          find: "En sus ajustes de notificaciones, el residente elige recibir SMS. Nadie recibe SMS sin apuntarse." # MT
+          agree: "Lee a qué se apunta, confirma su número de móvil y marca la casilla para aceptar." # MT
+          verify: "Gather envía un código por SMS a ese número, y el residente lo introduce para demostrar que el número es suyo." # MT
+          preferences: "De vuelta en sus ajustes de notificaciones, puede activar o desactivar cada tipo de SMS, o dejar de recibir SMS por completo." # MT
         contact: "Contacto" # MT
         contact_community_html: "Para contactar con %{community}, escribe a %{email}." # MT
         contact_gather_html: "Para contactar con Gather, escribe a %{email}." # MT

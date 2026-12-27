@@ -1,0 +1,17 @@
+// The captioned opt-in screenshots on the public texting program page.
+.opt-in-screenshots {
+  padding-left: 20px;
+  max-width: 800px;
+
+  > li {
+    margin-bottom: 30px;
+  }
+
+  figcaption {
+    margin-bottom: 10px;
+  }
+
+  img {
+    border: 1px solid $gray-lighter;
+  }
+}

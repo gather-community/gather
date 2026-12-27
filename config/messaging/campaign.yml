@@ -10,8 +10,8 @@
 #   %{program}     the program name members see when they opt in, e.g. "Sunny Hill Cohousing texts"
 #   %{prefix}      what every text starts with, in square brackets, chosen by the admin at setup, e.g.
 #                  "Twelve Oaks" for "[Twelve Oaks] Reminder: ..."
-#   %{program_url} the community's public page about the program, also the brand's website. It shows a
-#                  screenshot of the opt-in page, because reviewers can't sign in to see it.
+#   %{program_url} the community's public page about the program, also the brand's website. It shows
+#                  screenshots of the opt-in steps, because reviewers can't sign in to see them.
 #   %{sample_url}  an example meal link in the community, for the sample messages
 #   %{privacy_url} Gather's Privacy Policy
 #
@@ -56,7 +56,7 @@ message_flow: >-
   Consent is never a condition of using Gather, and mobile numbers are never shared with third parties
   for marketing.
 
-  A public page describes the program and shows a screenshot of the opt-in page: %{program_url}
+  A public page describes the program and shows screenshots of each opt-in step: %{program_url}
 
 samples:
   - >-

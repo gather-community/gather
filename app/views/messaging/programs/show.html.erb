@@ -17,10 +17,20 @@
   <li><%= t(".sharing") %></li>
 </ul>
 
-<% if Settings.messaging.opt_in_screenshot_url.present? %>
+<% if (screenshots = Messaging::OptInScreenshots.all).any? %>
   <h2><%= t(".signing_up") %></h2>
   <p><%= t(".signing_up_explanation", community: community) %></p>
-  <p><%= image_tag(Settings.messaging.opt_in_screenshot_url, alt: t(".screenshot_alt"), class: "img-responsive") %></p>
+  <ol class="opt-in-screenshots">
+    <% screenshots.each do |screenshot| %>
+      <% caption = t(".screenshots.#{screenshot.step}") %>
+      <li>
+        <figure>
+          <figcaption><%= caption %></figcaption>
+          <%= image_tag(screenshot.image, alt: caption, class: "img-responsive") %>
+        </figure>
+      </li>
+    <% end %>
+  </ol>
 <% end %>
 
 <h2><%= t(".contact") %></h2>

@@ -43,8 +43,13 @@ fi:
         help_stop: "Vastaa mihin tahansa tekstiviestiin HELP saadaksesi apua tai STOP lopettaaksesi tekstiviestit. Asukkaat voivat myös poistaa tekstiviestit käytöstä Gatherissa milloin tahansa." # MT
         sharing: "Matkapuhelinnumeroita ei koskaan luovuteta kolmansille osapuolille markkinointia varten." # MT
         signing_up: "Miltä liittyminen näyttää" # MT
-        signing_up_explanation: "Asukkaat liittyvät tällä Gatherin sivulla, jonka näkevät vain yhteisön %{community} kirjautuneet asukkaat." # MT
-        screenshot_alt: "Kuvakaappaus Gatherin tekstiviestien liittymissivusta" # MT
+        signing_up_explanation: "Asukkaat liittyvät Gatherissa sivuilla, jotka näkevät vain yhteisön %{community} kirjautuneet asukkaat. Nämä kuvakaappaukset näyttävät jokaisen vaiheen." # MT
+        # Captions for the opt-in screenshots (Messaging::OptInScreenshots::STEPS), also their alt text.
+        screenshots:
+          find: "Ilmoitusasetuksissaan asukas valitsee tekstiviestien vastaanottamisen. Kukaan ei saa tekstiviestejä liittymättä." # MT
+          agree: "Hän lukee, mihin liittyy, vahvistaa matkapuhelinnumeronsa ja hyväksyy valitsemalla ruudun." # MT
+          verify: "Gather lähettää numeroon koodin tekstiviestillä, ja hän syöttää sen osoittaakseen, että numero on hänen." # MT
+          preferences: "Ilmoitusasetuksissaan hän voi kytkeä jokaisen viestityypin päälle tai pois tai lopettaa tekstiviestit kokonaan." # MT
         contact: "Yhteystiedot" # MT
         contact_community_html: "Yhteisön %{community} tavoitat osoitteesta %{email}." # MT
         contact_gather_html: "Gatherin tavoitat osoitteesta %{email}." # MT

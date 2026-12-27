@@ -7,3 +7,7 @@ url:
   host: gatherdev.org
   port: 3000
   protocol: https
+# Placeholders for the texting opt-in screenshots until the real ones are committed
+# (Messaging::OptInScreenshots).
+messaging:
+  opt_in_screenshot_placeholders: true

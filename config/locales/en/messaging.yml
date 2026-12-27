@@ -31,8 +31,13 @@ en:
         help_stop: "Reply HELP to any text for help, or STOP to stop getting texts. Residents can also turn texts off in Gather at any time."
         sharing: "Mobile numbers are never shared with third parties for marketing."
         signing_up: "What Signing Up Looks Like"
-        signing_up_explanation: "Residents sign up on this page in Gather, which only signed-in residents of %{community} can see."
-        screenshot_alt: "Screenshot of the texting sign-up page in Gather"
+        signing_up_explanation: "Residents sign up in Gather, on pages that only signed-in residents of %{community} can see. These screenshots show each step."
+        # Captions for the opt-in screenshots (Messaging::OptInScreenshots::STEPS), also their alt text.
+        screenshots:
+          find: "In their notification settings, a resident chooses to get text messages. Nobody gets texts until they sign up."
+          agree: "They read what they're signing up for, confirm their mobile number, and check the box to agree."
+          verify: "Gather texts a code to that number, and they enter it to show the number is theirs."
+          preferences: "Back in their notification settings, they can turn each kind of text on or off, or turn texting off altogether."
         contact: "Contact"
         contact_community_html: "To reach %{community}, email %{email}."
         contact_gather_html: "To reach Gather, email %{email}."

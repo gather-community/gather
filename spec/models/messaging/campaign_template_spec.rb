@@ -10,7 +10,7 @@ describe Messaging::CampaignTemplate do
     expect(template.description).to start_with("Sunny Hill Cohousing is a residential cooperative community")
     expect(template.message_flow).not_to include("/notifications") # reviewers can't sign in to see it
     expect(template.message_flow).to include("gatherdev.org:31337/about/privacy-policy")
-    expect(template.message_flow).not_to include(Settings.messaging.opt_in_screenshot_url) # on the page
+    expect(template.message_flow).not_to include("opt_in") # the screenshots are on the program page
     expect(template.message_flow).to include("sunnyhill.gatherdev.org:31337/texting")
     expect(template.program_url).to eq("http://sunnyhill.gatherdev.org:31337/texting")
     expect(template.samples.size).to eq(4) # meals, work, a group and billing
@@ -43,8 +43,8 @@ describe Messaging::CampaignTemplate do
     expect(template.message_flow.length).to be <= described_class::MESSAGE_FLOW_MAX
   end
 
-  it "refuses to submit without a public screenshot of the opt-in page for the program page" do
-    allow(Settings.messaging).to receive(:opt_in_screenshot_url).and_return(nil)
+  it "refuses to submit until the program page has every opt-in screenshot" do
+    allow(Settings.messaging).to receive(:opt_in_screenshot_placeholders).and_return(false)
     expect(template.message_flow).to include("/texting")
     expect { template.to_telnyx(brand_id: "B1") }.to raise_error(described_class::InvalidTemplateError)
   end

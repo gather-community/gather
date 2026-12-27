@@ -44,8 +44,13 @@ nl:
         help_stop: "Antwoord HELP op een sms voor hulp, of STOP om geen sms'jes meer te krijgen. Bewoners kunnen sms'jes ook op elk moment uitzetten in Gather." # MT
         sharing: "Mobiele nummers worden nooit met derden gedeeld voor marketing." # MT
         signing_up: "Zo ziet aanmelden eruit" # MT
-        signing_up_explanation: "Bewoners melden zich aan op deze pagina in Gather, die alleen ingelogde bewoners van %{community} kunnen zien." # MT
-        screenshot_alt: "Schermafbeelding van de aanmeldpagina voor sms in Gather" # MT
+        signing_up_explanation: "Bewoners melden zich aan in Gather, op pagina's die alleen ingelogde bewoners van %{community} kunnen zien. Deze schermafbeeldingen tonen elke stap." # MT
+        # Captions for the opt-in screenshots (Messaging::OptInScreenshots::STEPS), also their alt text.
+        screenshots:
+          find: "In hun meldingsinstellingen kiest een bewoner ervoor sms'jes te ontvangen. Niemand krijgt sms'jes zonder zich aan te melden." # MT
+          agree: "Ze lezen waarvoor ze zich aanmelden, bevestigen hun mobiele nummer en vinken het vakje aan om akkoord te gaan." # MT
+          verify: "Gather stuurt een code per sms naar dat nummer, en ze vullen die in om te laten zien dat het nummer van hen is." # MT
+          preferences: "Terug in hun meldingsinstellingen kunnen ze elk soort sms aan- of uitzetten, of sms'jes helemaal uitzetten." # MT
         contact: "Contact" # MT
         contact_community_html: "Je bereikt %{community} via %{email}." # MT
         contact_gather_html: "Je bereikt Gather via %{email}." # MT

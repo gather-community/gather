@@ -298,13 +298,11 @@ Telnyx has no sandbox for 10DLC registration, and every brand or campaign submit
    bin/telnyx-stub
    ```
 
-2. Point dev at it, and give it an opt-in screenshot URL (any URL will do), in `config/settings.local.yml`. Then restart the Rails server.
+2. Point dev at it in `config/settings.local.yml`, then restart the Rails server. (The program page's opt-in screenshots show placeholders in dev until the real ones are committed.)
 
    ```yaml
    telnyx:
      base_url: http://127.0.0.1:4010
-   messaging:
-     opt_in_screenshot_url: https://example.com/opt-in-screenshot.png
    ```
 
 3. Turn on the flag in the console: `FeatureFlag.find_or_create_by!(name: "messaging").update!(status: true)`.

@@ -86,10 +86,10 @@ messaging:
   # costs (number rental, A2P 10DLC registration) are NOT amortized here — they're debited to
   # the account separately. See Messaging::CostCalculator.
   markup: 0.2
-  # A public screenshot of the texting opt-in page, shown on each community's public texting program
-  # page (/texting), because carrier reviewers can't sign in to see the page itself. Required before any
-  # campaign is submitted (Messaging::CampaignTemplate#to_telnyx raises without it). Set per environment.
-  opt_in_screenshot_url: ~
+  # Show a placeholder for each opt-in screenshot that hasn't been committed yet, so the program page
+  # and campaign submission work before the real ones exist. Dev and test only: in production a
+  # campaign can't be submitted until all of them do. See Messaging::OptInScreenshots.
+  opt_in_screenshot_placeholders: false
 
 # Telnyx credentials, for SENDING SMS (pricing is hardcoded, so this isn't needed to quote a
 # cost). Deliberately blank here; set per environment (config/settings.local.yml in dev,

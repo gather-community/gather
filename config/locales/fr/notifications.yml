@@ -32,6 +32,7 @@ fr:
         meal_message: "Messages et avis d'annulation d'une équipe de repas" # MT
         statement_notice: "Relevés de compte" # MT
         gdrive_migration_request: "Demandes d'aide pour déplacer les fichiers Google Drive de ma communauté" # MT
+        texting_setup: "Nouvelles de la configuration des SMS de ma communauté" # MT
         community_inactivity: "Avertissements indiquant que ma communauté pourrait être supprimée pour inactivité" # MT
       show:
         title: "Notifications" # MT

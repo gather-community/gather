@@ -32,6 +32,7 @@ fi:
         meal_message: "Ateriatiimin viestit ja peruutusilmoitukset" # MT
         statement_notice: "Tiliotteet" # MT
         gdrive_migration_request: "Pyynnöt auttaa yhteisöni Google Drive -tiedostojen siirrossa" # MT
+        texting_setup: "Tietoa yhteisöni tekstiviestien käyttöönotosta" # MT
         community_inactivity: "Varoitukset siitä, että yhteisöni saatetaan poistaa käyttämättömyyden vuoksi" # MT
       show:
         title: "Ilmoitukset" # MT

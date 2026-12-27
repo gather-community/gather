@@ -138,6 +138,7 @@ module Messaging
     def fail_with(reason)
       registration.update!(status: "failed", failure_reason: reason.to_s)
       log("registration_failed", reason: reason.to_s)
+      RegistrationNoticeJob.perform_later(registration.id, "failed")
     end
 
     def debit(kind, cents)

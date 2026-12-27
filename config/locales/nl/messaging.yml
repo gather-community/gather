@@ -33,6 +33,18 @@ nl:
       failed_html: "De providers hebben je registratie niet goedgekeurd. Neem contact op met %{support}, dan lossen we het op." # MT
       # The link text in failed_html.
       support_link: "Gather-support" # MT
+    registration_mailer:
+      approved:
+        subject: "Sms is klaar voor %{community}" # MT
+        intro: "De providers hebben sms voor %{community} goedgekeurd en het sms-nummer van je gemeenschap is klaar." # MT
+        number: "Je sms-nummer: %{number}" # MT
+        settings: "Bekijk je sms-instellingen:" # MT
+      failed:
+        subject: "De sms-instelling voor %{community} is niet goedgekeurd" # MT
+        intro: "De providers hebben de sms-registratie voor %{community} niet goedgekeurd." # MT
+        reason: "De reden die ze gaven: %{reason}" # MT
+        support: "Neem contact op met Gather-support, dan lossen we het samen op: %{url}" # MT
+        settings: "Bekijk je sms-instellingen:" # MT
     programs:
       show:
         title: "Sms'jes van %{community}" # MT

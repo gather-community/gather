@@ -32,6 +32,18 @@ de:
       failed_html: "Die Mobilfunkanbieter haben deine Registrierung nicht genehmigt. Bitte wende dich an den %{support}, damit wir das klären können." # MT
       # The link text in failed_html.
       support_link: "Gather-Support" # MT
+    registration_mailer:
+      approved:
+        subject: "SMS sind für %{community} bereit" # MT
+        intro: "Die Mobilfunkanbieter haben SMS für %{community} genehmigt, und die SMS-Nummer deiner Gemeinschaft ist bereit." # MT
+        number: "Deine SMS-Nummer: %{number}" # MT
+        settings: "Zu deinen SMS-Einstellungen:" # MT
+      failed:
+        subject: "Die SMS-Einrichtung für %{community} wurde nicht genehmigt" # MT
+        intro: "Die Mobilfunkanbieter haben die SMS-Registrierung für %{community} nicht genehmigt." # MT
+        reason: "Ihre Begründung: %{reason}" # MT
+        support: "Bitte wende dich an den Gather-Support, damit wir das klären können: %{url}" # MT
+        settings: "Zu deinen SMS-Einstellungen:" # MT
     programs:
       show:
         title: "SMS von %{community}" # MT

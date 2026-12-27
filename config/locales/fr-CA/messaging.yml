@@ -17,6 +17,16 @@ fr-CA:
       campaign_pending: "Les opérateurs examinent votre programme de textos. Cela prend généralement de 1 à 3 semaines. Nous vous enverrons un courriel une fois l'examen terminé." # MT
       number_pending: "Les opérateurs ont approuvé votre programme de textos. Nous préparons le numéro de textos de votre communauté, ce qui prend généralement quelques minutes." # MT
       approved: "Les opérateurs ont approuvé votre programme de textos, et le numéro de textos de votre communauté est prêt." # MT
+    registration_mailer:
+      approved:
+        subject: "Les textos sont prêts pour %{community}" # MT
+        intro: "Les opérateurs ont approuvé les textos pour %{community}, et le numéro de textos de votre communauté est prêt." # MT
+        number: "Votre numéro de textos : %{number}" # MT
+        settings: "Voir vos paramètres de textos :" # MT
+      failed:
+        subject: "La configuration des textos de %{community} n'a pas été approuvée" # MT
+        intro: "Les opérateurs n'ont pas approuvé l'enregistrement des textos de %{community}." # MT
+        settings: "Voir vos paramètres de textos :" # MT
     programs:
       show:
         title: "Textos de %{community}" # MT

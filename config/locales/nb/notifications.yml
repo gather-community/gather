@@ -32,6 +32,7 @@ nb:
         meal_message: "Meldinger og avlysninger fra et måltidsteam" # MT
         statement_notice: "Kontoutskrifter" # MT
         gdrive_migration_request: "Forespørsler om å hjelpe til med å flytte Google Drive-filene til fellesskapet mitt" # MT
+        texting_setup: "Oppdateringer om SMS-oppsettet til fellesskapet mitt" # MT
         community_inactivity: "Advarsler om at fellesskapet mitt kan bli slettet på grunn av inaktivitet" # MT
       show:
         title: "Varsler" # MT

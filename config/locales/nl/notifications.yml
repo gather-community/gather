@@ -32,6 +32,7 @@ nl:
         meal_message: "Berichten en annuleringen van een maaltijdteam" # MT
         statement_notice: "Afschriften" # MT
         gdrive_migration_request: "Verzoeken om te helpen de Google Drive-bestanden van mijn gemeenschap te verplaatsen" # MT
+        texting_setup: "Nieuws over de sms-instelling van mijn gemeenschap" # MT
         community_inactivity: "Waarschuwingen dat mijn gemeenschap wegens inactiviteit verwijderd kan worden" # MT
       show:
         title: "Meldingen" # MT

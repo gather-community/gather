@@ -33,6 +33,18 @@ sv:
       failed_html: "Operatörerna godkände inte din registrering. Kontakta %{support} så att vi kan reda ut det." # MT
       # The link text in failed_html.
       support_link: "Gathers support" # MT
+    registration_mailer:
+      approved:
+        subject: "Sms är klart för %{community}" # MT
+        intro: "Operatörerna har godkänt sms för %{community}, och gemenskapens sms-nummer är klart." # MT
+        number: "Ditt sms-nummer: %{number}" # MT
+        settings: "Se dina sms-inställningar:" # MT
+      failed:
+        subject: "Sms-konfigurationen för %{community} godkändes inte" # MT
+        intro: "Operatörerna godkände inte sms-registreringen för %{community}." # MT
+        reason: "Skälet de angav: %{reason}" # MT
+        support: "Kontakta Gathers support så att vi kan lösa det: %{url}" # MT
+        settings: "Se dina sms-inställningar:" # MT
     programs:
       show:
         title: "Sms från %{community}" # MT

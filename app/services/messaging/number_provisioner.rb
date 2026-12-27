@@ -128,6 +128,7 @@ module Messaging
       when "ASSIGNED"
         registration.update!(status: "approved", number_ready_at: Time.current)
         log("number_ready")
+        RegistrationNoticeJob.perform_later(registration.id, "approved")
       when "FAILED_ASSIGNMENT"
         report(RuntimeError.new("Telnyx couldn't link the number to the campaign"),
           reasons: link["failureReasons"])

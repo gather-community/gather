@@ -116,7 +116,8 @@ describe Messaging::RegistrationSubmitter do
     it "fails when carriers reject it" do
       expect(client).to receive(:campaign)
         .and_return("campaignStatus" => "MNO_REJECTED", "failureReasons" => "Opt-in unclear")
-      submitter.advance
+      expect { submitter.advance }
+        .to have_enqueued_job(Messaging::RegistrationNoticeJob).with(registration.id, "failed")
       expect(registration.reload).to be_failed
       expect(registration.failure_reason).to eq("Opt-in unclear")
     end

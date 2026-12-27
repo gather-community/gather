@@ -33,6 +33,18 @@ nb:
       failed_html: "Operatørene godkjente ikke registreringen din. Kontakt %{support}, så kan vi ordne det." # MT
       # The link text in failed_html.
       support_link: "Gather-støtte" # MT
+    registration_mailer:
+      approved:
+        subject: "SMS er klart for %{community}" # MT
+        intro: "Operatørene har godkjent SMS for %{community}, og SMS-nummeret til fellesskapet ditt er klart." # MT
+        number: "SMS-nummeret ditt: %{number}" # MT
+        settings: "Se SMS-innstillingene dine:" # MT
+      failed:
+        subject: "SMS-oppsettet for %{community} ble ikke godkjent" # MT
+        intro: "Operatørene godkjente ikke SMS-registreringen for %{community}." # MT
+        reason: "Begrunnelsen de ga: %{reason}" # MT
+        support: "Ta kontakt med Gather-støtte, så finner vi ut av det: %{url}" # MT
+        settings: "Se SMS-innstillingene dine:" # MT
     programs:
       show:
         title: "SMS fra %{community}" # MT

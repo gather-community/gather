@@ -33,6 +33,18 @@ fr:
       failed_html: "Les opérateurs n'ont pas approuvé votre enregistrement. Veuillez contacter l'%{support} afin que nous puissions régler le problème." # MT
       # The link text in failed_html.
       support_link: "assistance Gather" # MT
+    registration_mailer:
+      approved:
+        subject: "Les SMS sont prêts pour %{community}" # MT
+        intro: "Les opérateurs ont approuvé les SMS pour %{community}, et le numéro SMS de votre communauté est prêt." # MT
+        number: "Votre numéro SMS : %{number}" # MT
+        settings: "Voir vos paramètres SMS :" # MT
+      failed:
+        subject: "La configuration des SMS de %{community} n'a pas été approuvée" # MT
+        intro: "Les opérateurs n'ont pas approuvé l'enregistrement SMS de %{community}." # MT
+        reason: "La raison donnée : %{reason}" # MT
+        support: "Veuillez contacter l'assistance Gather afin que nous puissions régler le problème : %{url}" # MT
+        settings: "Voir vos paramètres SMS :" # MT
     programs:
       show:
         title: "SMS de %{community}" # MT

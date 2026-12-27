@@ -20,6 +20,18 @@ en:
       failed_html: "The carriers didn't approve your registration. Please contact %{support} so we can sort it out."
       # The link text in failed_html.
       support_link: "Gather support"
+    registration_mailer:
+      approved:
+        subject: "Texting is ready for %{community}"
+        intro: "The carriers have approved texting for %{community}, and your community's texting number is ready."
+        number: "Your texting number: %{number}"
+        settings: "See your texting settings:"
+      failed:
+        subject: "Texting setup for %{community} wasn't approved"
+        intro: "The carriers didn't approve the texting registration for %{community}."
+        reason: "The reason they gave: %{reason}"
+        support: "Please get in touch with Gather support so we can sort it out: %{url}"
+        settings: "See your texting settings:"
     programs:
       show:
         title: "%{community} Texts"

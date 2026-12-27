@@ -32,6 +32,18 @@ fi:
       failed_html: "Operaattorit eivät hyväksyneet rekisteröintiäsi. Ota yhteyttä %{support}, niin selvitämme asian." # MT
       # The link text in failed_html.
       support_link: "Gatherin tukeen" # MT
+    registration_mailer:
+      approved:
+        subject: "Tekstiviestit ovat valmiina: %{community}" # MT
+        intro: "Operaattorit ovat hyväksyneet tekstiviestit yhteisölle %{community}, ja yhteisösi tekstiviestinumero on valmis." # MT
+        number: "Tekstiviestinumerosi: %{number}" # MT
+        settings: "Katso tekstiviestiasetuksesi:" # MT
+      failed:
+        subject: "Yhteisön %{community} tekstiviestien käyttöönottoa ei hyväksytty" # MT
+        intro: "Operaattorit eivät hyväksyneet yhteisön %{community} tekstiviestirekisteröintiä." # MT
+        reason: "Heidän antamansa syy: %{reason}" # MT
+        support: "Ota yhteyttä Gatherin tukeen, niin selvitetään asia: %{url}" # MT
+        settings: "Katso tekstiviestiasetuksesi:" # MT
     programs:
       show:
         title: "Yhteisön %{community} tekstiviestit" # MT

@@ -45,7 +45,8 @@ describe Messaging::NumberProvisioner do
       expect(client).to receive(:number_campaign).with("+16075550100")
         .and_return("assignmentStatus" => "ASSIGNED")
 
-      provisioner.advance
+      expect { provisioner.advance }
+        .to have_enqueued_job(Messaging::RegistrationNoticeJob).with(registration.id, "approved")
 
       registration.reload
       expect(registration).to be_approved

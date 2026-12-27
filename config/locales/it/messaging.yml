@@ -33,6 +33,18 @@ it:
       failed_html: "Gli operatori non hanno approvato la tua registrazione. Contatta l'%{support} così possiamo risolvere il problema." # MT
       # The link text in failed_html.
       support_link: "assistenza di Gather" # MT
+    registration_mailer:
+      approved:
+        subject: "Gli SMS sono pronti per %{community}" # MT
+        intro: "Gli operatori hanno approvato gli SMS per %{community} e il numero SMS della tua comunità è pronto." # MT
+        number: "Il tuo numero SMS: %{number}" # MT
+        settings: "Vedi le tue impostazioni SMS:" # MT
+      failed:
+        subject: "La configurazione degli SMS di %{community} non è stata approvata" # MT
+        intro: "Gli operatori non hanno approvato la registrazione SMS di %{community}." # MT
+        reason: "Il motivo indicato: %{reason}" # MT
+        support: "Contatta l'assistenza di Gather così possiamo risolvere il problema: %{url}" # MT
+        settings: "Vedi le tue impostazioni SMS:" # MT
     programs:
       show:
         title: "SMS di %{community}" # MT

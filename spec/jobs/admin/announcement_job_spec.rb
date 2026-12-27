@@ -105,15 +105,32 @@ describe Admin::AnnouncementJob do
       end
     end
 
-    it "stops and marks the announcement as an error, keeping the forum post's link" do
-      expect(Gather::ErrorReporter.instance).to receive(:report)
+    it "reports it and keeps sending to everyone else, noting the failure" do
+      expect(Gather::ErrorReporter.instance).to receive(:report).once
+      perform_job
+      announcement.reload
+      expect(announcement).to be_sent
+      expect(announcement.sent_at).to be_present
+      expect(announcement.recipient_count).to eq(2)
+      expect(announcement.error_message)
+        .to match(/\A1 of 3 emails failed, to \S+@\S+: Net::SMTPFatalError: 550 rejected\z/)
+      expect(announcement.forum_post_url).to eq("https://forum.example.com/t/maintenance/42")
+    end
+  end
+
+  context "when every email fails" do
+    before do
+      allow_any_instance_of(Mail::Message).to receive(:deliver).and_raise(Net::SMTPFatalError, "550 rejected")
+    end
+
+    it "marks the announcement as an error, since the mail setup is probably broken" do
+      expect(Gather::ErrorReporter.instance).to receive(:report).exactly(3).times
       perform_job
       announcement.reload
       expect(announcement).to be_error
-      expect(announcement.recipient_count).to eq(1)
-      expect(announcement.error_message)
-        .to match(/failed after 1 of 3 were sent: Net::SMTPFatalError: 550 rejected/)
-      expect(announcement.forum_post_url).to eq("https://forum.example.com/t/maintenance/42")
+      expect(announcement.sent_at).to be_nil
+      expect(announcement.recipient_count).to eq(0)
+      expect(announcement.error_message).to start_with("3 of 3 emails failed. The first, to ")
     end
   end
 

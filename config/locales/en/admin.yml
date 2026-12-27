@@ -244,7 +244,10 @@ en:
         # Stands in for the settings link in previews, since each person gets their own.
         settings_link_placeholder: "[each person's own link]"
       errors:
-        email: "Email to %{email} failed after %{sent} of %{total} were sent: %{error}"
+        # Only the first failure is shown; Sentry has them all.
+        email:
+          one: "%{count} of %{total} emails failed, to %{email}: %{error}"
+          other: "%{count} of %{total} emails failed. The first, to %{email}: %{error}"
         forum: "Forum post failed: %{error}"
       form:
         intro_html: "Announcements are emailed to the active Gather users with the roles you choose below, and posted to the support forum %{link} under your username. Use them only for important matters. People can turn off announcements about changes in Gather functionality, but not ones about legal matters."

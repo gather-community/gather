@@ -15,14 +15,12 @@
         <td><%= registration.failure_reason %></td>
       </tr>
     <% end %>
-    <tr>
-      <td><%= t(".organization") %></td>
-      <td><%= registration.legal_name %></td>
-    </tr>
-    <tr>
-      <td><%= t(".entity_type") %></td>
-      <td><%= registration.entity_type_label %></td>
-    </tr>
+    <% registration.detail_rows.each do |label, value| %>
+      <tr>
+        <td><%= label %></td>
+        <td><%= value %></td>
+      </tr>
+    <% end %>
     <% if registration.submitted_on %>
       <tr>
         <td><%= t(".submitted_on") %></td>

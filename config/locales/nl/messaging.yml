@@ -100,8 +100,7 @@ nl:
         title: "Sms" # MT
         status: "Status" # MT
         failure_reason: "Reden" # MT
-        organization: "Organisatie" # MT
-        entity_type: "Type" # MT
+        address: "Adres" # MT
         submitted_on: "Ingediend" # MT
         approved_on: "Goedgekeurd" # MT
         balance: "Berichtentegoed" # MT

@@ -100,8 +100,7 @@ fr:
         title: "SMS" # MT
         status: "État" # MT
         failure_reason: "Motif" # MT
-        organization: "Organisation" # MT
-        entity_type: "Type" # MT
+        address: "Adresse" # MT
         submitted_on: "Soumis" # MT
         approved_on: "Approuvé" # MT
         balance: "Solde de messagerie" # MT

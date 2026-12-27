@@ -99,8 +99,7 @@ de:
         title: "SMS" # MT
         status: "Status" # MT
         failure_reason: "Grund" # MT
-        organization: "Organisation" # MT
-        entity_type: "Art" # MT
+        address: "Adresse" # MT
         submitted_on: "Eingereicht" # MT
         approved_on: "Genehmigt" # MT
         balance: "Nachrichtenguthaben" # MT

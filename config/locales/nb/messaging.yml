@@ -100,8 +100,7 @@ nb:
         title: "SMS" # MT
         status: "Status" # MT
         failure_reason: "Årsak" # MT
-        organization: "Organisasjon" # MT
-        entity_type: "Type" # MT
+        address: "Adresse" # MT
         submitted_on: "Sendt inn" # MT
         approved_on: "Godkjent" # MT
         balance: "Meldingssaldo" # MT

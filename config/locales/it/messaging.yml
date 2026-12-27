@@ -100,8 +100,7 @@ it:
         title: "SMS" # MT
         status: "Stato" # MT
         failure_reason: "Motivo" # MT
-        organization: "Organizzazione" # MT
-        entity_type: "Tipo" # MT
+        address: "Indirizzo" # MT
         submitted_on: "Inviato" # MT
         approved_on: "Approvato" # MT
         balance: "Saldo messaggistica" # MT

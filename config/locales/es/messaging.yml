@@ -99,8 +99,7 @@ es:
         title: "SMS" # MT
         status: "Estado" # MT
         failure_reason: "Motivo" # MT
-        organization: "Organización" # MT
-        entity_type: "Tipo" # MT
+        address: "Dirección" # MT
         submitted_on: "Enviado" # MT
         approved_on: "Aprobado" # MT
         balance: "Saldo de mensajería" # MT

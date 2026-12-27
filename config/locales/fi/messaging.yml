@@ -99,8 +99,7 @@ fi:
         title: "Tekstiviestit" # MT
         status: "Tila" # MT
         failure_reason: "Syy" # MT
-        organization: "Organisaatio" # MT
-        entity_type: "Tyyppi" # MT
+        address: "Osoite" # MT
         submitted_on: "Lähetetty" # MT
         approved_on: "Hyväksytty" # MT
         balance: "Viestintäsaldo" # MT

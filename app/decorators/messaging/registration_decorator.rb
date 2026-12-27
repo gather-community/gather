@@ -64,6 +64,11 @@ module Messaging
       end
     end
 
+    def detail_label(attr)
+      return h.t("messaging.settings.show.address") if attr == :address
+      h.t("activemodel.attributes.messaging/registration.#{attr}")
+    end
+
     def progress_time(key)
       case key
       when :payment then paid_at
@@ -84,6 +89,39 @@ module Messaging
     end
 
     public
+
+    # The details given at setup, as [label, value] for the settings page, labeled as on the setup form.
+    # Blank optional ones are left out.
+    def detail_rows
+      {
+        legal_name: legal_name,
+        display_name: display_name,
+        community_website: community_website_link,
+        entity_type: entity_type_label,
+        ein: ein,
+        address: address,
+        email: email,
+        phone: formatted_phone,
+        message_prefix: message_prefix,
+        area_code: area_code
+      }.filter_map do |attr, value|
+        next if value.blank?
+        [detail_label(attr), value]
+      end
+    end
+
+    def formatted_phone
+      phone&.phony_formatted(format: :national)
+    end
+
+    # The brand's mailing address, as the carriers have it (US only).
+    def address
+      h.safe_join([street, "#{city}, #{state} #{postal_code}"], h.tag.br)
+    end
+
+    def community_website_link
+      h.link_to(community_website, community_website, rel: "noopener") if community_website.present?
+    end
 
     def entity_type_label
       h.t("simple_form.options.messaging_registration.entity_type.#{entity_type}")

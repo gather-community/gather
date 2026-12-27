@@ -100,8 +100,7 @@ sv:
         title: "Sms" # MT
         status: "Status" # MT
         failure_reason: "Orsak" # MT
-        organization: "Organisation" # MT
-        entity_type: "Typ" # MT
+        address: "Adress" # MT
         submitted_on: "Skickad" # MT
         approved_on: "Godkänd" # MT
         balance: "Meddelandesaldo" # MT

@@ -119,19 +119,21 @@ module Admin
       [body.rstrip, email_footer].join("\n\n")
     end
 
-    # What's added below the body in the email: the signature, a link to the forum post, and why the
-    # person is getting it. Before it's sent there's no post yet, so it says where the link will go.
-    # The mailer layout adds a link to the person's notification settings after this.
+    # What's added below the body in the email: the signature, then after a "-- " line (the usual mark
+    # for where an email's footer starts) a link to the forum post and why the person is getting it.
+    # Before it's sent there's no post yet, so it says where the link will go. The mailer layout adds a
+    # link to the person's notification settings after this, without a "-- " of its own (see
+    # AnnouncementMailer).
     def email_footer
       link = forum_post_url || email_t("forum_link_placeholder")
-      [signature_line, email_t("forum_link", url: link), email_t("why.#{kind}")].join("\n\n")
+      footnotes = [email_t("forum_link", url: link), email_t("why.#{kind}")].join("\n\n")
+      "#{signature_line}\n-- \n#{footnotes}"
     end
 
     # The line the mailer layout adds below email_footer, linking to the person's notification settings.
     # Each person gets their own link, so previews show where it goes.
     def settings_footer_preview
-      "-- \n" + I18n.t("layouts.mailer.notification_settings", url: email_t("settings_link_placeholder"),
-        locale: :en)
+      I18n.t("layouts.mailer.notification_settings", url: email_t("settings_link_placeholder"), locale: :en)
     end
 
     # The forum post's text: the body and the signature. The forum link and why-you're-getting-this note

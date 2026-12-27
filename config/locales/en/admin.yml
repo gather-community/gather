@@ -218,9 +218,6 @@ en:
         other: "%{count} people (%{roles})"
       all_users: "All users"
       to_test: "Only you (%{email}), because this is test mode"
-      kinds:
-        functionality: "Changes in Gather functionality"
-        legal: "Privacy policy, terms of use, or other legal matters"
       statuses:
         draft: "Draft"
         pending: "Sending"
@@ -233,7 +230,7 @@ en:
         # Added to the subject of an announcement sent in test mode.
         test_subject: "[TEST] %{subject}"
         # The sign-off below the body, e.g. "-- Tom S. for the Gather team".
-        signature: "-- %{name} for the Gather team"
+        signature: "↳ %{name} for the Gather team"
         forum_link: "This announcement is viewable on the support forum at %{url}"
         # Stands in for the forum post's URL in the preview, since the post is made when sending.
         forum_link_placeholder: "[link to the forum post, added when sent]"

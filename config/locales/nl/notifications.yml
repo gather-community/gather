@@ -34,7 +34,7 @@ nl:
         statement_notice: "Afschriften" # MT
         gdrive_migration_request: "Verzoeken om te helpen de Google Drive-bestanden van mijn gemeenschap te verplaatsen" # MT
         community_inactivity: "Waarschuwingen dat mijn gemeenschap wegens inactiviteit verwijderd kan worden" # MT
-        gather_functionality: "Belangrijke aankondigingen over wijzigingen in de functies van Gather" # MT
+        gather_functionality: "Wijzigingen in de functies van Gather die gevolgen voor je kunnen hebben" # MT
         gather_legal: "Wijzigingen in het privacybeleid, de gebruiksvoorwaarden of andere juridische zaken" # MT
       show:
         title: "Meldingen" # MT

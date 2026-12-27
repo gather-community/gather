@@ -50,6 +50,10 @@ module Admin
       @announcement.recipient_roles = roles
     end
 
+    def all_users?
+      recipient_roles.include?(Announcement::ALL_USERS)
+    end
+
     # Ignores a value that isn't a kind, which would otherwise raise.
     def kind=(value)
       @announcement.kind = value if Announcement.kinds.key?(value.to_s)

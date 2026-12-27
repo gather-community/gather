@@ -33,10 +33,10 @@ describe "admin announcements" do
     expect(page).to have_content("The gray text is added below the body in the email.")
 
     # The gray box shows what the email adds for the chosen type, and switches with it.
-    expect(page).to have_checked_field("Changes in Gather functionality")
+    expect(page).to have_checked_field("Changes in Gather functionality that might affect you")
     expect(page).to have_css(".announcement-footer-preview", visible: true,
       text: "turn them off in your notification settings")
-    choose("Privacy policy, terms of use, or other legal matters")
+    choose("Updates to privacy policy, terms of use, or other legal matters")
     expect(page).to have_css(".announcement-footer-preview", visible: true, text: "can't be turned off")
     expect(page).not_to have_css(".announcement-footer-preview", visible: true,
       text: "turn them off in your notification settings")
@@ -53,12 +53,12 @@ describe "admin announcements" do
       expect(page).to have_content(Settings.email.from)
       expect(page).to have_content("Upgrade on Saturday")
       expect(page).to have_content("We're upgrading Gather on Saturday morning.")
-      expect(page).to have_content("-- Ada L. for the Gather team")
+      expect(page).to have_content("↳ Ada L. for the Gather team")
       expect(page)
         .to have_content("viewable on the support forum at [link to the forum post, added when sent]")
       expect(page).to have_content("can't be turned off")
       expect(page).to have_content("Gather notification settings: [each person's own link]")
-      expect(page).to have_content("Privacy policy, terms of use, or other legal matters")
+      expect(page).to have_content("Updates to privacy policy, terms of use, or other legal matters")
     end
 
     click_link("Make Changes")
@@ -112,6 +112,34 @@ describe "admin announcements" do
     click_button("Preview Message")
     expect(page).to have_content("1 person (Biller)")
     expect(Admin::Announcement.last.recipient_roles).to eq(%w[biller])
+  end
+
+  scenario "All users checks every role", js: true do
+    roles = ["Super Admin (1)", "Cluster Admin (1)", "Admin (1)", "Biller (0)", "Wikiist (0)"]
+    visit(new_admin_announcement_path)
+    check("All users (3)")
+    roles.each { |role| expect(page).to have_checked_field(role) }
+
+    # Unchecking a role means it's no longer everyone.
+    uncheck("Biller (0)")
+    expect(page).to have_unchecked_field("All users (3)")
+    expect(page).to have_checked_field("Admin (1)")
+
+    check("All users (3)")
+    uncheck("All users (3)")
+    roles.each { |role| expect(page).to have_unchecked_field(role) }
+
+    check("All users (3)")
+    fill_in("Subject", with: "News for everyone")
+    fill_in("Body", with: "Gather has a new look this week.")
+    click_button("Preview Message")
+    expect(page).to have_content("3 people (All users)")
+    expect(Admin::Announcement.last.recipient_roles).to eq(%w[all_users])
+
+    # Coming back to the form shows every box checked, as it was left.
+    click_link("Make Changes")
+    expect(page).to have_checked_field("All users (3)")
+    roles.each { |role| expect(page).to have_checked_field(role) }
   end
 
   scenario "test mode" do

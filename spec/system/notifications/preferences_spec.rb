@@ -24,7 +24,7 @@ describe "notification preferences", js: true do
     # Announcements from the Gather team, in their own section after Community: everyone gets them, and
     # only the functionality ones can be turned off.
     expect(page).to have_css("h3", text: "Gather")
-    expect(page).to have_checked_field("Important announcements about changes in Gather functionality")
+    expect(page).to have_checked_field("Changes in Gather functionality that might affect you")
     expect(page).to have_checked_field("Updates to privacy policy, terms of use, or other legal matters",
       disabled: true)
 

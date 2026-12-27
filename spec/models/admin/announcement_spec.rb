@@ -17,15 +17,15 @@ describe Admin::Announcement do
   describe "#email_body" do
     it "has the body, the signature, the forum link and why the person is getting it" do
       announcement.forum_post_url = "https://forum.example.com/t/big-news/42"
-      expect(announcement.email_body).to eq(<<~TEXT.chomp)
-        Hello admins.
-
-        -- Tom S. for the Gather team
-
-        This announcement is viewable on the support forum at https://forum.example.com/t/big-news/42
-
-        You are receiving this message because you have a Gather account. To stop receiving announcements about changes in Gather functionality, turn them off in your notification settings.
-      TEXT
+      # The "-- " line, with its trailing space, marks where the footer starts.
+      expect(announcement.email_body).to eq(
+        "Hello admins.\n\n" \
+        "↳ Tom S. for the Gather team\n" \
+        "-- \n" \
+        "This announcement is viewable on the support forum at https://forum.example.com/t/big-news/42\n\n" \
+        "You are receiving this message because you have a Gather account. To stop receiving " \
+        "announcements about changes in Gather functionality, turn them off in your notification settings."
+      )
     end
 
     it "says legal notices can't be turned off" do
@@ -43,7 +43,7 @@ describe Admin::Announcement do
   describe "#settings_footer_preview" do
     it "shows the settings link the mailer layout adds, with a placeholder for each person's link" do
       expect(announcement.settings_footer_preview)
-        .to eq("-- \nGather notification settings: [each person's own link]")
+        .to eq("Gather notification settings: [each person's own link]")
     end
   end
 
@@ -57,7 +57,7 @@ describe Admin::Announcement do
 
   describe "#forum_body" do
     it "has the body and signature but not the opt-out note" do
-      expect(announcement.forum_body).to eq("Hello admins.\n\n-- Tom S. for the Gather team")
+      expect(announcement.forum_body).to eq("Hello admins.\n\n↳ Tom S. for the Gather team")
     end
   end
 

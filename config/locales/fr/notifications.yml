@@ -34,7 +34,7 @@ fr:
         statement_notice: "Relevés de compte" # MT
         gdrive_migration_request: "Demandes d'aide pour déplacer les fichiers Google Drive de ma communauté" # MT
         community_inactivity: "Avertissements indiquant que ma communauté pourrait être supprimée pour inactivité" # MT
-        gather_functionality: "Annonces importantes sur les changements apportés aux fonctionnalités de Gather" # MT
+        gather_functionality: "Changements apportés aux fonctionnalités de Gather qui pourraient vous concerner" # MT
         gather_legal: "Mises à jour de la politique de confidentialité, des conditions d'utilisation ou d'autres questions juridiques" # MT
       show:
         title: "Notifications" # MT

@@ -34,7 +34,7 @@ it:
         statement_notice: "Estratti conto" # MT
         gdrive_migration_request: "Richieste di aiuto per spostare i file di Google Drive della mia comunità" # MT
         community_inactivity: "Avvisi che la mia comunità potrebbe essere eliminata per inattività" # MT
-        gather_functionality: "Annunci importanti sulle modifiche alle funzionalità di Gather" # MT
+        gather_functionality: "Modifiche alle funzionalità di Gather che potrebbero riguardarti" # MT
         gather_legal: "Aggiornamenti all'informativa sulla privacy, ai termini di utilizzo o ad altre questioni legali" # MT
       show:
         title: "Notifiche" # MT

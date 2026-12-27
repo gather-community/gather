@@ -2,6 +2,12 @@
 
 module Admin
   class AnnouncementDecorator < ApplicationDecorator
+    # A kind's label is its notification preference's label, so the form and the notification settings
+    # page call it the same thing.
+    def self.kind_label(kind)
+      I18n.t("notifications.preferences.kinds.#{Announcement::NOTIFICATION_KINDS.fetch(kind.to_s)}")
+    end
+
     delegate_all
 
     STATUS_LABEL_CLASSES = {draft: "default", pending: "info", sent: "success", error: "danger"}.freeze
@@ -26,7 +32,7 @@ module Admin
     end
 
     def kind_text
-      h.t("admin.announcements.kinds.#{kind}")
+      self.class.kind_label(kind)
     end
 
     # [label, value] pairs for the To checkboxes, e.g. "Admin (12)". `counts` is
@@ -40,7 +46,7 @@ module Admin
 
     # [label, value] pairs for the Type radio buttons.
     def kind_options
-      Announcement.kinds.keys.map { |kind| [h.t("admin.announcements.kinds.#{kind}"), kind] }
+      Announcement.kinds.keys.map { |kind| [self.class.kind_label(kind), kind] }
     end
 
     # Everything the email adds below the body if the announcement were of the given kind, for the form.

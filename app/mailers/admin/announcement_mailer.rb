@@ -24,6 +24,8 @@ module Admin
     def announce(announcement)
       @announcement = announcement
       @community = recipient.community
+      # The announcement's own footer already starts with a "-- " line, so the layout doesn't add another.
+      @footer_started = true
       I18n.with_locale(:en) do
         mail(to: recipient, subject: announcement.full_subject, template_name: "announcement")
       end

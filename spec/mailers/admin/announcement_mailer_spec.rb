@@ -17,13 +17,16 @@ describe Admin::AnnouncementMailer do
     expect(mail.subject).to eq("Upgrade on Saturday")
     body = mail.body.encoded
     expect(body).to include("Hello.")
-    expect(body).to include("-- Tom S. for the Gather team")
+    expect(body).to include("↳ Tom S. for the Gather team\n-- \n")
     expect(body).to include("viewable on the support forum at https://forum.example.com/t/upgrade/42")
     expect(body).to include("turn them off in your notification settings")
   end
 
   it "is a configurable notification, with a settings link and a one-click unsubscribe" do
-    expect(mail.body.encoded).to include("Gather notification settings: ")
+    # The settings link follows the announcement's own footer, with no second "-- " line.
+    expect(mail.body.encoded)
+      .to include("turn them off in your notification settings.\n\nGather notification settings: ")
+    expect(mail.body.encoded.scan(/^-- $/).size).to eq(1)
     expect(mail.header["List-Unsubscribe"]).to be_present
   end
 

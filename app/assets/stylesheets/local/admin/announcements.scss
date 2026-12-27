@@ -11,6 +11,17 @@
     }
   }
 
+  // The To checkboxes, in three columns, read down each one.
+  .admin_announcement_recipient_roles .control-wrapper {
+    columns: 3;
+
+    .checkbox {
+      display: block;
+      margin: 0 0 5px;
+      break-inside: avoid;
+    }
+  }
+
   // form-control-static pads the top to line up with a text box, but these form labels have no top
   // padding, so the value sat 7px below its label.
   .announcement-to {

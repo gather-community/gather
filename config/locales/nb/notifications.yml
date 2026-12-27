@@ -34,7 +34,7 @@ nb:
         statement_notice: "Kontoutskrifter" # MT
         gdrive_migration_request: "Forespørsler om å hjelpe til med å flytte Google Drive-filene til fellesskapet mitt" # MT
         community_inactivity: "Advarsler om at fellesskapet mitt kan bli slettet på grunn av inaktivitet" # MT
-        gather_functionality: "Viktige kunngjøringer om endringer i funksjonene i Gather" # MT
+        gather_functionality: "Endringer i funksjonene i Gather som kan påvirke deg" # MT
         gather_legal: "Endringer i personvernerklæringen, bruksvilkårene eller andre juridiske forhold" # MT
       show:
         title: "Varsler" # MT

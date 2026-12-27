@@ -13,8 +13,12 @@
       <% end %>
     <% else %>
       <%# Counts are before opt-outs and shared addresses are merged; the preview gives the exact count. %>
+      <%# "All users" checks every box, so the boxes show it even before the JS runs. %>
       <%= f.input :recipient_roles, as: :check_boxes,
-            collection: form.announcement.decorate.recipient_role_options(role_counts) %>
+            collection: form.announcement.decorate.recipient_role_options(role_counts),
+            checked: form.all_users? ? Admin::Announcement::RECIPIENT_ROLE_OPTIONS : form.recipient_roles,
+            input_html: {data: {admin__announcement_form_target: "role",
+                                action: "change->admin--announcement-form#toggleRole"}} %>
     <% end %>
     <%= f.input :kind, as: :radio_buttons, include_blank: false,
           collection: form.announcement.decorate.kind_options,

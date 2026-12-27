@@ -62,16 +62,21 @@ en:
         steps:
           payment:
             name: "Payment"
-            wait: "Instant by card, up to 4 business days by bank"
+            # Only shown while a bank payment clears: a card payment settles at once.
+            wait: "Up to 4 business days"
+            done_on: "Paid %{date}"
           brand:
             name: "Organization Verification"
             wait: "Usually minutes, up to 2 days"
+            done_on: "Verified %{date}"
           campaign:
             name: "Carrier Review"
             wait: "Usually 1 to 3 weeks"
+            done_on: "Approved %{date}"
           approved:
             name: "Approved"
             wait: "Ready to send texts"
+            done_on: "Ready since %{date}"
         # For screen readers, after each step's name.
         states:
           done: "Done"

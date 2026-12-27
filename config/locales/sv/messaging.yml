@@ -75,16 +75,21 @@ sv:
         steps:
           payment:
             name: "Betalning" # MT
-            wait: "Direkt med kort, upp till 4 bankdagar från ett bankkonto" # MT
+            # Only shown while a bank payment clears: a card payment settles at once.
+            wait: "Upp till 4 bankdagar" # MT
+            done_on: "Betalt %{date}" # MT
           brand:
             name: "Verifiering av organisationen" # MT
             wait: "Oftast några minuter, upp till 2 dagar" # MT
+            done_on: "Verifierat %{date}" # MT
           campaign:
             name: "Granskning av operatörerna" # MT
             wait: "Oftast 1 till 3 veckor" # MT
+            done_on: "Godkänt %{date}" # MT
           approved:
             name: "Godkänt" # MT
             wait: "Redo att skicka sms" # MT
+            done_on: "Klart sedan %{date}" # MT
         # For screen readers, after each step's name.
         states:
           done: "Klart" # MT

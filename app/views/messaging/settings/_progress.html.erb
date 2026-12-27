@@ -14,7 +14,7 @@
         <% end %>
       </span>
       <span class="messaging-progress-name"><%= t(".steps.#{step.key}.name") %></span>
-      <span class="messaging-progress-wait"><%= t(".steps.#{step.key}.wait") %></span>
+      <span class="messaging-progress-wait"><%= registration.progress_note(step) %></span>
       <span class="sr-only"><%= t(".states.#{step.state}") %></span>
     </li>
   <% end %>

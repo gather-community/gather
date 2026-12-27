@@ -75,16 +75,21 @@ it:
         steps:
           payment:
             name: "Pagamento" # MT
-            wait: "Immediato con carta, fino a 4 giorni lavorativi da un conto bancario" # MT
+            # Only shown while a bank payment clears: a card payment settles at once.
+            wait: "Fino a 4 giorni lavorativi" # MT
+            done_on: "Pagato il %{date}" # MT
           brand:
             name: "Verifica dell'organizzazione" # MT
             wait: "Di solito pochi minuti, fino a 2 giorni" # MT
+            done_on: "Verificato il %{date}" # MT
           campaign:
             name: "Revisione degli operatori" # MT
             wait: "Di solito da 1 a 3 settimane" # MT
+            done_on: "Approvato il %{date}" # MT
           approved:
             name: "Approvato" # MT
             wait: "Pronto per inviare SMS" # MT
+            done_on: "Pronto dal %{date}" # MT
         # For screen readers, after each step's name.
         states:
           done: "Fatto" # MT

@@ -74,16 +74,21 @@ fi:
         steps:
           payment:
             name: "Maksu" # MT
-            wait: "Heti kortilla, enintään 4 arkipäivää pankkitililtä" # MT
+            # Only shown while a bank payment clears: a card payment settles at once.
+            wait: "Enintään 4 arkipäivää" # MT
+            done_on: "Maksettu %{date}" # MT
           brand:
             name: "Organisaation vahvistus" # MT
             wait: "Yleensä minuutteja, enintään 2 päivää" # MT
+            done_on: "Vahvistettu %{date}" # MT
           campaign:
             name: "Operaattoreiden tarkastus" # MT
             wait: "Yleensä 1–3 viikkoa" # MT
+            done_on: "Hyväksytty %{date}" # MT
           approved:
             name: "Hyväksytty" # MT
             wait: "Valmis lähettämään tekstiviestejä" # MT
+            done_on: "Valmis %{date} alkaen" # MT
         # For screen readers, after each step's name.
         states:
           done: "Valmis" # MT

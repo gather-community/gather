@@ -71,6 +71,7 @@ module Messaging
           (brand["status"] == "OK" && brand["identityStatus"] == "UNVERIFIED")
         fail_with(brand["failureReasons"].presence || brand["identityStatus"])
       elsif brand["status"] == "OK" && VERIFIED_IDENTITIES.include?(brand["identityStatus"])
+        registration.update!(brand_verified_at: Time.current) if registration.brand_verified_at.nil?
         submit_campaign
       end
     end

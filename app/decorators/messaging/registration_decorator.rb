@@ -40,6 +40,18 @@ module Messaging
       end
     end
 
+    # What's shown under a step: when it finished, once it's done, or else its usual wait. (A card
+    # payment settles at once or fails, so payment is only the current step while a bank payment clears.)
+    # A done step with no date recorded (verified before brand_verified_at existed) shows nothing.
+    def progress_note(step)
+      if step.state == :done
+        time = progress_time(step.key)
+        h.t("messaging.settings.progress.steps.#{step.key}.done_on", date: h.l(time.to_date)) if time
+      else
+        h.t("messaging.settings.progress.steps.#{step.key}.wait")
+      end
+    end
+
     private
 
     def current_progress_step
@@ -52,8 +64,16 @@ module Messaging
       end
     end
 
+    def progress_time(key)
+      case key
+      when :payment then paid_at
+      when :brand then brand_verified_at
+      when :campaign, :approved then approved_at
+      end
+    end
+
     def brand_verified?
-      telnyx_campaign_id.present? ||
+      brand_verified_at.present? || telnyx_campaign_id.present? ||
         RegistrationSubmitter::VERIFIED_IDENTITIES.include?(brand_identity_status)
     end
 

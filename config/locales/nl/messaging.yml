@@ -75,16 +75,21 @@ nl:
         steps:
           payment:
             name: "Betaling" # MT
-            wait: "Direct met een kaart, tot 4 werkdagen vanaf een bankrekening" # MT
+            # Only shown while a bank payment clears: a card payment settles at once.
+            wait: "Tot 4 werkdagen" # MT
+            done_on: "Betaald op %{date}" # MT
           brand:
             name: "Controle van de organisatie" # MT
             wait: "Meestal een paar minuten, tot 2 dagen" # MT
+            done_on: "Gecontroleerd op %{date}" # MT
           campaign:
             name: "Beoordeling door de providers" # MT
             wait: "Meestal 1 tot 3 weken" # MT
+            done_on: "Goedgekeurd op %{date}" # MT
           approved:
             name: "Goedgekeurd" # MT
             wait: "Klaar om sms'jes te versturen" # MT
+            done_on: "Klaar sinds %{date}" # MT
         # For screen readers, after each step's name.
         states:
           done: "Klaar" # MT

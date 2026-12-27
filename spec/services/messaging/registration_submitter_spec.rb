@@ -76,6 +76,7 @@ describe Messaging::RegistrationSubmitter do
       registration.reload
       expect(registration).to be_campaign_pending
       expect(registration.telnyx_campaign_id).to eq("c1")
+      expect(registration.brand_verified_at).to be_present
       expect(registration.campaign_version).to eq(1)
       expect(balance_cents).to eq(-1500 - 450)
     end

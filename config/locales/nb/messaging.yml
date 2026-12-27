@@ -75,16 +75,21 @@ nb:
         steps:
           payment:
             name: "Betaling" # MT
-            wait: "Umiddelbart med kort, opptil 4 virkedager fra bankkonto" # MT
+            # Only shown while a bank payment clears: a card payment settles at once.
+            wait: "Opptil 4 virkedager" # MT
+            done_on: "Betalt %{date}" # MT
           brand:
             name: "Bekreftelse av organisasjonen" # MT
             wait: "Vanligvis minutter, opptil 2 dager" # MT
+            done_on: "Bekreftet %{date}" # MT
           campaign:
             name: "Gjennomgang hos operatørene" # MT
             wait: "Vanligvis 1 til 3 uker" # MT
+            done_on: "Godkjent %{date}" # MT
           approved:
             name: "Godkjent" # MT
             wait: "Klar til å sende SMS" # MT
+            done_on: "Klar siden %{date}" # MT
         # For screen readers, after each step's name.
         states:
           done: "Ferdig" # MT

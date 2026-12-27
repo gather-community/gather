@@ -3,6 +3,33 @@
 require "rails_helper"
 
 describe Messaging::RegistrationDecorator do
+  describe "#progress_note" do
+    let(:paid) { Time.zone.parse("2026-12-01 12:00") }
+    let(:verified) { Time.zone.parse("2026-12-02 12:00") }
+    let(:approved) { Time.zone.parse("2026-12-20 12:00") }
+
+    def notes(**attrs)
+      registration = build(:messaging_registration, **attrs).decorate
+      registration.progress_steps.map { |step| registration.progress_note(step) }
+    end
+
+    it "shows when each finished step was done, and the usual wait for the rest" do
+      expect(notes(status: "campaign_pending", paid_at: paid, brand_verified_at: verified))
+        .to eq(["Paid Dec 01 2026", "Verified Dec 02 2026", "Usually 1 to 3 weeks", "Ready to send texts"])
+      expect(notes(status: "approved", paid_at: paid, brand_verified_at: verified, approved_at: approved))
+        .to eq(["Paid Dec 01 2026", "Verified Dec 02 2026", "Approved Dec 20 2026",
+          "Ready since Dec 20 2026"])
+    end
+
+    it "shows the bank wait while payment is still clearing" do
+      expect(notes(status: "awaiting_payment").first).to eq("Up to 4 business days")
+    end
+
+    it "shows nothing for a finished step with no date recorded" do
+      expect(notes(status: "campaign_pending", paid_at: paid, telnyx_campaign_id: "c1")[1]).to be_nil
+    end
+  end
+
   describe "#progress_steps" do
     def states(**attrs)
       build(:messaging_registration, **attrs).decorate.progress_steps.to_h { |s| [s.key, s.state] }

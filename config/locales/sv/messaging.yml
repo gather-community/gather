@@ -19,6 +19,7 @@ sv:
       submitting: "Skickas" # MT
       brand_pending: "Din organisation verifieras" # MT
       campaign_pending: "Granskas av operatörerna" # MT
+      number_pending: "Numret förbereds" # MT
       approved: "Godkänd" # MT
       failed: "Avslagen" # MT
     registration_explanations:
@@ -27,7 +28,8 @@ sv:
       submitting: "Din betalning gick igenom, och vi skickar din registrering till operatörerna." # MT
       brand_pending: "Vi har registrerat din organisation hos operatörerna, och de verifierar den nu. Det tar oftast några minuter, men kan ta en eller två dagar." # MT
       campaign_pending: "Operatörerna granskar ditt sms-program. Det tar oftast 1 till 3 veckor. Vi skickar ett mejl till dig när de är klara." # MT
-      approved: "Operatörerna har godkänt ditt sms-program." # MT
+      number_pending: "Operatörerna har godkänt ditt sms-program. Vi gör i ordning gemenskapens sms-nummer, vilket brukar ta några minuter." # MT
+      approved: "Operatörerna har godkänt ditt sms-program, och gemenskapens sms-nummer är klart." # MT
       failed_html: "Operatörerna godkände inte din registrering. Kontakta %{support} så att vi kan reda ut det." # MT
       # The link text in failed_html.
       support_link: "Gathers support" # MT
@@ -86,9 +88,9 @@ sv:
             name: "Granskning av operatörerna" # MT
             wait: "Oftast 1 till 3 veckor" # MT
             done_on: "Godkänt %{date}" # MT
-          approved:
-            name: "Godkänt" # MT
-            wait: "Redo att skicka sms" # MT
+          number:
+            name: "Telefonnummer" # MT
+            wait: "Brukar ta några minuter" # MT
             done_on: "Klart sedan %{date}" # MT
         # For screen readers, after each step's name.
         states:
@@ -101,6 +103,7 @@ sv:
         status: "Status" # MT
         failure_reason: "Orsak" # MT
         address: "Adress" # MT
+        texting_number: "Sms-nummer" # MT
         requested_area_code: "Önskat riktnummer" # MT
         balance: "Meddelandesaldo" # MT
         not_set_up: "Med sms kan din gemenskap skicka grupputskick och påminnelser om måltider, uppgifter och fakturering via sms. Det är inte konfigurerat än." # MT

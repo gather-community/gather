@@ -18,6 +18,7 @@ de:
       submitting: "Wird übermittelt" # MT
       brand_pending: "Organisation wird geprüft" # MT
       campaign_pending: "In Prüfung bei den Mobilfunkanbietern" # MT
+      number_pending: "Nummer wird eingerichtet" # MT
       approved: "Genehmigt" # MT
       failed: "Abgelehnt" # MT
     registration_explanations:
@@ -26,7 +27,8 @@ de:
       submitting: "Deine Zahlung ist eingegangen, und wir übermitteln deine Registrierung an die Mobilfunkanbieter." # MT
       brand_pending: "Wir haben deine Organisation bei den Mobilfunkanbietern registriert, und sie wird jetzt geprüft. Das dauert meist ein paar Minuten, kann aber auch ein bis zwei Tage dauern." # MT
       campaign_pending: "Die Mobilfunkanbieter prüfen dein SMS-Programm. Das dauert meist 1 bis 3 Wochen. Wir schicken dir eine E-Mail, sobald sie fertig sind." # MT
-      approved: "Die Mobilfunkanbieter haben dein SMS-Programm genehmigt." # MT
+      number_pending: "Die Mobilfunkanbieter haben dein SMS-Programm genehmigt. Wir richten gerade die SMS-Nummer deiner Gemeinschaft ein. Das dauert meist nur ein paar Minuten." # MT
+      approved: "Die Mobilfunkanbieter haben dein SMS-Programm genehmigt, und die SMS-Nummer deiner Gemeinschaft ist bereit." # MT
       failed_html: "Die Mobilfunkanbieter haben deine Registrierung nicht genehmigt. Bitte wende dich an den %{support}, damit wir das klären können." # MT
       # The link text in failed_html.
       support_link: "Gather-Support" # MT
@@ -85,9 +87,9 @@ de:
             name: "Prüfung durch die Mobilfunkanbieter" # MT
             wait: "Meist 1 bis 3 Wochen" # MT
             done_on: "Genehmigt am %{date}" # MT
-          approved:
-            name: "Genehmigt" # MT
-            wait: "Bereit zum Versenden von SMS" # MT
+          number:
+            name: "Telefonnummer" # MT
+            wait: "Meist ein paar Minuten" # MT
             done_on: "Bereit seit %{date}" # MT
         # For screen readers, after each step's name.
         states:
@@ -100,6 +102,7 @@ de:
         status: "Status" # MT
         failure_reason: "Grund" # MT
         address: "Adresse" # MT
+        texting_number: "SMS-Nummer" # MT
         requested_area_code: "Gewünschte Vorwahl" # MT
         balance: "Nachrichtenguthaben" # MT
         not_set_up: "Mit SMS kann deine Gemeinschaft Gruppenrundschreiben sowie Erinnerungen zu Mahlzeiten, Aufgaben und Abrechnungen per SMS verschicken. SMS sind noch nicht eingerichtet." # MT

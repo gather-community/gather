@@ -12,10 +12,14 @@ module Messaging
   #                      Telnyx until it does, because Telnyx bills us the moment we submit.
   #   brand_pending    - brand submitted; waiting for Telnyx to verify it.
   #   campaign_pending - campaign submitted; waiting for carrier review (days to weeks).
-  #   approved         - carriers approved the campaign.
+  #   number_pending   - carriers approved the campaign (approved_at); Gather is buying the community's
+  #                      number and linking it to the campaign (Messaging::NumberProvisioner).
+  #   approved         - the number is linked (number_ready_at), so the community can send texts.
   #   failed           - Telnyx or the carriers rejected the brand or campaign (see failure_reason).
+  #                      A problem getting the number doesn't fail the registration: it's Gather's to fix.
   class Registration < ApplicationRecord
-    STATUSES = %w[draft awaiting_payment brand_pending campaign_pending approved failed].freeze
+    STATUSES = %w[draft awaiting_payment brand_pending campaign_pending number_pending approved
+      failed].freeze
 
     # Public companies also need a stock symbol and exchange, which we don't ask for; sole proprietors
     # can't send on behalf of a community. Both are left out on purpose.

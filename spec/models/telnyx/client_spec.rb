@@ -32,6 +32,28 @@ describe Telnyx::Client do
     expect(client.campaign("c1")).to eq("campaignStatus" => "TCR_PENDING")
   end
 
+  it "unwraps the data of endpoints outside 10DLC" do
+    stub_request(:post, "#{base}/messaging_profiles")
+      .with(body: {name: "Sunny Hill", whitelisted_destinations: ["US"]}.to_json)
+      .to_return(**json(data: {id: "p1"}))
+    expect(client.create_messaging_profile(name: "Sunny Hill", whitelisted_destinations: ["US"]))
+      .to eq("id" => "p1")
+  end
+
+  it "searches available numbers with Telnyx's filter params" do
+    query = "filter%5Bcountry_code%5D=US&filter%5Bfeatures%5D%5B%5D=sms&filter%5Blimit%5D=1"
+    stub_request(:get, "#{base}/available_phone_numbers?#{query}")
+      .to_return(**json(data: [{phone_number: "+12055550100"}]))
+    expect(client.available_numbers(country_code: "US", features: ["sms"], limit: 1))
+      .to eq([{"phone_number" => "+12055550100"}])
+  end
+
+  it "gets a number's campaign link, escaping the plus sign" do
+    stub_request(:get, "#{base}/10dlc/phone_number_campaigns/%2B12055550100")
+      .to_return(**json(assignmentStatus: "ASSIGNED"))
+    expect(client.number_campaign("+12055550100")).to eq("assignmentStatus" => "ASSIGNED")
+  end
+
   it "raises with the status and body when Telnyx refuses a request" do
     stub_request(:post, "#{base}/10dlc/campaignBuilder").to_return(status: 422, body: '{"errors":[]}')
     expect { client.create_campaign(brandId: "b1") }.to raise_error(Telnyx::Client::RequestError) { |e|

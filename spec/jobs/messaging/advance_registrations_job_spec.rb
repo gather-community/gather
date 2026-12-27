@@ -9,6 +9,7 @@ describe Messaging::AdvanceRegistrationsJob do
     waiting = [
       create(:messaging_registration, status: "brand_pending", community: create(:community)),
       create(:messaging_registration, status: "campaign_pending", community: create(:community)),
+      create(:messaging_registration, status: "number_pending", community: create(:community)),
       create(:messaging_registration, status: "awaiting_payment", paid_at: Time.current,
         community: create(:community))
     ]
@@ -16,7 +17,7 @@ describe Messaging::AdvanceRegistrationsJob do
     create(:messaging_registration, status: "draft", community: create(:community))
     create(:messaging_registration, status: "approved", community: create(:community))
 
-    expect { perform_job }.to have_enqueued_job(Messaging::AdvanceRegistrationJob).exactly(3).times
+    expect { perform_job }.to have_enqueued_job(Messaging::AdvanceRegistrationJob).exactly(4).times
     waiting.each { |r| expect(Messaging::AdvanceRegistrationJob).to have_been_enqueued.with(r.id) }
   end
 end

@@ -20,7 +20,7 @@ module Messaging
       end
     end
 
-    PROGRESS_STEPS = %i[payment brand campaign approved].freeze
+    PROGRESS_STEPS = %i[payment brand campaign number].freeze
     Step = Struct.new(:key, :state, keyword_init: true)
 
     # The steps of registration for the progress bar on the settings page, each :done, :current,
@@ -59,7 +59,7 @@ module Messaging
       when "draft", "awaiting_payment" then :payment
       when "submitting", "brand_pending" then :brand
       when "campaign_pending" then :campaign
-      when "approved" then :approved
+      when "number_pending", "approved" then :number
       when "failed" then brand_verified? ? :campaign : :brand
       end
     end
@@ -69,6 +69,7 @@ module Messaging
       when :address then h.t("messaging.settings.show.address")
       # The number is bought later and may not be in this area code, so here it reads as a request.
       when :area_code then h.t("messaging.settings.show.requested_area_code")
+      when :phone_number then h.t("messaging.settings.show.texting_number")
       else h.t("activemodel.attributes.messaging/registration.#{attr}")
       end
     end
@@ -77,7 +78,8 @@ module Messaging
       case key
       when :payment then paid_at
       when :brand then brand_verified_at
-      when :campaign, :approved then approved_at
+      when :campaign then approved_at
+      when :number then number_ready_at
       end
     end
 
@@ -98,6 +100,7 @@ module Messaging
     # Blank optional ones are left out.
     def detail_rows
       {
+        phone_number: formatted_number,
         legal_name: legal_name,
         display_name: display_name,
         community_website: community_website_link,
@@ -118,6 +121,11 @@ module Messaging
       phone&.phony_formatted(format: :national)
     end
 
+    # The number the community texts from, once it's bought.
+    def formatted_number
+      phone_number&.phony_formatted(format: :national)
+    end
+
     # The brand's mailing address, as the carriers have it (US only).
     def address
       h.safe_join([street, "#{city}, #{state} #{postal_code}"], h.tag.br)
@@ -130,7 +138,5 @@ module Messaging
     def entity_type_label
       h.t("simple_form.options.messaging_registration.entity_type.#{entity_type}")
     end
-
-
   end
 end

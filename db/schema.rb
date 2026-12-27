@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_27_140000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_27_150000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -537,7 +537,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_27_140000) do
     t.index ["gdrive_config_id"], name: "index_gdrive_synced_permissions_on_gdrive_config_id"
     t.index ["item_id"], name: "index_gdrive_synced_permissions_on_item_id"
     t.index ["user_id"], name: "index_gdrive_synced_permissions_on_user_id"
-    t.check_constraint "access_level::text = ANY (ARRAY['reader'::character varying::text, 'commenter'::character varying::text, 'writer'::character varying::text, 'fileOrganizer'::character varying::text, 'organizer'::character varying::text, 'owner'::character varying::text])", name: "access_level_enum"
+    t.check_constraint "access_level::text = ANY (ARRAY['reader'::character varying::text, 'commenter'::character varying::text, 'writer'::character varying::text, 'fileOrganizer'::character varying::text])", name: "access_level_enum"
   end
 
   create_table "gdrive_tokens", force: :cascade do |t|
@@ -940,11 +940,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_27_140000) do
     t.string "community_website", limit: 100
     t.datetime "brand_verified_at"
     t.string "area_code", limit: 3, null: false
+    t.string "telnyx_messaging_profile_id"
+    t.datetime "auto_replies_set_at"
+    t.string "telnyx_number_order_id"
+    t.string "phone_number", limit: 20
+    t.datetime "number_linked_at"
+    t.datetime "number_ready_at"
     t.index ["cluster_id"], name: "index_messaging_registrations_on_cluster_id"
     t.index ["community_id"], name: "index_messaging_registrations_on_community_id", unique: true
+    t.index ["phone_number"], name: "index_messaging_registrations_on_phone_number", unique: true, where: "(phone_number IS NOT NULL)"
     t.index ["stripe_invoice_id"], name: "index_messaging_registrations_on_stripe_invoice_id", unique: true
     t.check_constraint "entity_type::text = ANY (ARRAY['PRIVATE_PROFIT'::character varying, 'NON_PROFIT'::character varying, 'GOVERNMENT'::character varying]::text[])", name: "messaging_registrations_entity_type"
-    t.check_constraint "status::text = ANY (ARRAY['draft'::character varying, 'awaiting_payment'::character varying, 'brand_pending'::character varying, 'campaign_pending'::character varying, 'approved'::character varying, 'failed'::character varying]::text[])", name: "messaging_registrations_status"
+    t.check_constraint "status::text = ANY (ARRAY['draft'::character varying, 'awaiting_payment'::character varying, 'brand_pending'::character varying, 'campaign_pending'::character varying, 'number_pending'::character varying, 'approved'::character varying, 'failed'::character varying]::text[])", name: "messaging_registrations_status"
   end
 
   create_table "messaging_transactions", force: :cascade do |t|

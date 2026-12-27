@@ -13,6 +13,11 @@ describe Messaging::RegistrationDecorator do
       expect(rows["Address"]).to include("<br>")
       expect(rows["Requested Area Code"]).to eq("607")
     end
+
+    it "starts with the texting number once it's bought" do
+      registration = build(:messaging_registration, status: "approved", phone_number: "+12055550100").decorate
+      expect(registration.detail_rows.first).to eq(["Texting Number", "(205) 555-0100"])
+    end
   end
 
   describe "#progress_note" do
@@ -27,10 +32,10 @@ describe Messaging::RegistrationDecorator do
 
     it "shows when each finished step was done, and the usual wait for the rest" do
       expect(notes(status: "campaign_pending", paid_at: paid, brand_verified_at: verified))
-        .to eq(["Paid Dec 01 2026", "Verified Dec 02 2026", "Usually 1 to 3 weeks", "Ready to send texts"])
-      expect(notes(status: "approved", paid_at: paid, brand_verified_at: verified, approved_at: approved))
-        .to eq(["Paid Dec 01 2026", "Verified Dec 02 2026", "Approved Dec 20 2026",
-          "Ready since Dec 20 2026"])
+        .to eq(["Paid Dec 01 2026", "Verified Dec 02 2026", "Usually 1 to 3 weeks", "Usually a few minutes"])
+      expect(notes(status: "approved", paid_at: paid, brand_verified_at: verified, approved_at: approved,
+        number_ready_at: approved + 1.day))
+        .to eq(["Paid Dec 01 2026", "Verified Dec 02 2026", "Approved Dec 20 2026", "Ready Dec 21 2026"])
     end
 
     it "shows the bank wait while payment is still clearing" do
@@ -49,20 +54,26 @@ describe Messaging::RegistrationDecorator do
 
     it "is on payment while it hasn't settled" do
       expect(states(status: "awaiting_payment")).to eq(
-        payment: :current, brand: :upcoming, campaign: :upcoming, approved: :upcoming
+        payment: :current, brand: :upcoming, campaign: :upcoming, number: :upcoming
       )
     end
 
     it "moves to verification once paid, even before the brand is sent" do
       expect(states(status: "awaiting_payment", paid_at: Time.current)).to eq(
-        payment: :done, brand: :current, campaign: :upcoming, approved: :upcoming
+        payment: :done, brand: :current, campaign: :upcoming, number: :upcoming
       )
       expect(states(status: "brand_pending")[:brand]).to eq(:current)
     end
 
     it "is on carrier review once the campaign is submitted" do
       expect(states(status: "campaign_pending")).to eq(
-        payment: :done, brand: :done, campaign: :current, approved: :upcoming
+        payment: :done, brand: :done, campaign: :current, number: :upcoming
+      )
+    end
+
+    it "is on the number once carriers approve, until the number is linked" do
+      expect(states(status: "number_pending")).to eq(
+        payment: :done, brand: :done, campaign: :done, number: :current
       )
     end
 
@@ -72,7 +83,7 @@ describe Messaging::RegistrationDecorator do
 
     it "shows a rejection on the brand step when the brand failed" do
       expect(states(status: "failed", brand_identity_status: "UNVERIFIED")).to eq(
-        payment: :done, brand: :failed, campaign: :upcoming, approved: :upcoming
+        payment: :done, brand: :failed, campaign: :upcoming, number: :upcoming
       )
     end
 
@@ -80,7 +91,7 @@ describe Messaging::RegistrationDecorator do
       expect(states(status: "failed", telnyx_campaign_id: "C1")[:campaign]).to eq(:failed)
       # Telnyx refused the campaign outright, so there's no campaign ID, but the brand was verified.
       expect(states(status: "failed", brand_identity_status: "VERIFIED")).to eq(
-        payment: :done, brand: :done, campaign: :failed, approved: :upcoming
+        payment: :done, brand: :done, campaign: :failed, number: :upcoming
       )
     end
   end

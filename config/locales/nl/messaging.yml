@@ -19,6 +19,7 @@ nl:
       submitting: "Wordt ingediend" # MT
       brand_pending: "Je organisatie wordt geverifieerd" # MT
       campaign_pending: "In beoordeling bij de providers" # MT
+      number_pending: "Nummer wordt klaargezet" # MT
       approved: "Goedgekeurd" # MT
       failed: "Afgewezen" # MT
     registration_explanations:
@@ -27,7 +28,8 @@ nl:
       submitting: "Je betaling is gelukt en we sturen je registratie naar de providers." # MT
       brand_pending: "We hebben je organisatie bij de providers geregistreerd en zij verifiëren die nu. Dit duurt meestal een paar minuten, maar kan een dag of twee duren." # MT
       campaign_pending: "De providers beoordelen je sms-programma. Dit duurt meestal 1 tot 3 weken. We sturen je een e-mail als ze klaar zijn." # MT
-      approved: "De providers hebben je sms-programma goedgekeurd." # MT
+      number_pending: "De providers hebben je sms-programma goedgekeurd. We zetten het sms-nummer van je gemeenschap klaar. Dat duurt meestal een paar minuten." # MT
+      approved: "De providers hebben je sms-programma goedgekeurd en het sms-nummer van je gemeenschap is klaar." # MT
       failed_html: "De providers hebben je registratie niet goedgekeurd. Neem contact op met %{support}, dan lossen we het op." # MT
       # The link text in failed_html.
       support_link: "Gather-support" # MT
@@ -86,9 +88,9 @@ nl:
             name: "Beoordeling door de providers" # MT
             wait: "Meestal 1 tot 3 weken" # MT
             done_on: "Goedgekeurd op %{date}" # MT
-          approved:
-            name: "Goedgekeurd" # MT
-            wait: "Klaar om sms'jes te versturen" # MT
+          number:
+            name: "Telefoonnummer" # MT
+            wait: "Meestal een paar minuten" # MT
             done_on: "Klaar sinds %{date}" # MT
         # For screen readers, after each step's name.
         states:
@@ -101,6 +103,7 @@ nl:
         status: "Status" # MT
         failure_reason: "Reden" # MT
         address: "Adres" # MT
+        texting_number: "Sms-nummer" # MT
         requested_area_code: "Gewenst netnummer" # MT
         balance: "Berichtentegoed" # MT
         not_set_up: "Met sms kan je gemeenschap groepsberichten en herinneringen voor maaltijden, taken en facturering per sms versturen. Het is nog niet ingesteld." # MT

@@ -102,10 +102,14 @@ describe Messaging::RegistrationSubmitter do
       expect(registration.campaign_status).to eq("MNO_PENDING")
     end
 
-    it "approves once carriers provision the campaign" do
+    it "moves on to getting a number once carriers provision the campaign" do
       expect(client).to receive(:campaign).and_return("campaignStatus" => "MNO_PROVISIONED")
+      provisioner = instance_double(Messaging::NumberProvisioner)
+      expect(Messaging::NumberProvisioner).to receive(:new).with(registration, client: client)
+        .and_return(provisioner)
+      expect(provisioner).to receive(:advance)
       submitter.advance
-      expect(registration.reload).to be_approved
+      expect(registration.reload).to be_number_pending
       expect(registration.approved_at).to be_present
     end
 
@@ -115,6 +119,16 @@ describe Messaging::RegistrationSubmitter do
       submitter.advance
       expect(registration.reload).to be_failed
       expect(registration.failure_reason).to eq("Opt-in unclear")
+    end
+  end
+
+  describe "getting the number" do
+    it "hands over to the number provisioner" do
+      registration.update!(status: "number_pending", telnyx_campaign_id: "c1")
+      provisioner = instance_double(Messaging::NumberProvisioner)
+      expect(Messaging::NumberProvisioner).to receive(:new).and_return(provisioner)
+      expect(provisioner).to receive(:advance)
+      submitter.advance
     end
   end
 end

@@ -15,7 +15,8 @@ fr-CA:
     registration_explanations:
       draft: "Votre paiement de mise en service n'a pas abouti. Essayez à nouveau de configurer les textos." # MT
       campaign_pending: "Les opérateurs examinent votre programme de textos. Cela prend généralement de 1 à 3 semaines. Nous vous enverrons un courriel une fois l'examen terminé." # MT
-      approved: "Les opérateurs ont approuvé votre programme de textos." # MT
+      number_pending: "Les opérateurs ont approuvé votre programme de textos. Nous préparons le numéro de textos de votre communauté, ce qui prend généralement quelques minutes." # MT
+      approved: "Les opérateurs ont approuvé votre programme de textos, et le numéro de textos de votre communauté est prêt." # MT
     programs:
       show:
         title: "Textos de %{community}" # MT
@@ -34,6 +35,7 @@ fr-CA:
     settings:
       show:
         title: "Textos" # MT
+        texting_number: "Numéro de textos" # MT
         not_set_up: "Les textos permettent à votre communauté d'envoyer par texto des annonces aux groupes et des rappels pour les repas, les tâches et la facturation. Ils ne sont pas encore configurés." # MT
         set_up: "Configurer les textos" # MT
         unsupported: "Les textos ne sont disponibles pour l'instant que pour les communautés situées aux États-Unis." # MT

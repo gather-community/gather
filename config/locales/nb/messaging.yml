@@ -19,6 +19,7 @@ nb:
       submitting: "Sendes inn" # MT
       brand_pending: "Bekrefter organisasjonen din" # MT
       campaign_pending: "Til gjennomgang hos operatørene" # MT
+      number_pending: "Nummeret gjøres klart" # MT
       approved: "Godkjent" # MT
       failed: "Avslått" # MT
     registration_explanations:
@@ -27,7 +28,8 @@ nb:
       submitting: "Betalingen din gikk gjennom, og vi sender registreringen din til operatørene." # MT
       brand_pending: "Vi har registrert organisasjonen din hos operatørene, og de bekrefter den nå. Dette tar vanligvis noen minutter, men kan ta en dag eller to." # MT
       campaign_pending: "Operatørene går gjennom SMS-programmet ditt. Dette tar vanligvis 1 til 3 uker. Vi sender deg en e-post når de er ferdige." # MT
-      approved: "Operatørene har godkjent SMS-programmet ditt." # MT
+      number_pending: "Operatørene har godkjent SMS-programmet ditt. Vi gjør klar SMS-nummeret til fellesskapet ditt, noe som vanligvis tar noen minutter." # MT
+      approved: "Operatørene har godkjent SMS-programmet ditt, og SMS-nummeret til fellesskapet ditt er klart." # MT
       failed_html: "Operatørene godkjente ikke registreringen din. Kontakt %{support}, så kan vi ordne det." # MT
       # The link text in failed_html.
       support_link: "Gather-støtte" # MT
@@ -86,10 +88,10 @@ nb:
             name: "Gjennomgang hos operatørene" # MT
             wait: "Vanligvis 1 til 3 uker" # MT
             done_on: "Godkjent %{date}" # MT
-          approved:
-            name: "Godkjent" # MT
-            wait: "Klar til å sende SMS" # MT
-            done_on: "Klar siden %{date}" # MT
+          number:
+            name: "Telefonnummer" # MT
+            wait: "Vanligvis noen minutter" # MT
+            done_on: "Klart siden %{date}" # MT
         # For screen readers, after each step's name.
         states:
           done: "Ferdig" # MT
@@ -101,6 +103,7 @@ nb:
         status: "Status" # MT
         failure_reason: "Årsak" # MT
         address: "Adresse" # MT
+        texting_number: "SMS-nummer" # MT
         requested_area_code: "Ønsket retningsnummer" # MT
         balance: "Meldingssaldo" # MT
         not_set_up: "Med SMS kan fellesskapet ditt sende gruppeutsendelser og påminnelser om måltider, oppgaver og fakturering på tekstmelding. Det er ikke satt opp ennå." # MT

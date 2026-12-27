@@ -6,9 +6,11 @@ module Messaging
   #   awaiting_payment (paid) -> create the brand                  -> brand_pending
   #   brand_pending           -> once Telnyx verifies the brand,
   #                              create the campaign               -> campaign_pending
-  #   campaign_pending        -> once carriers provision it        -> approved
+  #   campaign_pending        -> once carriers provision it        -> number_pending
+  #   number_pending          -> buy a number and link it to the
+  #                              campaign (NumberProvisioner)      -> approved
   #
-  # Any step can end in `failed`, with Telnyx's reason in failure_reason.
+  # Any step before number_pending can end in `failed`, with Telnyx's reason in failure_reason.
   #
   # Each fee is debited from the community's messaging balance when the Telnyx call that incurs it
   # succeeds, so a rejection before Telnyx bills us leaves the balance untouched. Telnyx calls that fail
@@ -45,6 +47,7 @@ module Messaging
         when "awaiting_payment" then submit_brand if registration.paid_at
         when "brand_pending" then check_brand
         when "campaign_pending" then check_campaign
+        when "number_pending" then NumberProvisioner.new(registration, client: client).advance
         end
       end
     end
@@ -94,8 +97,9 @@ module Messaging
       status = campaign["campaignStatus"]
       registration.update!(campaign_status: status)
       if status == CAMPAIGN_APPROVED
-        registration.update!(status: "approved", approved_at: Time.current)
+        registration.update!(status: "number_pending", approved_at: Time.current)
         log("campaign_approved")
+        NumberProvisioner.new(registration, client: client).advance
       elsif CAMPAIGN_FAILED.include?(status)
         fail_with(campaign["failureReasons"].presence || status)
       end

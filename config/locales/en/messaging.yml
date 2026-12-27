@@ -6,6 +6,7 @@ en:
       submitting: "Submitting"
       brand_pending: "Verifying your organization"
       campaign_pending: "Under carrier review"
+      number_pending: "Getting your number"
       approved: "Approved"
       failed: "Rejected"
     registration_explanations:
@@ -14,7 +15,8 @@ en:
       submitting: "Your payment went through, and we're sending your registration to the carriers."
       brand_pending: "We've registered your organization with the carriers, and they're verifying it. This usually takes a few minutes, but can take a day or two."
       campaign_pending: "The carriers are reviewing your texting program. This usually takes 1 to 3 weeks. We'll email you when they're done."
-      approved: "The carriers have approved your texting program."
+      number_pending: "The carriers have approved your texting program. We're getting your community's texting number ready, which usually takes a few minutes."
+      approved: "The carriers have approved your texting program, and your community's texting number is ready."
       failed_html: "The carriers didn't approve your registration. Please contact %{support} so we can sort it out."
       # The link text in failed_html.
       support_link: "Gather support"
@@ -73,10 +75,10 @@ en:
             name: "Carrier Review"
             wait: "Usually 1 to 3 weeks"
             done_on: "Approved %{date}"
-          approved:
-            name: "Approved"
-            wait: "Ready to send texts"
-            done_on: "Ready since %{date}"
+          number:
+            name: "Phone Number"
+            wait: "Usually a few minutes"
+            done_on: "Ready %{date}"
         # For screen readers, after each step's name.
         states:
           done: "Done"
@@ -88,6 +90,7 @@ en:
         status: "Status"
         failure_reason: "Reason"
         address: "Address"
+        texting_number: "Texting Number"
         requested_area_code: "Requested Area Code"
         balance: "Messaging Balance"
         not_set_up: "Texting lets your community send group broadcasts and reminders for meals, jobs, and billing via text message. It isn't set up yet."

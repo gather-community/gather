@@ -16,7 +16,11 @@
 #   00-0000007  campaign MNO_REJECTED after DELAY seconds, with failure reasons
 #   00-0000008  campaign TCR_FAILED after DELAY seconds
 #
-# State is in memory, so restarting the stub forgets every brand and campaign.
+# Once a campaign is approved, Gather buys the community a number. The stub has numbers in every area
+# code except 555, so requesting 555 shows the fallback to the community's state. Orders succeed and links
+# to the campaign are ASSIGNED at once.
+#
+# State is in memory, so restarting the stub forgets every brand, campaign, profile and number.
 # Start it with bin/telnyx-stub, and see "Texting (Telnyx) in Dev" in the README.
 require "json"
 require "securerandom"
@@ -24,6 +28,9 @@ require "securerandom"
 DELAY = Integer(ENV.fetch("TELNYX_STUB_DELAY", "120"))
 BRANDS = {}
 CAMPAIGNS = {}
+PROFILES = {}
+ORDERS = {}
+LINKS = {}
 
 def json(status, body)
   [status, {"content-type" => "application/json"}, [body.to_json]]
@@ -87,8 +94,43 @@ def create_campaign(attrs)
   json(200, campaign_view(CAMPAIGNS[id]))
 end
 
-def route(method, path, attrs)
+def data(body)
+  json(200, data: body)
+end
+
+def available_numbers(query)
+  area_code = query.dig("filter", "national_destination_code")
+  return data([]) if area_code == "555"
+  data([{phone_number: "+1#{area_code || "205"}555#{rand(1000..9999)}", features: [{name: "sms"}]}])
+end
+
+def create_order(attrs)
+  id = "stub-order-#{SecureRandom.hex(3)}"
+  ORDERS[id] = {"id" => id, "status" => "success",
+                "phone_numbers" => attrs["phone_numbers"].map { |n| n.merge("status" => "success") }}
+  data(ORDERS[id])
+end
+
+def route(method, path, attrs, query = {})
   case [method, path]
+  in ["POST", "/messaging_profiles"]
+    id = "stub-profile-#{SecureRandom.hex(3)}"
+    PROFILES[id] = attrs.merge("id" => id, "autoresp" => [])
+    data(PROFILES[id].except("autoresp"))
+  in ["GET", %r{\A/messaging_profiles/(.+)/autoresp_configs\z}]
+    data(PROFILES.dig($1, "autoresp") || [])
+  in ["POST", %r{\A/messaging_profiles/(.+)/autoresp_configs\z}]
+    PROFILES[$1] ? data(attrs.tap { |c| PROFILES[$1]["autoresp"] << c }) : error(404, "profile not found")
+  in ["GET", "/available_phone_numbers"] then available_numbers(query)
+  in ["POST", "/number_orders"] then create_order(attrs)
+  in ["GET", %r{\A/number_orders/(.+)\z}]
+    ORDERS[$1] ? data(ORDERS[$1]) : error(404, "order not found")
+  in ["POST", "/10dlc/phone_number_campaigns"]
+    LINKS[attrs["phoneNumber"]] = attrs.merge("assignmentStatus" => "ASSIGNED")
+    json(200, LINKS[attrs["phoneNumber"]])
+  in ["GET", %r{\A/10dlc/phone_number_campaigns/(.+)\z}]
+    link = LINKS[Rack::Utils.unescape($1)]
+    link ? json(200, link) : error(404, "number not linked")
   in ["POST", "/10dlc/brand"] then create_brand(attrs)
   in ["POST", "/10dlc/campaignBuilder"] then create_campaign(attrs)
   in ["GET", %r{\A/10dlc/brand/(.+)\z}]
@@ -104,5 +146,5 @@ run lambda { |env|
   req = Rack::Request.new(env)
   body = req.body&.read.to_s
   warn "#{Time.now.utc.strftime("%H:%M:%S")} #{req.request_method} #{req.path} #{body[0, 300]}"
-  route(req.request_method, req.path, body.empty? ? {} : JSON.parse(body))
+  route(req.request_method, req.path, body.empty? ? {} : JSON.parse(body), req.GET)
 }

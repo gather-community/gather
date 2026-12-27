@@ -76,6 +76,11 @@ module Messaging
       render("opt_out_message", max: SAMPLE_MAX, min: REPLY_MIN)
     end
 
+    # The keywords for one kind of automatic reply ("opt_out_keywords", say), as a list.
+    def keywords(kind)
+      config.fetch(kind).split(",")
+    end
+
     # The body for Telnyx's campaignBuilder endpoint, field names as the API spells them.
     def to_telnyx(brand_id:)
       assert_screenshots_ready

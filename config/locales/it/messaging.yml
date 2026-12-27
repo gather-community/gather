@@ -19,6 +19,7 @@ it:
       submitting: "Invio in corso" # MT
       brand_pending: "Verifica della tua organizzazione" # MT
       campaign_pending: "In revisione presso gli operatori" # MT
+      number_pending: "Preparazione del numero" # MT
       approved: "Approvato" # MT
       failed: "Rifiutato" # MT
     registration_explanations:
@@ -27,7 +28,8 @@ it:
       submitting: "Il pagamento è andato a buon fine e stiamo inviando la tua registrazione agli operatori." # MT
       brand_pending: "Abbiamo registrato la tua organizzazione presso gli operatori, che la stanno verificando. Di solito ci vogliono pochi minuti, ma possono volerci un giorno o due." # MT
       campaign_pending: "Gli operatori stanno esaminando il tuo programma SMS. Di solito ci vogliono da 1 a 3 settimane. Ti invieremo un'email quando avranno finito." # MT
-      approved: "Gli operatori hanno approvato il tuo programma SMS." # MT
+      number_pending: "Gli operatori hanno approvato il tuo programma SMS. Stiamo preparando il numero SMS della tua comunità: di solito ci vogliono pochi minuti." # MT
+      approved: "Gli operatori hanno approvato il tuo programma SMS e il numero SMS della tua comunità è pronto." # MT
       failed_html: "Gli operatori non hanno approvato la tua registrazione. Contatta l'%{support} così possiamo risolvere il problema." # MT
       # The link text in failed_html.
       support_link: "assistenza di Gather" # MT
@@ -86,9 +88,9 @@ it:
             name: "Revisione degli operatori" # MT
             wait: "Di solito da 1 a 3 settimane" # MT
             done_on: "Approvato il %{date}" # MT
-          approved:
-            name: "Approvato" # MT
-            wait: "Pronto per inviare SMS" # MT
+          number:
+            name: "Numero di telefono" # MT
+            wait: "Di solito pochi minuti" # MT
             done_on: "Pronto dal %{date}" # MT
         # For screen readers, after each step's name.
         states:
@@ -101,6 +103,7 @@ it:
         status: "Stato" # MT
         failure_reason: "Motivo" # MT
         address: "Indirizzo" # MT
+        texting_number: "Numero SMS" # MT
         requested_area_code: "Prefisso richiesto" # MT
         balance: "Saldo messaggistica" # MT
         not_set_up: "Gli SMS permettono alla tua comunità di inviare via SMS comunicazioni ai gruppi e promemoria per pasti, incarichi e fatturazione. Non sono ancora attivi." # MT

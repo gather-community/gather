@@ -37,6 +37,14 @@ nl:
         about_gather: "Over Gather" # MT
         gather: "Gather is een platform voor het beheren van woongemeenschappen, zoals cohousing. %{community} gebruikt het om gezamenlijke maaltijden, werkdiensten, groepen en meer te organiseren." # MT
         private: "Gather-sites zijn privé. Behalve deze pagina is alles op de Gather-site van %{community} alleen zichtbaar voor mensen die inloggen. Deze pagina is openbaar, zodat iedereen kan zien hoe het sms-programma werkt." # MT
+        about_community: "Over %{community}" # MT
+        community_about: "%{community} is een intentionele gemeenschap %{in_country}. De bewoners delen gemeenschappelijke ruimtes en runnen de gemeenschap samen." # MT
+        website_html: "Lees meer over %{community} op %{link}." # MT
+        # "In" a country, for community_about. Countries need their own phrase where the preposition or
+        # article differs ("aux États-Unis"); others use in_country_default.
+        in_country_default: "in %{country}" # MT
+        in_country:
+          US: "in de Verenigde Staten" # MT
         how_it_works: "Zo werkt het sms-programma" # MT
         who: "Alleen bewoners van %{community} met een Gather-account kunnen zich aanmelden, via hun meldingsinstellingen in Gather. Aanmelden is vrijwillig en niet nodig om Gather te gebruiken." # MT
         what: "Wie zich aanmeldt, krijgt herinneringen en updates over maaltijden waarvoor hij zich heeft aangemeld of waarvoor hij kookt, herinneringen aan zijn werkdiensten, berichten wanneer het rekeningoverzicht van het huishouden klaarstaat of er een betaling openstaat, en mededelingen aan groepen waar hij lid van is. Groepsmededelingen gaan maar één kant op, en een beheerder van de gemeenschap bepaalt welke groepen ze mogen versturen. De sms'jes zijn nooit reclame, en antwoorden worden niet gelezen." # MT
@@ -52,7 +60,7 @@ nl:
           verify: "Gather stuurt een code per sms naar dat nummer, en ze vullen die in om te laten zien dat het nummer van hen is." # MT
           preferences: "Terug in hun meldingsinstellingen kunnen ze elk soort sms aan- of uitzetten, of sms'jes helemaal uitzetten." # MT
         contact: "Contact" # MT
-        website_html: "De website van %{community} is %{link}." # MT
+        contact_website_html: "De website van %{community} is %{link}." # MT
         contact_gather_html: "Je bereikt Gather via %{email}." # MT
         privacy: "Privacy" # MT
         privacy_policy_html: "Voor sms'jes geldt het %{link} van Gather. Dat is hetzelfde beleid dat geldt voor iedereen die Gather gebruikt." # MT

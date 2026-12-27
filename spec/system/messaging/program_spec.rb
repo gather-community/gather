@@ -24,8 +24,12 @@ describe "texting program page" do
       # The community's contact email is often a person's own, so the public page leaves it off.
       expect(page).not_to have_content("texts@sunnyhill.example")
       expect(page).to have_link("info@gather.coop", href: "mailto:info@gather.coop")
+      expect(page).to have_content("About #{community.name}")
+      expect(page).to have_content("#{community.name} is an intentional community in the United States.")
+      expect(page).to have_content("To learn more about #{community.name}, visit https://sunnyhill.example.")
+      # Again under Contact.
       expect(page).to have_content("#{community.name}'s website is https://sunnyhill.example.")
-      expect(page).to have_link("https://sunnyhill.example", href: "https://sunnyhill.example")
+      expect(page).to have_link("https://sunnyhill.example", href: "https://sunnyhill.example", count: 2)
       expect(page).to have_link("Privacy Policy", href: "/about/privacy-policy")
       within(".opt-in-screenshots") do
         expect(page).to have_css("li img", count: 4)

@@ -24,6 +24,14 @@ en:
         about_gather: "About Gather"
         gather: "Gather is a community management platform for cohousing and other residential communities. %{community} uses it to organize shared meals, work shifts, groups and more."
         private: "Gather sites are private. Apart from this page, everything on %{community}'s Gather site can only be seen by people who sign in. This page is public so that anyone can see how the texting program works."
+        about_community: "About %{community}"
+        community_about: "%{community} is an intentional community %{in_country}. Its residents share common spaces and run the community together."
+        website_html: "To learn more about %{community}, visit %{link}."
+        # "In" a country, for community_about. Countries need their own phrase where the preposition or
+        # article differs ("aux États-Unis"); others use in_country_default.
+        in_country_default: "in %{country}"
+        in_country:
+          US: "in the United States"
         how_it_works: "How the Texting Program Works"
         who: "Only residents of %{community} with a Gather account can sign up, from their notification settings in Gather. Signing up is optional, and isn't needed to use Gather."
         what: "Residents who sign up get reminders and updates about meals they've signed up for or are cooking, reminders about their work shifts, notices when their household's account statement is ready or payment is due, and announcements broadcast to groups they belong to. Group broadcasts are one-way, and a community admin decides which groups can send them. The texts are never marketing, and replies aren't read."
@@ -39,7 +47,7 @@ en:
           verify: "Gather texts a code to that number, and they enter it to show the number is theirs."
           preferences: "Back in their notification settings, they can turn each kind of text on or off, or turn texting off altogether."
         contact: "Contact"
-        website_html: "%{community}'s website is %{link}."
+        contact_website_html: "%{community}'s website is %{link}."
         contact_gather_html: "To reach Gather, email %{email}."
         privacy: "Privacy"
         privacy_policy_html: "Texting is covered by Gather's %{link}. It's the same policy that applies to everyone who uses Gather."

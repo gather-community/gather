@@ -37,6 +37,14 @@ fr:
         about_gather: "À propos de Gather" # MT
         gather: "Gather est une plateforme de gestion communautaire pour l'habitat participatif et les autres communautés résidentielles. %{community} l'utilise pour organiser des repas partagés, des créneaux de travail, des groupes et plus encore." # MT
         private: "Les sites Gather sont privés. À part cette page, tout le contenu du site Gather de %{community} n'est visible que par les personnes connectées. Cette page est publique afin que chacun puisse voir comment fonctionne le programme SMS." # MT
+        about_community: "À propos de %{community}" # MT
+        community_about: "%{community} est une communauté intentionnelle %{in_country}. Ses résidents partagent des espaces communs et gèrent la communauté ensemble." # MT
+        website_html: "Pour en savoir plus sur %{community}, consultez %{link}." # MT
+        # "In" a country, for community_about. Countries need their own phrase where the preposition or
+        # article differs ("aux États-Unis"); others use in_country_default.
+        in_country_default: "dans le pays suivant : %{country}" # MT
+        in_country:
+          US: "aux États-Unis" # MT
         how_it_works: "Fonctionnement du programme SMS" # MT
         who: "Seuls les résidents de %{community} ayant un compte Gather peuvent s'inscrire, depuis leurs paramètres de notification dans Gather. L'inscription est facultative et n'est pas nécessaire pour utiliser Gather." # MT
         what: "Les inscrits reçoivent des rappels et des nouvelles sur les repas auxquels ils sont inscrits ou qu'ils cuisinent, des rappels de leurs créneaux de travail, des avis quand le relevé de compte de leur foyer est prêt ou qu'un paiement est dû, et les annonces diffusées aux groupes dont ils font partie. Les annonces de groupe sont à sens unique, et un administrateur de la communauté décide quels groupes peuvent en envoyer. Les SMS ne sont jamais publicitaires et les réponses ne sont pas lues." # MT
@@ -52,7 +60,7 @@ fr:
           verify: "Gather envoie un code par SMS à ce numéro, et le résident le saisit pour montrer que le numéro est bien le sien." # MT
           preferences: "De retour dans ses paramètres de notification, il peut activer ou désactiver chaque type de SMS, ou arrêter complètement les SMS." # MT
         contact: "Contact" # MT
-        website_html: "Le site web de %{community} est %{link}." # MT
+        contact_website_html: "Le site web de %{community} est %{link}." # MT
         contact_gather_html: "Pour joindre Gather, écrivez à %{email}." # MT
         privacy: "Confidentialité" # MT
         privacy_policy_html: "Les SMS sont couverts par la %{link} de Gather. C'est la même politique que celle qui s'applique à toutes les personnes qui utilisent Gather." # MT

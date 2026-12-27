@@ -37,6 +37,14 @@ sv:
         about_gather: "Om Gather" # MT
         gather: "Gather är en plattform för att driva bogemenskaper som kollektivhus. %{community} använder den för att ordna gemensamma måltider, arbetspass, grupper och mer." # MT
         private: "Gather-webbplatser är privata. Förutom den här sidan kan allt på %{community}s Gather-webbplats bara ses av den som loggar in. Den här sidan är offentlig så att vem som helst kan se hur sms-programmet fungerar." # MT
+        about_community: "Om %{community}" # MT
+        community_about: "%{community} är en intentionell gemenskap %{in_country}. De boende delar gemensamma utrymmen och driver gemenskapen tillsammans." # MT
+        website_html: "Läs mer om %{community} på %{link}." # MT
+        # "In" a country, for community_about. Countries need their own phrase where the preposition or
+        # article differs ("aux États-Unis"); others use in_country_default.
+        in_country_default: "i %{country}" # MT
+        in_country:
+          US: "i USA" # MT
         how_it_works: "Så fungerar sms-programmet" # MT
         who: "Bara boende i %{community} med ett Gather-konto kan anmäla sig, från sina aviseringsinställningar i Gather. Anmälan är frivillig och behövs inte för att använda Gather." # MT
         what: "De som anmäler sig får påminnelser och uppdateringar om måltider de har anmält sig till eller lagar, påminnelser om sina arbetspass, meddelanden när hushållets kontoutdrag är klart eller en betalning förfaller, och utskick till grupper de är med i. Gruppernas utskick går bara åt ett håll, och en administratör i gemenskapen bestämmer vilka grupper som får skicka dem. Sms:en är aldrig marknadsföring, och svar läses inte." # MT
@@ -52,7 +60,7 @@ sv:
           verify: "Gather skickar en kod med sms till numret, och de anger den för att visa att numret är deras." # MT
           preferences: "Tillbaka i aviseringsinställningarna kan de slå på eller av varje sorts sms, eller stänga av sms helt." # MT
         contact: "Kontakt" # MT
-        website_html: "Webbplatsen för %{community} är %{link}." # MT
+        contact_website_html: "Webbplatsen för %{community} är %{link}." # MT
         contact_gather_html: "Du når Gather på %{email}." # MT
         privacy: "Integritet" # MT
         privacy_policy_html: "Sms omfattas av Gathers %{link}. Det är samma policy som gäller för alla som använder Gather." # MT

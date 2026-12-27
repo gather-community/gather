@@ -36,6 +36,14 @@ fi:
         about_gather: "Tietoa Gatherista" # MT
         gather: "Gather on yhteisöjen hallintaan tarkoitettu alusta yhteisöasumiseen ja muihin asuinyhteisöihin. %{community} järjestää sillä yhteisiä aterioita, työvuoroja, ryhmiä ja muuta." # MT
         private: "Gather-sivustot ovat yksityisiä. Tätä sivua lukuun ottamatta kaikki yhteisön %{community} Gather-sivustolla näkyy vain kirjautuneille. Tämä sivu on julkinen, jotta kuka tahansa voi nähdä, miten tekstiviestiohjelma toimii." # MT
+        about_community: "Tietoa yhteisöstä %{community}" # MT
+        community_about: "%{community} on intentionaalinen yhteisö %{in_country}. Sen asukkaat jakavat yhteisiä tiloja ja hoitavat yhteisön asioita yhdessä." # MT
+        website_html: "Lisätietoa yhteisöstä %{community} saat osoitteesta %{link}." # MT
+        # "In" a country, for community_about. Countries need their own phrase where the preposition or
+        # article differs ("aux États-Unis"); others use in_country_default.
+        in_country_default: "maassa %{country}" # MT
+        in_country:
+          US: "Yhdysvalloissa" # MT
         how_it_works: "Näin tekstiviestiohjelma toimii" # MT
         who: "Vain yhteisön %{community} asukkaat, joilla on Gather-tili, voivat liittyä, Gatherin ilmoitusasetuksista. Liittyminen on vapaaehtoista, eikä sitä tarvita Gatherin käyttämiseen." # MT
         what: "Liittyneet saavat muistutuksia ja tietoja aterioista, joille he ovat ilmoittautuneet tai joita he kokkaavat, muistutuksia työvuoroistaan, ilmoituksia, kun kotitalouden tiliote on valmis tai maksu erääntyy, sekä tiedotteita ryhmiltä, joihin he kuuluvat. Ryhmätiedotteet ovat yksisuuntaisia, ja yhteisön ylläpitäjä päättää, mitkä ryhmät voivat lähettää niitä. Tekstiviestit eivät ole koskaan markkinointia, eikä vastauksia lueta." # MT
@@ -51,7 +59,7 @@ fi:
           verify: "Gather lähettää numeroon koodin tekstiviestillä, ja hän syöttää sen osoittaakseen, että numero on hänen." # MT
           preferences: "Ilmoitusasetuksissaan hän voi kytkeä jokaisen viestityypin päälle tai pois tai lopettaa tekstiviestit kokonaan." # MT
         contact: "Yhteystiedot" # MT
-        website_html: "Yhteisön %{community} verkkosivusto on %{link}." # MT
+        contact_website_html: "Yhteisön %{community} verkkosivusto on %{link}." # MT
         contact_gather_html: "Gatherin tavoitat osoitteesta %{email}." # MT
         privacy: "Tietosuoja" # MT
         privacy_policy_html: "Tekstiviestejä koskee Gatherin %{link}. Se on sama seloste, joka koskee kaikkia Gatherin käyttäjiä." # MT

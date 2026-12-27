@@ -36,6 +36,14 @@ es:
         about_gather: "Acerca de Gather" # MT
         gather: "Gather es una plataforma de gestión comunitaria para cohousing y otras comunidades residenciales. %{community} la usa para organizar comidas compartidas, turnos de trabajo, grupos y más." # MT
         private: "Los sitios de Gather son privados. Salvo esta página, todo lo que hay en el sitio de Gather de %{community} solo lo pueden ver quienes inician sesión. Esta página es pública para que cualquiera pueda ver cómo funciona el programa de SMS." # MT
+        about_community: "Sobre %{community}" # MT
+        community_about: "%{community} es una comunidad intencional %{in_country}. Sus residentes comparten espacios comunes y gestionan la comunidad entre todos." # MT
+        website_html: "Para saber más sobre %{community}, visita %{link}." # MT
+        # "In" a country, for community_about. Countries need their own phrase where the preposition or
+        # article differs ("aux États-Unis"); others use in_country_default.
+        in_country_default: "en %{country}" # MT
+        in_country:
+          US: "en Estados Unidos" # MT
         how_it_works: "Cómo funciona el programa de SMS" # MT
         who: "Solo los residentes de %{community} con una cuenta de Gather pueden apuntarse, desde su configuración de notificaciones en Gather. Apuntarse es opcional y no hace falta para usar Gather." # MT
         what: "Quienes se apuntan reciben recordatorios y novedades sobre las comidas en las que se han inscrito o que cocinan, recordatorios de sus turnos de trabajo, avisos cuando el estado de cuenta de su hogar está listo o hay un pago pendiente, y anuncios enviados a los grupos a los que pertenecen. Los anuncios de grupo son unidireccionales, y un administrador de la comunidad decide qué grupos pueden enviarlos. Los SMS nunca son publicidad y las respuestas no se leen." # MT
@@ -51,7 +59,7 @@ es:
           verify: "Gather envía un código por SMS a ese número, y el residente lo introduce para demostrar que el número es suyo." # MT
           preferences: "De vuelta en sus ajustes de notificaciones, puede activar o desactivar cada tipo de SMS, o dejar de recibir SMS por completo." # MT
         contact: "Contacto" # MT
-        website_html: "El sitio web de %{community} es %{link}." # MT
+        contact_website_html: "El sitio web de %{community} es %{link}." # MT
         contact_gather_html: "Para contactar con Gather, escribe a %{email}." # MT
         privacy: "Privacidad" # MT
         privacy_policy_html: "Los SMS están cubiertos por la %{link} de Gather. Es la misma política que se aplica a todas las personas que usan Gather." # MT

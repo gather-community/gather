@@ -112,8 +112,6 @@ it:
         description: "La descrizione verrà mostrata all'utente nell'estratto conto. Una descrizione dettagliata può aiutare a risolvere eventuali discrepanze in futuro." # MT
         type_key: "Gli addebiti aumentano quanto deve il nucleo. Gli accrediti lo riducono." # MT
         value: "L'importo deve essere positivo. Il tipo di movimento (sopra) determina se l'importo aumenta o diminuisce il conto." # MT
-        quantity_html: "Unità: %{unit}" # MT
-        unit_price: "Il prezzo di un'unità. L'importo sarà la quantità per questo prezzo." # MT
       billing_template:
         member_type_ids: "Seleziona i tipi di membro a cui si applica questo modello." # MT
       calendars_export:

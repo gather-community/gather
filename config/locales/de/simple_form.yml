@@ -106,8 +106,6 @@ de:
         description: "Die Beschreibung erscheint auf dem Kontoauszug. Eine genaue Beschreibung hilft, spätere Unstimmigkeiten zu klären." # MT
         type_key: "Belastungen erhöhen, was der Haushalt schuldet. Gutschriften verringern es." # MT
         value: "Der Betrag muss positiv sein. Die Buchungsart (oben) bestimmt, ob der Betrag das Konto erhöht oder verringert." # MT
-        quantity_html: "Einheit: %{unit}" # MT
-        unit_price: "Der Preis einer Einheit. Der Betrag ist die Menge mal diesem Preis." # MT
       billing_template:
         member_type_ids: "Wähle die Mitgliedsart(en), für die diese Vorlage gilt." # MT
       calendars_export:

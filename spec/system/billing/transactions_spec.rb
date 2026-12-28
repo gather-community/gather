@@ -58,14 +58,17 @@ describe "adding a transaction", js: true do
     visit(new_account_transaction_path(account))
     select("Guest Room", from: "Type")
     expect(page).not_to have_field("Amount")
-    expect(page).to have_content("Unit: night")
+    expect(page).to have_css(".quantity-with-unit .unit", text: "night")
 
     fill_in("Description", with: "Two nights")
     fill_in("Quantity", with: "2")
+    expect(page).to have_css(".computed-value", exact_text: "")
     click_button("Save")
     expect_validation_error("can't be blank")
 
+    # The amount appears as soon as both are filled in.
     fill_in("Unit Price", with: "15")
+    expect(page).to have_css(".computed-value", text: "$30.00")
     click_button("Save")
     expect(page).to have_content("Below is how the new transaction will appear")
     expect(page).to have_content("Guest Room")

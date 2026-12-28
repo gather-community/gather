@@ -106,8 +106,6 @@ fr:
         description: "La description sera montrée à la personne sur le relevé. Une description détaillée peut aider à régler d'éventuels écarts plus tard." # MT
         type_key: "Les frais augmentent ce que doit le foyer. Les crédits le diminuent." # MT
         value: "Le montant doit être positif. Le type de transaction (ci-dessus) détermine s'il augmente ou diminue le compte." # MT
-        quantity_html: "Unité : %{unit}" # MT
-        unit_price: "Le prix d'une unité. Le montant sera la quantité multipliée par ce prix." # MT
       billing_template:
         member_type_ids: "Choisissez le ou les types de membre auxquels ce modèle s'applique." # MT
       calendars_export:

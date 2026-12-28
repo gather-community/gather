@@ -112,8 +112,6 @@ fi:
         description: "Kuvaus näytetään käyttäjälle tiliotteella. Tarkka kuvaus voi auttaa selvittämään epäselvyyksiä myöhemmin." # MT
         type_key: "Veloitukset kasvattavat kotitalouden velkaa. Hyvitykset pienentävät sitä." # MT
         value: "Summan täytyy olla positiivinen. Tapahtuman tyyppi (yllä) määrää, kasvattaako vai pienentääkö summa tiliä." # MT
-        quantity_html: "Yksikkö: %{unit}" # MT
-        unit_price: "Yhden yksikön hinta. Summa on määrä kertaa tämä hinta." # MT
       billing_template:
         member_type_ids: "Valitse jäsentyypit, joita tämä pohja koskee." # MT
       calendars_export:

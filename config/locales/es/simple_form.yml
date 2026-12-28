@@ -106,8 +106,6 @@ es:
         description: "La descripción se mostrará a la persona en el estado de cuenta. Una descripción detallada puede ayudar a resolver discrepancias más adelante." # MT
         type_key: "Los cargos aumentan lo que debe el hogar. Los abonos lo reducen." # MT
         value: "El importe debe ser positivo. El tipo de movimiento (arriba) determina si aumenta o disminuye la cuenta." # MT
-        quantity_html: "Unidad: %{unit}" # MT
-        unit_price: "El precio de una unidad. El importe será la cantidad por este precio." # MT
       billing_template:
         member_type_ids: "Elige los tipos de miembro a los que se aplica esta plantilla." # MT
       calendars_export:

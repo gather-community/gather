@@ -106,8 +106,6 @@ sv:
         description: "Beskrivningen visas på kontoutdraget. En utförlig beskrivning kan hjälpa till att reda ut oklarheter senare." # MT
         type_key: "Debiteringar ökar det hushållet är skyldigt. Krediteringar minskar det." # MT
         value: "Beloppet måste vara positivt. Transaktionstypen (ovan) avgör om beloppet ökar eller minskar kontot." # MT
-        quantity_html: "Enhet: %{unit}" # MT
-        unit_price: "Priset för en enhet. Beloppet blir antalet gånger det här priset." # MT
       billing_template:
         member_type_ids: "Välj de medlemstyper som mallen gäller för." # MT
       calendars_export:

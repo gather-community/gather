@@ -112,8 +112,6 @@ nb:
         description: "Beskrivelsen vises for brukeren på kontoutskriften. En detaljert beskrivelse kan gjøre det lettere å oppklare uoverensstemmelser senere." # MT
         type_key: "Belastninger øker det husstanden skylder. Krediteringer reduserer det." # MT
         value: "Beløpet må være positivt. Transaksjonstypen (ovenfor) bestemmer om beløpet øker eller reduserer saldoen på kontoen." # MT
-        quantity_html: "Enhet: %{unit}" # MT
-        unit_price: "Prisen for én enhet. Beløpet blir antallet ganger denne prisen." # MT
       billing_template:
         member_type_ids: "Velg medlemstypen(e) denne malen gjelder for." # MT
       calendars_export:

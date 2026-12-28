@@ -106,8 +106,6 @@ en:
         description: "Description will be shown to the user on the statement. A detailed description can help resolve discrepancies in the future."
         type_key: "Charges increase what the household owes. Credits decrease it."
         value: "Amount must be positive. The transaction type (above) determines whether the amount increases or decreases the account."
-        quantity_html: "Unit: %{unit}"
-        unit_price: "The price of one unit. The amount will be the quantity times this price."
       billing_template:
         member_type_ids: "Select the member type(s) this template applies to."
       calendars_export:

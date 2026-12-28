@@ -112,8 +112,6 @@ nl:
         description: "De omschrijving staat voor de gebruiker op het afschrift. Een duidelijke omschrijving helpt later om verschillen op te lossen." # MT
         type_key: "Afschrijvingen verhogen wat het huishouden verschuldigd is. Tegoeden verlagen het." # MT
         value: "Het bedrag moet positief zijn. Het transactietype (hierboven) bepaalt of het bedrag het saldo van de rekening verhoogt of verlaagt." # MT
-        quantity_html: "Eenheid: %{unit}" # MT
-        unit_price: "De prijs van één eenheid. Het bedrag is het aantal maal deze prijs." # MT
       billing_template:
         member_type_ids: "Kies het lidtype of de lidtypes waarvoor dit sjabloon geldt." # MT
       calendars_export:

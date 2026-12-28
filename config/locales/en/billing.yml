@@ -179,6 +179,18 @@ en:
   billing:
     # Description of the transaction LateFeeApplier creates.
     late_fee_description: "Late payment fee"
+    settings:
+      edit:
+        title: "Billing Settings"
+        danger_zone:
+          title: "Danger Zone"
+          intro: "Deleting all billing accounts permanently removes all statements and transactions for every household in this community. New, empty accounts will be created for each household."
+          delete_accounts: "Delete All Billing Accounts"
+      destroy_accounts:
+        prompt_title: "Delete All Billing Accounts"
+        prompt_message: "This permanently deletes all billing accounts, statements, and transactions for this community and cannot be undone. To confirm, type the community's slug: <strong>%{token}</strong>"
+        confirmation_mismatch: "The confirmation text didn't match, so no accounts were deleted."
+        success: "All billing accounts were deleted and recreated."
     templates:
       created: "Template created successfully."
       updated: "Template updated successfully."

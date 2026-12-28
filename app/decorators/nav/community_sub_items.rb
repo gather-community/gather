@@ -215,6 +215,12 @@ module Nav
           path: h.billing_templates_path,
           permitted: h.policy(sample_account).index?,
           icon: "copy"
+        }, {
+          name: :settings,
+          parents: :billing,
+          path: h.edit_billing_settings_path,
+          permitted: SettingsPolicy.new(user, community).edit?,
+          icon: "gear"
         }
       ]
     end

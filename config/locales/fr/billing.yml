@@ -188,6 +188,18 @@ fr:
 
   billing:
     late_fee_description: "Frais de retard de paiement" # MT
+    settings:
+      edit:
+        title: "Paramètres de facturation" # MT
+        danger_zone:
+          title: "Zone de danger" # MT
+          intro: "La suppression de tous les comptes de facturation efface définitivement tous les relevés et transactions de tous les foyers de cette communauté. De nouveaux comptes vides seront créés pour chaque foyer." # MT
+          delete_accounts: "Supprimer tous les comptes de facturation" # MT
+      destroy_accounts:
+        prompt_title: "Supprimer tous les comptes de facturation" # MT
+        prompt_message: "Cela supprime définitivement tous les comptes de facturation, relevés et transactions de cette communauté et ne peut pas être annulé. Pour confirmer, saisissez le slug de la communauté : <strong>%{token}</strong>" # MT
+        confirmation_mismatch: "Le texte de confirmation ne correspondait pas, aucun compte n'a donc été supprimé." # MT
+        success: "Tous les comptes de facturation ont été supprimés et recréés." # MT
     templates:
       created: "Modèle créé." # MT
       updated: "Modèle mis à jour." # MT

@@ -191,6 +191,18 @@ fi:
   billing:
     # Description of the transaction LateFeeApplier creates.
     late_fee_description: "Viivästysmaksu" # MT
+    settings:
+      edit:
+        title: "Laskutusasetukset" # MT
+        danger_zone:
+          title: "Vaaravyöhyke" # MT
+          intro: "Kaikkien laskutustilien poistaminen poistaa pysyvästi kaikki tiliotteet ja tapahtumat tämän yhteisön kaikilta kotitalouksilta. Jokaiselle kotitaloudelle luodaan uudet tyhjät tilit." # MT
+          delete_accounts: "Poista kaikki laskutustilit" # MT
+      destroy_accounts:
+        prompt_title: "Poista kaikki laskutustilit" # MT
+        prompt_message: "Tämä poistaa pysyvästi kaikki tämän yhteisön laskutustilit, tiliotteet ja tapahtumat, eikä sitä voi perua. Vahvista kirjoittamalla yhteisön slug: <strong>%{token}</strong>" # MT
+        confirmation_mismatch: "Vahvistusteksti ei täsmännyt, joten tilejä ei poistettu." # MT
+        success: "Kaikki laskutustilit poistettiin ja luotiin uudelleen." # MT
     templates:
       created: "Pohja luotu." # MT
       updated: "Pohja päivitetty." # MT

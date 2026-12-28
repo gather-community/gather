@@ -273,6 +273,9 @@ Rails.application.routes.draw do
   end
 
   namespace :billing do
+    resource :settings, only: %i[edit update] do
+      delete :accounts, to: "settings#destroy_accounts", as: :destroy_accounts
+    end
     resources :templates, except: [:show] do
       collection do
         post :apply

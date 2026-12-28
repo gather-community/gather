@@ -72,6 +72,7 @@ sv:
       _self: "Fakturering" # MT
       accounts: "Konton" # MT
       templates: "Mallar" # MT
+      settings: "Inställningar" # MT
     personal:
       profile: "Profil" # MT
       accounts: "Konton" # MT

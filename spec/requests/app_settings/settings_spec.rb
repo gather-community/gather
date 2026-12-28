@@ -19,5 +19,6 @@ describe "community settings" do
   it "shows settings at the new URL" do
     get("/settings/edit")
     expect(response).to have_http_status(:ok)
+    expect(response.body).not_to include("Billing Contact")
   end
 end

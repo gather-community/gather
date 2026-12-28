@@ -1,3 +1,4 @@
+<% except_keys = local_assigns[:except] || [] %>
 <div class="custom-fields">
   <% if (title = group_entry.label) && !local_assigns[:hide_title] %>
     <h3 class="form-section-header"><%= title %></h3>
@@ -8,6 +9,7 @@
   <div class="fields">
     <%= f.simple_fields_for(group_entry) do |ff| %>
       <% group_entry.entries.each do |entry| %>
+        <% next if except_keys.include?(entry.key) %>
         <% if entry.group? %>
           <%= render("custom_fields/group_entry_edit", group_entry: entry, f: ff) %>
         <%# A language setting only matters once other languages are turned on. %>

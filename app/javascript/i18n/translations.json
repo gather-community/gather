@@ -10,6 +10,24 @@
         }
       }
     },
+    "billing": {
+      "settings": {
+        "destroy_accounts": {
+          "confirmation_mismatch": "Der Bestätigungstext stimmte nicht überein, deshalb wurden keine Konten gelöscht.",
+          "prompt_message": "Dadurch werden alle Abrechnungskonten, Kontoauszüge und Buchungen für diese Gemeinschaft endgültig gelöscht und können nicht wiederhergestellt werden. Gib zur Bestätigung den Slug der Gemeinschaft ein: <strong>%{token}</strong>",
+          "prompt_title": "Alle Abrechnungskonten löschen",
+          "success": "Alle Abrechnungskonten wurden gelöscht und neu angelegt."
+        },
+        "edit": {
+          "danger_zone": {
+            "delete_accounts": "Alle Abrechnungskonten löschen",
+            "intro": "Wenn du alle Abrechnungskonten löschst, werden alle Kontoauszüge und Buchungen für alle Haushalte in dieser Gemeinschaft endgültig entfernt. Für jeden Haushalt werden neue, leere Konten angelegt.",
+            "title": "Gefahrenzone"
+          },
+          "title": "Abrechnungseinstellungen"
+        }
+      }
+    },
     "calendar_nav_popover": {
       "dismiss": "Schließen",
       "message_html": "<b>Reservierungen</b> heißen jetzt <b>Kalender</b>! Schau mal rein!"
@@ -328,6 +346,24 @@
             "one": "Are you sure you want to send a request email to %{count} person?",
             "other": "Are you sure you want to send request emails to %{count} people?"
           }
+        }
+      }
+    },
+    "billing": {
+      "settings": {
+        "destroy_accounts": {
+          "confirmation_mismatch": "The confirmation text didn't match, so no accounts were deleted.",
+          "prompt_message": "This permanently deletes all billing accounts, statements, and transactions for this community and cannot be undone. To confirm, type the community's slug: <strong>%{token}</strong>",
+          "prompt_title": "Delete All Billing Accounts",
+          "success": "All billing accounts were deleted and recreated."
+        },
+        "edit": {
+          "danger_zone": {
+            "delete_accounts": "Delete All Billing Accounts",
+            "intro": "Deleting all billing accounts permanently removes all statements and transactions for every household in this community. New, empty accounts will be created for each household.",
+            "title": "Danger Zone"
+          },
+          "title": "Billing Settings"
         }
       }
     },
@@ -652,6 +688,24 @@
         }
       }
     },
+    "billing": {
+      "settings": {
+        "destroy_accounts": {
+          "confirmation_mismatch": "El texto de confirmación no coincidía, así que no se eliminó ninguna cuenta.",
+          "prompt_message": "Esto elimina definitivamente todas las cuentas de facturación, estados de cuenta y movimientos de esta comunidad y no se puede deshacer. Para confirmar, escribe el slug de la comunidad: <strong>%{token}</strong>",
+          "prompt_title": "Eliminar todas las cuentas de facturación",
+          "success": "Se eliminaron y volvieron a crear todas las cuentas de facturación."
+        },
+        "edit": {
+          "danger_zone": {
+            "delete_accounts": "Eliminar todas las cuentas de facturación",
+            "intro": "Eliminar todas las cuentas de facturación borra definitivamente todos los estados de cuenta y movimientos de todos los hogares de esta comunidad. Se crearán cuentas nuevas y vacías para cada hogar.",
+            "title": "Zona de peligro"
+          },
+          "title": "Ajustes de facturación"
+        }
+      }
+    },
     "calendar_nav_popover": {
       "dismiss": "Cerrar",
       "message_html": "¡<b>Reservas</b> ahora se llama <b>Calendarios</b>! ¡Échale un vistazo!"
@@ -973,6 +1027,24 @@
         }
       }
     },
+    "billing": {
+      "settings": {
+        "destroy_accounts": {
+          "confirmation_mismatch": "Vahvistusteksti ei täsmännyt, joten tilejä ei poistettu.",
+          "prompt_message": "Tämä poistaa pysyvästi kaikki tämän yhteisön laskutustilit, tiliotteet ja tapahtumat, eikä sitä voi perua. Vahvista kirjoittamalla yhteisön slug: <strong>%{token}</strong>",
+          "prompt_title": "Poista kaikki laskutustilit",
+          "success": "Kaikki laskutustilit poistettiin ja luotiin uudelleen."
+        },
+        "edit": {
+          "danger_zone": {
+            "delete_accounts": "Poista kaikki laskutustilit",
+            "intro": "Kaikkien laskutustilien poistaminen poistaa pysyvästi kaikki tiliotteet ja tapahtumat tämän yhteisön kaikilta kotitalouksilta. Jokaiselle kotitaloudelle luodaan uudet tyhjät tilit.",
+            "title": "Vaaravyöhyke"
+          },
+          "title": "Laskutusasetukset"
+        }
+      }
+    },
     "calendar_nav_popover": {
       "dismiss": "Sulje",
       "message_html": "<b>Varaukset</b> on nyt nimeltään <b>Kalenterit</b>! Käy katsomassa!"
@@ -1291,6 +1363,24 @@
             "one": "Voulez-vous vraiment envoyer un e-mail de demande à %{count} personne ?",
             "other": "Voulez-vous vraiment envoyer des e-mails de demande à %{count} personnes ?"
           }
+        }
+      }
+    },
+    "billing": {
+      "settings": {
+        "destroy_accounts": {
+          "confirmation_mismatch": "Le texte de confirmation ne correspondait pas, aucun compte n'a donc été supprimé.",
+          "prompt_message": "Cela supprime définitivement tous les comptes de facturation, relevés et transactions de cette communauté et ne peut pas être annulé. Pour confirmer, saisissez le slug de la communauté : <strong>%{token}</strong>",
+          "prompt_title": "Supprimer tous les comptes de facturation",
+          "success": "Tous les comptes de facturation ont été supprimés et recréés."
+        },
+        "edit": {
+          "danger_zone": {
+            "delete_accounts": "Supprimer tous les comptes de facturation",
+            "intro": "La suppression de tous les comptes de facturation efface définitivement tous les relevés et transactions de tous les foyers de cette communauté. De nouveaux comptes vides seront créés pour chaque foyer.",
+            "title": "Zone de danger"
+          },
+          "title": "Paramètres de facturation"
         }
       }
     },
@@ -1705,6 +1795,24 @@
         }
       }
     },
+    "billing": {
+      "settings": {
+        "destroy_accounts": {
+          "confirmation_mismatch": "Il testo di conferma non corrispondeva, quindi non è stato eliminato alcun conto.",
+          "prompt_message": "Questa operazione elimina definitivamente tutti i conti di fatturazione, gli estratti conto e i movimenti di questa comunità e non può essere annullata. Per confermare, digita lo slug della comunità: <strong>%{token}</strong>",
+          "prompt_title": "Elimina tutti i conti di fatturazione",
+          "success": "Tutti i conti di fatturazione sono stati eliminati e ricreati."
+        },
+        "edit": {
+          "danger_zone": {
+            "delete_accounts": "Elimina tutti i conti di fatturazione",
+            "intro": "Eliminare tutti i conti di fatturazione rimuove definitivamente tutti gli estratti conto e i movimenti di tutti i nuclei di questa comunità. Verranno creati nuovi conti vuoti per ogni nucleo.",
+            "title": "Zona pericolosa"
+          },
+          "title": "Impostazioni di fatturazione"
+        }
+      }
+    },
     "calendar_nav_popover": {
       "dismiss": "Chiudi",
       "message_html": "<b>Prenotazioni</b> ora si chiama <b>Calendari</b>! Dai un'occhiata!"
@@ -2023,6 +2131,24 @@
             "one": "Er du sikker på at du vil sende en forespørsel på e-post til %{count} person?",
             "other": "Er du sikker på at du vil sende forespørsler på e-post til %{count} personer?"
           }
+        }
+      }
+    },
+    "billing": {
+      "settings": {
+        "destroy_accounts": {
+          "confirmation_mismatch": "Bekreftelsesteksten stemte ikke, så ingen kontoer ble slettet.",
+          "prompt_message": "Dette sletter permanent alle faktureringskontoer, kontoutskrifter og transaksjoner for dette fellesskapet og kan ikke angres. Skriv inn fellesskapets slug for å bekrefte: <strong>%{token}</strong>",
+          "prompt_title": "Slett alle faktureringskontoer",
+          "success": "Alle faktureringskontoer ble slettet og opprettet på nytt."
+        },
+        "edit": {
+          "danger_zone": {
+            "delete_accounts": "Slett alle faktureringskontoer",
+            "intro": "Hvis du sletter alle faktureringskontoer, fjernes alle kontoutskrifter og transaksjoner for alle husstander i dette fellesskapet permanent. Nye, tomme kontoer opprettes for hver husstand.",
+            "title": "Faresone"
+          },
+          "title": "Faktureringsinnstillinger"
         }
       }
     },
@@ -2347,6 +2473,24 @@
         }
       }
     },
+    "billing": {
+      "settings": {
+        "destroy_accounts": {
+          "confirmation_mismatch": "De bevestigingstekst kwam niet overeen, dus er zijn geen rekeningen verwijderd.",
+          "prompt_message": "Hiermee worden alle facturatierekeningen, afschriften en transacties van deze gemeenschap definitief verwijderd en dit kan niet ongedaan worden gemaakt. Voer de slug van de gemeenschap in om te bevestigen: <strong>%{token}</strong>",
+          "prompt_title": "Alle facturatierekeningen verwijderen",
+          "success": "Alle facturatierekeningen zijn verwijderd en opnieuw aangemaakt."
+        },
+        "edit": {
+          "danger_zone": {
+            "delete_accounts": "Alle facturatierekeningen verwijderen",
+            "intro": "Als je alle facturatierekeningen verwijdert, worden alle afschriften en transacties van alle huishoudens in deze gemeenschap definitief verwijderd. Voor elk huishouden worden nieuwe, lege rekeningen aangemaakt.",
+            "title": "Gevarenzone"
+          },
+          "title": "Facturatie-instellingen"
+        }
+      }
+    },
     "calendar_nav_popover": {
       "dismiss": "Sluiten",
       "message_html": "<b>Reserveringen</b> heet nu <b>Agenda’s</b>! Neem een kijkje!"
@@ -2665,6 +2809,24 @@
             "one": "Vill du verkligen skicka ett förfrågningsmejl till %{count} person?",
             "other": "Vill du verkligen skicka förfrågningsmejl till %{count} personer?"
           }
+        }
+      }
+    },
+    "billing": {
+      "settings": {
+        "destroy_accounts": {
+          "confirmation_mismatch": "Bekräftelsetexten stämde inte, så inga konton raderades.",
+          "prompt_message": "Detta raderar permanent alla faktureringskonton, kontoutdrag och transaktioner för den här gemenskapen och kan inte ångras. Skriv gemenskapens slug för att bekräfta: <strong>%{token}</strong>",
+          "prompt_title": "Radera alla faktureringskonton",
+          "success": "Alla faktureringskonton raderades och skapades på nytt."
+        },
+        "edit": {
+          "danger_zone": {
+            "delete_accounts": "Radera alla faktureringskonton",
+            "intro": "Om du raderar alla faktureringskonton tas alla kontoutdrag och transaktioner bort permanent för alla hushåll i den här gemenskapen. Nya, tomma konton skapas för varje hushåll.",
+            "title": "Riskzon"
+          },
+          "title": "Faktureringsinställningar"
         }
       }
     },

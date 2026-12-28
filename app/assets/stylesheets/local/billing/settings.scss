@@ -1,0 +1,11 @@
+.billing--settings {
+  .danger-zone {
+    margin-top: 2em;
+    padding-top: 1em;
+    border-top: 1px solid $light-border-color;
+
+    p {
+      max-width: 50em;
+    }
+  }
+}

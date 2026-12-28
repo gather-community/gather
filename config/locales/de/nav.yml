@@ -71,6 +71,7 @@ de:
       _self: "Abrechnung" # MT
       accounts: "Konten" # MT
       templates: "Vorlagen" # MT
+      settings: "Einstellungen" # MT
     personal:
       profile: "Profil" # MT
       accounts: "Konten" # MT

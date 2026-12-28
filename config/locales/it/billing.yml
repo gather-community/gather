@@ -191,6 +191,18 @@ it:
   billing:
     # Description of the transaction LateFeeApplier creates.
     late_fee_description: "Penale per pagamento in ritardo" # MT
+    settings:
+      edit:
+        title: "Impostazioni di fatturazione" # MT
+        danger_zone:
+          title: "Zona pericolosa" # MT
+          intro: "Eliminare tutti i conti di fatturazione rimuove definitivamente tutti gli estratti conto e i movimenti di tutti i nuclei di questa comunità. Verranno creati nuovi conti vuoti per ogni nucleo." # MT
+          delete_accounts: "Elimina tutti i conti di fatturazione" # MT
+      destroy_accounts:
+        prompt_title: "Elimina tutti i conti di fatturazione" # MT
+        prompt_message: "Questa operazione elimina definitivamente tutti i conti di fatturazione, gli estratti conto e i movimenti di questa comunità e non può essere annullata. Per confermare, digita lo slug della comunità: <strong>%{token}</strong>" # MT
+        confirmation_mismatch: "Il testo di conferma non corrispondeva, quindi non è stato eliminato alcun conto." # MT
+        success: "Tutti i conti di fatturazione sono stati eliminati e ricreati." # MT
     templates:
       created: "Modello creato." # MT
       updated: "Modello aggiornato." # MT

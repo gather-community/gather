@@ -38,7 +38,8 @@ module Groups
     validates :kind, presence: true
     validate :from_affiliated_community
 
-    # Someone who leaves a group gets its list's mail again if they rejoin.
+    # Someone who leaves a group gets its list's mail again if they rejoin. Not for 'everybody' groups:
+    # there the only rows are managers, and someone who stops being a manager is still in the group.
     after_destroy :destroy_list_opt_out
 
     delegate :name, to: :group, prefix: true
@@ -54,6 +55,7 @@ module Groups
     private
 
     def destroy_list_opt_out
+      return if group.everybody?
       group.mailman_list&.opt_outs&.where(user_id: user_id)&.destroy_all
     end
 

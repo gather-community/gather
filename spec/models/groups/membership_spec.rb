@@ -31,6 +31,16 @@ describe Groups::Membership do
       expect(Groups::Mailman::OptOut.exists?(opt_out.id)).to be(false)
       expect(Groups::Mailman::OptOut.exists?(other_opt_out.id)).to be(true)
     end
+
+    context "for a manager of an everybody group" do
+      let(:group) { create(:group, availability: "everybody") }
+      let(:membership) { create(:group_membership, group: group, kind: "manager") }
+
+      it "keeps their opt-out, since they're still in the group" do
+        membership.destroy
+        expect(Groups::Mailman::OptOut.exists?(opt_out.id)).to be(true)
+      end
+    end
   end
 
   it "can't be an opt-out" do

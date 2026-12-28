@@ -72,9 +72,9 @@ nb:
         sync_now: "Synkroniser nå" # MT
         no_list: "Denne gruppen har ingen tilknyttet e-postliste." # MT
         your_subscription: "Ditt abonnement" # MT
-        subscribed: "Du abonnerer." # MT
+        subscribed: "Du abonnerer" # MT
         opt_out: "Meld av" # MT
-        opted_out: "Du abonnerer ikke." # MT
+        opted_out: "Du abonnerer ikke" # MT
         opt_in: "Abonner" # MT
         opted_out_members: "Medlemmer som har meldt seg av" # MT
         opted_out_members_note: "Disse gruppemedlemmene får ikke e-post fra listen, men kan fortsatt sende til den." # MT

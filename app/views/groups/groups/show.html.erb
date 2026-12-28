@@ -59,10 +59,10 @@
         <td><%= t(".your_subscription") %></td>
         <td>
           <% if list_policy.opt_out? %>
-            <%= t(".subscribed") %>
+            <%= t(".subscribed") %>&nbsp;
             <%= link_to(t(".opt_out"), opt_out_groups_mailman_list_path(mailman_list), method: :put) %>
           <% else %>
-            <%= t(".opted_out") %>
+            <%= t(".opted_out") %>&nbsp;
             <%= link_to(t(".opt_in"), opt_in_groups_mailman_list_path(mailman_list), method: :put) %>
           <% end %>
         </td>

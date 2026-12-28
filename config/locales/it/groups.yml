@@ -72,9 +72,9 @@ it:
         sync_now: "Sincronizza ora" # MT
         no_list: "A questo gruppo non è associata alcuna lista email." # MT
         your_subscription: "La tua iscrizione" # MT
-        subscribed: "Sei iscritto." # MT
+        subscribed: "Sei iscritto" # MT
         opt_out: "Annulla iscrizione" # MT
-        opted_out: "Non sei iscritto." # MT
+        opted_out: "Non sei iscritto" # MT
         opt_in: "Iscriviti" # MT
         opted_out_members: "Membri non iscritti" # MT
         opted_out_members_note: "Questi membri del gruppo non ricevono le email della lista, ma possono comunque scriverle." # MT

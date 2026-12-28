@@ -71,9 +71,9 @@ fr:
         sync_now: "Synchroniser maintenant" # MT
         no_list: "Ce groupe n'a pas de liste de diffusion associée." # MT
         your_subscription: "Votre abonnement" # MT
-        subscribed: "Vous êtes abonné." # MT
+        subscribed: "Vous êtes abonné" # MT
         opt_out: "Se désabonner" # MT
-        opted_out: "Vous n'êtes pas abonné." # MT
+        opted_out: "Vous n'êtes pas abonné" # MT
         opt_in: "S'abonner" # MT
         opted_out_members: "Membres désabonnés" # MT
         opted_out_members_note: "Ces membres du groupe ne reçoivent pas les messages de la liste, mais peuvent toujours y écrire." # MT

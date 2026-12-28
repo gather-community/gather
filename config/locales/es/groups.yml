@@ -71,9 +71,9 @@ es:
         sync_now: "Sincronizar ahora" # MT
         no_list: "Este grupo no tiene ninguna lista de correo asociada." # MT
         your_subscription: "Tu suscripción" # MT
-        subscribed: "Estás suscrito." # MT
+        subscribed: "Estás suscrito" # MT
         opt_out: "Darse de baja" # MT
-        opted_out: "No estás suscrito." # MT
+        opted_out: "No estás suscrito" # MT
         opt_in: "Suscribirse" # MT
         opted_out_members: "Miembros dados de baja" # MT
         opted_out_members_note: "Estos miembros del grupo no reciben los correos de la lista, pero pueden seguir escribiendo a ella." # MT

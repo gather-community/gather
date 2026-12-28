@@ -72,9 +72,9 @@ nl:
         sync_now: "Nu synchroniseren" # MT
         no_list: "Deze groep heeft geen gekoppelde mailinglijst." # MT
         your_subscription: "Je abonnement" # MT
-        subscribed: "Je bent aangemeld." # MT
+        subscribed: "Je bent aangemeld" # MT
         opt_out: "Afmelden" # MT
-        opted_out: "Je bent niet aangemeld." # MT
+        opted_out: "Je bent niet aangemeld" # MT
         opt_in: "Aanmelden" # MT
         opted_out_members: "Afgemelde leden" # MT
         opted_out_members_note: "Deze groepsleden ontvangen de e-mails van de lijst niet, maar kunnen er nog steeds naar mailen." # MT

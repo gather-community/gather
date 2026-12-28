@@ -72,9 +72,9 @@ sv:
         sync_now: "Synkronisera nu" # MT
         no_list: "Gruppen har ingen kopplad e-postlista." # MT
         your_subscription: "Din prenumeration" # MT
-        subscribed: "Du prenumererar." # MT
+        subscribed: "Du prenumererar" # MT
         opt_out: "Avsluta prenumeration" # MT
-        opted_out: "Du prenumererar inte." # MT
+        opted_out: "Du prenumererar inte" # MT
         opt_in: "Prenumerera" # MT
         opted_out_members: "Medlemmar som avslutat prenumerationen" # MT
         opted_out_members_note: "De här gruppmedlemmarna får inte listans e-post, men kan fortfarande skicka till den." # MT

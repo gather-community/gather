@@ -9,8 +9,12 @@ module Groups
 
     # Gets Membership objects for all groups user is a member of. Constructs ephemeral 'joiner' memberships
     # for 'everybody' groups that user is a member of.
+    #
+    # Only active, full-access users are implicit members of 'everybody' groups. This matches
+    # Group#computed_memberships, which builds the group's member list.
     def computed_memberships
-      result = Membership.where(user: user).to_a
+      result = Membership.where(user: user).includes(:group).to_a
+      return result unless user.active? && user.full_access?
       all_groups = Group.with_user(user)
       implicit_groups = all_groups - result.map(&:group)
       implicit_groups.each { |g| result << Membership.new(user: user, group: g, kind: "joiner") }

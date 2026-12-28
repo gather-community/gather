@@ -18,6 +18,16 @@ module Utils
             absence: I18n.t("starter_content.restrictions.#{key}.absence"))
         end
       end
+
+      # Gives about one sample person in four one or two dietary restrictions on their profile.
+      def generate_samples
+        restrictions = community.restrictions.to_a
+        User.in_community(community).adults.order(:id).each_slice(4).with_index do |(user, *), index|
+          restrictions.sample(1 + (index % 2)).each do |restriction|
+            Meals::UserRestriction.create!(user: user, restriction: restriction)
+          end
+        end
+      end
     end
   end
 end

@@ -15,15 +15,15 @@
       <div class="col-sm-4">
         <%= user.photo_if_permitted(:medium) %>
         <% user.roles.each do |role| %>
-          <div class="pill pill-normal"><%= icon_tag("star") %> <%= t("roles.#{role.name}") %></div>
+          <div class="label label-outline"><%= icon_tag("star") %> <%= t("roles.#{role.name}") %></div>
         <% end %>
         <% @memberships.each do |mship| %>
           <% icon = mship.manager? ? "users-cog" : "users" %>
           <% label = icon_tag(icon) << " " << mship.group_name %>
           <% if policy(mship.group).show? %>
-            <%= link_to(label, mship.group, class: "pill pill-normal") %>
+            <%= link_to(label, mship.group, class: "label label-outline") %>
           <% else %>
-            <div class="pill pill-normal"><%= label %></div>
+            <div class="label label-outline"><%= label %></div>
           <% end %>
         <% end %>
       </div>
@@ -92,6 +92,13 @@
                   <td><%= user[attr] %></td>
                 </tr>
               <% end %>
+            <% end %>
+            <% if FeatureFlag.lookup("restrictions").on?(current_user) &&
+                  (restrictions = user.active_meal_restrictions.to_a).any? %>
+              <tr>
+                <td><%= User.human_attribute_name(:meal_restriction_ids) %></td>
+                <td><%= Gather::Collation.sort(restrictions.map(&:absence)).join(", ") %></td>
+              </tr>
             <% end %>
             <% unless @user.custom_data.undefined? %>
               <%= render("custom_fields/group_entry_show", group_entry: @user.custom_data,

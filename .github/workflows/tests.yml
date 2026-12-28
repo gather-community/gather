@@ -1,7 +1,9 @@
 name: RSpec & JS Tests
 # `push` only fires for branches in this repo, so PRs from forks also need `pull_request`.
+# `pr-screenshots` only holds images for PR descriptions (see CLAUDE.md), so it doesn't need a run.
 on:
   push:
+    branches-ignore: [pr-screenshots]
   pull_request:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}

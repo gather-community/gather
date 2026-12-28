@@ -238,10 +238,10 @@
   resolved "https://registry.yarnpkg.com/@rails/actioncable/-/actioncable-8.1.300.tgz#bfd50813be0225a0403bddb11e8ba9a00b1fb135"
   integrity sha512-zOENQsq3NM2jyBY6Z2qtZa3V/R/6OEqA+LGKixQbBMl7kk/J3FXDRcszPe74LsHNgB01jCl/DXu/xA8sHt4I/g==
 
-"@stripe/stripe-js@^10.4.0":
-  version "10.5.0"
-  resolved "https://registry.yarnpkg.com/@stripe/stripe-js/-/stripe-js-10.5.0.tgz#7a6f87fcc903eae86e497da6c4f0150436e50e09"
-  integrity sha512-gqWxMPhiu7YcrQKFYbHsZr8m0Ws0kgp8Xtts55lzfCpfksnJVy/vVjF/o7H0RI3y5b9ldPi3aRrZWK4j8mpaag==
+"@stripe/stripe-js@^10.5.1":
+  version "10.5.1"
+  resolved "https://registry.yarnpkg.com/@stripe/stripe-js/-/stripe-js-10.5.1.tgz#aa75aca770aca653940be251a94eb146bf7eb9fd"
+  integrity sha512-tDWLuYzdwr6r4nFHFPz8M29NZJ6Q0UhJmuqN8+nsWIWCXw29np/7xlmB5P3PC2XEwPbkr7Kf6FTzPV696Umr0g==
 
 "@types/codemirror@^5.60.10":
   version "5.60.17"

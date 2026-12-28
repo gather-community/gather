@@ -60,6 +60,7 @@ en:
         _self: "Communities"
         communities: "Communities"
         signups: "Signups"
+        announcements: "Announcements"
       domains: "Domains"
       flags: "Flags"
     billing:

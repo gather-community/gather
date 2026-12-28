@@ -6,6 +6,7 @@ require "rails_helper"
 # A model is "indexed" if it (or an STI ancestor) is in SearchController::GATHER_MODELS.
 # Models deliberately left out of global search. Keep alphabetized.
 NOT_SEARCHABLE_MODELS = [
+  "Admin::Announcement",
   "Billing::Account",
   "Billing::Statement",
   "Billing::Template",
@@ -62,6 +63,7 @@ NOT_SEARCHABLE_MODELS = [
   "Meals::Signup",
   "Meals::SignupPart",
   "Meals::Type",
+  "Meals::UserRestriction",
   "Messaging::Account",
   "Messaging::Transaction",
   "People::Guardianship",

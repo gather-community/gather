@@ -192,31 +192,33 @@ vips crop tmp/shot.png tmp/pr_shot.png 0 0 1272 680   # args: x y width height
 
 The crop area must fit inside the image, or `vips` fails with "bad extract area". Check the size with `vipsheader -f width` / `-f height` first.
 
-2. Commit the image and push. `tmp/` is gitignored, so force-add. Tag the message with `[skip ci]` — this commit is a throwaway that never reaches `develop`, and a full CI run on it wastes ~28 min of runner time:
+2. Commit the images to the **`pr-screenshots` branch**, never to the PR's own branch. A PR's latest commit must get a `Tests` run, because `develop` requires that check and PRs merge themselves once the user approves them (see [Merging PRs](#merging-prs)). A `[skip ci]` commit on the PR branch would leave the check stuck on "Pending" and block the merge. `pr-screenshots` is a branch that only collects these images. `tests.yml` ignores pushes to it, and it's never merged.
+
+These commands build the commit with git's low-level commands, using a throwaway index, so your working tree, staging area and current branch are left alone. Each PR's images go in a folder named after its branch:
 
 ```bash
-git add -f tmp/pr_shot.png
-git commit -m "Add PR screenshot (temporary) [skip ci]"
-git push
+PR_BRANCH="$(git branch --show-current)"
+git fetch origin pr-screenshots 2>/dev/null || true      # fails harmlessly the first time
+PARENT="$(git rev-parse -q --verify origin/pr-screenshots || true)"
+export GIT_INDEX_FILE="$(mktemp -u)"
+[ -n "$PARENT" ] && git read-tree "$PARENT"
+for f in tmp/pr_shot.png; do                             # list every image for this PR
+  git update-index --add --cacheinfo "100644,$(git hash-object -w "$f"),$PR_BRANCH/$(basename "$f")"
+done
+SHA="$(git commit-tree "$(git write-tree)" ${PARENT:+-p "$PARENT"} -m "Screenshots for $PR_BRANCH")"
+rm -f "$GIT_INDEX_FILE"; unset GIT_INDEX_FILE
+git push origin "$SHA:refs/heads/pr-screenshots" && echo "$SHA"
 ```
 
-3. Embed it in the PR body using a **SHA-pinned** raw URL with that commit's SHA:
+If the push is rejected as non-fast-forward, another dev env pushed screenshots in the meantime. Run the block again.
+
+3. Embed each image in the PR body using a **SHA-pinned** raw URL with that commit's SHA:
 
 ```
-https://raw.githubusercontent.com/gather-community/gather/<SHA>/tmp/pr_shot.png
+https://raw.githubusercontent.com/gather-community/gather/<SHA>/<pr-branch>/pr_shot.png
 ```
 
-4. Delete the image in a follow-up commit and push, also with `[skip ci]`:
-
-```bash
-git rm --cached tmp/pr_shot.png
-git commit -m "Remove PR screenshots from the tree [skip ci]"
-git push
-```
-
-The URL keeps rendering after the delete because the blob still exists at the pinned SHA, so the PR shows the images while the merged tree stays clean — only the blobs remain in history (a few hundred KB). **Pin to the SHA, not a branch name**; a branch-based URL breaks the moment the file is deleted.
-
-Both commits change no application code, so skipping CI on them is safe — the last code commit's green run still certifies the code. If you forget `[skip ci]` and a needless run starts, you can't stop it yourself: `gh run cancel` returns `HTTP 403: Resource not accessible by integration`. **Ask the user to cancel it from the GitHub Actions UI.**
+Pin to the SHA, not the branch name, so the URL keeps showing the image it was written for even if a later commit replaces it. Never delete or force-push `pr-screenshots`: commits that no branch reaches are eventually garbage-collected, and every PR's images would break.
 
 ## Architecture
 
@@ -570,6 +572,16 @@ Write PR descriptions for a reviewer who knows Gather but hasn't followed this w
 
 Link files with repo-relative markdown links. End with the attribution line. Dependabot batch PRs keep their own required content (see [Handling Dependabot Batches](#handling-dependabot-batches)), written in the same plain style.
 
+## Merging PRs
+
+**PRs merge themselves when the user approves them.** [auto-merge.yml](.github/workflows/auto-merge.yml) turns on GitHub's auto-merge (squash) when someone with write access approves a PR. Branch protection on `develop` holds the merge until the required `Tests` check passes. If CI is already green, it merges at once. A push after the approval dismisses it, so new commits wait for a new approval.
+
+- **Never merge a PR yourself**, and never turn on auto-merge (`gh pr merge --auto`) yourself. Approval is the user's call.
+- **Everything you want in a PR must be pushed before the user approves it.** Once it's approved and green, it can merge within seconds.
+- **Never leave a `[skip ci]` commit at the tip of a PR branch.** The required check stays "Pending" on it and the PR can't merge. This is why screenshots go on the `pr-screenshots` branch (see [Adding Screenshots to a PR](#adding-screenshots-to-a-pr)).
+- **Don't write the skip phrase in a commit message unless you mean it.** GitHub skips CI when `[skip ci]` (or `[ci skip]`, `[no ci]`, `[skip actions]`, `[actions skip]`) appears anywhere in the message, including the body, so even a sentence that mentions it skips the run.
+- The user can stop one PR from merging with "Disable auto-merge" on its page, or turn the whole thing off by disabling the workflow in the Actions tab.
+
 ## Polling CI After Opening a PR
 
 **Always poll CI after opening a new PR (or pushing fixes to one), and keep going until the build is green or the only failures are known flappers.** Do not declare success or walk away while checks are pending or red.
@@ -710,6 +722,8 @@ When adding a new secret:
 1. Add it to your local `config/settings.local.yml`
 2. Document it with a blank value in `config/templates/settings.local.yml` (this file is checked in)
 3. Add the corresponding `SETTINGS__*` env var to the deploy server's secrets text file
+
+**Never put a comment on an env var line** when you write out lines for the secrets file (in a PR description, a message to the user, or docs). That file is read as plain `KEY=value` lines, so a trailing `# comment` becomes part of the value. A support forum API key once went out as `SETTINGS__SUPPORT_FORUM__API_KEY=...  # admin key, "All Users" level`, and the forum rejected the key with a 404. Give each line as bare `KEY=value` and explain the values in the text around it.
 
 Active Record Encryption keys follow the same pattern — set them as `SETTINGS__ACTIVE_RECORD_ENCRYPTION__PRIMARY_KEY`, `SETTINGS__ACTIVE_RECORD_ENCRYPTION__DETERMINISTIC_KEY`, and `SETTINGS__ACTIVE_RECORD_ENCRYPTION__KEY_DERIVATION_SALT` in the deploy server's secrets file.
 

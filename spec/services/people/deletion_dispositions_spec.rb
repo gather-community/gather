@@ -31,6 +31,7 @@ require "rails_helper"
 describe "deletion dispositions", :without_tenant do
   # What happens to rows of each model when a User is permanently deleted.
   USER_DISPOSITIONS = {
+    "Admin::Announcement" => {sender_id: :nullify},
     "Billing::Account" => :none,
     "Billing::Statement" => :none,
     "Billing::Template" => :none,
@@ -113,6 +114,7 @@ describe "deletion dispositions", :without_tenant do
     "Meals::Signup" => :none,
     "Meals::SignupPart" => :none,
     "Meals::Type" => :none,
+    "Meals::UserRestriction" => :destroy,
     "Messaging::Account" => :none,
     "Messaging::Transaction" => {creator_id: :nullify},
     "People::EmergencyContact" => :none,

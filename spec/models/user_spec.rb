@@ -656,6 +656,71 @@ describe User do
     end
   end
 
+  describe "meal restrictions" do
+    let(:user) { create(:user) }
+    let!(:gluten) { create(:restriction, contains: "Gluten", absence: "No Gluten") }
+    let!(:nuts) { create(:restriction, contains: "Nuts", absence: "No Nuts") }
+    let!(:spicy) { create(:restriction, contains: "Spicy", absence: "Not Spicy") }
+
+    it "keeps deactivated restrictions when ids are reassigned" do
+      user.update!(meal_restriction_ids: [gluten.id, spicy.id])
+      spicy.update!(deactivated: true)
+
+      # The form doesn't offer spicy any more, so it isn't submitted.
+      user.update!(meal_restriction_ids: ["", nuts.id.to_s])
+
+      expect(user.reload.meal_restrictions).to contain_exactly(nuts, spicy)
+      expect(user.active_meal_restrictions).to contain_exactly(nuts)
+    end
+
+    it "clears active restrictions when none are submitted" do
+      user.update!(meal_restriction_ids: [gluten.id])
+      user.update!(meal_restriction_ids: [""])
+      expect(user.reload.meal_restrictions).to be_empty
+    end
+
+    it "saves restrictions chosen for a new user" do
+      new_user = build(:user, meal_restriction_ids: [gluten.id.to_s])
+      expect(new_user.meal_restriction_ids).to eq([gluten.id])
+      new_user.save!
+      expect(new_user.reload.meal_restrictions).to contain_exactly(gluten)
+    end
+
+    it "stores nothing until the user is saved, but reads back what was assigned" do
+      user.update!(meal_restriction_ids: [gluten.id])
+
+      user.assign_attributes(first_name: "", meal_restriction_ids: ["", nuts.id.to_s])
+      expect(user.save).to be(false)
+
+      expect(user.meal_restriction_ids).to eq([nuts.id])
+      expect(described_class.find(user.id).meal_restrictions).to contain_exactly(gluten)
+      expect(user.reload.meal_restriction_ids).to eq([gluten.id])
+    end
+
+    context "with another community in the cluster" do
+      let(:other_community) { create(:community) }
+      let!(:other_restriction) { create(:restriction, community: other_community) }
+
+      it "ignores restrictions from the other community" do
+        user.update!(meal_restriction_ids: [gluten.id, other_restriction.id])
+        expect(user.reload.meal_restrictions).to contain_exactly(gluten)
+      end
+
+      it "keeps submitted restrictions the person already has when they change community" do
+        user.update!(meal_restriction_ids: [gluten.id, nuts.id])
+        user.update!(household: create(:household, community: other_community),
+          meal_restriction_ids: [gluten.id, other_restriction.id])
+        expect(user.reload.meal_restrictions).to contain_exactly(gluten, other_restriction)
+      end
+    end
+
+    it "removes the link when a restriction is deleted" do
+      user.update!(meal_restriction_ids: [gluten.id])
+      gluten.destroy
+      expect(user.reload.meal_restrictions).to be_empty
+    end
+  end
+
   describe "destruction" do
     let!(:user) { create(:user) }
 

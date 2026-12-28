@@ -35,6 +35,23 @@ describe Groups::User do
       end
     end
 
+    context "with child" do
+      let!(:user) { create(:user, :child) }
+      let!(:membership) { create(:group_membership, group: group4, user: user, kind: "joiner") }
+
+      it "returns explicit memberships but not everybody groups" do
+        expect(computed_memberships).to eq([membership])
+      end
+    end
+
+    context "with inactive user" do
+      let!(:user) { create(:user, :inactive) }
+
+      it "doesn't include everybody groups" do
+        expect(computed_memberships).to be_empty
+      end
+    end
+
     context "with user in other community" do
       let!(:user) { create(:user, community: create(:community)) }
 

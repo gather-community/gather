@@ -27,13 +27,11 @@ module Groups
     scope :managers, -> { where(kind: "manager") }
     scope :joiners, -> { where(kind: "joiner") }
     scope :opt_outs, -> { where(kind: "opt_out") }
-    scope :positive, -> { where.not(kind: "opt_out") }
     scope :including_users_and_communities, -> { includes(:user).merge(::User.including_communities) }
     scope :by_kind_and_user_name, lambda {
       whens = KINDS.each_with_index.map { |k, i| "WHEN '#{k}' THEN #{i}" }.join(" ")
       joins(:user).order(Arel.sql("CASE kind #{whens} END")).merge(::User.by_name)
     }
-    scope :by_group_name, -> { joins(:group).alpha_order(groups: :name) }
 
     normalize_attributes :kind
 

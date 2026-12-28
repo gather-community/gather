@@ -10,6 +10,7 @@ describe Community, :without_tenant do
     "Calendars::System::UserAnniversariesCalendar", # STI intermediate base
     "Calendars::SystemCalendar",                    # STI intermediate base
     "Cluster",                                      # managed directly by this test; not community-scoped
+    "Admin::Announcement",                          # not tenant-scoped; spans clusters
     "Communities::Signup",                          # not tenant-scoped; outside the cluster/community lifecycle
     "Community",                                    # managed directly by this test (Defaults.community is destroyed)
     "Domain",                                       # cluster-scoped, spans communities; orphan cleanup tested below
@@ -134,6 +135,7 @@ describe Community, :without_tenant do
       create(:meal)
       create(:meal_message)
       create(:restriction)
+      create(:meal_user_restriction)
       create(:meal_role)
       create(:meal_role_reminder)
       create(:meal_role_reminder_delivery)

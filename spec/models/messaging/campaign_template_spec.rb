@@ -4,15 +4,16 @@ require "rails_helper"
 
 describe Messaging::CampaignTemplate do
   let(:community) { create(:community, name: "Sunny Hill Cohousing", slug: "sunnyhill") }
+  let(:port) { Settings.url.port }
   subject(:template) { described_class.new(community) }
 
   it "fills in the community, its program page and the privacy policy" do
     expect(template.description).to start_with("Sunny Hill Cohousing is a residential cooperative community")
     expect(template.message_flow).not_to include("/notifications") # reviewers can't sign in to see it
-    expect(template.message_flow).to include("gatherdev.org:31337/about/privacy-policy")
+    expect(template.message_flow).to include("gatherdev.org:#{port}/about/privacy-policy")
     expect(template.message_flow).not_to include("opt_in") # the screenshots are on the program page
-    expect(template.message_flow).to include("sunnyhill.gatherdev.org:31337/texting")
-    expect(template.program_url).to eq("http://sunnyhill.gatherdev.org:31337/texting")
+    expect(template.message_flow).to include("sunnyhill.gatherdev.org:#{port}/texting")
+    expect(template.program_url).to eq("http://sunnyhill.gatherdev.org:#{port}/texting")
     expect(template.samples.size).to eq(4) # meals, work, a group and billing
     expect(template.samples).to all(start_with("[Sunny Hill Cohousing]"))
     # Carriers look for opt-out wording in every sample, last so it reads as the sign-off.

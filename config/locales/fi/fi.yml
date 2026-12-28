@@ -83,6 +83,9 @@ fi:
 
   errors:
     messages:
+      too_many_decimals:
+        one: "voi sisältää enintään %{count} desimaalin" # MT
+        other: "voi sisältää enintään %{count} desimaalia" # MT
       invalid_yaml: "Virheellinen YAML" # MT
       invalid_custom_field_spec: "Tämä määrittely on virheellinen. Ota yhteyttä Gatherin tukeen saadaksesi apua." # MT
       no_semicolons: "Puolipisteet eivät ole sallittuja" # MT

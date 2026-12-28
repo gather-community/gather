@@ -83,6 +83,9 @@ sv:
 
   errors:
     messages:
+      too_many_decimals:
+        one: "får ha högst %{count} decimal" # MT
+        other: "får ha högst %{count} decimaler" # MT
       invalid_yaml: "Ogiltig YAML" # MT
       invalid_custom_field_spec: "Specifikationen är ogiltig. Kontakta Gathers support för hjälp." # MT
       no_semicolons: "Semikolon är inte tillåtna" # MT

@@ -80,6 +80,9 @@ fr:
 
   errors:
     messages:
+      too_many_decimals:
+        one: "peut avoir au plus %{count} décimale" # MT
+        other: "peut avoir au plus %{count} décimales" # MT
       invalid_yaml: "YAML non valide" # MT
       invalid_custom_field_spec: "Cette spécification n'est pas valide. Veuillez contacter l'assistance Gather pour obtenir de l'aide." # MT
       no_semicolons: "Les points-virgules ne sont pas autorisés" # MT

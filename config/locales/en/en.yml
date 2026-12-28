@@ -72,6 +72,9 @@ en:
 
   errors:
     messages:
+      too_many_decimals:
+        one: "can have at most %{count} decimal place"
+        other: "can have at most %{count} decimal places"
       invalid_yaml: "Invalid YAML"
       invalid_custom_field_spec: "This specification is invalid. Please contact Gather support for assistance."
       no_semicolons: "Semicolons not allowed"

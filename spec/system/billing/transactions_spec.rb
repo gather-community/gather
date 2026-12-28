@@ -84,6 +84,11 @@ describe "adding a transaction", js: true do
     select("Guest Room", from: "Type")
     fill_in("Description", with: "Electricity")
     fill_in("Quantity", with: "312.45")
+    fill_in("Unit Price", with: "0.13725")
+    click_button("Save")
+    expect_validation_error("can have at most 4 decimal places")
+    expect(page).to have_field("Unit Price", with: "0.13725")
+
     fill_in("Unit Price", with: "0.1372")
     expect(page).to have_css(".computed-value", text: "$42.87")
     click_button("Save")

@@ -52,11 +52,20 @@ describe Billing::TransactionForm do
         value: BigDecimal("0.21"))
     end
 
-    it "rounds places beyond the columns' scale" do
+    it "rejects more decimal places than the columns keep, instead of rounding them" do
       form = form_for(base.merge(type_key: type.select_value, quantity: "2.555", unit_price: "1.23456"))
-      expect(form.save).to be(true)
-      expect(form.transaction.reload).to have_attributes(quantity: BigDecimal("2.56"),
-        unit_price: BigDecimal("1.2346"), value: BigDecimal("3.16"))
+      expect(form).not_to be_valid
+      expect(form.errors.details[:quantity]).to include(error: :too_many_decimals, count: 2)
+      expect(form.errors.details[:unit_price]).to include(error: :too_many_decimals, count: 4)
+      expect(form.errors[:unit_price]).to include("can have at most 4 decimal places")
+    end
+
+    it "ignores trailing zeros and reads the locale's decimal style" do
+      I18n.with_locale(:fr) do
+        form = form_for(base.merge(type_key: type.select_value, quantity: "1,500", unit_price: "0,137200"))
+        expect(form.save).to be(true)
+      end
+      expect(Billing::Transaction.last).to have_attributes(quantity: 1.5, unit_price: BigDecimal("0.1372"))
     end
 
     it "requires a positive quantity" do

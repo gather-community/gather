@@ -74,12 +74,13 @@ module Billing
       end
     end
 
-    # Decimal places beyond the column's scale are rounded.
     def quantity_valid
       if quantity.blank?
         errors.add(:quantity, :blank)
       elsif !quantity.positive?
         errors.add(:quantity, :greater_than, count: 0)
+      else
+        validate_decimals(:quantity, Transaction::QUANTITY_DECIMALS)
       end
     end
 
@@ -88,7 +89,18 @@ module Billing
         errors.add(:unit_price, :blank)
       elsif !unit_price.positive?
         errors.add(:unit_price, :greater_than, count: 0)
+      else
+        validate_decimals(:unit_price, Transaction::UNIT_PRICE_DECIMALS)
       end
+    end
+
+    # The column would round extra decimal places without saying so, so check what was typed. It's read in
+    # the locale's style ("0,13725" in French), as the column reads it. Trailing zeros don't count.
+    def validate_decimals(attr, max)
+      raw = transaction.read_attribute_before_type_cast(attr)
+      return unless raw.is_a?(String)
+      decimals = Gather::LocalizedNumber.normalize(raw.strip).to_s[/\.(\d+)\z/, 1].to_s.sub(/0+\z/, "")
+      errors.add(attr, :too_many_decimals, count: max) if decimals.length > max
     end
 
     def value_valid

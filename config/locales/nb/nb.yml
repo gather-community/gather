@@ -83,6 +83,9 @@ nb:
 
   errors:
     messages:
+      too_many_decimals:
+        one: "kan ha høyst %{count} desimal" # MT
+        other: "kan ha høyst %{count} desimaler" # MT
       invalid_yaml: "Ugyldig YAML" # MT
       invalid_custom_field_spec: "Denne spesifikasjonen er ugyldig. Kontakt Gather-brukerstøtten for å få hjelp." # MT
       no_semicolons: "Semikolon er ikke tillatt" # MT

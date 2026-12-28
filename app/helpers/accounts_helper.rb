@@ -1,6 +1,14 @@
 # frozen_string_literal: true
 
 module AccountsHelper
+  # What a transaction's Unit Price field shows: what was typed, so a rejected "0.13725" isn't shown rounded,
+  # or else the stored price with the places it needs.
+  def unit_price_field_value(transaction)
+    typed = transaction.unit_price_before_type_cast
+    return typed if typed.is_a?(String)
+    number_with_precision(transaction.unit_price, precision: unit_price_decimals(transaction.unit_price))
+  end
+
   # A quantity with no trailing zeros, in the locale's style: "2", "1.5", "1,5" in French.
   def format_quantity(quantity)
     return if quantity.nil?

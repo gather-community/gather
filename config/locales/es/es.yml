@@ -80,6 +80,9 @@ es:
 
   errors:
     messages:
+      too_many_decimals:
+        one: "puede tener como máximo %{count} decimal" # MT
+        other: "puede tener como máximo %{count} decimales" # MT
       invalid_yaml: "YAML no válido" # MT
       invalid_custom_field_spec: "Esta especificación no es válida. Contacta con el soporte de Gather para obtener ayuda." # MT
       no_semicolons: "No se permiten puntos y coma" # MT

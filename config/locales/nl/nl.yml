@@ -83,6 +83,9 @@ nl:
 
   errors:
     messages:
+      too_many_decimals:
+        one: "mag hoogstens %{count} decimaal hebben" # MT
+        other: "mag hoogstens %{count} decimalen hebben" # MT
       invalid_yaml: "Ongeldige YAML" # MT
       invalid_custom_field_spec: "Deze specificatie is ongeldig. Neem contact op met de ondersteuning van Gather voor hulp." # MT
       no_semicolons: "Puntkomma’s zijn niet toegestaan" # MT

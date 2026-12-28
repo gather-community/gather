@@ -188,20 +188,20 @@ describe "groups", js: true do
       visit(groups_groups_path)
       click_link("All Hands")
       expect(page).to have_css(".user-list-member", text: actor.decorate.full_name)
-      expect(page).to have_content("You get this list's email.")
+      expect(page).to have_content("You are subscribed.")
       expect(page).not_to have_link("Leave")
       expect(page).not_to have_link("Join")
 
       click_link("Unsubscribe")
       expect(page).to have_alert(/unsubscribed from allhands@/)
-      expect(page).to have_content("You've unsubscribed")
+      expect(page).to have_content("You are not subscribed.")
       expect(page).to have_css(".user-list-opted-out", text: actor.decorate.full_name)
       # Still in the group.
       expect(page).to have_css(".user-list-member", text: actor.decorate.full_name)
 
-      click_link("Resubscribe")
+      click_link("Subscribe")
       expect(page).to have_alert(/subscribed to allhands@.+ again/)
-      expect(page).to have_content("You get this list's email.")
+      expect(page).to have_content("You are subscribed.")
       expect(page).not_to have_css(".user-list-opted-out")
     end
 
@@ -217,7 +217,7 @@ describe "groups", js: true do
 
       click_link("Leave")
       expect(page).to have_alert(/successfully left/)
-      expect(page).not_to have_link("Resubscribe")
+      expect(page).not_to have_link("Subscribe", exact: true)
     end
   end
 end

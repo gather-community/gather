@@ -72,10 +72,10 @@ de:
         sync_now: "Jetzt abgleichen" # MT
         no_list: "Mit dieser Gruppe ist keine E-Mail-Liste verknüpft." # MT
         your_subscription: "Dein Abonnement" # MT
-        subscribed: "Du bekommst die E-Mails dieser Liste." # MT
+        subscribed: "Du hast die Liste abonniert." # MT
         opt_out: "Abbestellen" # MT
-        opted_out: "Du hast die Liste abbestellt und bekommst ihre E-Mails nicht. Du kannst aber weiter an sie schreiben." # MT
-        opt_in: "Wieder abonnieren" # MT
+        opted_out: "Du hast die Liste nicht abonniert." # MT
+        opt_in: "Abonnieren" # MT
         opted_out_members: "Mitglieder, die abbestellt haben" # MT
         opted_out_members_note: "Diese Gruppenmitglieder bekommen die E-Mails der Liste nicht, können aber weiter an sie schreiben." # MT
     # Templates that Mailman fetches for list emails. $listname and similar are Mailman placeholders,

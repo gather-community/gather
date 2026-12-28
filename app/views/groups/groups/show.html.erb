@@ -59,13 +59,11 @@
         <td><%= t(".your_subscription") %></td>
         <td>
           <% if list_policy.opt_out? %>
-            <p><%= t(".subscribed") %></p>
-            <%= link_to(icon_tag("bell-slash") << " " << t(".opt_out"), opt_out_groups_mailman_list_path(mailman_list),
-                  method: :put, class: "btn btn-default btn-xs") %>
+            <%= t(".subscribed") %>
+            <%= link_to(t(".opt_out"), opt_out_groups_mailman_list_path(mailman_list), method: :put) %>
           <% else %>
-            <p><%= t(".opted_out") %></p>
-            <%= link_to(icon_tag("bell") << " " << t(".opt_in"), opt_in_groups_mailman_list_path(mailman_list),
-                  method: :put, class: "btn btn-default btn-xs") %>
+            <%= t(".opted_out") %>
+            <%= link_to(t(".opt_in"), opt_in_groups_mailman_list_path(mailman_list), method: :put) %>
           <% end %>
         </td>
       </tr>

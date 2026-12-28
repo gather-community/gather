@@ -72,10 +72,10 @@ fi:
         sync_now: "Synkronoi nyt" # MT
         no_list: "Tähän ryhmään ei ole liitetty sähköpostilistaa." # MT
         your_subscription: "Tilauksesi" # MT
-        subscribed: "Saat tämän listan sähköpostit." # MT
+        subscribed: "Olet tilaaja." # MT
         opt_out: "Lopeta tilaus" # MT
-        opted_out: "Olet lopettanut tilauksen, joten et saa tämän listan sähköposteja. Voit yhä lähettää listalle." # MT
-        opt_in: "Tilaa uudelleen" # MT
+        opted_out: "Et ole tilaaja." # MT
+        opt_in: "Tilaa" # MT
         opted_out_members: "Tilauksen lopettaneet jäsenet" # MT
         opted_out_members_note: "Nämä ryhmän jäsenet eivät saa listan sähköposteja, mutta voivat yhä lähettää listalle." # MT
     # Templates that Mailman fetches for list emails. $listname and similar are Mailman placeholders,

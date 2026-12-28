@@ -19,6 +19,10 @@ nb:
     list_sync_started: "Synkroniseringen av listen er startet. Vent et øyeblikk til den er ferdig, og last inn siden på nytt." # MT
     list_opted_out: "Du har meldt deg av %{address}. Du er fortsatt med i gruppen og kan fortsatt sende til listen." # MT
     list_opted_in: "Du abonnerer på %{address} igjen." # MT
+    leave_everybody:
+      title: "Forlat gruppen" # MT
+      message: "Du kan ikke forlate en gruppe for alle. Vil du heller melde deg av gruppens e-postliste?" # MT
+      unsubscribe: "Meld av" # MT
     # E.g. "Knitting Club (Inactive, Hidden)".
     name_with_suffixes: "%{name} (%{suffixes})"
     show_more: "Vis %{count} til" # MT

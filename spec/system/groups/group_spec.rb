@@ -189,12 +189,21 @@ describe "groups", js: true do
       click_link("All Hands")
       expect(page).to have_css(".user-list-member", text: actor.decorate.full_name)
       expect(page).to have_content("You are subscribed")
-      expect(page).not_to have_link("Leave")
       expect(page).not_to have_link("Join")
 
-      click_link("Unsubscribe")
+      # Leave offers to unsubscribe instead.
+      click_link("Leave")
+      expect_modal(title: "Leave Group", text: "You can't leave an everybody group.")
+      click_modal_button("Cancel")
+      expect_no_modal
+      expect(page).to have_content("You are subscribed")
+
+      click_link("Leave")
+      click_modal_button("Unsubscribe")
       expect(page).to have_alert(/unsubscribed from allhands@/)
       expect(page).to have_content("You are not subscribed")
+      # Already unsubscribed, so there's nothing for Leave to offer.
+      expect(page).not_to have_link("Leave")
       expect(page).to have_css(".user-list-opted-out", text: actor.decorate.full_name)
       # Still in the group.
       expect(page).to have_css(".user-list-member", text: actor.decorate.full_name)
@@ -203,6 +212,15 @@ describe "groups", js: true do
       expect(page).to have_alert(/subscribed to allhands@.+ again/)
       expect(page).to have_content("You are subscribed")
       expect(page).not_to have_css(".user-list-opted-out")
+
+      click_link("Unsubscribe")
+      expect(page).to have_alert(/unsubscribed from allhands@/)
+    end
+
+    scenario "no Leave button for an everybody group with no email list" do
+      visit(groups_group_path(group3))
+      expect(page).to have_css(".user-list-member", text: actor.decorate.full_name)
+      expect(page).not_to have_link("Leave")
     end
 
     scenario "can opt out of the email list of a group they joined" do

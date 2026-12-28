@@ -39,8 +39,7 @@ module Groups
       ActionLinkSet.new(
         ActionLink.new(object, :join, icon: "user-plus", method: :put,
           path: h.join_groups_group_path(object)),
-        ActionLink.new(object, :leave, icon: "user-times", method: :put,
-          path: h.leave_groups_group_path(object)),
+        leave_action_link,
         ActionLink.new(object, :edit, icon: "pencil", path: h.edit_groups_group_path(object))
       )
     end
@@ -52,6 +51,27 @@ module Groups
         ActionLink.new(object, :destroy, icon: "trash", method: :delete, confirm: {name: name},
                                          path: h.groups_group_path(object))
       )
+    end
+
+    private
+
+    # Nobody can leave an 'everybody' group, but people who look for a Leave button there usually want
+    # to stop getting its email. So for those groups the button offers to unsubscribe from the list
+    # instead, and is shown only when that's possible.
+    def leave_action_link
+      unless everybody?
+        return ActionLink.new(object, :leave, icon: "user-times", method: :put,
+          path: h.leave_groups_group_path(object))
+      end
+
+      list = mailman_list
+      ActionLink.new(object, :leave, icon: "user-times", method: :put,
+        permitted: list.present? && h.policy(list).opt_out?,
+        path: list.present? ? h.opt_out_groups_mailman_list_path(list) : nil,
+        data: {controller: "confirm", action: "confirm#check",
+               confirm_title_value: t("groups.leave_everybody.title"),
+               confirm_message_value: t("groups.leave_everybody.message"),
+               confirm_confirm_label_value: t("groups.leave_everybody.unsubscribe")})
     end
   end
 end

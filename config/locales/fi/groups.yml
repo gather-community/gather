@@ -19,6 +19,10 @@ fi:
     list_sync_started: "Listan synkronointi aloitettu. Odota hetki, että se valmistuu, ja päivitä sivu." # MT
     list_opted_out: "Olet lopettanut listan %{address} tilauksen. Olet yhä ryhmässä ja voit yhä lähettää listalle." # MT
     list_opted_in: "Olet taas listan %{address} tilaaja." # MT
+    leave_everybody:
+      title: "Eroa ryhmästä" # MT
+      message: "Kaikille tarkoitetusta ryhmästä ei voi erota. Haluatko sen sijaan lopettaa ryhmän sähköpostilistan tilauksen?" # MT
+      unsubscribe: "Lopeta tilaus" # MT
     # E.g. "Knitting Club (Inactive, Hidden)".
     name_with_suffixes: "%{name} (%{suffixes})"
     show_more: "Näytä %{count} lisää" # MT

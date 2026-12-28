@@ -19,6 +19,10 @@ nl:
     list_sync_started: "Synchroniseren van de lijst is gestart. Wacht even tot het klaar is en vernieuw de pagina." # MT
     list_opted_out: "Je bent afgemeld voor %{address}. Je zit nog steeds in de groep en kunt nog steeds naar de lijst mailen." # MT
     list_opted_in: "Je bent weer aangemeld voor %{address}." # MT
+    leave_everybody:
+      title: "Groep verlaten" # MT
+      message: "Je kunt een groep voor iedereen niet verlaten. Wil je je in plaats daarvan afmelden voor de mailinglijst van deze groep?" # MT
+      unsubscribe: "Afmelden" # MT
     # E.g. "Knitting Club (Inactive, Hidden)".
     name_with_suffixes: "%{name} (%{suffixes})"
     show_more: "Nog %{count} tonen" # MT

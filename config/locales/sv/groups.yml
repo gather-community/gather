@@ -19,6 +19,10 @@ sv:
     list_sync_started: "Synkroniseringen av listan har startat. Vänta en stund tills den är klar och ladda om sidan." # MT
     list_opted_out: "Du har avslutat prenumerationen på %{address}. Du är fortfarande med i gruppen och kan fortfarande skicka till listan." # MT
     list_opted_in: "Du prenumererar på %{address} igen." # MT
+    leave_everybody:
+      title: "Lämna gruppen" # MT
+      message: "Du kan inte lämna en grupp för alla. Vill du avsluta prenumerationen på gruppens e-postlista i stället?" # MT
+      unsubscribe: "Avsluta prenumeration" # MT
     # E.g. "Knitting Club (Inactive, Hidden)".
     name_with_suffixes: "%{name} (%{suffixes})"
     show_more: "Visa %{count} till" # MT

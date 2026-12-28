@@ -19,6 +19,10 @@ it:
     list_sync_started: "Sincronizzazione della lista avviata. Attendi qualche istante che finisca e ricarica la pagina." # MT
     list_opted_out: "Hai annullato l'iscrizione a %{address}. Fai ancora parte del gruppo e puoi ancora scrivere alla lista." # MT
     list_opted_in: "Sei di nuovo iscritto a %{address}." # MT
+    leave_everybody:
+      title: "Lascia il gruppo" # MT
+      message: "Non puoi lasciare un gruppo di tutti. Vuoi invece annullare l'iscrizione alla lista email di questo gruppo?" # MT
+      unsubscribe: "Annulla iscrizione" # MT
     # E.g. "Knitting Club (Inactive, Hidden)".
     name_with_suffixes: "%{name} (%{suffixes})"
     show_more: "Mostra altri %{count}" # MT

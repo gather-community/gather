@@ -19,6 +19,10 @@ fr:
     list_sync_started: "Synchronisation de la liste lancée. Patientez quelques instants, puis actualisez la page." # MT
     list_opted_out: "Vous êtes désabonné de %{address}. Vous faites toujours partie du groupe et pouvez toujours écrire à la liste." # MT
     list_opted_in: "Vous êtes de nouveau abonné à %{address}." # MT
+    leave_everybody:
+      title: "Quitter le groupe" # MT
+      message: "Vous ne pouvez pas quitter un groupe « tout le monde ». Voulez-vous plutôt vous désabonner de la liste de diffusion de ce groupe ?" # MT
+      unsubscribe: "Se désabonner" # MT
     name_with_suffixes: "%{name} (%{suffixes})" # MT
     show_more: "Afficher %{count} de plus" # MT
     hide: "Masquer" # MT

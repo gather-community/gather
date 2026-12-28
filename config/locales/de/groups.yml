@@ -19,6 +19,10 @@ de:
     list_sync_started: "Listenabgleich gestartet. Bitte warte einen Moment, bis er fertig ist, und lade die Seite neu." # MT
     list_opted_out: "Du hast %{address} abbestellt. Du bist weiterhin in der Gruppe und kannst weiter an die Liste schreiben." # MT
     list_opted_in: "Du hast %{address} wieder abonniert." # MT
+    leave_everybody:
+      title: "Gruppe verlassen" # MT
+      message: "Eine Gruppe für alle kannst du nicht verlassen. Möchtest du stattdessen die E-Mail-Liste dieser Gruppe abbestellen?" # MT
+      unsubscribe: "Abbestellen" # MT
     # E.g. "Knitting Club (Inactive, Hidden)".
     name_with_suffixes: "%{name} (%{suffixes})"
     show_more: "%{count} weitere anzeigen" # MT

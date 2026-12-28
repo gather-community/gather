@@ -19,6 +19,10 @@ es:
     list_sync_started: "Se inició la sincronización de la lista. Espera unos momentos a que termine y actualiza la página." # MT
     list_opted_out: "Te has dado de baja de %{address}. Sigues en el grupo y puedes seguir escribiendo a la lista." # MT
     list_opted_in: "Vuelves a estar suscrito a %{address}." # MT
+    leave_everybody:
+      title: "Salir del grupo" # MT
+      message: "No puedes salir de un grupo de todo el mundo. ¿Quieres darte de baja de la lista de correo de este grupo?" # MT
+      unsubscribe: "Darse de baja" # MT
     name_with_suffixes: "%{name} (%{suffixes})" # MT
     show_more: "Mostrar %{count} más" # MT
     hide: "Ocultar" # MT

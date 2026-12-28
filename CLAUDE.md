@@ -723,6 +723,8 @@ When adding a new secret:
 2. Document it with a blank value in `config/templates/settings.local.yml` (this file is checked in)
 3. Add the corresponding `SETTINGS__*` env var to the deploy server's secrets text file
 
+**Never put a comment on an env var line** when you write out lines for the secrets file (in a PR description, a message to the user, or docs). That file is read as plain `KEY=value` lines, so a trailing `# comment` becomes part of the value. A support forum API key once went out as `SETTINGS__SUPPORT_FORUM__API_KEY=...  # admin key, "All Users" level`, and the forum rejected the key with a 404. Give each line as bare `KEY=value` and explain the values in the text around it.
+
 Active Record Encryption keys follow the same pattern — set them as `SETTINGS__ACTIVE_RECORD_ENCRYPTION__PRIMARY_KEY`, `SETTINGS__ACTIVE_RECORD_ENCRYPTION__DETERMINISTIC_KEY`, and `SETTINGS__ACTIVE_RECORD_ENCRYPTION__KEY_DERIVATION_SALT` in the deploy server's secrets file.
 
 ## Tech Stack

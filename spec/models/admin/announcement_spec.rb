@@ -20,8 +20,8 @@ describe Admin::Announcement do
       # The "-- " line, with its trailing space, marks where the footer starts.
       expect(announcement.email_body).to eq(
         "Hello admins.\n\n" \
-        "↳ Tom S. for the Gather team\n" \
-        "-- \n" \
+        "↳ Tom S. for the Gather team\n\n" \
+        "-- \n\n" \
         "This announcement is viewable on the support forum at https://forum.example.com/t/big-news/42\n\n" \
         "You are receiving this message because you have a Gather account. To stop receiving " \
         "announcements about changes in Gather functionality, turn them off in your notification settings."

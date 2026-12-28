@@ -17,7 +17,7 @@ describe Admin::AnnouncementMailer do
     expect(mail.subject).to eq("Upgrade on Saturday")
     body = mail.body.encoded
     expect(body).to include("Hello.")
-    expect(body).to include("↳ Tom S. for the Gather team\n-- \n")
+    expect(body).to include("↳ Tom S. for the Gather team\n\n-- \n\n")
     expect(body).to include("viewable on the support forum at https://forum.example.com/t/upgrade/42")
     expect(body).to include("turn them off in your notification settings")
   end

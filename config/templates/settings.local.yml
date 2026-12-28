@@ -85,3 +85,10 @@ telnyx:
 # locally. Create in the SMTP2GO dashboard under Settings > API Keys.
 smtp2go:
   api_key:
+
+# Discourse support forum for admin announcements (Admin > Communities > Announcements). Leave blank
+# unless you're testing forum posting locally. api_key is an admin API key with the "All Users" level.
+# category_id and test_category_id default to 27 (Announcements) and 32 (Testing) in config/settings.yml.
+support_forum:
+  base_url:            # e.g. https://support.forum.gather.coop
+  api_key:

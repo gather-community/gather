@@ -85,6 +85,8 @@ en:
         area_code: "The area code for your community's texting number, which we'll get once the carriers approve. Pick one your members will recognize as local. If no numbers are free there, we'll choose one elsewhere in your state."
         ein: "Your community's 9-digit Employer Identification Number, from the IRS."
         email: "The carriers may contact this address about the registration."
+      admin_announcement:
+        body: "The gray text is added below the body in the email. The forum post gets only your signature."
       feature_flag:
         name: >-
           The name the code looks up, e.g. messaging for FeatureFlag.lookup("messaging"). Lowercase

@@ -7,6 +7,7 @@ require "fileutils"
 describe Utils::Generators::MainGenerator, :without_tenant, :perform_jobs do
   # Classes that are allowed to have no sample data
   NO_SAMPLE_DATA_CLASSES = %w[
+    Admin::Announcement
     Billing::Template
     Billing::TemplateMemberType
     Communities::Signup

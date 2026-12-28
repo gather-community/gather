@@ -21,6 +21,12 @@ en:
         accept_fees: "Setup fee"
         setup_fee: "Setup"
         total_due: "Total Due Today"
+      # Admin::AnnouncementForm, which takes Admin::Announcement's model name. Operator page, English only.
+      admin/announcement:
+        recipient_roles: "To"
+        kind: "Type"
+        subject: "Subject"
+        body: "Body"
       # Admin::FeatureFlagForm, which takes FeatureFlag's model name.
       feature_flag:
         name: "Name"

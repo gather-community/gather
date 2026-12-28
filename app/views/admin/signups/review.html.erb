@@ -16,9 +16,7 @@
       <tr>
         <td><%= t(".status") %></td>
         <td>
-          <span class="label label-<%= @signup.new? ? "warning" : (@signup.creating? ? "success" : "danger") %>">
-            <%= t("simple_form.options.communities_signup.status.#{@signup.status}") %>
-          </span>
+          <%= @signup.decorate.status_label %>
           <% if @signup.reviewed_at %>
             &nbsp; <%= t(".reviewed", date: I18n.l(@signup.reviewed_at, format: :short),
                          name: @signup.reviewed_by&.name) %>

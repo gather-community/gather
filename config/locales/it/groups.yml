@@ -84,7 +84,7 @@ it:
       templates:
         footer:
           list_name: "$listname, una lista email di un gruppo Gather" # MT
-          unsubscribe: "Per annullare l'iscrizione, visita la pagina del gruppo e fai clic su «Annulla iscrizione»." # MT
+          unsubscribe: "Per annullare l'iscrizione, deseleziona questa lista nella tua pagina Notifiche:" # MT
         list_admin_action_post:
           body: |- # MT
             In qualità di amministratore della lista, ti chiediamo di

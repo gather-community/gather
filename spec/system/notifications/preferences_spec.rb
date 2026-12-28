@@ -39,12 +39,35 @@ describe "notification preferences", js: true do
     expect(actor.reload.notification_prefs).to eq({})
   end
 
-  scenario "email lists" do
+  scenario "unsubscribing from and resubscribing to email lists" do
+    everybody = create(:group, name: "Everybody", availability: "everybody")
+    everybody_list = create(:group_mailman_list, group: everybody, name: "everybody")
+
     visit(notification_preferences_path)
-    row = find("tr", text: "Garden")
-    expect(row).to have_link("View", href: groups_group_path(garden))
-    expect(row.find_link("View")[:target]).to eq("_blank")
+    expect(find("tr", text: "Garden")).to have_link("Garden", href: groups_group_path(garden))
+    expect(page).to have_content("garden@#{garden_list.domain.name}")
     expect(page).not_to have_content("Other")
+    expect(page).to have_checked_field("Get email from Garden")
+    expect(page).to have_checked_field("Get email from Everybody")
+
+    uncheck("Get email from Garden")
+    uncheck("Get email from Everybody")
+    click_button("Save")
+    expect(page).to have_success_alert("Your notification preferences have been saved.")
+    expect(page).to have_unchecked_field("Get email from Garden")
+    expect(page).to have_unchecked_field("Get email from Everybody")
+    expect(garden_list.opted_out?(actor)).to be(true)
+    expect(everybody_list.opted_out?(actor)).to be(true)
+
+    visit(notification_preferences_path)
+    expect(page).not_to have_css(".alert-success")
+    check("Get email from Garden")
+    click_button("Save")
+    expect(page).to have_success_alert("Your notification preferences have been saved.")
+    expect(page).to have_checked_field("Get email from Garden")
+    expect(page).to have_unchecked_field("Get email from Everybody")
+    expect(garden_list.opted_out?(actor)).to be(false)
+    expect(everybody_list.opted_out?(actor)).to be(true)
   end
 
   context "as admin" do

@@ -81,7 +81,7 @@ fr:
       templates:
         footer:
           list_name: "$listname, une liste de diffusion de groupe Gather" # MT
-          unsubscribe: "Pour vous désabonner, rendez-vous sur la page du groupe et cliquez sur « Se désabonner »." # MT
+          unsubscribe: "Pour vous désabonner, décochez cette liste sur votre page Notifications :" # MT
         list_admin_action_post:
           body: |- # MT
             En tant qu'administrateur de la liste, votre autorisation est demandée pour

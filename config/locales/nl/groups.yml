@@ -84,7 +84,7 @@ nl:
       templates:
         footer:
           list_name: "$listname, een mailinglijst van een Gather-groep" # MT
-          unsubscribe: "Ga naar de pagina van de groep en klik op 'Afmelden' om je af te melden." # MT
+          unsubscribe: "Vink deze lijst uit op je pagina Meldingen om je af te melden:" # MT
         list_admin_action_post:
           body: |- # MT
             Als beheerder van de lijst wordt je gevraagd het volgende bericht

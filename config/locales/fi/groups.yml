@@ -84,7 +84,7 @@ fi:
       templates:
         footer:
           list_name: "$listname, Gather-ryhmän sähköpostilista" # MT
-          unsubscribe: "Voit lopettaa tilauksen ryhmän sivulla napsauttamalla ”Lopeta tilaus”." # MT
+          unsubscribe: "Voit lopettaa tilauksen poistamalla tämän listan valinnan Ilmoitukset-sivullasi:" # MT
         list_admin_action_post:
           body: |- # MT
             Listan ylläpitäjänä sinua pyydetään hyväksymään seuraava

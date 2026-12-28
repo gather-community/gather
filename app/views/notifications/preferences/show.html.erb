@@ -30,17 +30,25 @@
       <tr class="heading">
         <th colspan="2">
           <h3><%= t(".email_lists") %></h3>
-          <% if @groups_with_lists.any? %>
+          <% if @form.groups_with_lists.any? %>
             <small><%= t(".email_lists_hint") %></small>
           <% end %>
         </th>
       </tr>
-      <% if @groups_with_lists.any? %>
-        <% @groups_with_lists.each do |group| %>
+      <% if @form.groups_with_lists.any? %>
+        <% @form.groups_with_lists.each do |group| %>
+          <% list = group.mailman_list %>
+          <% id = "notifications_preferences_lists_#{list.id}" %>
           <tr>
-            <td><%= group.name %></td>
+            <td>
+              <%= link_to(group.name, groups_group_path(group)) %>
+              <small class="text-muted"><%= list.fqdn_listname %></small>
+            </td>
             <td class="index-checkbox text-center">
-              <%= link_to(t(".view"), groups_group_path(group), target: "_blank", rel: "noopener") %>
+              <%= hidden_field_tag("notifications_preferences[lists][#{list.id}]", "0", id: nil) %>
+              <%= label_tag(id, t(".list_checkbox", name: group.name), class: "sr-only") %>
+              <%= check_box_tag("notifications_preferences[lists][#{list.id}]", "1", @form.subscribed_to?(list),
+                                id: id) %>
             </td>
           </tr>
         <% end %>

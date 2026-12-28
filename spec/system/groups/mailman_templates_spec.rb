@@ -10,8 +10,8 @@ describe "mailman templates" do
 
     scenario do
       visit("/groups/mailman/templates/list:member:regular:footer/foo.example.com/en")
-      expect(page).to have_content("To unsubscribe, visit the Group page and click Unsubscribe.")
-      expect(page).to have_content("http://gatherdev.org:#{Settings.url.port}/groups/#{list.group_id}")
+      expect(page).to have_content("To unsubscribe, uncheck this list on your Notifications page:")
+      expect(page).to have_content("http://gatherdev.org:#{Settings.url.port}/notifications")
     end
 
     context "visiting group when logged in but with no subdomain" do
@@ -27,14 +27,20 @@ describe "mailman templates" do
           expect(page).to have_content(list.group.name)
         end
       end
+
+      scenario "notifications link from the footer redirects to the page with subdomain" do
+        visit("/notifications")
+        expect(page).to have_content("Choose which emails Gather sends you")
+        expect(page).to have_current_path(%r{\Ahttp://#{actor.community.slug}\.}, url: true)
+      end
     end
   end
 
   context "no matching list" do
     scenario do
       visit("/groups/mailman/templates/list:member:regular:footer/foo.example.com/en")
-      expect(page).to have_content("To unsubscribe, visit the Group page and click Unsubscribe.")
-      expect(page).not_to have_content("http://")
+      expect(page).to have_content("To unsubscribe, uncheck this list on your Notifications page:")
+      expect(page).to have_content("http://gatherdev.org:#{Settings.url.port}/notifications")
     end
   end
 end

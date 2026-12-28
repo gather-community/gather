@@ -38,8 +38,8 @@ de:
         intro: "Wähle, welche E-Mails Gather dir zu Dingen schickt, an denen du beteiligt bist. Ausgegraute sind unverzichtbar und können nicht abbestellt werden." # MT
         essential: "Unverzichtbar, kann nicht abbestellt werden" # MT
         email_lists: "E-Mail-Listen" # MT
-        email_lists_hint: "Du bist über deine Gruppen auf diesen Listen. Um keine E-Mails einer Liste mehr zu bekommen, bestelle sie auf der Seite ihrer Gruppe ab oder verlasse die Gruppe." # MT
-        view: "Ansehen" # MT
+        email_lists_hint: "Entferne das Häkchen bei einer Liste, um keine E-Mails mehr von ihr zu bekommen. Du bleibst in der Gruppe und kannst weiterhin an die Liste schreiben." # MT
+        list_checkbox: "E-Mails von %{name} bekommen" # MT
         no_email_lists: "Du bist auf keiner E-Mail-Liste." # MT
     unsubscribes:
       manage_html: "Auf deiner Seite %{link} kannst du wählen, welche E-Mails du bekommst. Dafür musst du dich anmelden." # MT

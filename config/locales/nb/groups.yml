@@ -84,7 +84,7 @@ nb:
       templates:
         footer:
           list_name: "$listname, en e-postliste for en gruppe i Gather" # MT
-          unsubscribe: "For å melde deg av, gå til gruppesiden og klikk på «Meld av»." # MT
+          unsubscribe: "For å melde deg av, fjern haken ved denne listen på siden Varsler:" # MT
         list_admin_action_post:
           body: |- # MT
             Som listeadministrator blir du bedt om å godkjenne følgende

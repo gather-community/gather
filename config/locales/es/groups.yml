@@ -81,7 +81,7 @@ es:
       templates:
         footer:
           list_name: "$listname, una lista de correo de grupo de Gather" # MT
-          unsubscribe: "Para darte de baja, visita la página del grupo y haz clic en «Darse de baja»." # MT
+          unsubscribe: "Para darte de baja, desmarca esta lista en tu página Notificaciones:" # MT
         list_admin_action_post:
           body: |- # MT
             Como administrador de la lista, se te pide autorización para el

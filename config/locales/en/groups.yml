@@ -72,7 +72,7 @@ en:
       templates:
         footer:
           list_name: "$listname, a Gather Group Email List"
-          unsubscribe: "To unsubscribe, visit the Group page and click Unsubscribe."
+          unsubscribe: "To unsubscribe, uncheck this list on your Notifications page:"
         list_admin_action_post:
           body: |-
             As list administrator, your authorization is requested for the

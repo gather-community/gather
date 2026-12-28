@@ -84,7 +84,7 @@ de:
       templates:
         footer:
           list_name: "$listname, eine E-Mail-Liste einer Gather-Gruppe" # MT
-          unsubscribe: "Zum Abbestellen besuche die Gruppenseite und klicke auf „Abbestellen“." # MT
+          unsubscribe: "Zum Abbestellen entferne das Häkchen bei dieser Liste auf deiner Seite „Benachrichtigungen“:" # MT
         list_admin_action_post:
           body: |- # MT
             Als Listenverwaltung wirst du gebeten, folgenden Beitrag an die

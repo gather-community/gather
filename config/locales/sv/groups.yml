@@ -84,7 +84,7 @@ sv:
       templates:
         footer:
           list_name: "$listname, en e-postlista för en grupp i Gather" # MT
-          unsubscribe: "För att avsluta prenumerationen, gå till gruppens sida och klicka på ”Avsluta prenumeration”." # MT
+          unsubscribe: "För att avsluta prenumerationen, avmarkera listan på din sida Aviseringar:" # MT
         list_admin_action_post:
           body: |- # MT
             Som listadministratör ombeds du godkänna följande inlägg

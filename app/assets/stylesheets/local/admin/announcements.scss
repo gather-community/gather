@@ -12,7 +12,7 @@
   }
 
   // The To checkboxes, in three columns, read down each one.
-  .admin_announcement_recipient_roles .control-wrapper {
+  .admin_announcement_recipient_roles.check_boxes .control-wrapper {
     columns: 3;
 
     .checkbox {

@@ -10,9 +10,9 @@ describe Billing::TransactionTypeForm do
     described_class.new(transaction_type: type, params: params, permitted: permitted)
   end
 
-  it "starts a new type's unit as 'each' in the user's language" do
+  it "starts a new type with no unit" do
     form = described_class.new(transaction_type: Billing::TransactionType.new(community: community))
-    expect(form.unit).to eq("each")
+    expect(form.unit).to be_nil
   end
 
   it "creates a type, downcasing the code and blanking an empty unit" do

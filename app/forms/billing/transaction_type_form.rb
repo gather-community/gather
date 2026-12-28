@@ -37,10 +37,8 @@ module Billing
       delegate :human_attribute_name, to: TransactionType
     end
 
-    # A new type's unit field starts as "each" in the user's language, since most priced types are counted.
     def initialize(transaction_type:, params: nil, permitted: [])
       @transaction_type = transaction_type
-      @transaction_type.unit = I18n.t("billing.units.each") if @transaction_type.new_record? && params.nil?
       return if params.nil?
       params = ActionController::Parameters.new(params) unless params.is_a?(ActionController::Parameters)
       # Assign through our own writers so the attributes get normalized.

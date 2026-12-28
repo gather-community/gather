@@ -18,7 +18,7 @@ describe "transaction types", js: true do
       "Payout", "Opening Balance", "Other Credit", "Payment", "Reimbursement"])
 
     click_link("Create Type")
-    expect(page).to have_field("Unit", with: "each")
+    expect(page).to have_field("Unit", with: "")
     fill_in("Name", with: "Guest Room")
     fill_in("Code", with: "Meal")
     choose("Charge (increases what the household owes)")

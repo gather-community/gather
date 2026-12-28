@@ -13,7 +13,7 @@ module Messaging
         # the cluster's other communities.
         admins = User.with_admin_role.in_community(registration.community_id).active.to_a
         data = {registration_id: registration_id}
-        each_recipient_locale_group(admins, kind: :texting_setup, data: data) do |group|
+        each_recipient_locale_group(admins, kind: :admin_updates, data: data) do |group|
           RegistrationMailer.with(recipient: group).public_send(outcome, registration, group).deliver_now
         end
       end

@@ -32,8 +32,7 @@ fi:
         meal_message: "Ateriatiimin viestit ja peruutusilmoitukset" # MT
         statement_notice: "Tiliotteet" # MT
         gdrive_migration_request: "Pyynnöt auttaa yhteisöni Google Drive -tiedostojen siirrossa" # MT
-        texting_setup: "Tietoa yhteisöni tekstiviestien käyttöönotosta" # MT
-        community_inactivity: "Varoitukset siitä, että yhteisöni saatetaan poistaa käyttämättömyyden vuoksi" # MT
+        admin_updates: "Tärkeitä tiedotteita Gatherin ylläpitäjille" # MT
       show:
         title: "Ilmoitukset" # MT
         intro: "Valitse, mitä sähköposteja Gather lähettää sinulle asioista, joihin osallistut. Harmaana näkyvät ovat välttämättömiä, eikä niitä voi kieltää." # MT

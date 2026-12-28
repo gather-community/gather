@@ -15,7 +15,6 @@ fr-CA:
     preferences:
       kinds:
         meal_role_reminder: "Rappels pour mes quarts de repas" # MT
-        texting_setup: "Nouvelles de la configuration des textos de ma communauté" # MT
         account_access: "Réinitialisations de mot de passe, confirmations d'adresse courriel, invitations à se connecter et changements d'identifiant Google" # MT
       show:
         intro: "Choisissez les courriels que Gather vous envoie au sujet de ce qui vous concerne. Ceux qui sont grisés sont essentiels et ne peuvent pas être désactivés." # MT

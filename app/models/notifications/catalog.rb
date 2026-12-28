@@ -83,14 +83,11 @@ module Notifications
         include_inactive: :always,
         mailer_actions: %w[GDrive::Migration::Mailer#migration_request],
         audience: ->(user) { FeatureFlag.lookup("gdrive").on?(user) }),
-      Kind.new(key: :texting_setup, type: :required, section: :community,
-        mailer_actions: %w[Messaging::RegistrationMailer#approved Messaging::RegistrationMailer#failed],
-        audience: ->(user) {
-          user.global_role?(:admin) && user.community&.messaging_supported? &&
-            FeatureFlag.lookup("messaging").on?(user)
-        }),
-      Kind.new(key: :community_inactivity, type: :required, section: :community,
-        mailer_actions: %w[Communities::InactivityMailer#warning],
+      # Everything Gather tells a community's admins about the community's own account. One kind, so
+      # the preferences page has one line for admins rather than one per feature.
+      Kind.new(key: :admin_updates, type: :required, section: :community,
+        mailer_actions: %w[Communities::InactivityMailer#warning
+          Messaging::RegistrationMailer#approved Messaging::RegistrationMailer#failed],
         audience: ->(user) { user.global_role?(:admin) }),
 
       Kind.new(key: :community_signup, type: :internal,

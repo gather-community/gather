@@ -32,8 +32,7 @@ it:
         meal_message: "Messaggi e avvisi di annullamento dalla squadra di un pasto" # MT
         statement_notice: "Estratti conto" # MT
         gdrive_migration_request: "Richieste di aiuto per spostare i file di Google Drive della mia comunità" # MT
-        texting_setup: "Aggiornamenti sulla configurazione degli SMS della mia comunità" # MT
-        community_inactivity: "Avvisi che la mia comunità potrebbe essere eliminata per inattività" # MT
+        admin_updates: "Aggiornamenti importanti per gli amministratori di Gather" # MT
       show:
         title: "Notifiche" # MT
         intro: "Scegli quali email Gather ti invia sulle cose in cui sei coinvolto. Quelle in grigio sono essenziali e non puoi disattivarle." # MT

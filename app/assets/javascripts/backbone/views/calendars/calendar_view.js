@@ -68,6 +68,7 @@ Gather.Views.Calendars.CalendarView = Backbone.View.extend({
       [`mousedown ${headerControlSelector}`]: "captureHeaderControlActivation",
       [`keydown ${headerControlSelector}`]:
         "captureHeaderControlActivationOnKeydown",
+      [`click ${headerControlSelector}`]: "onHeaderControlClick",
     };
   },
 
@@ -330,25 +331,39 @@ Gather.Views.Calendars.CalendarView = Backbone.View.extend({
     const helper = Gather.Utils && Gather.Utils.FullCalendarHeaderA11y;
     const key = helper && helper.focusKeyFromElement && helper.focusKeyFromElement(e.currentTarget);
     if (this.isViewControlKey(key)) {
+      // The grid gets focus in onHeaderControlClick, once the button has been activated.
       this._fcHeaderLastFocusKey = null;
-      this._fcGridFocusDate = null;
-      this._fcGridFocusTime = null;
-      this._fcGridShouldFocus = true;
-      setTimeout(() => this.focusGridAfterViewControlActivation(), 0);
       return;
     }
     this.captureHeaderControlActivation(e);
   },
 
+  /*
+   * A view button activated from the keyboard moves focus into the new view's grid. This runs
+   * after FullCalendar's own click handler on the button, so the new view is already drawn.
+   *
+   * It has to wait for the click. Moving focus on keydown sends the rest of the key press to the
+   * grid instead of the button: the button is clicked on keypress for Enter and on keyup for
+   * Space, so the view never changes.
+   */
+  onHeaderControlClick(e) {
+    const helper = Gather.Utils && Gather.Utils.FullCalendarHeaderA11y;
+    const key = helper && helper.focusKeyFromElement && helper.focusKeyFromElement(e.currentTarget);
+    // A click from the keyboard has a detail (click count) of 0.
+    const fromKeyboard = e.originalEvent && e.originalEvent.detail === 0;
+    if (!fromKeyboard || !this.isViewControlKey(key)) {
+      return;
+    }
+    this._fcHeaderLastFocusKey = null;
+    this._fcGridFocusDate = null;
+    this._fcGridFocusTime = null;
+    this._fcGridShouldFocus = true;
+    this.applyFullCalendarGridKeyboard();
+  },
+
   isViewControlKey(key) {
     return Object.keys(this.URL_PARAMS_TO_VIEW_TYPES)
       .some((viewType) => this.URL_PARAMS_TO_VIEW_TYPES[viewType] === key);
-  },
-
-  focusGridAfterViewControlActivation() {
-    if (this._fcGridShouldFocus) {
-      this.applyFullCalendarGridKeyboard();
-    }
   },
 
   applyFullCalendarHeaderA11y() {

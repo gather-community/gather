@@ -11,8 +11,7 @@ describe SupportForum::Client do
 
   let(:user) { create(:super_admin, first_name: "Tom", last_name: "Smyth", email: "tom@example.com") }
   let(:config) do
-    {base_url: "https://forum.example.com/", api_key: "livekey", category_id: 27, test_category_id: 5,
-     sso_secret: nil}
+    {base_url: "https://forum.example.com/", api_key: "livekey", category_id: 27, test_category_id: 5}
   end
   let(:client) { described_class.new }
 
@@ -86,17 +85,6 @@ describe SupportForum::Client do
       config[:test_category_id] = nil
       expect { described_class.new(test_mode: true).post_topic(user: user, title: "T", raw: "R") }
         .to raise_error(SupportForum::Error, /missing: test_category_id/)
-    end
-
-    it "signs with the forum's own secret when one is set" do
-      config[:sso_secret] = "forumsecret"
-      stub_request(:post, "https://forum.example.com/posts.json")
-        .to_return(status: 200, body: {topic_slug: "x", topic_id: 1}.to_json)
-      client.post_topic(user: user, title: "T", raw: "R")
-      expect(a_request(:post, "https://forum.example.com/admin/users/sync_sso").with { |req|
-        params = Rack::Utils.parse_query(req.body)
-        params["sig"] == OpenSSL::HMAC.hexdigest("sha256", "forumsecret", params["sso"])
-      }).to have_been_made
     end
   end
 end

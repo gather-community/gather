@@ -42,7 +42,8 @@ module SupportForum
     # Sends the same details as SingleSignOnController#sign_on, so the account is the same one they get
     # if they sign in themselves later.
     def sync_user(user)
-      sso = DiscourseSingleSignOn.new(secret: sso_secret)
+      # The secret the forum signs people in with (see SingleSignOnController, apex domain).
+      sso = DiscourseSingleSignOn.new(secret: Settings.single_sign_on.secret)
       sso.email = user.email
       sso.external_id = user.id
       sso.name = user.decorate.full_name
@@ -68,11 +69,6 @@ module SupportForum
 
     def base_url
       config.base_url.chomp("/")
-    end
-
-    # Falls back to the secret Gather's own sign-in endpoint uses (see SingleSignOnController).
-    def sso_secret
-      config.sso_secret.presence || Settings.single_sign_on.secret
     end
 
     def uri(path)

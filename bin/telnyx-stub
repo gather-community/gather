@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Runs a fake Telnyx 10DLC API (lib/dev/telnyx_stub.ru) so texting setup can be tried in dev without
+# being billed. See "Texting (Telnyx) in Dev" in the README.
+# Usage: bin/telnyx-stub   (TELNYX_STUB_PORT, default 4010; TELNYX_STUB_DELAY, default 120 seconds)
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT_DIR"
+
+PORT="${TELNYX_STUB_PORT:-4010}"
+echo "Fake Telnyx on http://127.0.0.1:$PORT (set telnyx.base_url to that in config/settings.local.yml)"
+exec bundle exec thin start -R lib/dev/telnyx_stub.ru -p "$PORT" -a 127.0.0.1

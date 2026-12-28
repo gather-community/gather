@@ -32,6 +32,11 @@ nl:
     messaging_transactions:
       topup_credit: "Maandelijkse opwaardering voor berichten" # MT
       topup_reversal: "Terugboeking van niet-geïnde opwaardering voor berichten" # MT
+      setup_credit: "Betaling voor het instellen van sms" # MT
+      setup_reversal: "Terugboeking van niet-geïnde betaling voor het instellen van sms" # MT
+      brand_fee: "Registratie van je organisatie bij de providers" # MT
+      review_fee: "Beoordeling van je sms-programma door de providers" # MT
+      campaign_prepaid: "Kosten sms-programma, eerste 3 maanden" # MT
     # e.g. "$5.00/month"
     per_month: "%{amount}/maand" # MT
     every_months:
@@ -53,8 +58,10 @@ nl:
       prorated_credit: "Je krijgt nu een tegoed van %{credit} op je volgende factuur, daarna betaal je vanaf %{date} %{amount} per maand." # MT
       prorated_charge: "Vandaag wordt ongeveer %{charge} (naar rato) van je opgeslagen betaalmethode afgeschreven, daarna vanaf %{date} %{amount} per maand." # MT
       error_default: "Er is iets misgegaan en je opwaardering is niet gewijzigd." # MT
-      error_with_reference: "%{reason} Referentie: %{reference}. (Geprobeerd: %{time}.) Blijft dit gebeuren, neem dan contact op met de ondersteuning van Gather en vermeld die referentie en dat tijdstip." # MT
-      error: "%{reason} (Geprobeerd: %{time}.) Blijft dit gebeuren, neem dan contact op met de ondersteuning van Gather en vermeld die referentie en dat tijdstip." # MT
+      error_with_reference: "%{reason} Referentie: %{reference}. (Geprobeerd: %{time}.) Blijft dit gebeuren, neem dan contact op met de %{support} en vermeld die referentie en dat tijdstip." # MT
+      error: "%{reason} (Geprobeerd: %{time}.) Blijft dit gebeuren, neem dan contact op met de %{support} en vermeld dat tijdstip." # MT
+      # The link text in error and error_with_reference.
+      support_link: "ondersteuning van Gather" # MT
     subscriptions:
       show:
         title: "Abonnement" # MT
@@ -94,6 +101,7 @@ nl:
         add: "Toevoegen" # MT
         next_payment_date: "Volgende betaaldatum" # MT
         status: "Status" # MT
+        set_up_texting: "Sms instellen" # MT
       messaging_topup_modal:
         title: "Maandelijkse opwaardering voor berichten" # MT
         intro: "Kies hoeveel berichtentegoed er elke maand bij je tegoed komt. Het bedrag wordt automatisch van je opgeslagen betaalmethode afgeschreven." # MT

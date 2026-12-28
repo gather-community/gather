@@ -1,0 +1,154 @@
+# ======================================================================================================
+# MACHINE TRANSLATIONS
+#
+# A line ending in "# MT" was translated automatically and hasn't been checked by a person yet.
+#
+# - If you check a line and it's right, or you correct it, delete the "# MT" from the end of the line.
+# - If the English for a key changes, its translation here gets rewritten and marked "# MT" again.
+# - For a multi-line value, the "# MT" is on the line with the key, after the "|-".
+#
+# To see how much of a language is left to check: grep -c "# MT" config/locales/<locale>/*.yml
+# See "Translations" in CLAUDE.md for the rest.
+# ======================================================================================================
+es:
+  messaging:
+    registration_statuses:
+      draft: "Sin pagar" # MT
+      awaiting_payment: "Esperando el pago" # MT
+      submitting: "Enviando" # MT
+      brand_pending: "Verificando tu organización" # MT
+      campaign_pending: "En revisión por las operadoras" # MT
+      number_pending: "Preparando tu número" # MT
+      approved: "Aprobado" # MT
+      failed: "Rechazado" # MT
+    registration_explanations:
+      draft: "Tu pago de alta no se completó. Vuelve a intentar configurar los SMS." # MT
+      awaiting_payment: "Registraremos tu comunidad ante las operadoras en cuanto se complete tu pago." # MT
+      submitting: "Tu pago se completó y estamos enviando tu registro a las operadoras." # MT
+      brand_pending: "Hemos registrado tu organización ante las operadoras y la están verificando. Suele tardar unos minutos, pero puede llevar uno o dos días." # MT
+      campaign_pending: "Las operadoras están revisando tu programa de SMS. Suele tardar de 1 a 3 semanas. Te enviaremos un correo electrónico cuando terminen." # MT
+      number_pending: "Las operadoras han aprobado tu programa de SMS. Estamos preparando el número de SMS de tu comunidad, lo que suele tardar unos minutos." # MT
+      approved: "Las operadoras han aprobado tu programa de SMS y el número de SMS de tu comunidad está listo." # MT
+      failed_html: "Las operadoras no aprobaron tu registro. Ponte en contacto con el %{support} para que podamos solucionarlo." # MT
+      # The link text in failed_html.
+      support_link: "soporte de Gather" # MT
+    registration_mailer:
+      approved:
+        subject: "Los SMS están listos para %{community}" # MT
+        intro: "Las operadoras han aprobado los SMS para %{community} y el número de SMS de tu comunidad está listo." # MT
+        number: "Tu número de SMS: %{number}" # MT
+        settings: "Consulta tu configuración de SMS:" # MT
+      failed:
+        subject: "La configuración de SMS de %{community} no fue aprobada" # MT
+        intro: "Las operadoras no aprobaron el registro de SMS de %{community}." # MT
+        reason: "El motivo que dieron: %{reason}" # MT
+        support: "Ponte en contacto con el soporte de Gather para que podamos resolverlo: %{url}" # MT
+        settings: "Consulta tu configuración de SMS:" # MT
+    programs:
+      show:
+        title: "SMS de %{community}" # MT
+        intro: "%{community} usa Gather para enviar SMS a los residentes que lo piden. Esta página explica cómo funciona el programa de SMS." # MT
+        about_gather: "Acerca de Gather" # MT
+        gather: "Gather es una plataforma de gestión comunitaria para cohousing y otras comunidades residenciales. %{community} la usa para organizar comidas compartidas, turnos de trabajo, grupos y más." # MT
+        private: "Los sitios de Gather son privados. Salvo esta página, todo lo que hay en el sitio de Gather de %{community} solo lo pueden ver quienes inician sesión. Esta página es pública para que cualquiera pueda ver cómo funciona el programa de SMS." # MT
+        about_community: "Sobre %{community}" # MT
+        community_about: "%{community} es una comunidad intencional %{in_country}. Sus residentes comparten espacios comunes y gestionan la comunidad entre todos." # MT
+        website_html: "Para saber más sobre %{community}, visita %{link}." # MT
+        # "In" a country, for community_about. Countries need their own phrase where the preposition or
+        # article differs ("aux États-Unis"); others use in_country_default.
+        in_country_default: "en %{country}" # MT
+        in_country:
+          US: "en Estados Unidos" # MT
+        how_it_works: "Cómo funciona el programa de SMS" # MT
+        who: "Solo los residentes de %{community} con una cuenta de Gather pueden apuntarse, desde su configuración de notificaciones en Gather. Apuntarse es opcional y no hace falta para usar Gather." # MT
+        what: "Quienes se apuntan reciben recordatorios y novedades sobre las comidas en las que se han inscrito o que cocinan, recordatorios de sus turnos de trabajo, avisos cuando el estado de cuenta de su hogar está listo o hay un pago pendiente, y anuncios enviados a los grupos a los que pertenecen." # MT
+        broadcasts: "Los anuncios de grupo son unidireccionales, y un administrador de la comunidad decide qué grupos pueden enviarlos." # MT
+        never_marketing: "Los SMS nunca son publicidad y las respuestas no se leen." # MT
+        frequency: "La frecuencia de los mensajes varía. Pueden aplicarse tarifas de mensajes y datos." # MT
+        help_stop: "Responde HELP a cualquier SMS para obtener ayuda, o STOP para dejar de recibir SMS. Los residentes también pueden desactivar los SMS en Gather en cualquier momento." # MT
+        sharing: "Los números de móvil nunca se comparten con terceros con fines de marketing." # MT
+        signing_up: "Cómo es apuntarse" # MT
+        signing_up_explanation: "Los residentes se apuntan en Gather, en páginas que solo pueden ver los residentes de %{community} que han iniciado sesión. Estas capturas muestran cada paso." # MT
+        # Captions for the opt-in screenshots (Messaging::OptInScreenshots::STEPS), also their alt text.
+        screenshots:
+          find: "En sus ajustes de notificaciones, el residente elige recibir SMS. Nadie recibe SMS sin apuntarse." # MT
+          agree: "Lee a qué se apunta, confirma su número de móvil y marca la casilla para aceptar." # MT
+          verify: "Gather envía un código por SMS a ese número, y el residente lo introduce para demostrar que el número es suyo." # MT
+          preferences: "De vuelta en sus ajustes de notificaciones, puede activar o desactivar cada tipo de SMS, o dejar de recibir SMS por completo." # MT
+        contact: "Contacto" # MT
+        contact_website_html: "El sitio web de %{community} es %{link}." # MT
+        contact_gather_html: "Para contactar con Gather, escribe a %{email}." # MT
+        privacy: "Privacidad" # MT
+        privacy_policy_html: "Los SMS están cubiertos por la %{link} de Gather. Es la misma política que se aplica a todas las personas que usan Gather." # MT
+        privacy_policy_link: "Política de privacidad" # MT
+    settings:
+      # The progress bar at the top of the settings page (_progress.html.erb).
+      progress:
+        label: "Progreso de la configuración" # MT
+        steps:
+          payment:
+            name: "Pago" # MT
+            # Only shown while a bank payment clears: a card payment settles at once.
+            wait: "Hasta 4 días hábiles" # MT
+            done_on: "Pagado el %{date}" # MT
+          brand:
+            name: "Verificación de la organización" # MT
+            wait: "Normalmente minutos, hasta 2 días" # MT
+            done_on: "Verificado el %{date}" # MT
+          campaign:
+            name: "Revisión de las operadoras" # MT
+            wait: "Normalmente de 1 a 3 semanas" # MT
+            done_on: "Aprobado el %{date}" # MT
+          number:
+            name: "Número de teléfono" # MT
+            wait: "Suele tardar unos minutos" # MT
+            done_on: "Listo desde el %{date}" # MT
+        # For screen readers, after each step's name.
+        states:
+          done: "Hecho" # MT
+          current: "Paso actual" # MT
+          failed: "No salió bien" # MT
+          upcoming: "Sin empezar" # MT
+      show:
+        title: "SMS" # MT
+        status: "Estado" # MT
+        failure_reason: "Motivo" # MT
+        address: "Dirección" # MT
+        texting_number: "Número de SMS" # MT
+        requested_area_code: "Código de área solicitado" # MT
+        balance: "Saldo de mensajería" # MT
+        not_set_up: "Los SMS permiten a tu comunidad enviar por mensaje de texto avisos a grupos y recordatorios de comidas, tareas y facturación. Todavía no están configurados." # MT
+        set_up: "Configurar SMS" # MT
+        unsupported: "Por ahora, los SMS solo están disponibles para comunidades de EE. UU." # MT
+        no_subscription_html: "Para configurar los SMS, tu comunidad necesita una suscripción activa a Gather con un método de pago. Visita la %{link} para añadir uno." # MT
+        topup_exists_html: "Tu comunidad ya tiene un paquete mensual de mensajería. Quítalo en la %{link} antes de configurar los SMS y elige uno nuevo durante la configuración." # MT
+        subscription_page: "página de Suscripción" # MT
+    setups:
+      new:
+        title: "Configurar SMS" # MT
+        intro: "Las operadoras de EE. UU. exigen que toda organización que envíe SMS se registre primero. Gather registra tu comunidad por ti con los datos de abajo y cobra a tu método de pago de Gather las tarifas de las operadoras y tu primer mes de SMS." # MT
+        costs: "Lo que cuesta" # MT
+        setup_fee: "Cuota de alta (pago único)" # MT
+        costs_hint: "Son las tarifas de las operadoras y de nuestro proveedor de SMS, que repercutimos a precio de coste. La cuota de alta no es reembolsable, aunque las operadoras no aprueben tu registro." # MT
+        package_hint_html: "Tu paquete se cobra cada mes y se añade a tu saldo de mensajería. Cada mes se descuentan de él unos <strong>gastos fijos de %{fixed}</strong>, y el resto paga los SMS. Cada persona que recibe un SMS cuenta como un SMS, así que un SMS a un grupo de 20 usa 20. Los SMS largos cuentan como dos o más." # MT
+        package_option:
+          one: "%{amount}/mes (unos %{count} SMS, contando a cada persona)" # MT
+          other: "%{amount}/mes (unos %{count} SMS, contando a cada persona)" # MT
+        organization: "Tu organización" # MT
+        organization_hint: "Las operadoras cotejan estos datos con los registros del IRS (la agencia tributaria de EE. UU.), así que introdúcelos exactamente como aparecen en los documentos fiscales de tu comunidad." # MT
+        campaign: "Lo que registraremos" # MT
+        campaign_hint: "Este es el programa de SMS que registraremos para tu comunidad, con las palabras que revisarán las operadoras. Lo redacta Gather, así que no hace falta cambiarlo." # MT
+        website_hint: "Una página pública sobre el programa de SMS de tu comunidad, creada por Gather, para que los revisores de las operadoras vean quién envía los SMS y cómo funciona el programa. Al configurar los SMS, aceptas que esta página sea pública. Gather no la enlaza desde ningún sitio público y pide a los buscadores que no la incluyan." # MT
+        opens_in_new_tab: "Se abre en una pestaña nueva" # MT
+        campaign_description: "Descripción" # MT
+        message_flow: "Cómo se apuntan los miembros" # MT
+        sample: "Mensaje de ejemplo %{number}" # MT
+        help_reply: "Respuesta a HELP" # MT
+        opt_out_reply: "Respuesta a STOP" # MT
+        payment_summary: "Hoy cobraremos a tu método de pago de Gather %{setup_fee} por el alta más el paquete de tu primer mes y, después, tu paquete cada mes." # MT
+        payment_summary_package: "Hoy cobraremos a tu método de pago de Gather %{total} (%{setup_fee} por el alta más %{package} por tu primer mes) y, después, %{package} cada mes." # MT
+        accept_fees: "Entiendo que la cuota de alta de %{setup_fee} no es reembolsable, aunque las operadoras no aprueben el registro." # MT
+        choose_package: "Elige un paquete para ver el total." # MT
+        submit: "Configurar y pagar" # MT
+      create:
+        success: "¡Gracias! Estamos registrando tu comunidad ante las operadoras. En esta página puedes ver cómo va." # MT

@@ -87,7 +87,7 @@ nl:
           main_nav_customizations: "Hiermee bewerk je de links in het hoofdmenu. Voer links in Markdown-opmaak in. Voorbeeld: [Naam van de link](https://example.com). Als de naam van de link overeenkomt met een bestaande link, vervangt deze de standaard-URL. Een lege URL verwijdert een link helemaal. Alle andere tekst en opmaak wordt genegeerd." # MT
           people:
             plain_user_selects: "Gebruik eenvoudige keuzelijsten in plaats van zoekvakken waarin je typt. Kan prettiger zijn voor kleinere gemeenschappen." # MT
-            user_custom_fields_spec: "Voer een specificatie in YAML-formaat in voor eigen velden die verschijnen bij het bekijken en bewerken van gebruikers van deze gemeenschap. Neem contact op met de ondersteuning van Gather als je hulp nodig hebt bij het schrijven van deze specificatie." # MT
+            user_custom_fields_spec: "Voer een specificatie in YAML-formaat in voor eigen velden die verschijnen bij het bekijken en bewerken van gebruikers van deze gemeenschap. Neem contact op met de <a href='%{support_url}'>ondersteuning van Gather</a> als je hulp nodig hebt bij het schrijven van deze specificatie." # MT
           meals:
             reimb_instructions: "Wat koks met hun bonnetjes moeten doen om een vergoeding te krijgen. Bijvoorbeeld de bedragen invullen op de bewerkpagina van de maaltijd in Gather, het ingebouwde vergoedingsformulier gebruiken, of een andere werkwijze." # MT
             allergens: "Door komma’s gescheiden lijst van allergenen waaruit koks kiezen bij het plaatsen van menu’s." # MT

@@ -372,7 +372,9 @@ sv:
         # Shared by the dashboard pages.
         title: "Migrering av Google Drive" # MT
         synopsis:
-          not_begun_contact: "Genomsökningen av filer har inte börjat. Kontakta Gathers support." # MT
+          not_begun_contact_html: "Genomsökningen av filer har inte börjat. Kontakta %{support}." # MT
+          # The link text in not_begun_contact_html.
+          support_link: "Gathers support" # MT
           not_begun_wait: "Genomsökningen av filer har inte börjat. Vänta en stund och ladda om sidan." # MT
           in_progress: "Genomsökningen pågår. %{count} filer har genomsökts hittills." # MT
           complete: "Genomsökningen är klar. Ändringar bevakas." # MT

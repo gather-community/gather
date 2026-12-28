@@ -372,7 +372,9 @@ de:
         # Shared by the dashboard pages.
         title: "Google-Drive-Migration" # MT
         synopsis:
-          not_begun_contact: "Der Dateiscan hat nicht begonnen. Bitte wende dich an den Gather-Support." # MT
+          not_begun_contact_html: "Der Dateiscan hat nicht begonnen. Bitte wende dich an den %{support}." # MT
+          # The link text in not_begun_contact_html.
+          support_link: "Gather-Support" # MT
           not_begun_wait: "Der Dateiscan hat nicht begonnen. Bitte warte einen Moment und lade die Seite neu." # MT
           in_progress: "Dateiscan läuft. Bisher %{count} Dateien gescannt." # MT
           complete: "Dateiscan abgeschlossen. Änderungen werden überwacht." # MT

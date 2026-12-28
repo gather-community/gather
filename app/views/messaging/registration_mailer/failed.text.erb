@@ -1,0 +1,10 @@
+<%= t(".intro", community: @community.name) %>
+<% if @registration.failure_reason.present? %>
+
+<%= t(".reason", reason: @registration.failure_reason) %>
+<% end %>
+
+<%= t(".support", url: Settings.support_url) %>
+
+<%= t(".settings") %>
+<%= messaging_settings_url %>

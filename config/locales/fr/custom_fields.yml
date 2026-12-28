@@ -87,7 +87,7 @@ fr:
           main_nav_customizations: "Utilisez ce paramètre pour modifier les liens du menu principal. Saisissez les liens au format Markdown. Exemple : [Nom du lien](https://example.com). Si le nom du lien correspond à un lien existant, il remplacera l'URL par défaut. Une URL vide supprime complètement le lien. Tout autre texte ou balisage est ignoré." # MT
           people:
             plain_user_selects: "Utiliser des listes déroulantes simples plutôt que des champs avec recherche. Peut convenir aux petites communautés." # MT
-            user_custom_fields_spec: "Saisissez une spécification au format YAML des champs personnalisés qui apparaîtront lors de l'affichage ou de la modification des personnes de cette communauté. Contactez l'assistance Gather si vous avez besoin d'aide pour la rédiger." # MT
+            user_custom_fields_spec: "Saisissez une spécification au format YAML des champs personnalisés qui apparaîtront lors de l'affichage ou de la modification des personnes de cette communauté. Contactez l'<a href='%{support_url}'>assistance Gather</a> si vous avez besoin d'aide pour la rédiger." # MT
           meals:
             reimb_instructions: "Ce que les cuisiniers doivent faire de leurs reçus pour être remboursés. Par exemple, saisir les montants sur la page de modification du repas dans Gather, utiliser le formulaire de remboursement intégré ou suivre une autre procédure." # MT
             allergens: "Liste d'allergènes séparés par des virgules, parmi lesquels les cuisiniers choisissent en publiant les menus." # MT

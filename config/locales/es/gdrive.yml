@@ -366,7 +366,9 @@ es:
       dashboard:
         title: "Migración de Google Drive" # MT
         synopsis:
-          not_begun_contact: "El análisis de archivos no ha empezado. Contacta con el soporte de Gather." # MT
+          not_begun_contact_html: "El análisis de archivos no ha empezado. Contacta con el %{support}." # MT
+          # The link text in not_begun_contact_html.
+          support_link: "soporte de Gather" # MT
           not_begun_wait: "El análisis de archivos no ha empezado. Espera un momento y actualiza la página." # MT
           in_progress: "Análisis de archivos en curso. %{count} archivos analizados hasta ahora." # MT
           complete: "El análisis de archivos terminó. Se vigilan los cambios." # MT

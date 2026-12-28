@@ -28,10 +28,12 @@ fr:
     footer:
       privacy_policy: "Politique de confidentialité" # MT
       credits: "Crédits" # MT
+      support: "Assistance" # MT
       admin: "Administration" # MT
       settings: "Paramètres" # MT
       subscription: "Abonnement" # MT
       billing: "Facturation" # MT
+      texting: "SMS" # MT
       machine_translated: "Cette page a été traduite automatiquement et peut contenir des erreurs." # MT
       machine_translated_with_link_html: "Cette page a été traduite automatiquement et peut contenir des erreurs. %{link}" # MT
       help_translate: "Aidez à améliorer la traduction" # MT

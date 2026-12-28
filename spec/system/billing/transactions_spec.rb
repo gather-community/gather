@@ -83,12 +83,16 @@ describe "adding a transaction", js: true do
     visit(new_account_transaction_path(account))
     select("Guest Room", from: "Type")
     fill_in("Description", with: "Electricity")
-    fill_in("Quantity", with: "312.45")
+    fill_in("Quantity", with: "312.455")
     fill_in("Unit Price", with: "0.13725")
     click_button("Save")
+    expect_validation_error("can have at most 2 decimal places")
     expect_validation_error("can have at most 4 decimal places")
+    # The fields keep what was typed, not the values rounded to the columns.
+    expect(page).to have_field("Quantity", with: "312.455")
     expect(page).to have_field("Unit Price", with: "0.13725")
 
+    fill_in("Quantity", with: "312.45")
     fill_in("Unit Price", with: "0.1372")
     expect(page).to have_css(".computed-value", text: "$42.87")
     click_button("Save")

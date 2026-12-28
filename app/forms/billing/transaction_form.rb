@@ -14,6 +14,9 @@ module Billing
     delegate :incurred_on, :incurred_on=, :description, :description=, :value, :value=, :quantity, :quantity=,
       :unit_price, :unit_price=, :type, :type_key, :type_key=, :account, :persisted?, :new_record?, :id,
       :to_param, to: :transaction
+    # So a field re-shown after an error has what was typed, not the value rounded to the column.
+    delegate :quantity_before_type_cast, :quantity_came_from_user?, :unit_price_before_type_cast,
+      :unit_price_came_from_user?, to: :transaction
 
     normalize_attributes :description
 

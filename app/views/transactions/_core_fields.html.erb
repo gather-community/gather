@@ -29,8 +29,7 @@
         </div>
       <% end %>
       <%= f.input :unit_price, required: true,
-                               input_html: {value: unit_price_field_value(f.object.transaction),
-                                            data: {"billing--transaction-fields-target": "unitPrice",
+                               input_html: {data: {"billing--transaction-fields-target": "unitPrice",
                                                    action: "input->billing--transaction-fields#calculate"}} %>
       <%= f.input(:computed_value, label: Billing::Transaction.human_attribute_name(:value)) do %>
         <div class="form-control-static computed-value"

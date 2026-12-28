@@ -161,17 +161,15 @@ describe Groups::Mailman::List do
     context "for everybody list" do
       let!(:group) { create(:group, availability: "everybody") }
       let!(:opt_outer) { create(:user, email: "o@o.com", first_name: "Ou", last_name: "Smith") }
+      let!(:list) { create(:group_mailman_list, group: group, remote_id: "foo.bar.com") }
 
       before do
-        # No opt out memberships since those aren't valid
-        group.memberships.create!(group: group, user: joiner1, kind: "joiner")
-        group.memberships.create!(group: group, user: joiner2, kind: "joiner")
         group.memberships.create!(group: group, user: manager1, kind: "manager")
         group.memberships.create!(group: group, user: manager2, kind: "manager")
-        group.memberships.create!(group: group, user: opt_outer, kind: "opt_out")
+        create(:group_mailman_opt_out, list: list, user: opt_outer)
       end
 
-      it "respects opt-outs" do
+      it "makes opted-out members accepted senders instead of members" do
         expect(list.list_memberships.map(&:list_id).uniq).to eq(["foo.bar.com"])
         expect(summaries(list.list_memberships)).to contain_exactly(
           [false, mod1.id, nil, "e@e.com", "Eu Smith", "owner"],
@@ -189,7 +187,31 @@ describe Groups::Mailman::List do
           [false, manager1.id, nil, "l@l.com", "Lu Smith", "member"],
           [false, manager2.id, nil, "m@m.com", "Mu Smith", "member"],
           [false, ownerX.id, nil, "n@n.com", "Nu Smith", "member"],
-          [false, non_joiner.id, nil, "i@i.com", "Iu Smith", "member"]
+          [false, non_joiner.id, nil, "i@i.com", "Iu Smith", "member"],
+          [false, opt_outer.id, nil, "o@o.com", "Ou Smith", "nonmember"]
+        )
+        opt_outer_mship = list.list_memberships.detect { |m| m.email == "o@o.com" }
+        expect(opt_outer_mship.moderation_action).to eq("accept")
+      end
+    end
+
+    context "for regular group with an opted-out manager" do
+      let!(:group) { create(:group, availability: "closed") }
+      let!(:list) do
+        create(:group_mailman_list, group: group, managers_can_administer: true, managers_can_moderate: true,
+          remote_id: "foo.bar.com")
+      end
+
+      before do
+        group.memberships.create!(group: group, user: joiner2, kind: "joiner")
+        group.memberships.create!(group: group, user: manager1, kind: "manager")
+        create(:group_mailman_opt_out, list: list, user: manager1)
+      end
+
+      it "keeps the manager's owner and moderator roles but doesn't make them a member" do
+        mships = list.list_memberships.select { |m| m.email == "l@l.com" }
+        expect(mships.map { |m| [m.role, m.moderation_action] }).to contain_exactly(
+          %w[nonmember accept], %w[owner accept], %w[moderator accept]
         )
       end
     end

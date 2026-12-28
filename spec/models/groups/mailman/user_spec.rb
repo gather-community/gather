@@ -67,9 +67,10 @@ describe Groups::Mailman::User do
     let!(:mm_user) { create(:group_mailman_user) }
     let!(:user) { mm_user.user }
 
-    # Not included b/c opt out
+    # Opted out of the list, so a sender but not a member
     let!(:group1) { create(:group, availability: "everybody") }
-    let!(:membership1) { create(:group_membership, group: group1, user: user, kind: "opt_out") }
+    let!(:list0) { create(:group_mailman_list, remote_id: "z", group: group1) }
+    let!(:opt_out) { create(:group_mailman_opt_out, list: list0, user: user) }
 
     # Included as member
     let!(:group2) { create(:group, availability: "open") }
@@ -97,7 +98,9 @@ describe Groups::Mailman::User do
     let!(:list_memberships_by_list_id) { list_memberships.group_by(&:list_id) }
 
     it "returns correct results" do
-      expect(list_memberships.size).to eq(4)
+      expect(list_memberships.size).to eq(5)
+      expect(list_memberships_by_list_id[list0.remote_id].map { |m| [m.role, m.moderation_action] })
+        .to contain_exactly(%w[nonmember accept])
       expect(list_memberships_by_list_id[list1.remote_id].map(&:mailman_user).uniq).to eq([mm_user])
       expect(list_memberships_by_list_id[list1.remote_id].map(&:role)).to contain_exactly("member")
       expect(list_memberships_by_list_id[list2.remote_id].map(&:mailman_user).uniq).to eq([mm_user])

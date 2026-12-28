@@ -22,7 +22,6 @@ describe Utils::Generators::GroupGenerator do
 
     everybody = Groups::Group.all.detect(&:everybody?)
     expect(everybody.managers.size).to eq(1)
-    expect(everybody.opt_outs.size).to eq(2)
 
     ctte = Groups::Group.all.detect(&:closed?)
     expect(ctte.managers.size).to eq(1)

@@ -41,8 +41,8 @@ fi:
         intro: "Valitse, mitä sähköposteja Gather lähettää sinulle asioista, joihin osallistut. Harmaana näkyvät ovat välttämättömiä, eikä niitä voi kieltää." # MT
         essential: "Välttämätön, ei voi kieltää" # MT
         email_lists: "Sähköpostilistat" # MT
-        email_lists_hint: "Olet näillä listoilla ryhmiesi kautta. Jos et halua enää listan sähköposteja, kiellä ne tai eroa ryhmästä sen sivulla." # MT
-        view: "Näytä" # MT
+        email_lists_hint: "Poista listan valinta, jos et halua enää sen sähköposteja. Pysyt silti ryhmässä ja voit edelleen lähettää viestejä listalle." # MT
+        list_checkbox: "Vastaanota sähköpostit ryhmältä %{name}" # MT
         no_email_lists: "Et ole millään sähköpostilistalla." # MT
     unsubscribes:
       manage_html: "Voit valita saamasi sähköpostit sivulla %{link}. Sinun täytyy kirjautua sisään." # MT

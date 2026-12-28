@@ -478,8 +478,6 @@ it:
       close: "Chiudi" # MT
       join: "Unisciti" # MT
       leave: "Lascia" # MT
-      opt_out: "Rinuncia" # MT
-      rejoin: "Unisciti di nuovo" # MT
       reopen: "Riapri" # MT
       rescan: "Ripeti scansione" # MT
       summary: "Riepilogo" # MT

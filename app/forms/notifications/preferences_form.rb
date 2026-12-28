@@ -3,6 +3,8 @@
 module Notifications
   # Edits a user's notification preferences. Has one boolean field per configurable kind and channel,
   # named like `meal_reminder_email`, so that adding a channel later just adds fields.
+  # Also has one checkbox per email list the user is on, in `lists[<list id>]`, checked when subscribed.
+  # Unchecking one creates a Groups::Mailman::OptOut and checking it again deletes it.
   class PreferencesForm
     include ActiveModel::Conversion
     include ActiveModel::Validations
@@ -34,6 +36,16 @@ module Notifications
       @policy = policy
     end
 
+    # Groups whose email list this user is on, by name.
+    def groups_with_lists
+      @groups_with_lists ||= Groups::Group.active.with_user(user)
+        .where(id: Groups::Mailman::List.select(:group_id)).includes(mailman_list: :domain).by_name.to_a
+    end
+
+    def subscribed_to?(list)
+      !list.opted_out?(user)
+    end
+
     def persisted?
       true
     end
@@ -53,7 +65,27 @@ module Notifications
           user.set_notification_pref(kind.key, params[field] == "1", channel: channel)
         end
       end
-      user.save!
+      ActiveRecord::Base.transaction do
+        user.save!
+        update_lists(params[:lists] || {})
+      end
+    end
+
+    private
+
+    # Only lists whose box changed are touched, and only when the list policy allows the change,
+    # so a forged field for a list the user isn't on does nothing.
+    def update_lists(list_params)
+      groups_with_lists.map(&:mailman_list).each do |list|
+        value = list_params[list.id.to_s]
+        next if value.nil?
+        list_policy = Groups::Mailman::ListPolicy.new(user, list)
+        if value == "1" && list_policy.opt_in?
+          list.opt_outs.where(user: user).destroy_all
+        elsif value == "0" && list_policy.opt_out?
+          list.opt_outs.create!(user: user)
+        end
+      end
     end
   end
 end

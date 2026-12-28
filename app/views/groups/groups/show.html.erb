@@ -34,7 +34,6 @@
     <td>
       <div class="flowing-columns-max-4">
         <%= group.user_list(:member) %>
-        <%= group.user_list(:opt_out, show_none: false) %>
       </div>
     </td>
   </tr>
@@ -54,6 +53,33 @@
         <%= link_to(t(".panel"), mailman_list.panel_url) %>
       </td>
     </tr>
+    <% list_policy = policy(mailman_list.object) %>
+    <% if list_policy.opt_out? || list_policy.opt_in? %>
+      <tr>
+        <td><%= t(".your_subscription") %></td>
+        <td>
+          <% if list_policy.opt_out? %>
+            <%= t(".subscribed") %>&nbsp;
+            <%= link_to(t(".opt_out"), opt_out_groups_mailman_list_path(mailman_list), method: :put) %>
+          <% else %>
+            <%= t(".opted_out") %>&nbsp;
+            <%= link_to(t(".opt_in"), opt_in_groups_mailman_list_path(mailman_list), method: :put) %>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+    <% opted_out_users_ul = mailman_list.opted_out_users_ul %>
+    <% if opted_out_users_ul %>
+      <tr>
+        <td><%= t(".opted_out_members") %></td>
+        <td>
+          <div class="flowing-columns-max-4">
+            <%= opted_out_users_ul %>
+          </div>
+          <p><small><%= t(".opted_out_members_note") %></small></p>
+        </td>
+      </tr>
+    <% end %>
     <tr>
       <td><%= t(".all_can_send") %></td>
       <td><%= mailman_list.all_cmty_members_can_send? ? t("common.yes") : t("common.no") %></td>

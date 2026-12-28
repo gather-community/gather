@@ -41,8 +41,8 @@ sv:
         intro: "Välj vilka mejl Gather skickar dig om saker du är involverad i. Gråmarkerade är nödvändiga och går inte att välja bort." # MT
         essential: "Nödvändig och går inte att välja bort" # MT
         email_lists: "E-postlistor" # MT
-        email_lists_hint: "Du finns med på de här listorna genom dina grupper. Om du inte vill få mejl från en lista, välj bort eller lämna gruppen på dess sida." # MT
-        view: "Visa" # MT
+        email_lists_hint: "Avmarkera en lista för att sluta få e-post från den. Du är fortfarande med i gruppen och kan fortfarande skicka till listan." # MT
+        list_checkbox: "Få e-post från %{name}" # MT
         no_email_lists: "Du finns inte med på några e-postlistor." # MT
     unsubscribes:
       manage_html: "Du kan välja vilka mejl du får på sidan %{link}. Du behöver logga in." # MT

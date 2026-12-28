@@ -29,8 +29,7 @@ describe Groups::Group do
       let(:memberships) do
         [
           build(:group_membership, kind: "joiner"),
-          build(:group_membership, kind: "manager"),
-          build(:group_membership, kind: "opt_out")
+          build(:group_membership, kind: "manager")
         ]
       end
       let(:group) do
@@ -40,7 +39,7 @@ describe Groups::Group do
       context "for closed group" do
         let(:availability) { "closed" }
 
-        it "is expected to delete opt-outs" do
+        it "is expected to keep all memberships" do
           expect(group.memberships.map(&:kind)).to match_array(%w[joiner manager])
           expect(group).to be_closed
         end
@@ -50,7 +49,7 @@ describe Groups::Group do
         let(:availability) { "everybody" }
 
         it "is expected to delete joiner-type memberships" do
-          expect(group.memberships.map(&:kind)).to match_array(%w[manager opt_out])
+          expect(group.memberships.map(&:kind)).to match_array(%w[manager])
           expect(group).to be_everybody
         end
       end
@@ -232,10 +231,6 @@ describe Groups::Group do
         it { is_expected.to be(true) }
       end
 
-      context "with user with opt-out membership" do
-        let(:mbr_kind) { "opt_out" }
-        it { is_expected.to be(false) }
-      end
     end
 
     context "with non-everybody group" do
@@ -280,10 +275,6 @@ describe Groups::Group do
         it { expect_single_membership(user, group, "manager") }
       end
 
-      context "with user with opt-out membership" do
-        let(:mbr_kind) { "opt_out" }
-        it { expect_no_membership }
-      end
     end
 
     context "with non-everybody group" do
@@ -318,19 +309,15 @@ describe Groups::Group do
     context "with everybody group" do
       let(:availability) { "everybody" }
 
+      # Nobody leaves an 'everybody' group. They can opt out of its email list instead.
       context "with user with no membership" do
         let(:mbr_kind) { nil }
-        it { expect_single_membership(user, group, "opt_out") }
+        it { expect_no_membership }
       end
 
       context "with user with manager membership" do
         let(:mbr_kind) { "manager" }
-        it { expect_no_membership }
-      end
-
-      context "with user with opt-out membership" do
-        let(:mbr_kind) { "opt_out" }
-        it { expect_single_membership(user, group, "opt_out") }
+        it { expect_single_membership(user, group, "manager") }
       end
     end
 
@@ -367,8 +354,6 @@ describe Groups::Group do
     end
     let!(:everybody_group) do
       create(:group, name: "Bravo", availability: "everybody", memberships: [
-        build(:group_membership, user: users[0], kind: "opt_out"),
-        build(:group_membership, user: users[4], kind: "opt_out"),
         build(:group_membership, user: users[5], kind: "manager")
       ])
     end
@@ -389,20 +374,19 @@ describe Groups::Group do
         [users[2].id, groups[0].id, "manager"]
       )
 
-      expect(groups[1].member_count).to eq(6)
-      expect(groups[1].members).to contain_exactly(users[1], users[2], users[3], users[5], users[6], users[7])
-      expect(groups[1].members(user_eager_load: :group_mailman_user))
-        .to contain_exactly(users[1], users[2], users[3], users[5], users[6], users[7])
+      expect(groups[1].member_count).to eq(8)
+      expect(groups[1].members).to match_array(users)
+      expect(groups[1].members(user_eager_load: :group_mailman_user)).to match_array(users)
       expect(groups[1].computed_memberships.size).to eq(8)
       summary = groups[1].computed_memberships(user_eager_load: :group_mailman_user).map do |m|
         [m.user_id, m.group_id, m.kind]
       end
       expect(summary).to contain_exactly(
-        [users[0].id, groups[1].id, "opt_out"],
+        [users[0].id, groups[1].id, "joiner"],
         [users[1].id, groups[1].id, "joiner"],
         [users[2].id, groups[1].id, "joiner"],
         [users[3].id, groups[1].id, "joiner"],
-        [users[4].id, groups[1].id, "opt_out"],
+        [users[4].id, groups[1].id, "joiner"],
         [users[5].id, groups[1].id, "manager"],
         [users[6].id, groups[1].id, "joiner"],
         [users[7].id, groups[1].id, "joiner"]

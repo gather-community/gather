@@ -147,6 +147,8 @@ class User < ApplicationRecord
     dependent: nil
 
   has_many :group_memberships, class_name: "Groups::Membership", inverse_of: :user, dependent: :destroy
+  has_many :group_mailman_opt_outs, class_name: "Groups::Mailman::OptOut", inverse_of: :user,
+    dependent: :destroy
   has_one :group_mailman_user, class_name: "Groups::Mailman::User", inverse_of: :user, dependent: :destroy,
     autosave: false
   # Dietary restrictions chosen on the person's profile.

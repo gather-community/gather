@@ -18,7 +18,7 @@ fr-CA:
         account_access: "Réinitialisations de mot de passe, confirmations d'adresse courriel, invitations à se connecter et changements d'identifiant Google" # MT
       show:
         intro: "Choisissez les courriels que Gather vous envoie au sujet de ce qui vous concerne. Ceux qui sont grisés sont essentiels et ne peuvent pas être désactivés." # MT
-        email_lists_hint: "Vous êtes sur ces listes par l'intermédiaire de vos groupes. Pour ne plus recevoir les courriels d'une liste, désabonnez-vous ou quittez le groupe sur sa page." # MT
+        email_lists_hint: "Décochez une liste pour ne plus recevoir ses courriels. Vous resterez dans le groupe et pourrez toujours écrire à la liste." # MT
     unsubscribes:
       manage_html: "Vous pouvez choisir les courriels que vous recevez sur votre page %{link}. Vous devrez vous connecter." # MT
       show:

@@ -625,6 +625,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_28_120000) do
     t.index ["remote_id"], name: "index_group_mailman_lists_on_remote_id", unique: true
   end
 
+  create_table "group_mailman_opt_outs", force: :cascade do |t|
+    t.bigint "cluster_id", null: false
+    t.bigint "list_id", null: false
+    t.bigint "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["cluster_id"], name: "index_group_mailman_opt_outs_on_cluster_id"
+    t.index ["list_id", "user_id"], name: "index_group_mailman_opt_outs_on_list_id_and_user_id", unique: true
+    t.index ["user_id"], name: "index_group_mailman_opt_outs_on_user_id"
+  end
+
   create_table "group_mailman_users", force: :cascade do |t|
     t.bigint "cluster_id", null: false
     t.datetime "created_at", null: false
@@ -647,6 +658,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_28_120000) do
     t.index ["group_id", "user_id"], name: "index_group_memberships_on_group_id_and_user_id", unique: true
     t.index ["group_id"], name: "index_group_memberships_on_group_id"
     t.index ["user_id"], name: "index_group_memberships_on_user_id"
+    t.check_constraint "kind::text = ANY (ARRAY['manager'::character varying, 'joiner'::character varying]::text[])", name: "group_memberships_kind_valid"
   end
 
   create_table "groups", force: :cascade do |t|
@@ -1568,6 +1580,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_28_120000) do
   add_foreign_key "group_mailman_lists", "clusters"
   add_foreign_key "group_mailman_lists", "domains"
   add_foreign_key "group_mailman_lists", "groups"
+  add_foreign_key "group_mailman_opt_outs", "clusters"
+  add_foreign_key "group_mailman_opt_outs", "group_mailman_lists", column: "list_id"
+  add_foreign_key "group_mailman_opt_outs", "users"
   add_foreign_key "group_mailman_users", "clusters"
   add_foreign_key "group_mailman_users", "users"
   add_foreign_key "group_memberships", "clusters"

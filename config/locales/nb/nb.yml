@@ -478,8 +478,6 @@ nb:
       close: "Steng" # MT
       join: "Bli med" # MT
       leave: "Forlat" # MT
-      opt_out: "Velg bort" # MT
-      rejoin: "Bli med igjen" # MT
       reopen: "Åpne igjen" # MT
       rescan: "Skann på nytt" # MT
       summary: "Sammendrag" # MT

@@ -295,7 +295,6 @@ es:
           kind:
             joiner: "Miembro" # MT
             manager: "Responsable" # MT
-            opt_out: "Baja voluntaria" # MT
         sort:
           name: "Por nombre" # MT
           type: "Por tipo" # MT

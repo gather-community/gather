@@ -17,6 +17,12 @@ de:
     joined: "Du bist der Gruppe „%{name}“ beigetreten." # MT
     left: "Du hast die Gruppe „%{name}“ verlassen." # MT
     list_sync_started: "Listenabgleich gestartet. Bitte warte einen Moment, bis er fertig ist, und lade die Seite neu." # MT
+    list_opted_out: "Du hast %{address} abbestellt. Du bist weiterhin in der Gruppe und kannst weiter an die Liste schreiben." # MT
+    list_opted_in: "Du hast %{address} wieder abonniert." # MT
+    leave_everybody:
+      title: "Gruppe verlassen" # MT
+      message: "Eine Gruppe für alle kannst du nicht verlassen. Möchtest du stattdessen die E-Mail-Liste dieser Gruppe abbestellen?" # MT
+      unsubscribe: "Abbestellen" # MT
     # E.g. "Knitting Club (Inactive, Hidden)".
     name_with_suffixes: "%{name} (%{suffixes})"
     show_more: "%{count} weitere anzeigen" # MT
@@ -61,7 +67,7 @@ de:
         archives: "Listenarchiv" # MT
         panel: "Listenverwaltung" # MT
         all_can_send: "Ganze Gemeinschaft darf senden?" # MT
-        additional_members_note: "Alle Gruppenmitglieder oben sind automatisch Mitglieder der Liste. Auch diese Adressen sind Mitglieder." # MT
+        additional_members_note: "Alle Gruppenmitglieder oben bekommen die E-Mails der Liste, außer sie haben sie abbestellt. Auch diese Adressen bekommen sie." # MT
         additional_senders_note: "Diese zusätzlichen Absender dürfen an die Liste senden, bekommen aber keine E-Mails von ihr." # MT
         last_sync_time: "Letzter Abgleich" # MT
         sync_note: "Änderungen in Gather werden automatisch mit dem Mailinglisten-System abgeglichen, Änderungen in der Listenverwaltung aber nicht." # MT
@@ -69,13 +75,20 @@ de:
         sync_now_html: "%{link}, um die neuesten Informationen zu bekommen." # MT
         sync_now: "Jetzt abgleichen" # MT
         no_list: "Mit dieser Gruppe ist keine E-Mail-Liste verknüpft." # MT
+        your_subscription: "Dein Abonnement" # MT
+        subscribed: "Du hast die Liste abonniert" # MT
+        opt_out: "Abbestellen" # MT
+        opted_out: "Du hast die Liste nicht abonniert" # MT
+        opt_in: "Abonnieren" # MT
+        opted_out_members: "Mitglieder, die abbestellt haben" # MT
+        opted_out_members_note: "Diese Gruppenmitglieder bekommen die E-Mails der Liste nicht, können aber weiter an sie schreiben." # MT
     # Templates that Mailman fetches for list emails. $listname and similar are Mailman placeholders,
     # which must be kept as is.
     mailman:
       templates:
         footer:
           list_name: "$listname, eine E-Mail-Liste einer Gather-Gruppe" # MT
-          unsubscribe: "Zum Abbestellen besuche die Gruppenseite und tritt aus oder melde dich ab." # MT
+          unsubscribe: "Zum Abbestellen entferne das Häkchen bei dieser Liste auf deiner Seite „Benachrichtigungen“:" # MT
         list_admin_action_post:
           body: |- # MT
             Als Listenverwaltung wirst du gebeten, folgenden Beitrag an die
@@ -96,12 +109,12 @@ de:
         open: "Alle in der Gemeinschaft können diese Gruppe sehen und ihr beitreten." # MT
         closed: "Alle in der Gemeinschaft können diese Gruppe sehen, aber nur die Admins der Gemeinschaft und die Gruppenleitung können Personen hinzufügen." # MT
         hidden: "Nur die Admins der Gemeinschaft und die Gruppenleitung können diese Gruppe sehen und Personen hinzufügen." # MT
-        "everybody": "Alle in der Gemeinschaft können diese Gruppe sehen und sind standardmäßig Mitglied. Wer möchte, kann sich abmelden." # MT
+        "everybody": "Alle in der Gemeinschaft können diese Gruppe sehen und sind Mitglied. Wer ihre E-Mails nicht bekommen möchte, kann ihre Liste abbestellen." # MT
       multi_community:
         open: "Alle in den oben genannten Gemeinschaften können diese Gruppe sehen und ihr beitreten." # MT
         closed: "Alle in den oben genannten Gemeinschaften können diese Gruppe sehen, aber nur die Admins und die Gruppenleitung können Personen hinzufügen." # MT
         hidden: "Nur die Gruppenleitung und die Admins der oben genannten Gemeinschaften können diese Gruppe sehen und Personen hinzufügen." # MT
-        everybody: "Alle in den oben genannten Gemeinschaften können diese Gruppe sehen und sind standardmäßig Mitglied. Wer möchte, kann sich abmelden." # MT
+        everybody: "Alle in den oben genannten Gemeinschaften können diese Gruppe sehen und sind Mitglied. Wer ihre E-Mails nicht bekommen möchte, kann ihre Liste abbestellen." # MT
   domains:
     created: "Domain angelegt." # MT
     index:

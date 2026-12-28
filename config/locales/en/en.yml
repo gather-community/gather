@@ -470,8 +470,6 @@ en:
       close: "Close"
       join: "Join"
       leave: "Leave"
-      opt_out: "Opt-Out"
-      rejoin: "Re-Join"
       reopen: "Reopen"
       rescan: "Rescan"
       summary: "Summary"

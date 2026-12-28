@@ -17,6 +17,12 @@ nb:
     joined: "Du er nå med i gruppen «%{name}»." # MT
     left: "Du har forlatt gruppen «%{name}»." # MT
     list_sync_started: "Synkroniseringen av listen er startet. Vent et øyeblikk til den er ferdig, og last inn siden på nytt." # MT
+    list_opted_out: "Du har meldt deg av %{address}. Du er fortsatt med i gruppen og kan fortsatt sende til listen." # MT
+    list_opted_in: "Du abonnerer på %{address} igjen." # MT
+    leave_everybody:
+      title: "Forlat gruppen" # MT
+      message: "Du kan ikke forlate en gruppe for alle. Vil du heller melde deg av gruppens e-postliste?" # MT
+      unsubscribe: "Meld av" # MT
     # E.g. "Knitting Club (Inactive, Hidden)".
     name_with_suffixes: "%{name} (%{suffixes})"
     show_more: "Vis %{count} til" # MT
@@ -61,7 +67,7 @@ nb:
         archives: "Listearkiv" # MT
         panel: "Listepanel" # MT
         all_can_send: "Hele fellesskapet kan sende?" # MT
-        additional_members_note: "Alle gruppemedlemmene ovenfor er automatisk medlemmer av listen. Disse adressene er også medlemmer." # MT
+        additional_members_note: "Alle gruppemedlemmene ovenfor får e-post fra listen, unntatt de som har meldt seg av. Disse adressene får den også." # MT
         additional_senders_note: "Disse ekstra avsenderne kan sende til listen, men får ikke e-post fra den." # MT
         last_sync_time: "Sist synkronisert" # MT
         sync_note: "Endringer i Gather synkroniseres automatisk til e-postlistesystemet, men endringer som gjøres i listepanelet, synkroniseres ikke automatisk." # MT
@@ -69,13 +75,20 @@ nb:
         sync_now_html: "%{link} for å få de nyeste opplysningene." # MT
         sync_now: "Synkroniser nå" # MT
         no_list: "Denne gruppen har ingen tilknyttet e-postliste." # MT
+        your_subscription: "Ditt abonnement" # MT
+        subscribed: "Du abonnerer" # MT
+        opt_out: "Meld av" # MT
+        opted_out: "Du abonnerer ikke" # MT
+        opt_in: "Abonner" # MT
+        opted_out_members: "Medlemmer som har meldt seg av" # MT
+        opted_out_members_note: "Disse gruppemedlemmene får ikke e-post fra listen, men kan fortsatt sende til den." # MT
     # Templates that Mailman fetches for list emails. $listname and similar are Mailman placeholders,
     # which must be kept as is.
     mailman:
       templates:
         footer:
           list_name: "$listname, en e-postliste for en gruppe i Gather" # MT
-          unsubscribe: "For å melde deg av, gå til gruppesiden og forlat gruppen eller velg den bort." # MT
+          unsubscribe: "For å melde deg av, fjern haken ved denne listen på siden Varsler:" # MT
         list_admin_action_post:
           body: |- # MT
             Som listeadministrator blir du bedt om å godkjenne følgende
@@ -96,12 +109,12 @@ nb:
         open: "Alle i fellesskapet kan se og bli med i denne gruppen." # MT
         closed: "Alle i fellesskapet kan se denne gruppen, men bare administratorene i fellesskapet og gruppens ledere kan legge til personer." # MT
         hidden: "Bare administratorene i fellesskapet og gruppens ledere kan se denne gruppen og legge til personer." # MT
-        "everybody": "Alle i fellesskapet kan se denne gruppen og er medlemmer som standard. Den som vil, kan velge den bort." # MT
+        "everybody": "Alle i fellesskapet kan se denne gruppen og er medlemmer av den. Den som ikke vil ha e-post fra gruppen, kan melde seg av listen." # MT
       multi_community:
         open: "Alle i fellesskapene ovenfor kan se og bli med i denne gruppen." # MT
         closed: "Alle i fellesskapene ovenfor kan se denne gruppen, men bare administratorer og gruppens ledere kan legge til personer." # MT
         hidden: "Bare gruppens ledere og administratorene for fellesskapene ovenfor kan se denne gruppen og legge til personer." # MT
-        everybody: "Alle i fellesskapene ovenfor kan se denne gruppen og er medlemmer som standard. Den som vil, kan velge den bort." # MT
+        everybody: "Alle i fellesskapene ovenfor kan se denne gruppen og er medlemmer av den. Den som ikke vil ha e-post fra gruppen, kan melde seg av listen." # MT
   domains:
     created: "Domenet er opprettet." # MT
     index:

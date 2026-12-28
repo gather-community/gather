@@ -111,6 +111,7 @@ describe Community, :without_tenant do
       # ── Groups ────────────────────────────────────────────────────────────
       create(:group)
       create(:group_mailman_list)
+      create(:group_mailman_opt_out)
       create(:group_mailman_user)
       create(:group_membership)
 

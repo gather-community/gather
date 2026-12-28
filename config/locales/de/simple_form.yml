@@ -295,7 +295,6 @@ de:
           kind:
             joiner: "Mitglied" # MT
             manager: "Leitung" # MT
-            opt_out: "Abgemeldet" # MT
         sort:
           name: "Nach Name" # MT
           type: "Nach Art" # MT

@@ -45,7 +45,6 @@ describe "notification preferences", js: true do
 
     visit(notification_preferences_path)
     expect(find("tr", text: "Garden")).to have_link("Garden", href: groups_group_path(garden))
-    expect(page).to have_content("garden@#{garden_list.domain.name}")
     expect(page).not_to have_content("Other")
     expect(page).to have_checked_field("Get email from Garden")
     expect(page).to have_checked_field("Get email from Everybody")

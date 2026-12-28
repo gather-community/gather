@@ -40,10 +40,7 @@
           <% list = group.mailman_list %>
           <% id = "notifications_preferences_lists_#{list.id}" %>
           <tr>
-            <td>
-              <%= link_to(group.name, groups_group_path(group)) %>
-              <small class="text-muted"><%= list.fqdn_listname %></small>
-            </td>
+            <td><%= link_to(group.name, groups_group_path(group)) %></td>
             <td class="index-checkbox text-center">
               <%= hidden_field_tag("notifications_preferences[lists][#{list.id}]", "0", id: nil) %>
               <%= label_tag(id, t(".list_checkbox", name: group.name), class: "sr-only") %>

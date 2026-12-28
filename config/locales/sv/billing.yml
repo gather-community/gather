@@ -161,8 +161,8 @@ sv:
   transactions:
     core_fields:
       # Groups in the transaction type select on the transaction and template forms.
-      charges: "Debiteringar" # MT
-      credits: "Krediteringar" # MT
+      charges: "Debiteringar (ökar det hushållet är skyldigt)" # MT
+      credits: "Krediteringar (minskar det hushållet är skyldigt)" # MT
     added: "Transaktionen har lagts till." # MT
     not_added: "Transaktionen lades inte till. Du kan redigera den nedan och försöka igen, eller klicka på ”Avbryt” nedan för att gå tillbaka till kontosidan." # MT
     form:

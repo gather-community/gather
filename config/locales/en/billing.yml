@@ -149,8 +149,8 @@ en:
   transactions:
     core_fields:
       # Groups in the transaction type select on the transaction and template forms.
-      charges: "Charges"
-      credits: "Credits"
+      charges: "Charges (Increase amount household owes)"
+      credits: "Credits (Decrease amount household owes)"
     added: "Transaction added successfully."
     not_added: "The transaction was not added. You can edit it below and try again, or click 'Cancel' below to return to the accounts page."
     form:

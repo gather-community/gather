@@ -20,13 +20,13 @@ describe Billing::TransactionDecorator do
 
     it "groups manual, active types into charges and credits, sorted by label, with their units" do
       expect(transaction.transaction_type_select_options(community: community)).to eq([
-        ["Charges", [
+        ["Charges (Increase amount household owes)", [
           ["Dues", dues.select_value, {data: {unit: ""}}],
           ["Guest Room", guest_room.select_value, {data: {unit: "night"}}],
           ["Other Charge", "built_in:othchg", {data: {unit: ""}}],
           ["Payout", "built_in:payout", {data: {unit: ""}}]
         ]],
-        ["Credits", [
+        ["Credits (Decrease amount household owes)", [
           ["Bike Refund", refund.select_value, {data: {unit: ""}}],
           ["Other Credit", "built_in:othcrd", {data: {unit: ""}}],
           ["Payment", "built_in:payment", {data: {unit: ""}}],

@@ -161,8 +161,8 @@ it:
   transactions:
     core_fields:
       # Groups in the transaction type select on the transaction and template forms.
-      charges: "Addebiti" # MT
-      credits: "Accrediti" # MT
+      charges: "Addebiti (aumentano quanto deve il nucleo)" # MT
+      credits: "Accrediti (riducono quanto deve il nucleo)" # MT
     added: "Movimento aggiunto." # MT
     not_added: "Il movimento non è stato aggiunto. Puoi modificarlo qui sotto e riprovare, oppure fare clic su «Annulla» qui sotto per tornare alla pagina dei conti." # MT
     form:

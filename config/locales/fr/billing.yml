@@ -159,8 +159,8 @@ fr:
   transactions:
     core_fields:
       # Groups in the transaction type select on the transaction and template forms.
-      charges: "Frais" # MT
-      credits: "Crédits" # MT
+      charges: "Frais (augmentent ce que doit le foyer)" # MT
+      credits: "Crédits (diminuent ce que doit le foyer)" # MT
     added: "Transaction ajoutée." # MT
     not_added: "La transaction n'a pas été ajoutée. Vous pouvez la modifier ci-dessous et réessayer, ou cliquer sur « Annuler » pour revenir à la page des comptes." # MT
     form:

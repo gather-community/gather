@@ -161,8 +161,8 @@ fi:
   transactions:
     core_fields:
       # Groups in the transaction type select on the transaction and template forms.
-      charges: "Veloitukset" # MT
-      credits: "Hyvitykset" # MT
+      charges: "Veloitukset (kasvattavat kotitalouden velkaa)" # MT
+      credits: "Hyvitykset (pienentävät kotitalouden velkaa)" # MT
     added: "Tapahtuma lisätty." # MT
     not_added: "Tapahtumaa ei lisätty. Voit muokata sitä alla ja yrittää uudelleen tai palata tilisivulle valitsemalla alta ”Peruuta”." # MT
     form:

@@ -161,8 +161,8 @@ nb:
   transactions:
     core_fields:
       # Groups in the transaction type select on the transaction and template forms.
-      charges: "Belastninger" # MT
-      credits: "Krediteringer" # MT
+      charges: "Belastninger (øker det husstanden skylder)" # MT
+      credits: "Krediteringer (reduserer det husstanden skylder)" # MT
     added: "Transaksjonen er lagt til." # MT
     not_added: "Transaksjonen ble ikke lagt til. Du kan redigere den nedenfor og prøve igjen, eller klikke på «Avbryt» nedenfor for å gå tilbake til kontosiden." # MT
     form:

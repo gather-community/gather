@@ -9,9 +9,9 @@ describe "texting program page" do
 
   before { use_subdomain(community.slug) }
 
-  context "once the community has paid for setup" do
+  context "once the brand has gone to Telnyx" do
     let!(:registration) do
-      create(:messaging_registration, community: community, status: "awaiting_payment",
+      create(:messaging_registration, community: community, status: "brand_pending",
         email: "texts@sunnyhill.example", community_website: "https://sunnyhill.example")
     end
 
@@ -59,6 +59,12 @@ describe "texting program page" do
       expect(page).to be_not_found
     end
 
+    it "is not found for the public while the setup payment is waiting to settle" do
+      create(:messaging_registration, community: community, status: "awaiting_payment")
+      visit("/texting")
+      expect(page).to be_not_found
+    end
+
     it "can be previewed by someone the texting flag is on for" do
       create(:feature_flag, name: "messaging", status: true)
       login_as(create(:admin, community: community), scope: :user)
@@ -66,6 +72,18 @@ describe "texting program page" do
       expect(page).to have_content("How the Texting Program Works")
       expect(page).not_to have_content("To reach #{community.name}") # no contact email until setup
     end
+  end
+
+  it "stays public once approved, since carriers can audit a live campaign" do
+    create(:messaging_registration, community: community, status: "approved")
+    visit("/texting")
+    expect(page).to have_content("How the Texting Program Works")
+  end
+
+  it "is not found for the public once the registration has failed" do
+    create(:messaging_registration, community: community, status: "failed")
+    visit("/texting")
+    expect(page).to be_not_found
   end
 
   it "is not found outside the US" do

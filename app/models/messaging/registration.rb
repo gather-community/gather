@@ -68,6 +68,17 @@ module Messaging
       !draft?
     end
 
+    # Statuses in which the public program page (Messaging::ProgramsController) is shown to everyone.
+    # It's public from when the brand goes to Telnyx, since carrier reviewers read it from then on, and
+    # stays public once approved: carriers can audit a live campaign at any time, and its message flow
+    # links the page. It isn't public before the payment settles, or after a rejection, when nobody is
+    # reviewing it. Resubmitting from the console moves the status back into this list.
+    PROGRAM_PUBLIC_STATUSES = %w[brand_pending campaign_pending number_pending approved].freeze
+
+    def program_public?
+      PROGRAM_PUBLIC_STATUSES.include?(status)
+    end
+
     # Whether Telnyx has the brand and the carriers are still to decide, or have decided.
     def submitted?
       submitted_at.present?

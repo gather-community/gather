@@ -19,12 +19,12 @@ module Messaging
 
     private
 
-    # Public once the community has set up texting, which the setup page tells the admin makes this page
-    # public. Before that, only signed-in people the texting flag is on for can see it, so an admin can
-    # preview it from the setup page.
+    # Public while carriers may be reviewing the registration (Registration#program_public?). Otherwise
+    # only signed-in people the texting flag is on for can see it, so an admin can preview it from the
+    # setup page.
     def ensure_program_page
       return render_not_found unless current_community&.messaging_supported?
-      return if current_community.messaging_registration&.paid?
+      return if current_community.messaging_registration&.program_public?
       return if current_user && FeatureFlag.lookup("messaging").on?(current_user)
       render_not_found
     end

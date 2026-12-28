@@ -177,7 +177,7 @@ describe Messaging::SetupForm do
       expect(registration.stripe_invoice_id).to eq("in_setup")
       expect(registration.paid_at).to be_present
       expect(registration.ein).to eq("12-3456789")
-      expect(registration.website).to eq("http://#{community.slug}.gatherdev.org:31337/texting")
+      expect(registration.website).to eq("http://#{community.slug}.gatherdev.org:#{Settings.url.port}/texting")
       expect(community.messaging_account.balance_cents).to eq(3400)
       expect(community.messaging_account.transactions.pluck(:kind))
         .to contain_exactly("topup_credit", "setup_credit")

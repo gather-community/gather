@@ -16,12 +16,19 @@ module Notifications
       redirect_to(notification_preferences_path)
     end
 
+    protected
+
+    # The show route is linked without a subdomain from the footer of every list email, since one list
+    # can span several communities. See Groups::Mailman::TemplatesController.
+    def community_for_route
+      return nil unless params[:action] == "show"
+      current_user.community
+    end
+
     private
 
     def prepare_form
       @form = PreferencesForm.new(user: current_user, policy: policy(current_user))
-      @groups_with_lists = Groups::Group.active.with_user(current_user)
-        .where(id: Groups::Mailman::List.select(:group_id)).includes(mailman_list: :domain).by_name
     end
   end
 end

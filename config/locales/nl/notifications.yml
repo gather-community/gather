@@ -41,8 +41,8 @@ nl:
         intro: "Kies welke e-mails Gather je stuurt over dingen waar je bij betrokken bent. De grijze zijn essentieel en kun je niet uitzetten." # MT
         essential: "Essentieel, kan niet worden uitgezet" # MT
         email_lists: "Mailinglijsten" # MT
-        email_lists_hint: "Je staat op deze lijsten via je groepen. Wil je de e-mail van een lijst niet meer ontvangen, meld je dan af of verlaat de groep op de pagina van de groep." # MT
-        view: "Bekijken" # MT
+        email_lists_hint: "Vink een lijst uit om de e-mail ervan niet meer te ontvangen. Je blijft in de groep en kunt nog steeds naar de lijst mailen." # MT
+        list_checkbox: "E-mail ontvangen van %{name}" # MT
         no_email_lists: "Je staat op geen enkele mailinglijst." # MT
     unsubscribes:
       manage_html: "Je kunt op de pagina %{link} kiezen welke e-mails je ontvangt. Je moet daarvoor inloggen." # MT

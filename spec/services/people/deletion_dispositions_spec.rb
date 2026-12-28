@@ -89,6 +89,7 @@ describe "deletion dispositions", :without_tenant do
     "Groups::Affiliation" => :none,
     "Groups::Group" => :none,
     "Groups::Mailman::List" => :none,
+    "Groups::Mailman::OptOut" => :destroy,
     "Groups::Mailman::User" => :destroy,
     "Groups::Membership" => :destroy,
     "Household" => :none,

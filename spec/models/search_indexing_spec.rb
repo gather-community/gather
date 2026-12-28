@@ -42,6 +42,7 @@ NOT_SEARCHABLE_MODELS = [
   "GDrive::Token",
   "Groups::Affiliation",
   "Groups::Mailman::List",
+  "Groups::Mailman::OptOut",
   "Groups::Mailman::User",
   "Groups::Membership",
   "MailTestRun",

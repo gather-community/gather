@@ -10,6 +10,16 @@ module Groups
         t("simple_form.hints.groups_group.mailman_list.all_cmty_members_can_send.#{cardinality}")
       end
 
+      def opted_out_users_ul
+        # Only current members. Someone in an 'everybody' group who moves away keeps their opt-out row.
+        ids = opted_out_user_ids.to_set
+        return nil if ids.empty?
+        users = group.members.select { |u| ids.include?(u.id) }
+        return nil if users.empty?
+        items = users.map { |u| h.content_tag(:li, u.decorate.link(show_cmty_if_foreign: :abbrv)) }
+        h.content_tag(:ul, h.safe_join(items), class: "no-bullets user-list-opted-out")
+      end
+
       def additional_members_ul
         email_ul(additional_members)
       end

@@ -290,7 +290,6 @@ fr:
           kind:
             joiner: "Membre" # MT
             manager: "Responsable" # MT
-            opt_out: "Retiré" # MT
         sort:
           name: "Par nom" # MT
           type: "Par type" # MT

@@ -41,8 +41,8 @@ nb:
         intro: "Velg hvilke e-poster Gather sender deg om ting du er involvert i. De som er nedtonet, er nødvendige og kan ikke velges bort." # MT
         essential: "Nødvendig og kan ikke velges bort" # MT
         email_lists: "E-postlister" # MT
-        email_lists_hint: "Du står på disse listene gjennom gruppene dine. Hvis du ikke vil få e-post fra en liste, kan du velge den bort eller forlate gruppen på gruppesiden." # MT
-        view: "Vis" # MT
+        email_lists_hint: "Fjern haken ved en liste for å slutte å få e-post fra den. Du er fortsatt med i gruppen og kan fortsatt sende til listen." # MT
+        list_checkbox: "Få e-post fra %{name}" # MT
         no_email_lists: "Du står ikke på noen e-postlister." # MT
     unsubscribes:
       manage_html: "Du kan velge hvilke e-poster du får, på siden %{link}. Du må logge inn." # MT

@@ -41,8 +41,8 @@ it:
         intro: "Scegli quali email Gather ti invia sulle cose in cui sei coinvolto. Quelle in grigio sono essenziali e non puoi disattivarle." # MT
         essential: "Essenziale, non può essere disattivata" # MT
         email_lists: "Liste email" # MT
-        email_lists_hint: "Sei in queste liste tramite i tuoi gruppi. Per non ricevere più le email di una lista, disattivala o lascia il gruppo dalla sua pagina." # MT
-        view: "Visualizza" # MT
+        email_lists_hint: "Deseleziona una lista per non ricevere più le sue email. Resterai nel gruppo e potrai comunque scrivere alla lista." # MT
+        list_checkbox: "Ricevi le email di %{name}" # MT
         no_email_lists: "Non sei in nessuna lista email." # MT
     unsubscribes:
       manage_html: "Puoi scegliere quali email ricevere nella pagina %{link}. Dovrai accedere." # MT

@@ -35,6 +35,7 @@ Rails.application.config.after_initialize do
   Groups::Group.subscribe(Groups::Mailman::SyncListener.instance)
   Groups::Affiliation.subscribe(Groups::Mailman::SyncListener.instance)
   Groups::Membership.subscribe(Groups::Mailman::SyncListener.instance)
+  Groups::Mailman::OptOut.subscribe(Groups::Mailman::SyncListener.instance)
 
   # GDrive::SyncListener must come after MembershipMaintainer because the former
   # relies on the latter having removed a user's memberships after e.g. they are deactivated.

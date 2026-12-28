@@ -296,7 +296,6 @@ fi:
           kind:
             joiner: "Jäsen" # MT
             manager: "Vastaava" # MT
-            opt_out: "Kieltäytynyt" # MT
         sort:
           name: "Nimen mukaan" # MT
           type: "Tyypin mukaan" # MT

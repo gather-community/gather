@@ -71,18 +71,15 @@ module Groups
               AND full_access = 't'
               AND households.community_id IN
               (SELECT community_id FROM group_affiliations WHERE group_id = groups.id))
-          - (SELECT COUNT(id) FROM group_memberships WHERE group_id = groups.id AND kind = 'opt_out')
-        ELSE (SELECT COUNT(id) FROM group_memberships WHERE group_id = groups.id AND kind != 'opt_out')
+        ELSE (SELECT COUNT(id) FROM group_memberships WHERE group_id = groups.id)
         END
       ) AS member_count")
     }
     scope :with_user, lambda { |user|
-      subq = "(SELECT id FROM group_memberships WHERE group_id = groups.id AND user_id = ? AND kind IN (?))"
-      memb_clause = "(availability != 'everybody' AND EXISTS #{subq}) OR " \
-        "(availability = 'everybody' AND NOT EXISTS #{subq})"
+      subq = "(SELECT id FROM group_memberships WHERE group_id = groups.id AND user_id = ?)"
+      memb_clause = "availability = 'everybody' OR EXISTS #{subq}"
       affil_clause = "? IN (SELECT community_id FROM group_affiliations WHERE group_id = groups.id)"
-      where(memb_clause, user, %w[joiner manager], user, %w[opt_out])
-        .where(affil_clause, user.community_id)
+      where(memb_clause, user).where(affil_clause, user.community_id)
     }
     scope :by_name, -> { alpha_order(:name) }
     scope :by_type, lambda {
@@ -140,13 +137,9 @@ module Groups
       @joiners ||= memberships.joiners.including_users_and_communities.map(&:user)
     end
 
-    def opt_outs
-      @opt_outs ||= memberships.opt_outs.including_users_and_communities.map(&:user)
-    end
-
     # computed_memberships = persisted_memberships + (ephemeral memberships for all other active full users)
     def computed_memberships(user_eager_load: nil)
-      kinds = everybody? ? %i[opt_out manager] : %i[joiner manager]
+      kinds = everybody? ? %i[manager] : %i[joiner manager]
       matching_mships = memberships.where(kind: kinds).including_users_and_communities
       matching_mships = matching_mships.includes(user: user_eager_load) unless user_eager_load.nil?
       matching_mships = matching_mships.to_a
@@ -164,9 +157,9 @@ module Groups
       matching_mships
     end
 
-    # members = managers + (everybody ? all active full users : joiners) - opt outs
+    # members = managers + (everybody ? all active full users : joiners)
     def members(**args)
-      computed_memberships(**args).map { |mship| mship.opt_out? ? nil : mship.user }.compact
+      computed_memberships(**args).map(&:user)
     end
 
     # Assumes membership records persisted. Assumes used only O(1) times. Use other methods for O(n).
@@ -175,36 +168,26 @@ module Groups
       memberships.find_by(user_id: user)
     end
 
+    # Everybody is in an 'everybody' group, so nobody can join or leave one. People who don't want its
+    # email can opt out of its list instead (Mailman::OptOut).
     def member?(user)
-      mship = membership_for(user)
-      everybody? ? mship.nil? || !mship.opt_out? : !mship.nil?
+      everybody? || !membership_for(user).nil?
     end
 
     def join(user)
-      membership = membership_for(user)
-      if everybody? && membership&.opt_out?
-        membership.destroy
-      elsif !everybody? && membership.nil?
-        memberships.create!(user: user, kind: "joiner")
-      end
+      return if everybody? || !membership_for(user).nil?
+      memberships.create!(user: user, kind: "joiner")
     end
 
     def leave(user)
-      membership = membership_for(user)
-      if everybody? && !membership.nil? && !membership&.opt_out?
-        membership.destroy
-      elsif everybody? && membership.nil?
-        memberships.create!(user: user, kind: "opt_out")
-      elsif !everybody? && !membership.nil?
-        membership.destroy
-      end
+      return if everybody?
+      membership_for(user)&.destroy
     end
 
     private
 
     def normalize
       memberships.delete(memberships.to_a.select(&:joiner?)) if everybody?
-      memberships.delete(memberships.to_a.select(&:opt_out?)) unless everybody?
       drop_duplicate_members
       # Browsers submit textarea line breaks as \r\n but count them as one character for maxlength,
       # so normalize them to keep the length the user saw in line with the length we validate.

@@ -290,7 +290,6 @@ sv:
           kind:
             joiner: "Medlem" # MT
             manager: "Ledare" # MT
-            opt_out: "Avböjt" # MT
         sort:
           name: "Efter namn" # MT
           type: "Efter typ" # MT

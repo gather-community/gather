@@ -12,7 +12,6 @@ describe Groups::GroupPolicy do
     let(:manager) { create(:group_membership, group: group, kind: "manager").user }
     let(:other_group_manager) { create(:group_membership, kind: "manager").user }
     let(:joiner) { create(:group_membership, group: group, kind: "joiner").user }
-    let(:opt_out) { create(:group_membership, group: group, kind: "opt_out").user }
 
     shared_examples_for "permits active admins in group's communities but not regular users" do
       it do
@@ -26,12 +25,11 @@ describe Groups::GroupPolicy do
       end
     end
 
-    shared_examples_for "permits managers but not joiners or opt outs" do
+    shared_examples_for "permits managers but not joiners" do
       it do
         expect(subject).to permit(manager, group)
         expect(subject).not_to permit(other_group_manager, group)
         expect(subject).not_to permit(joiner, group)
-        expect(subject).not_to permit(opt_out, group)
       end
     end
 
@@ -53,7 +51,7 @@ describe Groups::GroupPolicy do
       context "for hidden group" do
         let(:availability) { "hidden" }
         it_behaves_like "permits active admins in group's communities but not regular users"
-        it_behaves_like "permits managers but not joiners or opt outs"
+        it_behaves_like "permits managers but not joiners"
       end
     end
 
@@ -63,7 +61,7 @@ describe Groups::GroupPolicy do
 
     permissions :edit?, :update? do
       it_behaves_like "permits active admins in group's communities but not regular users"
-      it_behaves_like "permits managers but not joiners or opt outs"
+      it_behaves_like "permits managers but not joiners"
     end
 
     permissions :deactivate?, :destroy?, :change_permissions? do
@@ -96,10 +94,6 @@ describe Groups::GroupPolicy do
           it { expect(subject).not_to permit(user, group) }
         end
 
-        context "with user with opt-out membership" do
-          let(:mbr_kind) { "opt_out" }
-          it { expect(subject).to permit(user, group) }
-        end
       end
 
       context "with closed/hidden group" do
@@ -153,29 +147,17 @@ describe Groups::GroupPolicy do
     permissions :leave? do
       let!(:membership) { create(:group_membership, group: group, user: user, kind: mbr_kind) if mbr_kind }
 
+      # Nobody leaves an 'everybody' group. They can opt out of its email list instead.
       context "with everybody group" do
         let(:availability) { "everybody" }
 
         context "with user with no membership" do
-          context "with group tied to own community" do
-            let(:mbr_kind) { nil }
-            it { expect(subject).to permit(user, group) }
-          end
-
-          context "with group not tied to own community" do
-            let(:mbr_kind) { nil }
-            let(:communities) { [communityC] }
-            it { expect(subject).not_to permit(user, group) }
-          end
+          let(:mbr_kind) { nil }
+          it { expect(subject).not_to permit(user, group) }
         end
 
         context "with user with manager membership" do
           let(:mbr_kind) { "manager" }
-          it { expect(subject).to permit(user, group) }
-        end
-
-        context "with user with opt-out membership" do
-          let(:mbr_kind) { "opt_out" }
           it { expect(subject).not_to permit(user, group) }
         end
       end

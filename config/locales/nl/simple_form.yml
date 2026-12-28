@@ -296,7 +296,6 @@ nl:
           kind:
             joiner: "Lid" # MT
             manager: "Groepsleider" # MT
-            opt_out: "Afgemeld" # MT
         sort:
           name: "Op naam" # MT
           type: "Op type" # MT

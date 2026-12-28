@@ -17,6 +17,12 @@ it:
     joined: "Ti sei unito al gruppo «%{name}»." # MT
     left: "Hai lasciato il gruppo «%{name}»." # MT
     list_sync_started: "Sincronizzazione della lista avviata. Attendi qualche istante che finisca e ricarica la pagina." # MT
+    list_opted_out: "Hai annullato l'iscrizione a %{address}. Fai ancora parte del gruppo e puoi ancora scrivere alla lista." # MT
+    list_opted_in: "Sei di nuovo iscritto a %{address}." # MT
+    leave_everybody:
+      title: "Lascia il gruppo" # MT
+      message: "Non puoi lasciare un gruppo di tutti. Vuoi invece annullare l'iscrizione alla lista email di questo gruppo?" # MT
+      unsubscribe: "Annulla iscrizione" # MT
     # E.g. "Knitting Club (Inactive, Hidden)".
     name_with_suffixes: "%{name} (%{suffixes})"
     show_more: "Mostra altri %{count}" # MT
@@ -61,7 +67,7 @@ it:
         archives: "Archivio della lista" # MT
         panel: "Pannello della lista" # MT
         all_can_send: "Tutta la comunità può inviare?" # MT
-        additional_members_note: "Tutti i membri del gruppo qui sopra sono automaticamente membri della lista. Anche questi indirizzi sono membri." # MT
+        additional_members_note: "Tutti i membri del gruppo qui sopra ricevono le email della lista, tranne chi ha annullato l'iscrizione. Anche questi indirizzi le ricevono." # MT
         additional_senders_note: "Questi mittenti aggiuntivi possono scrivere alla lista ma non ne ricevono le email." # MT
         last_sync_time: "Ultima sincronizzazione" # MT
         sync_note: "Le modifiche in Gather si sincronizzano automaticamente con il sistema di mailing list, ma quelle fatte nel pannello della mailing list non si sincronizzano automaticamente." # MT
@@ -69,13 +75,20 @@ it:
         sync_now_html: "%{link} per avere le informazioni più aggiornate." # MT
         sync_now: "Sincronizza ora" # MT
         no_list: "A questo gruppo non è associata alcuna lista email." # MT
+        your_subscription: "La tua iscrizione" # MT
+        subscribed: "Sei iscritto" # MT
+        opt_out: "Annulla iscrizione" # MT
+        opted_out: "Non sei iscritto" # MT
+        opt_in: "Iscriviti" # MT
+        opted_out_members: "Membri non iscritti" # MT
+        opted_out_members_note: "Questi membri del gruppo non ricevono le email della lista, ma possono comunque scriverle." # MT
     # Templates that Mailman fetches for list emails. $listname and similar are Mailman placeholders,
     # which must be kept as is.
     mailman:
       templates:
         footer:
           list_name: "$listname, una lista email di un gruppo Gather" # MT
-          unsubscribe: "Per annullare l'iscrizione, visita la pagina del gruppo e lascialo o disattiva l'iscrizione." # MT
+          unsubscribe: "Per annullare l'iscrizione, deseleziona questa lista nella tua pagina Notifiche:" # MT
         list_admin_action_post:
           body: |- # MT
             In qualità di amministratore della lista, ti chiediamo di
@@ -96,12 +109,12 @@ it:
         open: "Chiunque nella comunità può vedere questo gruppo e unirsi." # MT
         closed: "Chiunque nella comunità può vedere questo gruppo, ma solo gli amministratori della comunità e i responsabili del gruppo possono aggiungervi persone." # MT
         hidden: "Solo gli amministratori della comunità e i responsabili del gruppo possono vedere questo gruppo e aggiungervi persone." # MT
-        "everybody": "Tutti nella comunità possono vedere questo gruppo e ne sono membri per impostazione predefinita. Chi vuole può disattivare l'iscrizione." # MT
+        "everybody": "Tutti nella comunità possono vedere questo gruppo e ne sono membri. Chi non vuole riceverne le email può annullare l'iscrizione alla sua lista." # MT
       multi_community:
         open: "Chiunque nelle comunità qui sopra può vedere questo gruppo e unirsi." # MT
         closed: "Chiunque nelle comunità qui sopra può vedere questo gruppo, ma solo gli amministratori e i responsabili del gruppo possono aggiungervi persone." # MT
         hidden: "Solo i responsabili del gruppo e gli amministratori delle comunità qui sopra possono vedere questo gruppo e aggiungervi persone." # MT
-        everybody: "Tutti nelle comunità qui sopra possono vedere questo gruppo e ne sono membri per impostazione predefinita. Chi vuole può disattivare l'iscrizione." # MT
+        everybody: "Tutti nelle comunità qui sopra possono vedere questo gruppo e ne sono membri. Chi non vuole riceverne le email può annullare l'iscrizione alla sua lista." # MT
   domains:
     created: "Dominio creato." # MT
     index:

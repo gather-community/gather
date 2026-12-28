@@ -236,6 +236,31 @@ describe Groups::Mailman::SyncListener do
   end
 
   # We only test create here b/c we are using Wisper's _committed callback so we trust it to handle all 3.
+  describe "create/destroy list opt-out" do
+    let!(:user) { create(:user) }
+
+    context "with synced list" do
+      let!(:list) { create(:group_mailman_list, remote_id: "foo.bar.com") }
+
+      it "enqueues membership sync job for the list when opting out and back in" do
+        opt_out = nil
+        expect { opt_out = create(:group_mailman_opt_out, list: list, user: user) }
+          .to have_enqueued_membership_sync_job.with("Groups::Mailman::List", list.id)
+        expect { opt_out.destroy }
+          .to have_enqueued_membership_sync_job.with("Groups::Mailman::List", list.id)
+      end
+    end
+
+    context "with list not synced yet" do
+      let!(:list) { create(:group_mailman_list, remote_id: nil) }
+
+      it "doesn't enqueue job" do
+        expect { create(:group_mailman_opt_out, list: list, user: user) }
+          .not_to have_enqueued_membership_sync_job
+      end
+    end
+  end
+
   describe "create/update/destroy group membership" do
     let!(:group) { create(:group) }
 

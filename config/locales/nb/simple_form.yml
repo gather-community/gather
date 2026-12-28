@@ -296,7 +296,6 @@ nb:
           kind:
             joiner: "Medlem" # MT
             manager: "Leder" # MT
-            opt_out: "Valgt bort" # MT
         sort:
           name: "Etter navn" # MT
           type: "Etter type" # MT

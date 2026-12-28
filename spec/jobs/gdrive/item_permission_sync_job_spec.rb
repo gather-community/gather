@@ -32,21 +32,22 @@ describe GDrive::ItemPermissionSyncJob do
   let!(:user8) { create(:user, google_email: nil) }
   let!(:group1) { create(:group, joiners: [user1, user8]) }
   let!(:group2) { create(:group, joiners: [user2]) }
-  let!(:group3) { create(:group, availability: "everybody", opt_outs: [user1, user6, user7]) }
+  # Everybody but user1, user6 and user7.
+  let!(:group3) { create(:group, joiners: [user2, user3, user4, user5, user8]) }
   let!(:group4) { create(:group, joiners: [user4, user5]) }
   let!(:group5) { create(:group, joiners: [user5]) }
   let!(:group6) { create(:group, :inactive, joiners: [user5]) }
   let!(:decoy) { create(:group, joiners: [user6]) }
   let!(:item) { create(:gdrive_item, gdrive_config: config, external_id: "0AGH_tsBj1z-0Uk9PVA") }
 
-  # There is no SyncedPermission for this ItemGroup, and user1 is opted out from everybody group,
+  # There is no SyncedPermission for this ItemGroup, and user1 isn't in group3,
   # so the permission should be created.
   let!(:item_grp1) { create(:gdrive_item_group, item: item, group: group1, access_level: "fileOrganizer") }
 
   # user2 has a SyncedPermission but the ItemGroup has gone away so their access should be downgraded to
   # reader, since they still have that permission via group3.
 
-  # This ItemGroup has existing SyncedPermissions for multiple users b/c group3 is an everybody group.
+  # This ItemGroup has existing SyncedPermissions for multiple users b/c group3 has most of them.
   # But user3's google_email has changed so this should be updated with Google.
   let!(:item_grp3) { create(:gdrive_item_group, item: item, group: group3, access_level: "reader") }
 
@@ -57,12 +58,11 @@ describe GDrive::ItemPermissionSyncJob do
   # There is a SyncedPermission for this ItemGroup so user5 should keep fileOrganizer access.
   let!(:item_grp5) { create(:gdrive_item_group, item: item, group: group5, access_level: "fileOrganizer") }
 
-  # This ItemGroup's Group is disabled so it should be ignored, and user6 is opted
-  # out from the everybody group, so no permission should get created for user6.
+  # This ItemGroup's Group is disabled so it should be ignored, and user6 isn't
+  # in group3, so no permission should get created for user6.
   let!(:item_grp6) { create(:gdrive_item_group, item: item, group: group6, access_level: "fileOrganizer") }
 
-  # There is no item_grp7 and user7 is opted out from the
-  # everybody group so synced_permission5 should get destroyed.
+  # There is no item_grp7 and user7 isn't in group3, so synced_permission5 should get destroyed.
 
   # These are the permissions we are assuming are already present with Google.
   # We include their IDs so that the sync operation will run properly.
@@ -212,6 +212,41 @@ describe GDrive::ItemPermissionSyncJob do
       end
       expect(perm_d.reload.access_level).to eq("organizer")
       expect(perm_e.reload.access_level).to eq("owner")
+    end
+  end
+
+  # Unsubscribing from an everybody group's email list used to be opting out of the group itself, which
+  # also took away the Drive access the group gave. Now it only stops the list's email.
+  context "with someone who unsubscribed from an everybody group's email list" do
+    # The group is in its own community so its only member is user_f.
+    let!(:other_community) { create(:community) }
+    let!(:user_f) { create(:user, community: other_community, google_email: "fff_unsubscribed@example.com") }
+    let!(:everybody_group) { create(:group, availability: "everybody", communities: [other_community]) }
+    let!(:list) { create(:group_mailman_list, group: everybody_group) }
+    let!(:opt_out) { create(:group_mailman_opt_out, list: list, user: user_f) }
+    let!(:unsubscribed_item) do
+      create(:gdrive_item, gdrive_config: config, external_id: "0AGH_tsBj1z-UNSUBSCRIBED1")
+    end
+    let!(:item_grp_everybody) do
+      create(:gdrive_item_group, item: unsubscribed_item, group: everybody_group, access_level: "reader")
+    end
+    let!(:perm_f) do
+      create(:gdrive_synced_permission, user: user_f, item: unsubscribed_item,
+        access_level: "reader", external_id: "20000000000000000003")
+    end
+
+    subject(:job) do
+      described_class.new(cluster_id: Defaults.cluster.id, community_id: Defaults.community.id,
+        item_id: unsubscribed_item.id)
+    end
+
+    it "keeps their Drive access" do
+      expect(everybody_group.members).to eq([user_f])
+      # No cassette interactions, so removing the permission (or any other API call) would fail.
+      VCR.use_cassette("gdrive/item_permission_sync_job/unsubscribed_no_requests", record: :none) do
+        perform_job
+      end
+      expect(perm_f.reload.access_level).to eq("reader")
     end
   end
 

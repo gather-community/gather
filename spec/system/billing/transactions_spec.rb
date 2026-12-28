@@ -20,12 +20,12 @@ describe "adding a transaction", js: true do
     visit(new_account_transaction_path(account))
 
     within(:select, "Type") do
-      within(:xpath, ".//optgroup[@label='Charges (Increase amount household owes)']") do
+      within(:xpath, ".//optgroup[@label='Charge (increases what the household owes)']") do
         expect(page).to have_css("option", text: "Payout")
         expect(page).to have_css("option", text: "Guest Room")
         expect(page).not_to have_css("option", text: "Payment")
       end
-      within(:xpath, ".//optgroup[@label='Credits (Decrease amount household owes)']") do
+      within(:xpath, ".//optgroup[@label='Credit (decreases what the household owes)']") do
         expect(page).to have_css("option", text: "Payment")
         expect(page).to have_css("option", text: "Reimbursement")
       end

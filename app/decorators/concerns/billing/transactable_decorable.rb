@@ -13,9 +13,9 @@ module Billing
         TransactionType.in_community(community).active.manual.to_a
       types.reject!(&:unit?) unless allow_unit
       types << type if type && types.none? { |t| t.select_value == type.select_value }
-      groups = {h.t("transactions.core_fields.charges") => :increase,
-                h.t("transactions.core_fields.credits") => :decrease}
-      groups.map do |heading, effect|
+      # The group headings are the labels of the Charge or Credit choice on the transaction type form.
+      %i[increase decrease].map do |effect|
+        heading = h.t("simple_form.options.billing_transaction_type.effect.#{effect}")
         options = Gather::Collation.sort_by(types.select { |t| t.effect == effect }, &:label).map do |t|
           [t.label, t.select_value, {data: {unit: t.unit.to_s}}]
         end

@@ -157,10 +157,6 @@ es:
       statement_balance: "Saldo del estado de cuenta" # MT
 
   transactions:
-    core_fields:
-      # Groups in the transaction type select on the transaction and template forms.
-      charges: "Cargos (aumentan lo que debe el hogar)" # MT
-      credits: "Abonos (reducen lo que debe el hogar)" # MT
     added: "Movimiento añadido." # MT
     not_added: "No se añadió el movimiento. Puedes editarlo abajo e intentarlo de nuevo, o hacer clic en «Cancelar» para volver a la página de cuentas." # MT
     form:

@@ -159,10 +159,6 @@ nl:
       statement_balance: "Saldo afschrift" # MT
 
   transactions:
-    core_fields:
-      # Groups in the transaction type select on the transaction and template forms.
-      charges: "Afschrijvingen (verhogen wat het huishouden verschuldigd is)" # MT
-      credits: "Tegoeden (verlagen wat het huishouden verschuldigd is)" # MT
     added: "Transactie toegevoegd." # MT
     not_added: "De transactie is niet toegevoegd. Je kunt haar hieronder bewerken en het opnieuw proberen, of hieronder op “Annuleren” klikken om terug te gaan naar de rekeningenpagina." # MT
     form:

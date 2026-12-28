@@ -127,7 +127,7 @@ module Admin
     def email_footer
       link = forum_post_url || email_t("forum_link_placeholder")
       footnotes = [email_t("forum_link", url: link), email_t("why.#{kind}")].join("\n\n")
-      "#{signature_line}\n-- \n#{footnotes}"
+      "#{signature_line}\n\n-- \n\n#{footnotes}"
     end
 
     # The line the mailer layout adds below email_footer, linking to the person's notification settings.

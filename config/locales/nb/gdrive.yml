@@ -372,7 +372,9 @@ nb:
         # Shared by the dashboard pages.
         title: "Migrering av Google Drive" # MT
         synopsis:
-          not_begun_contact: "Skanningen av filer har ikke startet. Kontakt Gather-brukerstøtten." # MT
+          not_begun_contact_html: "Skanningen av filer har ikke startet. Kontakt %{support}." # MT
+          # The link text in not_begun_contact_html.
+          support_link: "Gather-brukerstøtten" # MT
           not_begun_wait: "Skanningen av filer har ikke startet. Vent et øyeblikk, og last deretter inn siden på nytt." # MT
           in_progress: "Skanningen av filer pågår. %{count} filer er skannet så langt." # MT
           complete: "Skanningen av filer er fullført. Overvåker endringer." # MT

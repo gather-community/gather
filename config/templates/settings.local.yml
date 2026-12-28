@@ -75,6 +75,11 @@ pricing:
 # Telnyx bearer API key: create in the Mission Control portal under Auth.
 telnyx:
   api_key:
+  # For checking webhook signatures: Mission Control portal > Keys & Credentials > Public Key. The fake
+  # Telnyx sends no webhooks, so this can stay blank with it.
+  public_key:
+  # Uncomment to use the fake Telnyx (bin/telnyx-stub) instead of the real API, which bills for 10DLC.
+  # base_url: http://127.0.0.1:4010
 
 # SMTP2GO API key, for the mail domain migration page. Leave blank unless you're testing it
 # locally. Create in the SMTP2GO dashboard under Settings > API Keys.

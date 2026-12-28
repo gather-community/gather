@@ -51,6 +51,8 @@ describe "messaging monthly topup", js: true do
 
   before do
     create(:feature_flag, name: "messaging", status: true)
+    # The package can only be changed here once texting has been set up.
+    create(:messaging_registration, :paid, community: actor.community)
     allow(Stripe::Subscription).to receive(:retrieve) do |args|
       if args[:id].to_s.start_with?("sub_topup")
         fake_topup_sub(amount_cents: 500, status: topup_status,
@@ -106,6 +108,24 @@ describe "messaging monthly topup", js: true do
       lines: [stripe_invoice_line_double(id: "il_new", amount: amount, currency: "usd",
         product: product_id)]
     )
+  end
+
+  scenario "a Stripe failure says what went wrong and links to support" do
+    allow(Stripe::Price).to receive(:list).and_return(double(data: []))
+    allow(Stripe::Price).to receive(:create).and_return(double(id: "price_1"))
+    allow(Stripe::Subscription).to receive(:create)
+      .and_raise(Stripe::CardError.new("Your card was declined.", nil))
+
+    visit(subscription_path)
+    click_link("Add")
+    find("label", text: "$5.00/month").click
+    click_button("Save")
+
+    within(".messaging-topup-notice--error") do
+      expect(page).to have_content("Your card was declined.")
+      expect(page).to have_content("If this keeps happening, please contact Gather support with that time.")
+      expect(find_link("Gather support", href: "https://support.forum.gather.coop")[:target]).to eq("_blank")
+    end
   end
 
   context "when a topup already exists" do
@@ -252,6 +272,16 @@ describe "messaging monthly topup", js: true do
       visit(subscription_path)
       expect(page).to have_content("None")
       expect(page).to have_no_link("Add")
+    end
+  end
+
+  context "in a community outside the US" do
+    before { actor.community.update_column(:country_code, "CA") }
+
+    scenario "the Messaging section is hidden entirely" do
+      visit(subscription_path)
+      expect(page).to have_content("App Subscription")
+      expect(page).to have_no_content("Current Balance")
     end
   end
 

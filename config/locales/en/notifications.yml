@@ -21,7 +21,7 @@ en:
         meal_message: "Messages and cancellation notices from a meal team"
         statement_notice: "Account statements"
         gdrive_migration_request: "Requests to help move my community's Google Drive files"
-        community_inactivity: "Warnings that my community may be deleted for inactivity"
+        admin_updates: "Important updates for Gather Admins"
         gather_functionality: "Changes in Gather functionality that might affect you"
         gather_legal: "Updates to privacy policy, terms of use, or other legal matters"
       show:

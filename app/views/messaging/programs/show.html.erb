@@ -1,0 +1,56 @@
+<% content_for(:robots, "noindex, nofollow") %>
+<% community = current_community.name %>
+<% content_for(:title, t(".title", community: community)) %>
+<% website = current_community.messaging_registration&.community_website %>
+<% website_link = link_to(website, website, rel: "noopener") if website.present? %>
+<% country = current_community.decorate.country_name %>
+<% in_country = t(".in_country.#{current_community.country_code}",
+     default: t(".in_country_default", country: country)) %>
+
+<p><%= t(".intro", community: community) %></p>
+
+<h2><%= t(".about_gather") %></h2>
+<p><%= t(".gather", community: community) %></p>
+<p><%= t(".private", community: community) %></p>
+
+<h2><%= t(".about_community", community: community) %></h2>
+<p><%= t(".community_about", community: community, in_country: in_country) %></p>
+<% if website_link %>
+  <p><%= t(".website_html", community: community, link: website_link) %></p>
+<% end %>
+
+<h2><%= t(".how_it_works") %></h2>
+<ul>
+  <li><%= t(".who", community: community) %></li>
+  <li><%= t(".what") %></li>
+  <li><%= t(".broadcasts") %></li>
+  <li><%= t(".never_marketing") %></li>
+  <li><%= t(".frequency") %></li>
+  <li><%= t(".help_stop") %></li>
+  <li><%= t(".sharing") %></li>
+</ul>
+
+<% if (screenshots = Messaging::OptInScreenshots.all).any? %>
+  <h2><%= t(".signing_up") %></h2>
+  <p><%= t(".signing_up_explanation", community: community) %></p>
+  <ol class="opt-in-screenshots">
+    <% screenshots.each do |screenshot| %>
+      <% caption = t(".screenshots.#{screenshot.step}") %>
+      <li>
+        <figure>
+          <figcaption><%= caption %></figcaption>
+          <%= image_tag(screenshot.image, alt: caption, class: "img-responsive") %>
+        </figure>
+      </li>
+    <% end %>
+  </ol>
+<% end %>
+
+<h2><%= t(".contact") %></h2>
+<% if website_link %>
+  <p><%= t(".contact_website_html", community: community, link: website_link) %></p>
+<% end %>
+<p><%= t(".contact_gather_html", email: mail_to("info@gather.coop")) %></p>
+
+<h2><%= t(".privacy") %></h2>
+<p><%= t(".privacy_policy_html", link: link_to(t(".privacy_policy_link"), "/about/privacy-policy")) %></p>

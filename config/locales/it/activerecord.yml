@@ -13,6 +13,26 @@
 it:
   activemodel:
     attributes:
+      # Messaging::SetupForm, which takes Messaging::Registration's model name.
+      messaging/registration:
+        package_cents: "Pacchetto mensile" # MT
+        legal_name: "Ragione sociale" # MT
+        display_name: "Nome comune" # MT
+        community_website: "Sito web della comunità" # MT
+        entity_type: "Tipo di organizzazione" # MT
+        ein: "EIN" # MT
+        street: "Indirizzo" # MT
+        city: "Città" # MT
+        state: "Stato" # MT
+        postal_code: "CAP (ZIP code)" # MT
+        email: "Email di contatto" # MT
+        phone: "Telefono di contatto" # MT
+        message_prefix: "Prefisso dei messaggi" # MT
+        area_code: "Prefisso" # MT
+        website: "Sito web" # MT
+        accept_fees: "Costo di attivazione" # MT
+        setup_fee: "Configurazione" # MT
+        total_due: "Totale dovuto oggi" # MT
       feature_flag:
         name: "Nome" # MT
         mode: "Stato" # MT
@@ -44,6 +64,21 @@ it:
         repeat_count: "Numero di volte" # MT
     errors:
       models:
+        # Messaging::SetupForm, which takes Messaging::Registration's model name.
+        messaging/registration:
+          attributes:
+            base:
+              payment_failed: "Il pagamento non è andato a buon fine: %{reason}" # MT
+            message_prefix:
+              special_characters: "può contenere solo lettere, numeri e la punteggiatura comune. Emoji e lettere come ë rendono ogni SMS più costoso." # MT
+            ein:
+              invalid: "deve essere di 9 cifre, ad esempio 12-3456789" # MT
+            postal_code:
+              invalid: "deve essere un CAP (ZIP code) di 5 cifre" # MT
+            community_website:
+              invalid: "deve essere un indirizzo web, ad esempio https://sunnyhill.org" # MT
+            area_code:
+              invalid: "deve essere un prefisso statunitense di 3 cifre, ad esempio 734" # MT
         feature_flag:
           attributes:
             name:

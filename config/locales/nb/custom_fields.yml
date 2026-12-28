@@ -87,7 +87,7 @@ nb:
           main_nav_customizations: "Her redigerer du lenkene i toppmenyen. Skriv lenker i Markdown-format. Eksempel: [Lenkenavn](https://example.com). Hvis lenkenavnet er det samme som en eksisterende lenke, erstatter den standardadressen. En tom adresse fjerner lenken helt. All annen tekst og formatering blir ignorert." # MT
           people:
             plain_user_selects: "Bruk enkle nedtrekkslister i stedet for søkefelt der du skriver inn navn. Kan passe bedre for mindre fellesskap." # MT
-            user_custom_fields_spec: "Skriv inn en spesifikasjon i YAML-format for egendefinerte felt som vises når personer i dette fellesskapet vises eller redigeres. Kontakt Gather-brukerstøtten hvis du trenger hjelp med å skrive spesifikasjonen." # MT
+            user_custom_fields_spec: "Skriv inn en spesifikasjon i YAML-format for egendefinerte felt som vises når personer i dette fellesskapet vises eller redigeres. Kontakt <a href='%{support_url}'>Gather-brukerstøtten</a> hvis du trenger hjelp med å skrive spesifikasjonen." # MT
           meals:
             reimb_instructions: "Hva kokkene skal gjøre med kvitteringene sine for å få refusjon. Det kan for eksempel være å føre inn beløpene på redigeringssiden for måltidet i Gather, bruke det innebygde refusjonsskjemaet eller en annen framgangsmåte." # MT
             allergens: "Kommaseparert liste over allergener som kokkene velger fra når de legger ut menyer." # MT

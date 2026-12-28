@@ -1,5 +1,6 @@
 <% if @latest_scan.nil? %>
-  <%= t(".not_begun_contact") %>
+  <%= t(".not_begun_contact_html", support: link_to(t(".support_link"), Settings.support_url,
+        target: "_blank", rel: "noopener")) %>
 <% elsif @latest_scan.new? %>
   <%= t(".not_begun_wait") %>
 <% elsif @latest_scan.in_progress? %>

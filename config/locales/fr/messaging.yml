@@ -1,0 +1,155 @@
+# ======================================================================================================
+# MACHINE TRANSLATIONS
+#
+# A line ending in "# MT" was translated automatically and hasn't been checked by a person yet.
+#
+# - If you check a line and it's right, or you correct it, delete the "# MT" from the end of the line.
+# - If the English for a key changes, its translation here gets rewritten and marked "# MT" again.
+# - For a multi-line value, the "# MT" is on the line with the key, after the "|-".
+#
+# To see how much of a language is left to check: grep -c "# MT" config/locales/<locale>/*.yml
+# See "Translations" in CLAUDE.md for the rest.
+# ======================================================================================================
+fr:
+  messaging:
+    # Ledger descriptions for the setup fees, debited as Telnyx charges them.
+    registration_statuses:
+      draft: "Non payé" # MT
+      awaiting_payment: "En attente de paiement" # MT
+      submitting: "Envoi en cours" # MT
+      brand_pending: "Vérification de votre organisation" # MT
+      campaign_pending: "En cours d'examen par les opérateurs" # MT
+      number_pending: "Préparation de votre numéro" # MT
+      approved: "Approuvé" # MT
+      failed: "Refusé" # MT
+    registration_explanations:
+      draft: "Votre paiement de mise en service n'a pas abouti. Essayez à nouveau de configurer les SMS." # MT
+      awaiting_payment: "Nous enregistrerons votre communauté auprès des opérateurs dès que votre paiement sera reçu." # MT
+      submitting: "Votre paiement a abouti et nous envoyons votre enregistrement aux opérateurs." # MT
+      brand_pending: "Nous avons enregistré votre organisation auprès des opérateurs, qui sont en train de la vérifier. Cela prend généralement quelques minutes, mais peut prendre un jour ou deux." # MT
+      campaign_pending: "Les opérateurs examinent votre programme SMS. Cela prend généralement de 1 à 3 semaines. Nous vous enverrons un e-mail une fois l'examen terminé." # MT
+      number_pending: "Les opérateurs ont approuvé votre programme SMS. Nous préparons le numéro SMS de votre communauté, ce qui prend généralement quelques minutes." # MT
+      approved: "Les opérateurs ont approuvé votre programme SMS, et le numéro SMS de votre communauté est prêt." # MT
+      failed_html: "Les opérateurs n'ont pas approuvé votre enregistrement. Veuillez contacter l'%{support} afin que nous puissions régler le problème." # MT
+      # The link text in failed_html.
+      support_link: "assistance Gather" # MT
+    registration_mailer:
+      approved:
+        subject: "Les SMS sont prêts pour %{community}" # MT
+        intro: "Les opérateurs ont approuvé les SMS pour %{community}, et le numéro SMS de votre communauté est prêt." # MT
+        number: "Votre numéro SMS : %{number}" # MT
+        settings: "Voir vos paramètres SMS :" # MT
+      failed:
+        subject: "La configuration des SMS de %{community} n'a pas été approuvée" # MT
+        intro: "Les opérateurs n'ont pas approuvé l'enregistrement SMS de %{community}." # MT
+        reason: "La raison donnée : %{reason}" # MT
+        support: "Veuillez contacter l'assistance Gather afin que nous puissions régler le problème : %{url}" # MT
+        settings: "Voir vos paramètres SMS :" # MT
+    programs:
+      show:
+        title: "SMS de %{community}" # MT
+        intro: "%{community} utilise Gather pour envoyer des SMS aux résidents qui le demandent. Cette page explique le fonctionnement du programme SMS." # MT
+        about_gather: "À propos de Gather" # MT
+        gather: "Gather est une plateforme de gestion communautaire pour l'habitat participatif et les autres communautés résidentielles. %{community} l'utilise pour organiser des repas partagés, des créneaux de travail, des groupes et plus encore." # MT
+        private: "Les sites Gather sont privés. À part cette page, tout le contenu du site Gather de %{community} n'est visible que par les personnes connectées. Cette page est publique afin que chacun puisse voir comment fonctionne le programme SMS." # MT
+        about_community: "À propos de %{community}" # MT
+        community_about: "%{community} est une communauté intentionnelle %{in_country}. Ses résidents partagent des espaces communs et gèrent la communauté ensemble." # MT
+        website_html: "Pour en savoir plus sur %{community}, consultez %{link}." # MT
+        # "In" a country, for community_about. Countries need their own phrase where the preposition or
+        # article differs ("aux États-Unis"); others use in_country_default.
+        in_country_default: "dans le pays suivant : %{country}" # MT
+        in_country:
+          US: "aux États-Unis" # MT
+        how_it_works: "Fonctionnement du programme SMS" # MT
+        who: "Seuls les résidents de %{community} ayant un compte Gather peuvent s'inscrire, depuis leurs paramètres de notification dans Gather. L'inscription est facultative et n'est pas nécessaire pour utiliser Gather." # MT
+        what: "Les inscrits reçoivent des rappels et des nouvelles sur les repas auxquels ils sont inscrits ou qu'ils cuisinent, des rappels de leurs créneaux de travail, des avis quand le relevé de compte de leur foyer est prêt ou qu'un paiement est dû, et les annonces diffusées aux groupes dont ils font partie." # MT
+        broadcasts: "Les annonces de groupe sont à sens unique, et un administrateur de la communauté décide quels groupes peuvent en envoyer." # MT
+        never_marketing: "Les SMS ne sont jamais publicitaires et les réponses ne sont pas lues." # MT
+        frequency: "La fréquence des messages varie. Des frais de messagerie et de données peuvent s'appliquer." # MT
+        help_stop: "Répondez HELP à n'importe quel SMS pour obtenir de l'aide, ou STOP pour ne plus en recevoir. Les résidents peuvent aussi désactiver les SMS dans Gather à tout moment." # MT
+        sharing: "Les numéros de mobile ne sont jamais communiqués à des tiers à des fins commerciales." # MT
+        signing_up: "À quoi ressemble l'inscription" # MT
+        signing_up_explanation: "Les résidents s'inscrivent dans Gather, sur des pages que seuls les résidents de %{community} connectés peuvent voir. Ces captures d'écran montrent chaque étape." # MT
+        # Captions for the opt-in screenshots (Messaging::OptInScreenshots::STEPS), also their alt text.
+        screenshots:
+          find: "Dans ses paramètres de notification, le résident choisit de recevoir des SMS. Personne ne reçoit de SMS sans s'inscrire." # MT
+          agree: "Il lit ce à quoi il s'inscrit, confirme son numéro de mobile et coche la case pour accepter." # MT
+          verify: "Gather envoie un code par SMS à ce numéro, et le résident le saisit pour montrer que le numéro est bien le sien." # MT
+          preferences: "De retour dans ses paramètres de notification, il peut activer ou désactiver chaque type de SMS, ou arrêter complètement les SMS." # MT
+        contact: "Contact" # MT
+        contact_website_html: "Le site web de %{community} est %{link}." # MT
+        contact_gather_html: "Pour joindre Gather, écrivez à %{email}." # MT
+        privacy: "Confidentialité" # MT
+        privacy_policy_html: "Les SMS sont couverts par la %{link} de Gather. C'est la même politique que celle qui s'applique à toutes les personnes qui utilisent Gather." # MT
+        privacy_policy_link: "politique de confidentialité" # MT
+    settings:
+      # The progress bar at the top of the settings page (_progress.html.erb).
+      progress:
+        label: "Avancement de la configuration" # MT
+        steps:
+          payment:
+            name: "Paiement" # MT
+            # Only shown while a bank payment clears: a card payment settles at once.
+            wait: "Jusqu'à 4 jours ouvrables" # MT
+            done_on: "Payé le %{date}" # MT
+          brand:
+            name: "Vérification de l'organisation" # MT
+            wait: "Généralement quelques minutes, jusqu'à 2 jours" # MT
+            done_on: "Vérifié le %{date}" # MT
+          campaign:
+            name: "Examen par les opérateurs" # MT
+            wait: "Généralement 1 à 3 semaines" # MT
+            done_on: "Approuvé le %{date}" # MT
+          number:
+            name: "Numéro de téléphone" # MT
+            wait: "Généralement quelques minutes" # MT
+            done_on: "Prêt depuis le %{date}" # MT
+        # For screen readers, after each step's name.
+        states:
+          done: "Terminé" # MT
+          current: "Étape en cours" # MT
+          failed: "N'a pas abouti" # MT
+          upcoming: "Pas encore commencé" # MT
+      show:
+        title: "SMS" # MT
+        status: "État" # MT
+        failure_reason: "Motif" # MT
+        address: "Adresse" # MT
+        texting_number: "Numéro SMS" # MT
+        requested_area_code: "Indicatif régional demandé" # MT
+        balance: "Solde de messagerie" # MT
+        not_set_up: "Les SMS permettent à votre communauté d'envoyer par SMS des annonces aux groupes et des rappels pour les repas, les tâches et la facturation. Ils ne sont pas encore configurés." # MT
+        set_up: "Configurer les SMS" # MT
+        unsupported: "Les SMS ne sont disponibles pour l'instant que pour les communautés situées aux États-Unis." # MT
+        no_subscription_html: "Pour configurer les SMS, votre communauté doit avoir un abonnement Gather actif avec un moyen de paiement. Rendez-vous sur la %{link} pour en ajouter un." # MT
+        topup_exists_html: "Votre communauté a déjà un forfait mensuel de messagerie. Supprimez-le sur la %{link} avant de configurer les SMS, puis choisissez-en un nouveau pendant la configuration." # MT
+        subscription_page: "page Abonnement" # MT
+    setups:
+      new:
+        title: "Configurer les SMS" # MT
+        intro: "Les opérateurs américains exigent que toute organisation qui envoie des SMS s'enregistre au préalable. Gather enregistre votre communauté pour vous à l'aide des informations ci-dessous et débite votre moyen de paiement Gather des frais des opérateurs et de votre premier mois de SMS." # MT
+        costs: "Coûts" # MT
+        setup_fee: "Frais de mise en service (une seule fois)" # MT
+        costs_hint: "Il s'agit des frais des opérateurs et de notre fournisseur de SMS, refacturés à prix coûtant. Les frais de mise en service ne sont pas remboursables, même si les opérateurs n'approuvent pas votre enregistrement." # MT
+        package_hint_html: "Votre forfait est facturé chaque mois et ajouté à votre solde de messagerie. Des <strong>coûts fixes de %{fixed}</strong> en sont déduits chaque mois, et le reste paie les SMS. Chaque personne qui reçoit un SMS compte pour un SMS : un SMS envoyé à un groupe de 20 en utilise donc 20. Les SMS longs comptent pour deux ou plus." # MT
+        package_option:
+          one: "%{amount}/mois (environ %{count} SMS, en comptant chaque destinataire)" # MT
+          other: "%{amount}/mois (environ %{count} SMS, en comptant chaque destinataire)" # MT
+        organization: "Votre organisation" # MT
+        organization_hint: "Les opérateurs comparent ces informations aux registres de l'IRS (le fisc américain) : saisissez-les donc exactement comme elles figurent sur les documents fiscaux de votre communauté." # MT
+        campaign: "Ce que nous enregistrerons" # MT
+        campaign_hint: "Voici le programme SMS que nous enregistrerons pour votre communauté, dans les termes que les opérateurs examineront. Gather le rédige, vous n'avez donc pas besoin de le modifier." # MT
+        website_hint: "Une page publique sur le programme SMS de votre communauté, créée par Gather, pour que les examinateurs des opérateurs voient qui envoie les SMS et comment fonctionne le programme. En configurant les SMS, vous acceptez que cette page soit publique. Gather n'y renvoie depuis aucun endroit public et demande aux moteurs de recherche de ne pas la référencer." # MT
+        opens_in_new_tab: "S'ouvre dans un nouvel onglet" # MT
+        campaign_description: "Description" # MT
+        message_flow: "Comment les membres s'inscrivent" # MT
+        sample: "Exemple de message %{number}" # MT
+        help_reply: "Réponse à HELP" # MT
+        opt_out_reply: "Réponse à STOP" # MT
+        payment_summary: "Aujourd'hui, nous débiterons votre moyen de paiement Gather de %{setup_fee} pour la mise en service plus le forfait de votre premier mois, puis de votre forfait chaque mois." # MT
+        payment_summary_package: "Aujourd'hui, nous débiterons votre moyen de paiement Gather de %{total} (%{setup_fee} pour la mise en service plus %{package} pour votre premier mois), puis de %{package} chaque mois." # MT
+        accept_fees: "Je comprends que les frais de mise en service de %{setup_fee} ne sont pas remboursables, même si les opérateurs n'approuvent pas l'enregistrement." # MT
+        choose_package: "Choisissez un forfait pour voir le total." # MT
+        submit: "Configurer et payer" # MT
+      create:
+        success: "Merci ! Nous enregistrons votre communauté auprès des opérateurs. Cette page indique où en est la démarche." # MT

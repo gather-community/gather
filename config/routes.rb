@@ -24,6 +24,11 @@ Rails.application.routes.draw do
     post "webhooks", to: "webhooks#create"
   end
 
+  # Telnyx's 10DLC status webhooks, on the apex domain like Stripe's. See Telnyx::WebhooksController.
+  namespace :telnyx do
+    post "webhooks", to: "webhooks#create"
+  end
+
   resources :domains, only: %i[index show new create destroy]
 
   namespace :people do
@@ -295,6 +300,14 @@ Rails.application.routes.draw do
       get :compare
     end
   end
+
+  namespace :messaging do
+    resource :settings, only: :show
+    resource :setup, only: %i[new create]
+  end
+
+  # The public texting program page, linked from the community's 10DLC registration.
+  get "/texting", to: "messaging/programs#show", as: :texting_program
 
   namespace :gdrive do
     get "/", to: "browse#index", as: :home

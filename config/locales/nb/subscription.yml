@@ -32,6 +32,11 @@ nb:
     messaging_transactions:
       topup_credit: "Månedlig påfylling for meldinger" # MT
       topup_reversal: "Tilbakeføring av påfylling for meldinger som ikke ble betalt" # MT
+      setup_credit: "Oppstartsbetaling for SMS" # MT
+      setup_reversal: "Tilbakeføring av oppstartsbetaling for SMS som ikke ble betalt" # MT
+      brand_fee: "Operatørenes registrering av organisasjonen din" # MT
+      review_fee: "Operatørenes gjennomgang av SMS-programmet ditt" # MT
+      campaign_prepaid: "Avgift for SMS-programmet, de første 3 månedene" # MT
     # e.g. "$5.00/month"
     per_month: "%{amount}/måned" # MT
     every_months:
@@ -53,8 +58,10 @@ nb:
       prorated_credit: "Nå får du en kreditering på %{credit} på neste faktura, og deretter %{amount} per måned fra og med %{date}." # MT
       prorated_charge: "Nå blir den lagrede betalingsmåten din belastet omtrent %{charge} i dag (forholdsmessig), og deretter %{amount} per måned fra og med %{date}." # MT
       error_default: "Noe gikk galt, og påfyllingen din ble ikke endret." # MT
-      error_with_reference: "%{reason} Referanse: %{reference}. (Forsøkt %{time}.) Hvis dette fortsetter å skje, kontakt Gather-brukerstøtten og oppgi referansen og tidspunktet." # MT
-      error: "%{reason} (Forsøkt %{time}.) Hvis dette fortsetter å skje, kontakt Gather-brukerstøtten og oppgi tidspunktet." # MT
+      error_with_reference: "%{reason} Referanse: %{reference}. (Forsøkt %{time}.) Hvis dette fortsetter å skje, kontakt %{support} og oppgi referansen og tidspunktet." # MT
+      error: "%{reason} (Forsøkt %{time}.) Hvis dette fortsetter å skje, kontakt %{support} og oppgi tidspunktet." # MT
+      # The link text in error and error_with_reference.
+      support_link: "Gather-brukerstøtten" # MT
     subscriptions:
       show:
         title: "Abonnement" # MT
@@ -94,6 +101,7 @@ nb:
         add: "Legg til" # MT
         next_payment_date: "Neste betalingsdato" # MT
         status: "Status" # MT
+        set_up_texting: "Sett opp SMS" # MT
       messaging_topup_modal:
         title: "Månedlig påfylling for meldinger" # MT
         intro: "Velg hvor mye meldingskreditt som skal legges til saldoen din hver måned. Den lagrede betalingsmåten din blir belastet automatisk." # MT

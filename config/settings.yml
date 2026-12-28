@@ -86,6 +86,10 @@ messaging:
   # costs (number rental, A2P 10DLC registration) are NOT amortized here — they're debited to
   # the account separately. See Messaging::CostCalculator.
   markup: 0.2
+  # Show a placeholder for each opt-in screenshot that hasn't been committed yet, so the program page
+  # and campaign submission work before the real ones exist. Dev and test only: in production a
+  # campaign can't be submitted until all of them do. See Messaging::OptInScreenshots.
+  opt_in_screenshot_placeholders: false
 
 # Telnyx credentials, for SENDING SMS (pricing is hardcoded, so this isn't needed to quote a
 # cost). Deliberately blank here; set per environment (config/settings.local.yml in dev,
@@ -93,6 +97,11 @@ messaging:
 # — a leaked key is full account access, so guard it accordingly.
 telnyx:
   api_key:
+  # No trailing slash. Includes the API version. Overridable so dev can point at a local stub.
+  base_url: https://api.telnyx.com/v2
+  # The account's public key for checking webhook signatures (Mission Control portal > Keys &
+  # Credentials > Public Key). Not a secret. Webhooks are refused while it's blank.
+  public_key:
 
 # SMTP2GO API key, for the mail domain migration page (reads sender domain verification status
 # from the SMTP2GO API). Deliberately blank here; set per environment (config/settings.local.yml
@@ -110,6 +119,8 @@ smtp2go:
 logtail:
   source_token:
   ingesting_host:
+# Gather's support forum, linked from the footer and from messages that ask people to contact support.
+support_url: "https://support.forum.gather.coop"
 # Where the "translated automatically" notice sends people who want to help improve a translation.
 # Blank shows the notice without a link.
 translation_help_url: ""

@@ -33,7 +33,7 @@ es:
         meal_message: "Mensajes y avisos de cancelación de un equipo de comida" # MT
         statement_notice: "Estados de cuenta" # MT
         gdrive_migration_request: "Solicitudes de ayuda para mover los archivos de Google Drive de mi comunidad" # MT
-        community_inactivity: "Avisos de que mi comunidad podría eliminarse por inactividad" # MT
+        admin_updates: "Novedades importantes para los administradores de Gather" # MT
         gather_functionality: "Cambios en las funciones de Gather que podrían afectarte" # MT
         gather_legal: "Cambios en la política de privacidad, las condiciones de uso u otros asuntos legales" # MT
       show:

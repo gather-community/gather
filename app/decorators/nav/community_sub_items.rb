@@ -3,7 +3,7 @@
 module Nav
   # The subnav items under each of CommunityMenu's main items.
   class CommunitySubItems < Menu
-    SECTIONS = %i[meals people groups calendars work billing wiki].freeze
+    SECTIONS = %i[meals people groups calendars work billing messaging wiki].freeze
 
     def items_for(main_item)
       SECTIONS.include?(main_item) ? send(main_item) : []
@@ -215,6 +215,18 @@ module Nav
           path: h.billing_templates_path,
           permitted: h.policy(sample_account).index?,
           icon: "copy"
+        }
+      ]
+    end
+
+    def messaging
+      [
+        {
+          name: :settings,
+          parents: :messaging,
+          path: h.messaging_settings_path,
+          permitted: messaging_permitted?,
+          icon: "gear"
         }
       ]
     end

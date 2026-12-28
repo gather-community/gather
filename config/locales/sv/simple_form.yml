@@ -83,6 +83,14 @@ sv:
       wiki_page:
         comment: "En kommentar om ändringen." # MT
     hints:
+      messaging_registration:
+        legal_name: "Exakt som det är registrerat hos IRS." # MT
+        display_name: "Namnet som din gemenskap går under, om det skiljer sig från det juridiska namnet." # MT
+        community_website: "Din gemenskaps offentliga webbplats, om den har en. Din sms-sida länkar till den, och det hjälper operatörerna att se att din gemenskap finns på riktigt." # MT
+        message_prefix: "Prefix för sms som visar vilken gemenskap meddelandet kommer från. Det står först i alla meddelanden, till exempel ”[Twelve Oaks]”. Välj något kort som alla känner igen och förknippar med din gemenskap." # MT
+        area_code: "Riktnumret för gemenskapens sms-nummer, som vi skaffar när operatörerna har godkänt. Välj ett som medlemmarna känner igen som lokalt. Om det inte finns lediga nummer där väljer vi ett någon annanstans i din delstat." # MT
+        ein: "Din gemenskaps niosiffriga Employer Identification Number (organisationsnummer) från IRS (den amerikanska skattemyndigheten)." # MT
+        email: "Operatörerna kan kontakta den här adressen om registreringen." # MT
       feature_flag:
         name: "Namnet som koden slår upp, t.ex. messaging för FeatureFlag.lookup(\"messaging\"). Små bokstäver, siffror och understreck. Det kan inte ändras senare." # MT
         user_ids: "Bara de här användarna ser funktionen. Ändringarna gäller när du sparar. Om du sparar flaggan som av eller på för alla tas de bort." # MT
@@ -210,6 +218,11 @@ sv:
         round_duration: "Hur lång ska varje omgång vara? Tiden ska räcka för att en genomsnittlig person ska kunna välja i lugn och ro." # MT
         job_copy_source_id: "Välj en period att kopiera uppgifter från när perioden skapas, om du vill. Måltidsuppgifter kopieras inte utan ska synkroniseras i stället (se nedan)." # MT
     options:
+      messaging_registration:
+        entity_type:
+          NON_PROFIT: "Ideell organisation (skattebefriad, 501(c)(3) eller motsvarande)" # MT
+          PRIVATE_PROFIT: "Privat företag (LLC, Inc, kooperativ m.fl.)" # MT
+          GOVERNMENT: "Myndighet (federal, delstatlig eller lokal)" # MT
       feature_flag:
         mode:
           "off": "Av" # MT

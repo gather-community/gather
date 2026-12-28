@@ -89,6 +89,14 @@ nl:
       wiki_page:
         comment: "Een opmerking over deze wijziging." # MT
     hints:
+      messaging_registration:
+        legal_name: "Precies zoals geregistreerd bij de IRS." # MT
+        display_name: "De naam waaronder je gemeenschap bekend is, als die afwijkt van de officiële naam." # MT
+        community_website: "De openbare website van je gemeenschap, als die er een heeft. Je sms-pagina linkt ernaar, en dat helpt de providers te zien dat je gemeenschap echt bestaat." # MT
+        message_prefix: "Voorvoegsel voor sms'jes waaraan je de gemeenschap herkent. Het staat aan het begin van elk bericht, zoals \"[Twelve Oaks]\". Kies iets korts dat iedereen herkent en met je gemeenschap verbindt." # MT
+        area_code: "Het netnummer voor het sms-nummer van je gemeenschap, dat we regelen zodra de providers akkoord zijn. Kies er een dat je leden als lokaal herkennen. Als daar geen nummers vrij zijn, kiezen we er een elders in je staat." # MT
+        ein: "Het 9-cijferige Employer Identification Number (fiscaal nummer) van je gemeenschap, van de IRS (de Amerikaanse belastingdienst)." # MT
+        email: "De providers kunnen over de registratie contact opnemen met dit adres." # MT
       feature_flag:
         name: "De naam die de code opzoekt, bijv. messaging voor FeatureFlag.lookup(\"messaging\"). Kleine letters, cijfers en underscores. Deze kan later niet worden gewijzigd." # MT
         user_ids: "Alleen deze gebruikers zien de functie. Wijzigingen gaan in zodra je opslaat. Als je de flag opslaat als uit of aan voor iedereen, worden ze verwijderd." # MT
@@ -216,6 +224,11 @@ nl:
         round_duration: "Hoe lang duurt elke ronde? Er moet net genoeg tijd zijn voor een gemiddeld persoon om rustig te kiezen." # MT
         job_copy_source_id: "Kies eventueel een periode waaruit taken worden gekopieerd bij het aanmaken van de periode. Maaltijdtaken worden niet gekopieerd, die moeten worden gesynchroniseerd (zie hieronder)." # MT
     options:
+      messaging_registration:
+        entity_type:
+          NON_PROFIT: "Non-profitorganisatie (belastingvrijgesteld, 501(c)(3) of gelijkwaardig)" # MT
+          PRIVATE_PROFIT: "Privébedrijf (LLC, Inc, coöperatie, enz.)" # MT
+          GOVERNMENT: "Overheid (federale, staats- of lokale overheid)" # MT
       feature_flag:
         mode:
           "off": "Uit" # MT

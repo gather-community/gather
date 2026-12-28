@@ -1,0 +1,84 @@
+<% content_for(:title, t(".title")) %>
+<% costs = Messaging::SetupFormDecorator.new(@setup) %>
+<% template = Messaging::CampaignTemplate.new(current_community, prefix: @setup.message_prefix) %>
+
+<p><%= t(".intro") %></p>
+
+<%# messaging--setup updates the total when the package changes, and the texts below when the prefix does. %>
+<%= gather_form_for(@setup, url: messaging_setup_path, method: :post,
+      html: {data: {controller: "messaging--setup",
+                    "messaging--setup-prefix-value": template.prefix}}) do |f| %>
+  <h2><%= t(".costs") %></h2>
+  <%= f.input(:setup_fee, required: false, hint: t(".costs_hint")) do %>
+    <table class="key-value">
+      <% costs.setup_fee_rows.each do |label, amount| %>
+        <tr>
+          <td><%= label %></td>
+          <td><%= amount %></td>
+        </tr>
+      <% end %>
+      <tr>
+        <td><strong><%= t(".setup_fee") %></strong></td>
+        <td><strong><%= costs.setup_fee %></strong></td>
+      </tr>
+    </table>
+  <% end %>
+  <%= f.input(:package_cents, as: :radio_buttons, collection: costs.package_collection,
+        label_method: :first, value_method: :second,
+        hint: t(".package_hint_html", fixed: costs.monthly_fixed),
+        wrapper_html: {data: {action: "change->messaging--setup#updateTotal"}}) %>
+  <%= f.input(:total_due, required: false, hint: tag.span(costs.payment_summary, data: {"messaging--setup-target": "summary"})) do %>
+    <div class="total-due">
+      <strong data-messaging--setup-target="total"><%= costs.total_due || t(".choose_package") %></strong>
+    </div>
+  <% end %>
+  <%= f.input(:accept_fees, as: :boolean, label: t(".accept_fees", setup_fee: costs.setup_fee)) %>
+
+  <h2><%= t(".organization") %></h2>
+  <p class="hint"><%= t(".organization_hint") %></p>
+  <%= f.input(:legal_name, maxlength: Messaging::Registration::NAME_MAX) %>
+  <%= f.input(:display_name, maxlength: Messaging::Registration::NAME_MAX) %>
+  <%= f.input(:community_website, as: :url, maxlength: Messaging::Registration::COMMUNITY_WEBSITE_MAX) %>
+  <%= f.input(:entity_type, collection: Messaging::Registration::ENTITY_TYPES.map(&:to_sym)) %>
+  <%= f.input(:ein, maxlength: Messaging::Registration::EIN_MAX) %>
+  <%= f.input(:street, maxlength: Messaging::Registration::ADDRESS_MAX) %>
+  <%= f.input(:city, maxlength: Messaging::Registration::ADDRESS_MAX) %>
+  <%= f.input(:state, collection: Messaging::SetupForm.us_states) %>
+  <%= f.input(:postal_code, maxlength: Messaging::Registration::POSTAL_CODE_MAX) %>
+  <%= f.input(:email, maxlength: Messaging::Registration::EMAIL_MAX) %>
+  <%= f.input(:phone, as: :tel, maxlength: Messaging::Registration::PHONE_MAX) %>
+  <%= f.input(:message_prefix, maxlength: Messaging::Registration::MESSAGE_PREFIX_MAX,
+        input_html: {data: {action: "input->messaging--setup#updatePrefix change->messaging--setup#updatePrefix",
+                            "messaging--setup-target": "prefixInput"}}) %>
+  <%= f.input(:area_code, maxlength: Messaging::Registration::AREA_CODE_LENGTH,
+        input_html: {inputmode: "numeric", class: "area-code"}) %>
+
+  <h2><%= t(".campaign") %></h2>
+  <p class="hint"><%= t(".campaign_hint") %></p>
+  <%# The campaign is submitted in English, word for word, whatever the page's language. Its rows use the
+      form's grid so the names line up with the field labels above. %>
+  <% website = capture do %>
+    <p class="form-control-static">
+      <%= link_to(template.program_url, target: "_blank", rel: "noopener") do %>
+        <%= template.program_url %> <%= icon_tag("external-link", title: t(".opens_in_new_tab")) %>
+      <% end %>
+    </p>
+    <p lang="<%= I18n.locale %>"><%= t(".website_hint") %></p>
+  <% end %>
+  <% message = ->(text) { tag.pre(text, class: "campaign-message", data: {"messaging--setup-target": "message"}) } %>
+  <% paragraphs = ->(text) { safe_join(text.split("\n").map { |para| tag.p(para) }) } %>
+  <div class="campaign" lang="en">
+    <%= render("campaign_row", name: Messaging::Registration.human_attribute_name(:website), value: website) %>
+    <%= render("campaign_row", name: t(".campaign_description"), value: paragraphs.call(template.description)) %>
+    <%= render("campaign_row", name: t(".message_flow"), value: paragraphs.call(template.message_flow)) %>
+    <% template.samples.each_with_index do |sample, i| %>
+      <%= render("campaign_row", name: t(".sample", number: i + 1), value: message.call(sample)) %>
+    <% end %>
+    <%= render("campaign_row", name: t(".help_reply"), value: message.call(template.help_message)) %>
+    <%= render("campaign_row", name: t(".opt_out_reply"), value: message.call(template.opt_out_message)) %>
+  </div>
+
+  <%= form_actions do %>
+    <%= f.button(:primary, t(".submit")) %>
+  <% end %>
+<% end %>

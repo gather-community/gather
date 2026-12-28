@@ -107,6 +107,19 @@ form {
   .gather-form .control-label {
     padding-top: 0;
   }
+
+  // Bootstrap pads the tops of these by 7px to line them up with its labels, which have the same
+  // padding. Ours have none (above), so without this every radio list, checkbox list and static value
+  // sits a few pixels below its label. Text inputs line up already: they start at the label's top.
+  .gather-form.form-horizontal {
+    .radio,
+    .checkbox,
+    .radio-inline,
+    .checkbox-inline,
+    .form-control-static {
+      padding-top: 0;
+    }
+  }
 }
 
 // Including #content for specificity

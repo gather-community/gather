@@ -33,8 +33,9 @@ module Subscription
 
       # The monthly messaging topup is its own Stripe subscription; load it (live) for the Messaging
       # section rendered on the post-payment view. Skipped (along with its Stripe call) while
-      # messaging is behind its flag.
+      # messaging is behind its flag, and in countries we can't text, where the section is hidden.
       return unless FeatureFlag.lookup("messaging").on?(current_user)
+      return unless current_community.messaging_supported?
       @messaging_topup = live_messaging_topup
       @messaging_account = current_community.messaging_account
     end

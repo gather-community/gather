@@ -6,7 +6,7 @@ gem "active_model_serializers", "~> 0.10.16"
 gem "acts_as_list", "~> 1.2"
 gem "acts_as_tenant", "~> 2.3"
 gem "attribute_normalizer", "~> 1.2"
-gem "aws-sdk-s3", "~> 1.249", require: false
+gem "aws-sdk-s3", "~> 1.250", require: false
 gem "babosa", "~> 2.1"
 gem "bootsnap", "~> 1.27"
 gem "bootstrap-kaminari-views", "~> 0.0"
@@ -14,7 +14,7 @@ gem "bootstrap-sass", "~> 3.4"
 gem "browser", "~> 6"
 gem "chroma", "~> 0.2"
 gem "cocoon", "~> 1.2"
-gem "config", "~> 5.0"
+gem "config", "~> 5.7"
 gem "connection_pool", "< 4"
 gem "country_select", "~> 11.0"
 gem "daemons", "~> 1.2"
@@ -100,9 +100,9 @@ group :development, :test do
   gem "debug", require: false
   gem "ed25519", ">= 1.2", "< 2.0" # For Capistrano
   gem "erb_lint", "~> 0.9", require: false
-  gem "i18n-tasks", "~> 1.2", require: false
+  gem "i18n-tasks", "~> 1.3", require: false
   gem "launchy", "~> 3.1" # For opening screenshots
-  gem "parallel_tests", "~> 5.9"
+  gem "parallel_tests", "~> 5.10"
   gem "pry-nav", "~> 1.0"
   gem "pry-rails", "~> 0.3"
   gem "pry", "~> 0.14"

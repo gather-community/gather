@@ -27,6 +27,14 @@ describe Notifications::PreferencesForm do
     expect(list.opted_out?(user)).to be(false)
   end
 
+  it "queues a list membership sync for each change" do
+    list.update!(remote_id: "foo.example.com")
+    expect { update(list.id.to_s => "0") }
+      .to have_enqueued_job(Groups::Mailman::MembershipSyncJob).with("Groups::Mailman::List", list.id)
+    expect { update(list.id.to_s => "1") }
+      .to have_enqueued_job(Groups::Mailman::MembershipSyncJob).with("Groups::Mailman::List", list.id)
+  end
+
   it "doesn't touch a list whose box didn't change" do
     create(:group_mailman_opt_out, list: list, user: user)
     expect { update(list.id.to_s => "0") }.not_to change { Groups::Mailman::OptOut.pluck(:id) }

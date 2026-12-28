@@ -219,7 +219,7 @@ nb:
         code: "Vises i CSV-eksporter. Opptil %{max} små bokstaver og tall, f.eks. gjesterom." # MT
         label: "Vises på kontoutskrifter og i lister. Opptil %{max} tegn." # MT
         unit: "Hva én enhet er, f.eks. natt eller kWh. Opptil %{max} bokstaver. En transaksjon med en type som har enhet, krever antall og stykkpris. La stå tomt for typer som belastes som ett beløp." # MT
-        manual: "Om typen kan velges når en transaksjon eller mal legges til manuelt." # MT
+        manual: "Om typen kan velges når en faktureringsansvarlig legger til en transaksjon eller mal manuelt." # MT
     options:
       feature_flag:
         mode:

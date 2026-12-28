@@ -219,7 +219,7 @@ it:
         code: "Compare nelle esportazioni CSV. Fino a %{max} lettere minuscole e numeri, ad es. cameraospiti." # MT
         label: "Compare negli estratti conto e negli elenchi. Fino a %{max} caratteri." # MT
         unit: "Cos'è un'unità, ad es. notte o kWh. Fino a %{max} lettere. Un movimento il cui tipo ha un'unità richiede quantità e prezzo unitario. Lascia vuoto per i tipi addebitati come un solo importo." # MT
-        manual: "Se questo tipo si può scegliere quando si aggiunge a mano un movimento o un modello." # MT
+        manual: "Se questo tipo si può scegliere quando un responsabile fatturazione aggiunge a mano un movimento o un modello." # MT
     options:
       feature_flag:
         mode:

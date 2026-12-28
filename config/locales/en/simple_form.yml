@@ -213,7 +213,7 @@ en:
         code: "Appears in CSV exports. Up to %{max} lowercase letters and numbers, e.g. guestroom."
         label: "Appears on statements and in lists. Up to %{max} characters."
         unit: "What one unit is, e.g. night or kWh. Up to %{max} letters. A transaction whose type has a unit requires a quantity and unit price. Leave blank for types charged as a single amount."
-        manual: "Whether this type can be chosen when adding a transaction or template by hand."
+        manual: "Whether this type can be chosen when a biller is adding a transaction or template by hand."
     options:
       feature_flag:
         mode:

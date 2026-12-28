@@ -219,7 +219,7 @@ nl:
         code: "Verschijnt in CSV-exports. Maximaal %{max} kleine letters en cijfers, bijv. logeerkamer." # MT
         label: "Verschijnt op afschriften en in lijsten. Maximaal %{max} tekens." # MT
         unit: "Wat één eenheid is, bijv. nacht of kWh. Maximaal %{max} letters. Een transactie waarvan het type een eenheid heeft, vereist een aantal en een stukprijs. Laat leeg voor types die als één bedrag worden afgeschreven." # MT
-        manual: "Of dit type kan worden gekozen bij het handmatig toevoegen van een transactie of sjabloon." # MT
+        manual: "Of dit type kan worden gekozen wanneer een facturatiebeheerder handmatig een transactie of sjabloon toevoegt." # MT
     options:
       feature_flag:
         mode:

@@ -213,7 +213,7 @@ fr:
         code: "Apparaît dans les exportations CSV. Jusqu'à %{max} lettres minuscules et chiffres, par ex. chambreamis." # MT
         label: "Apparaît sur les relevés et dans les listes. Jusqu'à %{max} caractères." # MT
         unit: "Ce qu'est une unité, par ex. nuit ou kWh. Jusqu'à %{max} lettres. Une transaction dont le type a une unité exige une quantité et un prix unitaire. Laissez vide pour les types facturés en un seul montant." # MT
-        manual: "Indique si ce type peut être choisi lors de l'ajout manuel d'une transaction ou d'un modèle." # MT
+        manual: "Indique si ce type peut être choisi quand un responsable de la facturation ajoute manuellement une transaction ou un modèle." # MT
     options:
       feature_flag:
         mode:

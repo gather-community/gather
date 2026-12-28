@@ -213,7 +213,7 @@ es:
         code: "Aparece en las exportaciones CSV. Hasta %{max} letras minúsculas y números, p. ej. invitados." # MT
         label: "Aparece en los estados de cuenta y en las listas. Hasta %{max} caracteres." # MT
         unit: "Qué es una unidad, p. ej. noche o kWh. Hasta %{max} letras. Un movimiento cuyo tipo tiene unidad requiere cantidad y precio unitario. Déjalo en blanco para los tipos que se cobran como un solo importe." # MT
-        manual: "Si este tipo se puede elegir al añadir a mano un movimiento o una plantilla." # MT
+        manual: "Si este tipo se puede elegir cuando un responsable de facturación añade a mano un movimiento o una plantilla." # MT
     options:
       feature_flag:
         mode:

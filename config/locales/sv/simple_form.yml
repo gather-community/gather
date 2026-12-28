@@ -213,7 +213,7 @@ sv:
         code: "Visas i CSV-exporter. Högst %{max} små bokstäver och siffror, t.ex. gastrum." # MT
         label: "Visas på kontoutdrag och i listor. Högst %{max} tecken." # MT
         unit: "Vad en enhet är, t.ex. natt eller kWh. Högst %{max} bokstäver. En transaktion vars typ har en enhet kräver antal och styckpris. Lämna tomt för typer som debiteras som ett belopp." # MT
-        manual: "Om typen kan väljas när en transaktion eller mall läggs till manuellt." # MT
+        manual: "Om typen kan väljas när en faktureringsansvarig lägger till en transaktion eller mall manuellt." # MT
     options:
       feature_flag:
         mode:

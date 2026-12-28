@@ -219,7 +219,7 @@ fi:
         code: "Näkyy CSV-vienneissä. Enintään %{max} pientä kirjainta ja numeroa, esim. vierashuone." # MT
         label: "Näkyy tiliotteilla ja luetteloissa. Enintään %{max} merkkiä." # MT
         unit: "Mikä yksi yksikkö on, esim. yö tai kWh. Enintään %{max} kirjainta. Tapahtuma, jonka tyypillä on yksikkö, vaatii määrän ja yksikköhinnan. Jätä tyhjäksi, jos tyyppi veloitetaan yhtenä summana." # MT
-        manual: "Voiko tyypin valita, kun tapahtuma tai pohja lisätään käsin." # MT
+        manual: "Voiko tyypin valita, kun laskutusvastaava lisää tapahtuman tai pohjan käsin." # MT
     options:
       feature_flag:
         mode:

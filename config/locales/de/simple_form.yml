@@ -213,7 +213,7 @@ de:
         code: "Erscheint in CSV-Exporten. Bis zu %{max} Kleinbuchstaben und Ziffern, z. B. gaestezimmer." # MT
         label: "Erscheint auf Kontoauszügen und in Listen. Bis zu %{max} Zeichen." # MT
         unit: "Was eine Einheit ist, z. B. Nacht oder kWh. Bis zu %{max} Buchstaben. Eine Buchung, deren Art eine Einheit hat, braucht eine Menge und einen Stückpreis. Leer lassen für Arten, die als ein Betrag berechnet werden." # MT
-        manual: "Ob diese Art beim manuellen Hinzufügen einer Buchung oder Vorlage gewählt werden kann." # MT
+        manual: "Ob diese Art gewählt werden kann, wenn jemand aus der Abrechnung eine Buchung oder Vorlage manuell hinzufügt." # MT
     options:
       feature_flag:
         mode:

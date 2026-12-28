@@ -25,14 +25,18 @@ module Billing
       csv_localize(object.incurred_on)
     end
 
+    # Only Rails' own helpers here: exports can run outside a request, where `h` lacks the app's helpers.
     def quantity
-      h.format_quantity(object.quantity)
+      return if object.quantity.nil?
+      h.number_with_precision(object.quantity, precision: Transaction::QUANTITY_DECIMALS,
+        strip_insignificant_zeros: true)
     end
 
     # As many decimal places as the price needs, so a rate of 0.1372 isn't rounded to 0.14.
     def unit_price
       return if object.unit_price.nil?
-      h.number_with_precision(object.unit_price, precision: h.unit_price_decimals(object.unit_price))
+      places = Transaction.unit_price_decimals(object.unit_price)
+      h.number_with_precision(object.unit_price, precision: places)
     end
 
     def created_at

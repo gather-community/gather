@@ -31,6 +31,13 @@ module Billing
     QUANTITY_DECIMALS = 2
     UNIT_PRICE_DECIMALS = 4
 
+    # How many decimal places a unit price needs to show it exactly: at least 2, at most the column's scale.
+    def self.unit_price_decimals(amount)
+      return 2 if amount.nil?
+      digits = amount.to_d.abs.frac.to_s("F").delete_prefix("0.").sub(/0+\z/, "")
+      digits.length.clamp(2, UNIT_PRICE_DECIMALS)
+    end
+
     acts_as_tenant :cluster
 
     self.table_name = "transactions"

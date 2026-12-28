@@ -20,7 +20,7 @@ module MoneyHelper
   def format_unit_price(amount, currency: nil)
     return if amount.nil?
     currency = Money::Currency.wrap(currency || current_community&.currency)
-    places = unit_price_decimals(amount)
+    places = Billing::Transaction.unit_price_decimals(amount)
     if currency.nil? || currency.decimal_places.zero? || places <= currency.decimal_places
       return format_money(amount, currency: currency)
     end
@@ -29,12 +29,5 @@ module MoneyHelper
     # The extra digits go right after the last digit, wherever the locale puts the symbol. `base` was escaped
     # by format_money and `extra` is only digits, so the result is safe.
     base.sub(/(\d)(\D*)\z/) { "#{Regexp.last_match(1)}#{extra}#{Regexp.last_match(2)}" }.html_safe # rubocop:disable Rails/OutputSafety
-  end
-
-  # How many decimal places a unit price needs: at least 2, at most the column's scale.
-  def unit_price_decimals(amount)
-    return 2 if amount.nil?
-    digits = amount.to_d.abs.frac.to_s("F").delete_prefix("0.").sub(/0+\z/, "")
-    digits.length.clamp(2, Billing::Transaction::UNIT_PRICE_DECIMALS)
   end
 end

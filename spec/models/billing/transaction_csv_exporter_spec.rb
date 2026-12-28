@@ -30,7 +30,7 @@ describe Billing::TransactionCsvExporter do
             create(:transaction, account: account, incurred_on: "2018-09-01", built_in_type_id: "meal",
               quantity: 3, unit_price: 1.50, statementable: meal, description: "Tasty burgers - Adult"),
             create(:transaction, account: account, incurred_on: "2018-09-07", custom_type: guest_room,
-              built_in_type_id: nil, quantity: 2, unit_price: 15, description: "Two nights")
+              built_in_type_id: nil, quantity: 2.5, unit_price: 15.125, description: "Two nights")
           ]
         end
       end

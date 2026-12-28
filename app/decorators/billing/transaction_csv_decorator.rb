@@ -25,8 +25,14 @@ module Billing
       csv_localize(object.incurred_on)
     end
 
+    def quantity
+      h.format_quantity(object.quantity)
+    end
+
+    # As many decimal places as the price needs, so a rate of 0.1372 isn't rounded to 0.14.
     def unit_price
-      csv_currency(object.unit_price)
+      return if object.unit_price.nil?
+      h.number_with_precision(object.unit_price, precision: h.unit_price_decimals(object.unit_price))
     end
 
     def created_at

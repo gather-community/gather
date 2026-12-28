@@ -11,12 +11,12 @@
 #  created_at         :datetime         not null
 #  description        :string(255)      not null
 #  incurred_on        :date             not null
-#  quantity           :integer
+#  quantity           :decimal(10, 2)
 #  statement_id       :integer
 #  statementable_id   :integer
 #  statementable_type :string(32)
 #  type_id            :bigint
-#  unit_price         :decimal(10, 2)
+#  unit_price         :decimal(10, 4)
 #  updated_at         :datetime         not null
 #  value              :decimal(10, 2)   not null
 #
@@ -27,6 +27,9 @@ module Billing
     include TransactionSearchConfig
 
     DESCRIPTION_MAX_LENGTH = 255
+    # Decimal places, matching the columns' scale. The amount is always rounded to cents.
+    QUANTITY_DECIMALS = 2
+    UNIT_PRICE_DECIMALS = 4
 
     acts_as_tenant :cluster
 
@@ -51,7 +54,7 @@ module Billing
 
     before_validation do
       # Respect qty and unit price
-      self.value = quantity * unit_price if quantity.present? && unit_price.present?
+      self.value = (quantity * unit_price).round(2) if quantity.present? && unit_price.present?
     end
 
     after_create do

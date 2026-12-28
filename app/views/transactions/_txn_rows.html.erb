@@ -19,8 +19,8 @@
           <%= txn.description %>
         <% end %>
       </td>
-      <td class="num"><%= txn.quantity %></td>
-      <td class="num"><%= currency_with_cr(txn.unit_price) %></td>
+      <td class="num"><%= format_quantity(txn.quantity) %></td>
+      <td class="num"><%= format_unit_price(txn.unit_price) %></td>
       <td class="num">
         <%= currency_with_cr_span(txn.amount) %>
       </td>

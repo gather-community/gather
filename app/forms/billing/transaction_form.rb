@@ -57,7 +57,9 @@ module Billing
     # The form submits every field, though it only shows those for the chosen type. Drop the others.
     def apply_pricing
       if priced?
-        transaction.value = quantity * unit_price if quantity.to_i.positive? && unit_price.to_d.positive?
+        if quantity.to_d.positive? && unit_price.to_d.positive?
+          transaction.value = (quantity * unit_price).round(2)
+        end
       else
         transaction.quantity = nil
         transaction.unit_price = nil
@@ -72,14 +74,11 @@ module Billing
       end
     end
 
-    # The quantity column is an integer, so "2.5" would quietly become 2. Check what was typed instead.
+    # Extra decimal places are rounded to the column's scale. The form stops them being typed in the browser.
     def quantity_valid
-      raw = transaction.quantity_before_type_cast.to_s.strip
-      if raw.blank?
+      if quantity.blank?
         errors.add(:quantity, :blank)
-      elsif !raw.match?(/\A\d+\z/)
-        errors.add(:quantity, :not_an_integer)
-      elsif raw.to_i.zero?
+      elsif !quantity.positive?
         errors.add(:quantity, :greater_than, count: 0)
       end
     end

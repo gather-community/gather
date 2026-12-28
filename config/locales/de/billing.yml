@@ -193,6 +193,10 @@ de:
       title: "Neue Buchung" # MT
 
   billing:
+    transaction_fields:
+      too_many_decimals:
+        one: "Verwende höchstens %{count} Nachkommastelle." # MT
+        other: "Verwende höchstens %{count} Nachkommastellen." # MT
     # Description of the transaction LateFeeApplier creates.
     late_fee_description: "Säumnisgebühr" # MT
     templates:

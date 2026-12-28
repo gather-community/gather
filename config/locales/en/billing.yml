@@ -181,6 +181,10 @@ en:
       title: "New Transaction"
 
   billing:
+    transaction_fields:
+      too_many_decimals:
+        one: "Use at most %{count} decimal place."
+        other: "Use at most %{count} decimal places."
     # Description of the transaction LateFeeApplier creates.
     late_fee_description: "Late payment fee"
     templates:

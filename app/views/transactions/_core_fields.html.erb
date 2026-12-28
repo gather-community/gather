@@ -22,16 +22,19 @@
          data-separator="<%= t("number.format.separator") %>" data-delimiter="<%= t("number.format.delimiter") %>">
       <%= f.input :quantity, required: true do %>
         <div class="quantity-with-unit">
-          <%= f.input_field :quantity, min: 1, step: 1, class: "form-control",
+          <%= f.input_field :quantity, class: "form-control",
                                        data: {"billing--transaction-fields-target": "quantity",
-                                              action: "input->billing--transaction-fields#calculate"} %>
+                                              action: "input->billing--transaction-fields#calculate",
+                                              max_decimals: Billing::Transaction::QUANTITY_DECIMALS} %>
           <span class="unit" data-billing--transaction-fields-target="unit"><%= transactable.type&.unit %></span>
         </div>
       <% end %>
       <%= f.input :unit_price, required: true,
-                               input_html: {value: number_with_precision(f.object.unit_price, precision: 2),
+                               input_html: {value: number_with_precision(f.object.unit_price,
+                                                     precision: unit_price_decimals(f.object.unit_price)),
                                             data: {"billing--transaction-fields-target": "unitPrice",
-                                                   action: "input->billing--transaction-fields#calculate"}} %>
+                                                   action: "input->billing--transaction-fields#calculate",
+                                                   max_decimals: Billing::Transaction::UNIT_PRICE_DECIMALS}} %>
       <%= f.input(:computed_value, label: Billing::Transaction.human_attribute_name(:value)) do %>
         <div class="form-control-static computed-value"
              data-billing--transaction-fields-target="computedValue"></div>

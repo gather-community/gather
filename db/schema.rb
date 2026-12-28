@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_20_100100) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_28_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -1209,11 +1209,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_20_100100) do
     t.datetime "created_at", precision: nil, null: false
     t.string "description", limit: 255, null: false
     t.date "incurred_on", null: false
-    t.integer "quantity"
+    t.decimal "quantity", precision: 10, scale: 2
     t.integer "statement_id"
     t.integer "statementable_id"
     t.string "statementable_type", limit: 32
-    t.decimal "unit_price", precision: 10, scale: 2
+    t.decimal "unit_price", precision: 10, scale: 4
     t.datetime "updated_at", precision: nil, null: false
     t.decimal "value", precision: 10, scale: 2, null: false
     t.string "built_in_type_id", limit: 16

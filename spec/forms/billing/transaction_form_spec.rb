@@ -45,10 +45,25 @@ describe Billing::TransactionForm do
       expect(form.errors[:unit_price]).to be_present
     end
 
-    it "rejects a fractional quantity instead of truncating it" do
-      form = form_for(base.merge(type_key: type.select_value, quantity: "2.5", unit_price: "15"))
+    it "takes a decimal quantity and a unit price with 4 places, rounding the amount to cents" do
+      form = form_for(base.merge(type_key: type.select_value, quantity: "1.5", unit_price: "0.1372"))
+      expect(form.save).to be(true)
+      expect(form.transaction.reload).to have_attributes(quantity: 1.5, unit_price: BigDecimal("0.1372"),
+        value: BigDecimal("0.21"))
+    end
+
+    # The browser stops these being typed. If one gets through, it's rounded to the column's scale.
+    it "rounds places beyond the columns' scale" do
+      form = form_for(base.merge(type_key: type.select_value, quantity: "2.555", unit_price: "1.23456"))
+      expect(form.save).to be(true)
+      expect(form.transaction.reload).to have_attributes(quantity: BigDecimal("2.56"),
+        unit_price: BigDecimal("1.2346"), value: BigDecimal("3.16"))
+    end
+
+    it "requires a positive quantity" do
+      form = form_for(base.merge(type_key: type.select_value, quantity: "0", unit_price: "15"))
       expect(form).not_to be_valid
-      expect(form.errors.details[:quantity]).to include(error: :not_an_integer)
+      expect(form.errors.details[:quantity]).to include(hash_including(error: :greater_than))
     end
   end
 

@@ -79,6 +79,31 @@ describe "adding a transaction", js: true do
       value: 30)
   end
 
+  scenario "a decimal quantity and a unit price with up to 4 places" do
+    visit(new_account_transaction_path(account))
+    select("Guest Room", from: "Type")
+    fill_in("Description", with: "Electricity")
+    fill_in("Quantity", with: "312.45")
+    fill_in("Unit Price", with: "0.13725")
+    click_button("Save")
+    # Too many places: the browser stops the form and the page doesn't change.
+    expect(page).to have_field("Unit Price", with: "0.13725")
+    expect(page).not_to have_content("Below is how the new transaction will appear")
+    expect(find_field("Unit Price").evaluate_script("this.validationMessage"))
+      .to eq("Use at most 4 decimal places.")
+
+    fill_in("Unit Price", with: "0.1372")
+    expect(page).to have_css(".computed-value", text: "$42.87")
+    click_button("Save")
+    expect(page).to have_content("Below is how the new transaction will appear")
+    expect(page).to have_content("$0.1372")
+    click_button("Confirm")
+
+    expect_success("Transaction added successfully.")
+    expect(Billing::Transaction.last).to have_attributes(quantity: BigDecimal("312.45"),
+      unit_price: BigDecimal("0.1372"), value: BigDecimal("42.87"))
+  end
+
   scenario "submitting without a type" do
     visit(new_account_transaction_path(account))
     fill_in("Description", with: "Mystery")

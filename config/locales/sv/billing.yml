@@ -193,6 +193,10 @@ sv:
       title: "Ny transaktion" # MT
 
   billing:
+    transaction_fields:
+      too_many_decimals:
+        one: "Använd högst %{count} decimal." # MT
+        other: "Använd högst %{count} decimaler." # MT
     # Description of the transaction LateFeeApplier creates.
     late_fee_description: "Förseningsavgift" # MT
     templates:

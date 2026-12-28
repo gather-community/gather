@@ -42,6 +42,10 @@ describe Messaging::RegistrationDecorator do
       expect(notes(status: "awaiting_payment").first).to eq("Up to 4 business days")
     end
 
+    it "shows no wait on the step that failed" do
+      expect(notes(status: "failed", paid_at: paid, brand_identity_status: "UNVERIFIED")[1]).to be_nil
+    end
+
     it "shows nothing for a finished step with no date recorded" do
       expect(notes(status: "campaign_pending", paid_at: paid, telnyx_campaign_id: "c1")[1]).to be_nil
     end

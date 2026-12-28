@@ -42,8 +42,10 @@ module Messaging
 
     # What's shown under a step: when it finished, once it's done, or else its usual wait. (A card
     # payment settles at once or fails, so payment is only the current step while a bank payment clears.)
-    # A done step with no date recorded (verified before brand_verified_at existed) shows nothing.
+    # A done step with no date recorded (verified before brand_verified_at existed) shows nothing, and so
+    # does a failed one: its usual wait would read as if it were still going.
     def progress_note(step)
+      return if step.state == :failed
       if step.state == :done
         time = progress_time(step.key)
         h.t("messaging.settings.progress.steps.#{step.key}.done_on", date: h.l(time.to_date)) if time

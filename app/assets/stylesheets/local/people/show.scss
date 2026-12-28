@@ -9,6 +9,15 @@
     margin-bottom: 10px;
   }
 
+  // Role and group tags under the photo, wrapping onto several lines.
+  // Long group names wrap rather than overflow the column.
+  .label-outline {
+    margin: 0 5px 5px 0;
+    white-space: normal;
+    text-align: left;
+    line-height: 1.2;
+  }
+
   td.phones {
     span {
       display: block;

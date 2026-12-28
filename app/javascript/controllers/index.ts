@@ -51,6 +51,9 @@ application.register("calendars--event-form", Calendars__EventFormController);
 import Admin__FeatureFlagFormController from "./admin/feature_flag_form_controller";
 application.register("admin--feature-flag-form", Admin__FeatureFlagFormController);
 
+import Admin__AnnouncementFormController from "./admin/announcement_form_controller";
+application.register("admin--announcement-form", Admin__AnnouncementFormController);
+
 import LensBarController from "./lens_bar_controller";
 application.register("lens-bar", LensBarController);
 

@@ -191,10 +191,6 @@ fr:
       title: "Nouvelle transaction" # MT
 
   billing:
-    transaction_fields:
-      too_many_decimals:
-        one: "Utilisez au plus %{count} décimale." # MT
-        other: "Utilisez au plus %{count} décimales." # MT
     late_fee_description: "Frais de retard de paiement" # MT
     templates:
       created: "Modèle créé." # MT

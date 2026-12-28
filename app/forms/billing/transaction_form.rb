@@ -74,7 +74,7 @@ module Billing
       end
     end
 
-    # Extra decimal places are rounded to the column's scale. The form stops them being typed in the browser.
+    # Decimal places beyond the column's scale are rounded.
     def quantity_valid
       if quantity.blank?
         errors.add(:quantity, :blank)

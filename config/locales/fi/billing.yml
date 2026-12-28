@@ -193,10 +193,6 @@ fi:
       title: "Uusi tapahtuma" # MT
 
   billing:
-    transaction_fields:
-      too_many_decimals:
-        one: "Käytä enintään %{count} desimaalia." # MT
-        other: "Käytä enintään %{count} desimaalia." # MT
     # Description of the transaction LateFeeApplier creates.
     late_fee_description: "Viivästysmaksu" # MT
     templates:

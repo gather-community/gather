@@ -191,10 +191,6 @@ es:
       title: "Nuevo movimiento" # MT
 
   billing:
-    transaction_fields:
-      too_many_decimals:
-        one: "Usa como máximo %{count} decimal." # MT
-        other: "Usa como máximo %{count} decimales." # MT
     late_fee_description: "Recargo por pago tardío" # MT
     templates:
       created: "Plantilla creada." # MT

@@ -193,10 +193,6 @@ nb:
       title: "Ny transaksjon" # MT
 
   billing:
-    transaction_fields:
-      too_many_decimals:
-        one: "Bruk høyst %{count} desimal." # MT
-        other: "Bruk høyst %{count} desimaler." # MT
     # Description of the transaction LateFeeApplier creates.
     late_fee_description: "Gebyr for sen betaling" # MT
     templates:

@@ -193,10 +193,6 @@ it:
       title: "Nuovo movimento" # MT
 
   billing:
-    transaction_fields:
-      too_many_decimals:
-        one: "Usa al massimo %{count} cifra decimale." # MT
-        other: "Usa al massimo %{count} cifre decimali." # MT
     # Description of the transaction LateFeeApplier creates.
     late_fee_description: "Penale per pagamento in ritardo" # MT
     templates:

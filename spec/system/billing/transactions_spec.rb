@@ -84,14 +84,6 @@ describe "adding a transaction", js: true do
     select("Guest Room", from: "Type")
     fill_in("Description", with: "Electricity")
     fill_in("Quantity", with: "312.45")
-    fill_in("Unit Price", with: "0.13725")
-    click_button("Save")
-    # Too many places: the browser stops the form and the page doesn't change.
-    expect(page).to have_field("Unit Price", with: "0.13725")
-    expect(page).not_to have_content("Below is how the new transaction will appear")
-    expect(find_field("Unit Price").evaluate_script("this.validationMessage"))
-      .to eq("Use at most 4 decimal places.")
-
     fill_in("Unit Price", with: "0.1372")
     expect(page).to have_css(".computed-value", text: "$42.87")
     click_button("Save")

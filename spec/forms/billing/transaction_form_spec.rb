@@ -52,7 +52,6 @@ describe Billing::TransactionForm do
         value: BigDecimal("0.21"))
     end
 
-    # The browser stops these being typed. If one gets through, it's rounded to the column's scale.
     it "rounds places beyond the columns' scale" do
       form = form_for(base.merge(type_key: type.select_value, quantity: "2.555", unit_price: "1.23456"))
       expect(form.save).to be(true)

@@ -10,14 +10,6 @@
         }
       }
     },
-    "billing": {
-      "transaction_fields": {
-        "too_many_decimals": {
-          "one": "Verwende höchstens %{count} Nachkommastelle.",
-          "other": "Verwende höchstens %{count} Nachkommastellen."
-        }
-      }
-    },
     "calendar_nav_popover": {
       "dismiss": "Schließen",
       "message_html": "<b>Reservierungen</b> heißen jetzt <b>Kalender</b>! Schau mal rein!"
@@ -336,14 +328,6 @@
             "one": "Are you sure you want to send a request email to %{count} person?",
             "other": "Are you sure you want to send request emails to %{count} people?"
           }
-        }
-      }
-    },
-    "billing": {
-      "transaction_fields": {
-        "too_many_decimals": {
-          "one": "Use at most %{count} decimal place.",
-          "other": "Use at most %{count} decimal places."
         }
       }
     },
@@ -668,14 +652,6 @@
         }
       }
     },
-    "billing": {
-      "transaction_fields": {
-        "too_many_decimals": {
-          "one": "Usa como máximo %{count} decimal.",
-          "other": "Usa como máximo %{count} decimales."
-        }
-      }
-    },
     "calendar_nav_popover": {
       "dismiss": "Cerrar",
       "message_html": "¡<b>Reservas</b> ahora se llama <b>Calendarios</b>! ¡Échale un vistazo!"
@@ -997,14 +973,6 @@
         }
       }
     },
-    "billing": {
-      "transaction_fields": {
-        "too_many_decimals": {
-          "one": "Käytä enintään %{count} desimaalia.",
-          "other": "Käytä enintään %{count} desimaalia."
-        }
-      }
-    },
     "calendar_nav_popover": {
       "dismiss": "Sulje",
       "message_html": "<b>Varaukset</b> on nyt nimeltään <b>Kalenterit</b>! Käy katsomassa!"
@@ -1323,14 +1291,6 @@
             "one": "Voulez-vous vraiment envoyer un e-mail de demande à %{count} personne ?",
             "other": "Voulez-vous vraiment envoyer des e-mails de demande à %{count} personnes ?"
           }
-        }
-      }
-    },
-    "billing": {
-      "transaction_fields": {
-        "too_many_decimals": {
-          "one": "Utilisez au plus %{count} décimale.",
-          "other": "Utilisez au plus %{count} décimales."
         }
       }
     },
@@ -1745,14 +1705,6 @@
         }
       }
     },
-    "billing": {
-      "transaction_fields": {
-        "too_many_decimals": {
-          "one": "Usa al massimo %{count} cifra decimale.",
-          "other": "Usa al massimo %{count} cifre decimali."
-        }
-      }
-    },
     "calendar_nav_popover": {
       "dismiss": "Chiudi",
       "message_html": "<b>Prenotazioni</b> ora si chiama <b>Calendari</b>! Dai un'occhiata!"
@@ -2071,14 +2023,6 @@
             "one": "Er du sikker på at du vil sende en forespørsel på e-post til %{count} person?",
             "other": "Er du sikker på at du vil sende forespørsler på e-post til %{count} personer?"
           }
-        }
-      }
-    },
-    "billing": {
-      "transaction_fields": {
-        "too_many_decimals": {
-          "one": "Bruk høyst %{count} desimal.",
-          "other": "Bruk høyst %{count} desimaler."
         }
       }
     },
@@ -2403,14 +2347,6 @@
         }
       }
     },
-    "billing": {
-      "transaction_fields": {
-        "too_many_decimals": {
-          "one": "Gebruik maximaal %{count} decimaal.",
-          "other": "Gebruik maximaal %{count} decimalen."
-        }
-      }
-    },
     "calendar_nav_popover": {
       "dismiss": "Sluiten",
       "message_html": "<b>Reserveringen</b> heet nu <b>Agenda’s</b>! Neem een kijkje!"
@@ -2729,14 +2665,6 @@
             "one": "Vill du verkligen skicka ett förfrågningsmejl till %{count} person?",
             "other": "Vill du verkligen skicka förfrågningsmejl till %{count} personer?"
           }
-        }
-      }
-    },
-    "billing": {
-      "transaction_fields": {
-        "too_many_decimals": {
-          "one": "Använd högst %{count} decimal.",
-          "other": "Använd högst %{count} decimaler."
         }
       }
     },

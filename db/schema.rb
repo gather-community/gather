@@ -579,7 +579,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_28_120000) do
     t.index ["gdrive_config_id"], name: "index_gdrive_synced_permissions_on_gdrive_config_id"
     t.index ["item_id"], name: "index_gdrive_synced_permissions_on_item_id"
     t.index ["user_id"], name: "index_gdrive_synced_permissions_on_user_id"
-    t.check_constraint "access_level::text = ANY (ARRAY['reader'::character varying::text, 'commenter'::character varying::text, 'writer'::character varying::text, 'fileOrganizer'::character varying::text, 'organizer'::character varying::text, 'owner'::character varying::text])", name: "access_level_enum"
+    t.check_constraint "access_level::text = ANY (ARRAY['reader'::character varying, 'commenter'::character varying, 'writer'::character varying, 'fileOrganizer'::character varying, 'organizer'::character varying, 'owner'::character varying]::text[])", name: "access_level_enum"
   end
 
   create_table "gdrive_tokens", force: :cascade do |t|
@@ -951,6 +951,51 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_28_120000) do
     t.index ["community_id"], name: "index_messaging_accounts_on_community_id", unique: true
   end
 
+  create_table "messaging_registrations", force: :cascade do |t|
+    t.bigint "cluster_id", null: false
+    t.bigint "community_id", null: false
+    t.string "status", limit: 20, default: "draft", null: false
+    t.string "legal_name", limit: 100, null: false
+    t.string "display_name", limit: 100, null: false
+    t.string "entity_type", limit: 20, null: false
+    t.string "ein", null: false
+    t.string "street", limit: 100, null: false
+    t.string "city", limit: 100, null: false
+    t.string "state", limit: 2, null: false
+    t.string "postal_code", limit: 10, null: false
+    t.string "email", limit: 100, null: false
+    t.string "phone", limit: 20, null: false
+    t.string "website", limit: 100
+    t.integer "campaign_version"
+    t.string "stripe_invoice_id"
+    t.string "telnyx_brand_id"
+    t.string "telnyx_campaign_id"
+    t.string "brand_identity_status"
+    t.string "campaign_status"
+    t.text "failure_reason"
+    t.datetime "paid_at"
+    t.datetime "submitted_at"
+    t.datetime "approved_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "message_prefix", limit: 16, null: false
+    t.string "community_website", limit: 100
+    t.datetime "brand_verified_at"
+    t.string "area_code", limit: 3, null: false
+    t.string "telnyx_messaging_profile_id"
+    t.datetime "auto_replies_set_at"
+    t.string "telnyx_number_order_id"
+    t.string "phone_number", limit: 20
+    t.datetime "number_linked_at"
+    t.datetime "number_ready_at"
+    t.index ["cluster_id"], name: "index_messaging_registrations_on_cluster_id"
+    t.index ["community_id"], name: "index_messaging_registrations_on_community_id", unique: true
+    t.index ["phone_number"], name: "index_messaging_registrations_on_phone_number", unique: true, where: "(phone_number IS NOT NULL)"
+    t.index ["stripe_invoice_id"], name: "index_messaging_registrations_on_stripe_invoice_id", unique: true
+    t.check_constraint "entity_type::text = ANY (ARRAY['PRIVATE_PROFIT'::character varying, 'NON_PROFIT'::character varying, 'GOVERNMENT'::character varying]::text[])", name: "messaging_registrations_entity_type"
+    t.check_constraint "status::text = ANY (ARRAY['draft'::character varying, 'awaiting_payment'::character varying, 'brand_pending'::character varying, 'campaign_pending'::character varying, 'number_pending'::character varying, 'approved'::character varying, 'failed'::character varying]::text[])", name: "messaging_registrations_status"
+  end
+
   create_table "messaging_transactions", force: :cascade do |t|
     t.bigint "cluster_id", null: false
     t.bigint "account_id", null: false
@@ -968,7 +1013,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_28_120000) do
     t.index ["stripe_event_id"], name: "index_messaging_transactions_on_stripe_event_id"
     t.index ["stripe_invoice_line_item_id"], name: "index_messaging_transactions_on_stripe_invoice_line_item_id"
     t.check_constraint "(kind::text = 'manual'::text) = (description IS NOT NULL)", name: "description_only_if_manual"
-    t.check_constraint "kind::text = ANY (ARRAY['topup_credit'::character varying, 'topup_reversal'::character varying, 'manual'::character varying]::text[])", name: "kind_valid"
+    t.check_constraint "kind::text = ANY (ARRAY['topup_credit'::character varying, 'topup_reversal'::character varying, 'setup_credit'::character varying, 'setup_reversal'::character varying, 'brand_fee'::character varying, 'review_fee'::character varying, 'campaign_prepaid'::character varying, 'manual'::character varying]::text[])", name: "kind_valid"
   end
 
   create_table "people_emergency_contacts", id: :serial, force: :cascade do |t|
@@ -1581,6 +1626,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_28_120000) do
   add_foreign_key "meals", "users", column: "creator_id"
   add_foreign_key "messaging_accounts", "clusters"
   add_foreign_key "messaging_accounts", "communities"
+  add_foreign_key "messaging_registrations", "clusters"
+  add_foreign_key "messaging_registrations", "communities"
   add_foreign_key "messaging_transactions", "clusters"
   add_foreign_key "messaging_transactions", "messaging_accounts", column: "account_id"
   add_foreign_key "messaging_transactions", "users", column: "creator_id"

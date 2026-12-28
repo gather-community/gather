@@ -372,7 +372,9 @@ it:
         # Shared by the dashboard pages.
         title: "Migrazione di Google Drive" # MT
         synopsis:
-          not_begun_contact: "La scansione dei file non è iniziata. Contatta l'assistenza di Gather." # MT
+          not_begun_contact_html: "La scansione dei file non è iniziata. Contatta l'%{support}." # MT
+          # The link text in not_begun_contact_html.
+          support_link: "assistenza di Gather" # MT
           not_begun_wait: "La scansione dei file non è iniziata. Attendi un momento, poi ricarica la pagina." # MT
           in_progress: "Scansione dei file in corso. File analizzati finora: %{count}." # MT
           complete: "La scansione dei file è completata. Le modifiche vengono monitorate." # MT

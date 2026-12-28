@@ -29,10 +29,12 @@ de:
     footer:
       privacy_policy: "Datenschutzerklärung" # MT
       credits: "Danksagungen" # MT
+      support: "Hilfe" # MT
       admin: "Admin" # MT
       settings: "Einstellungen" # MT
       subscription: "Abo" # MT
       billing: "Abrechnung" # MT
+      texting: "SMS" # MT
       # Shown on pages in machine-translated locales (Gather::Locales::MACHINE_TRANSLATED).
       machine_translated: "Diese Seite wurde automatisch übersetzt und kann Fehler enthalten." # MT
       machine_translated_with_link_html: "Diese Seite wurde automatisch übersetzt und kann Fehler enthalten. %{link}" # MT

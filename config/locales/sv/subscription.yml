@@ -31,6 +31,11 @@ sv:
     messaging_transactions:
       topup_credit: "Månatlig påfyllning för meddelanden" # MT
       topup_reversal: "Återföring av en påfyllning för meddelanden som inte betalades" # MT
+      setup_credit: "Startbetalning för sms" # MT
+      setup_reversal: "Återföring av en startbetalning för sms som inte betalades" # MT
+      brand_fee: "Operatörernas registrering av din organisation" # MT
+      review_fee: "Operatörernas granskning av ditt sms-program" # MT
+      campaign_prepaid: "Avgift för sms-programmet, de första 3 månaderna" # MT
     per_month: "%{amount}/månad" # MT
     every_months:
       one: "%{amount} var %{count}:e månad" # MT
@@ -49,8 +54,10 @@ sv:
       prorated_credit: "Du får nu en kreditering på %{credit} på din nästa faktura, och sedan %{amount} per månad från och med %{date}." # MT
       prorated_charge: "Din sparade betalningsmetod debiteras cirka %{charge} i dag (proportionellt), och sedan %{amount} per månad från och med %{date}." # MT
       error_default: "Något gick fel, och din påfyllning ändrades inte." # MT
-      error_with_reference: "%{reason} Referens: %{reference}. (Försök kl. %{time}.) Om det händer igen, kontakta Gathers support med den här referensen och tiden." # MT
-      error: "%{reason} (Försök kl. %{time}.) Om det händer igen, kontakta Gathers support med den här tiden." # MT
+      error_with_reference: "%{reason} Referens: %{reference}. (Försök kl. %{time}.) Om det händer igen, kontakta %{support} med den här referensen och tiden." # MT
+      error: "%{reason} (Försök kl. %{time}.) Om det händer igen, kontakta %{support} med den här tiden." # MT
+      # The link text in error and error_with_reference.
+      support_link: "Gathers support" # MT
     subscriptions:
       show:
         title: "Abonnemang" # MT
@@ -90,6 +97,7 @@ sv:
         add: "Lägg till" # MT
         next_payment_date: "Nästa betalning" # MT
         status: "Status" # MT
+        set_up_texting: "Konfigurera sms" # MT
       messaging_topup_modal:
         title: "Månatlig påfyllning för meddelanden" # MT
         intro: "Välj hur mycket meddelandesaldo som ska fyllas på varje månad. Din sparade betalningsmetod debiteras automatiskt." # MT

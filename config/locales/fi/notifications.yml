@@ -33,7 +33,7 @@ fi:
         meal_message: "Ateriatiimin viestit ja peruutusilmoitukset" # MT
         statement_notice: "Tiliotteet" # MT
         gdrive_migration_request: "Pyynnöt auttaa yhteisöni Google Drive -tiedostojen siirrossa" # MT
-        community_inactivity: "Varoitukset siitä, että yhteisöni saatetaan poistaa käyttämättömyyden vuoksi" # MT
+        admin_updates: "Tärkeitä tiedotteita Gatherin ylläpitäjille" # MT
         gather_functionality: "Gatherin toimintojen muutokset, jotka voivat koskea sinua" # MT
         gather_legal: "Muutokset tietosuojakäytäntöön, käyttöehtoihin tai muihin oikeudellisiin asioihin" # MT
       show:

@@ -19,11 +19,13 @@ en:
     footer:
       privacy_policy: "Privacy Policy"
       credits: "Credits"
+      support: "Support"
       admin: "Admin"
       return_to_main_site: "Return to Main Site"
       settings: "Settings"
       subscription: "Subscription"
       billing: "Billing"
+      texting: "Texting"
       # Shown on pages in machine-translated locales (Gather::Locales::MACHINE_TRANSLATED).
       machine_translated: "This page was translated automatically and may contain mistakes."
       machine_translated_with_link_html: "This page was translated automatically and may contain mistakes. %{link}"

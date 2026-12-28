@@ -32,6 +32,11 @@ it:
     messaging_transactions:
       topup_credit: "Ricarica mensile messaggistica" # MT
       topup_reversal: "Storno della ricarica messaggistica non riscossa" # MT
+      setup_credit: "Pagamento di attivazione SMS" # MT
+      setup_reversal: "Storno del pagamento di attivazione SMS non riscosso" # MT
+      brand_fee: "Registrazione della tua organizzazione presso gli operatori" # MT
+      review_fee: "Revisione del tuo programma SMS da parte degli operatori" # MT
+      campaign_prepaid: "Tariffa del programma SMS, primi 3 mesi" # MT
     # e.g. "$5.00/month"
     per_month: "%{amount}/mese" # MT
     every_months:
@@ -53,8 +58,10 @@ it:
       prorated_credit: "Ora riceverai un accredito di %{credit} sulla prossima fattura, poi %{amount} al mese dal giorno %{date}." # MT
       prorated_charge: "Ora sul metodo di pagamento registrato verranno addebitati oggi circa %{charge} (in proporzione), poi %{amount} al mese dal giorno %{date}." # MT
       error_default: "Qualcosa è andato storto e la tua ricarica non è stata modificata." # MT
-      error_with_reference: "%{reason} Riferimento: %{reference}. (Tentativo: %{time}.) Se continua a succedere, contatta l'assistenza di Gather indicando questo riferimento e l'ora." # MT
-      error: "%{reason} (Tentativo: %{time}.) Se continua a succedere, contatta l'assistenza di Gather indicando questo riferimento e l'ora." # MT
+      error_with_reference: "%{reason} Riferimento: %{reference}. (Tentativo: %{time}.) Se continua a succedere, contatta l'%{support} indicando questo riferimento e l'ora." # MT
+      error: "%{reason} (Tentativo: %{time}.) Se continua a succedere, contatta l'%{support} indicando l'ora." # MT
+      # The link text in error and error_with_reference.
+      support_link: "assistenza di Gather" # MT
     subscriptions:
       show:
         title: "Abbonamento" # MT
@@ -94,6 +101,7 @@ it:
         add: "Aggiungi" # MT
         next_payment_date: "Data del prossimo pagamento" # MT
         status: "Stato" # MT
+        set_up_texting: "Attiva gli SMS" # MT
       messaging_topup_modal:
         title: "Ricarica mensile messaggistica" # MT
         intro: "Scegli quanto credito per la messaggistica aggiungere al tuo saldo ogni mese. Il metodo di pagamento registrato viene addebitato automaticamente." # MT

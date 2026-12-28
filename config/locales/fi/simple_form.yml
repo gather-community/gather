@@ -89,6 +89,14 @@ fi:
       wiki_page:
         comment: "Kommentti tästä muutoksesta." # MT
     hints:
+      messaging_registration:
+        legal_name: "Täsmälleen niin kuin se on rekisteröity IRS:lle." # MT
+        display_name: "Nimi, jolla yhteisösi tunnetaan, jos se poikkeaa virallisesta nimestä." # MT
+        community_website: "Yhteisösi julkinen verkkosivusto, jos sellainen on. Tekstiviestisivusi linkittää siihen, mikä auttaa operaattoreita näkemään, että yhteisösi on todellinen." # MT
+        message_prefix: "Tekstiviestien etuliite, josta yhteisön tunnistaa. Se näkyy jokaisen viestin alussa, esimerkiksi \"[Twelve Oaks]\". Valitse jotain lyhyttä, jonka kaikki tunnistavat ja yhdistävät yhteisöösi." # MT
+        area_code: "Yhteisösi tekstiviestinumeron suuntanumero. Hankimme numeron, kun operaattorit ovat hyväksyneet ohjelman. Valitse sellainen, jonka jäsenet tunnistavat paikalliseksi. Jos siellä ei ole vapaita numeroita, valitsemme numeron muualta osavaltiostasi." # MT
+        ein: "Yhteisösi 9-numeroinen Employer Identification Number (Y-tunnusta vastaava tunnus) IRS:ltä (Yhdysvaltain veroviranomaiselta)." # MT
+        email: "Operaattorit voivat ottaa tähän osoitteeseen yhteyttä rekisteröintiin liittyen." # MT
       feature_flag:
         name: "Nimi, jolla koodi hakee lipun, esim. messaging kutsussa FeatureFlag.lookup(\"messaging\"). Pieniä kirjaimia, numeroita ja alaviivoja. Nimeä ei voi muuttaa myöhemmin." # MT
         user_ids: "Vain nämä käyttäjät näkevät ominaisuuden. Muutokset tulevat voimaan, kun tallennat. Jos tallennat lipun pois päältä tai päällä kaikille, heidät poistetaan." # MT
@@ -221,6 +229,11 @@ fi:
         unit: "Mikä yksi yksikkö on, esim. yö tai kWh. Enintään %{max} kirjainta. Tapahtuma, jonka tyypillä on yksikkö, vaatii määrän ja yksikköhinnan. Jätä tyhjäksi, jos tyyppi veloitetaan yhtenä summana." # MT
         manual: "Voiko tyypin valita, kun laskutusvastaava lisää tapahtuman tai pohjan käsin." # MT
     options:
+      messaging_registration:
+        entity_type:
+          NON_PROFIT: "Voittoa tavoittelematon yhteisö (verovapaa, 501(c)(3) tai vastaava)" # MT
+          PRIVATE_PROFIT: "Yksityinen yritys (LLC, Inc, osuuskunta jne.)" # MT
+          GOVERNMENT: "Julkinen viranomainen (liittovaltion, osavaltion tai paikallinen)" # MT
       feature_flag:
         mode:
           "off": "Pois" # MT

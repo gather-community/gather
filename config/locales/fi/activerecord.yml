@@ -13,6 +13,26 @@
 fi:
   activemodel:
     attributes:
+      # Messaging::SetupForm, which takes Messaging::Registration's model name.
+      messaging/registration:
+        package_cents: "Kuukausipaketti" # MT
+        legal_name: "Virallinen nimi" # MT
+        display_name: "Tunnettu nimi" # MT
+        community_website: "Yhteisön verkkosivusto" # MT
+        entity_type: "Organisaation tyyppi" # MT
+        ein: "EIN" # MT
+        street: "Katuosoite" # MT
+        city: "Kaupunki" # MT
+        state: "Osavaltio" # MT
+        postal_code: "Postinumero (ZIP)" # MT
+        email: "Yhteyssähköposti" # MT
+        phone: "Yhteyspuhelin" # MT
+        message_prefix: "Viestien etuliite" # MT
+        area_code: "Suuntanumero" # MT
+        website: "Verkkosivusto" # MT
+        accept_fees: "Käyttöönottomaksu" # MT
+        setup_fee: "Käyttöönotto" # MT
+        total_due: "Maksettava tänään" # MT
       feature_flag:
         name: "Nimi" # MT
         mode: "Tila" # MT
@@ -44,6 +64,21 @@ fi:
         repeat_count: "Kertojen määrä" # MT
     errors:
       models:
+        # Messaging::SetupForm, which takes Messaging::Registration's model name.
+        messaging/registration:
+          attributes:
+            base:
+              payment_failed: "Maksusi ei mennyt läpi: %{reason}" # MT
+            message_prefix:
+              special_characters: "voi sisältää vain kirjaimia, numeroita ja tavallisia välimerkkejä. Emojit ja kirjaimet kuten ë tekevät jokaisesta viestistä kalliimman." # MT
+            ein:
+              invalid: "on oltava 9 numeroa, esim. 12-3456789" # MT
+            postal_code:
+              invalid: "on oltava 5-numeroinen postinumero (ZIP)" # MT
+            community_website:
+              invalid: "on oltava verkko-osoite, esimerkiksi https://sunnyhill.org" # MT
+            area_code:
+              invalid: "on oltava 3-numeroinen yhdysvaltalainen suuntanumero, esimerkiksi 734" # MT
         feature_flag:
           attributes:
             name:

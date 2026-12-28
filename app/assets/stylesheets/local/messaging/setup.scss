@@ -1,0 +1,141 @@
+// The texts shown on the setup page (samples and auto-replies), set apart from the descriptive text
+// around them. Wrapped, since a text is one long line.
+pre.campaign-message {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.messaging--registration-form {
+  // The setup fee breakdown, shown as the Setup field's value.
+  .messaging_registration_setup_fee table {
+    margin-bottom: 10px;
+
+    td {
+      white-space: nowrap;
+    }
+
+    // Its first line sits level with the field's label.
+    tr:first-child td {
+      padding-top: 0;
+    }
+  }
+
+  .form-actions {
+    margin-top: 20px;
+  }
+}
+
+// The registration progress bar at the top of the texting settings page: numbered steps joined by a
+// line, with the current one highlighted. Stacks into a column on phones.
+.messaging-progress {
+  list-style: none;
+  margin: 0 0 25px;
+  padding: 0;
+
+  .messaging-progress-step {
+    position: relative;
+    padding: 0 0 15px 40px;
+    min-height: 30px;
+  }
+
+  .messaging-progress-marker {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid $gray-lighter;
+    background: #fff;
+    color: $text-muted;
+    font-weight: bold;
+    line-height: 24px;
+    text-align: center;
+  }
+
+  .messaging-progress-name {
+    display: block;
+    font-weight: bold;
+    color: $text-muted;
+  }
+
+  .messaging-progress-wait {
+    display: block;
+    font-size: 90%;
+    line-height: 1.4;
+    color: $text-muted;
+  }
+
+  .messaging-progress-done .messaging-progress-marker {
+    border-color: $brand-success;
+    background: $brand-success;
+    color: #fff;
+  }
+
+  .messaging-progress-current {
+    .messaging-progress-marker {
+      border-color: $brand-primary;
+      background: $brand-primary;
+      color: #fff;
+    }
+
+    .messaging-progress-name {
+      color: $brand-primary;
+    }
+  }
+
+  .messaging-progress-failed {
+    .messaging-progress-marker {
+      border-color: $brand-danger;
+      background: $brand-danger;
+      color: #fff;
+    }
+
+    .messaging-progress-name {
+      color: $brand-danger;
+    }
+  }
+
+  .messaging-progress-done .messaging-progress-name {
+    color: inherit;
+  }
+
+  @media (min-width: $screen-sm-min) {
+    display: flex;
+
+    .messaging-progress-step {
+      flex: 1;
+      padding: 38px 10px 0;
+      text-align: center;
+
+      // The line joining each step to the one before it, behind the markers.
+      &:not(:first-child)::before {
+        content: "";
+        position: absolute;
+        top: 13px;
+        left: -50%;
+        width: 100%;
+        height: 2px;
+        background: $gray-lighter;
+      }
+
+      &.messaging-progress-done::before,
+      &.messaging-progress-current::before,
+      &.messaging-progress-failed::before {
+        background: $brand-success;
+      }
+    }
+
+    .messaging-progress-marker {
+      left: 50%;
+      margin-left: -14px;
+      z-index: 1;
+    }
+  }
+}
+
+.messaging--registration-form input.area-code {
+  width: 6em;
+}

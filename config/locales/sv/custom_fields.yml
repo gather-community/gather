@@ -87,7 +87,7 @@ sv:
           main_nav_customizations: "Här redigerar du länkarna i huvudmenyn. Ange länkar i Markdown-format. Exempel: [Länknamn](https://example.com). Om länknamnet är samma som en befintlig länk ersätter den standardadressen. En tom webbadress tar bort länken helt. All annan text och formatering ignoreras." # MT
           people:
             plain_user_selects: "Använd enkla rullgardinslistor i stället för sökrutor. Kan passa bättre för mindre gemenskaper." # MT
-            user_custom_fields_spec: "Ange en specifikation i YAML-format för egna fält som visas när man ser och redigerar personer i gemenskapen. Kontakta Gathers support om du behöver hjälp att skriva specifikationen." # MT
+            user_custom_fields_spec: "Ange en specifikation i YAML-format för egna fält som visas när man ser och redigerar personer i gemenskapen. Kontakta <a href='%{support_url}'>Gathers support</a> om du behöver hjälp att skriva specifikationen." # MT
           meals:
             reimb_instructions: "Vad kockar ska göra med sina kvitton för att få ersättning. Till exempel ange beloppen på måltidens redigeringssida i Gather, använda det inbyggda ersättningsformuläret eller något annat sätt." # MT
             allergens: "Kommaseparerad lista över allergener som kockar väljer bland när de lägger upp menyer." # MT

@@ -15,6 +15,7 @@ export default class extends Controller {
     updateUrl: String,
     currentCents: Number,
     hasTopup: Boolean,
+    supportUrl: String,
   };
 
   declare readonly modalTarget: HTMLElement;
@@ -24,6 +25,7 @@ export default class extends Controller {
   declare readonly updateUrlValue: string;
   declare readonly currentCentsValue: number;
   declare readonly hasTopupValue: boolean;
+  declare readonly supportUrlValue: string;
 
   open(event: Event): void {
     event.preventDefault();
@@ -130,11 +132,24 @@ export default class extends Controller {
   // never completed. attemptedAt is the local time the user clicked Save, for operator debugging.
   private showError(result: {[key: string]: any} | null, attemptedAt: string): void {
     const reason = (result && result.error) || i18n.t("subscription.topup_notices.error_default");
-    this.showNotice(result && result.reference
+    /*
+     * The reason comes from the server, so the message is built as text nodes around the support link
+     * rather than as HTML. The marker stands in for the link while the translation is interpolated.
+     */
+    const marker = "\u0000";
+    const text = result && result.reference
       ? i18n.t("subscription.topup_notices.error_with_reference", {
-        reason, reference: result.reference, time: attemptedAt,
+        reason, reference: result.reference, time: attemptedAt, support: marker,
       })
-      : i18n.t("subscription.topup_notices.error", {reason, time: attemptedAt}));
+      : i18n.t("subscription.topup_notices.error", {reason, time: attemptedAt, support: marker});
+    const [before, after = ""] = text.split(marker);
+    const link = document.createElement("a");
+    link.href = this.supportUrlValue;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = i18n.t("subscription.topup_notices.support_link");
+    this.noticeTarget.replaceChildren(before, link, after);
+    this.noticeTarget.hidden = false;
     this.noticeTarget.classList.add("messaging-topup-notice--error");
   }
 

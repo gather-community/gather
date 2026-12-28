@@ -32,11 +32,6 @@
     }
   }
 
-  // Field labels here have no top padding, so Bootstrap's would put the boxes below the "On" label.
-  .calendars_event_repeat_weekdays .checkbox-inline {
-    padding-top: 0;
-  }
-
   #guidelines {
     height: 200px;
     background-color: #eee;

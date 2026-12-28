@@ -89,6 +89,14 @@ it:
       wiki_page:
         comment: "Un commento su questa modifica." # MT
     hints:
+      messaging_registration:
+        legal_name: "Esattamente come registrato presso l'IRS." # MT
+        display_name: "Il nome con cui è conosciuta la tua comunità, se diverso dalla ragione sociale." # MT
+        community_website: "Il sito web pubblico della tua comunità, se ne ha uno. La tua pagina SMS lo collega, e questo aiuta gli operatori a vedere che la tua comunità esiste davvero." # MT
+        message_prefix: "Prefisso degli SMS che identifica la comunità. Comparirà all'inizio di ogni messaggio, ad esempio \"[Twelve Oaks]\". Scegli qualcosa di breve che tutti riconoscano e associno alla tua comunità." # MT
+        area_code: "Il prefisso del numero SMS della tua comunità, che otterremo quando gli operatori avranno approvato. Scegline uno che i membri riconoscano come locale. Se lì non ci sono numeri liberi, ne sceglieremo uno altrove nel tuo stato." # MT
+        ein: "L'Employer Identification Number (codice fiscale) a 9 cifre della tua comunità, rilasciato dall'IRS (il fisco statunitense)." # MT
+        email: "Gli operatori potrebbero contattare questo indirizzo riguardo alla registrazione." # MT
       feature_flag:
         name: "Il nome che il codice cerca, ad es. messaging per FeatureFlag.lookup(\"messaging\"). Lettere minuscole, numeri e trattini bassi. Non potrà essere modificato in seguito." # MT
         user_ids: "Solo questi utenti vedono la funzionalità. Le modifiche hanno effetto quando salvi. Se salvi il flag come disattivato o attivo per tutti, vengono rimossi." # MT
@@ -221,6 +229,11 @@ it:
         unit: "Cos'è un'unità, ad es. notte o kWh. Fino a %{max} lettere. Un movimento il cui tipo ha un'unità richiede quantità e prezzo unitario. Lascia vuoto per i tipi addebitati come un solo importo." # MT
         manual: "Se questo tipo si può scegliere quando un responsabile fatturazione aggiunge a mano un movimento o un modello." # MT
     options:
+      messaging_registration:
+        entity_type:
+          NON_PROFIT: "Ente non profit (esente da imposte, 501(c)(3) o equivalente)" # MT
+          PRIVATE_PROFIT: "Azienda privata (LLC, Inc, cooperativa, ecc.)" # MT
+          GOVERNMENT: "Ente pubblico (federale, statale o locale)" # MT
       feature_flag:
         mode:
           "off": "Disattivato" # MT

@@ -1,0 +1,155 @@
+# ======================================================================================================
+# MACHINE TRANSLATIONS
+#
+# A line ending in "# MT" was translated automatically and hasn't been checked by a person yet.
+#
+# - If you check a line and it's right, or you correct it, delete the "# MT" from the end of the line.
+# - If the English for a key changes, its translation here gets rewritten and marked "# MT" again.
+# - For a multi-line value, the "# MT" is on the line with the key, after the "|-".
+#
+# To see how much of a language is left to check: grep -c "# MT" config/locales/<locale>/*.yml
+# See "Translations" in CLAUDE.md for the rest.
+# ======================================================================================================
+nl:
+  messaging:
+    # Ledger descriptions for the setup fees, debited as Telnyx charges them.
+    registration_statuses:
+      draft: "Niet betaald" # MT
+      awaiting_payment: "Wacht op betaling" # MT
+      submitting: "Wordt ingediend" # MT
+      brand_pending: "Je organisatie wordt geverifieerd" # MT
+      campaign_pending: "In beoordeling bij de providers" # MT
+      number_pending: "Nummer wordt klaargezet" # MT
+      approved: "Goedgekeurd" # MT
+      failed: "Afgewezen" # MT
+    registration_explanations:
+      draft: "Je betaling voor het instellen is niet gelukt. Probeer sms opnieuw in te stellen." # MT
+      awaiting_payment: "We registreren je gemeenschap bij de providers zodra je betaling binnen is." # MT
+      submitting: "Je betaling is gelukt en we sturen je registratie naar de providers." # MT
+      brand_pending: "We hebben je organisatie bij de providers geregistreerd en zij verifiëren die nu. Dit duurt meestal een paar minuten, maar kan een dag of twee duren." # MT
+      campaign_pending: "De providers beoordelen je sms-programma. Dit duurt meestal 1 tot 3 weken. We sturen je een e-mail als ze klaar zijn." # MT
+      number_pending: "De providers hebben je sms-programma goedgekeurd. We zetten het sms-nummer van je gemeenschap klaar. Dat duurt meestal een paar minuten." # MT
+      approved: "De providers hebben je sms-programma goedgekeurd en het sms-nummer van je gemeenschap is klaar." # MT
+      failed_html: "De providers hebben je registratie niet goedgekeurd. Neem contact op met %{support}, dan lossen we het op." # MT
+      # The link text in failed_html.
+      support_link: "Gather-support" # MT
+    registration_mailer:
+      approved:
+        subject: "Sms is klaar voor %{community}" # MT
+        intro: "De providers hebben sms voor %{community} goedgekeurd en het sms-nummer van je gemeenschap is klaar." # MT
+        number: "Je sms-nummer: %{number}" # MT
+        settings: "Bekijk je sms-instellingen:" # MT
+      failed:
+        subject: "De sms-instelling voor %{community} is niet goedgekeurd" # MT
+        intro: "De providers hebben de sms-registratie voor %{community} niet goedgekeurd." # MT
+        reason: "De reden die ze gaven: %{reason}" # MT
+        support: "Neem contact op met Gather-support, dan lossen we het samen op: %{url}" # MT
+        settings: "Bekijk je sms-instellingen:" # MT
+    programs:
+      show:
+        title: "Sms'jes van %{community}" # MT
+        intro: "%{community} gebruikt Gather om sms'jes te sturen naar bewoners die daarom vragen. Op deze pagina lees je hoe het sms-programma werkt." # MT
+        about_gather: "Over Gather" # MT
+        gather: "Gather is een platform voor het beheren van woongemeenschappen, zoals cohousing. %{community} gebruikt het om gezamenlijke maaltijden, werkdiensten, groepen en meer te organiseren." # MT
+        private: "Gather-sites zijn privé. Behalve deze pagina is alles op de Gather-site van %{community} alleen zichtbaar voor mensen die inloggen. Deze pagina is openbaar, zodat iedereen kan zien hoe het sms-programma werkt." # MT
+        about_community: "Over %{community}" # MT
+        community_about: "%{community} is een intentionele gemeenschap %{in_country}. De bewoners delen gemeenschappelijke ruimtes en runnen de gemeenschap samen." # MT
+        website_html: "Lees meer over %{community} op %{link}." # MT
+        # "In" a country, for community_about. Countries need their own phrase where the preposition or
+        # article differs ("aux États-Unis"); others use in_country_default.
+        in_country_default: "in %{country}" # MT
+        in_country:
+          US: "in de Verenigde Staten" # MT
+        how_it_works: "Zo werkt het sms-programma" # MT
+        who: "Alleen bewoners van %{community} met een Gather-account kunnen zich aanmelden, via hun meldingsinstellingen in Gather. Aanmelden is vrijwillig en niet nodig om Gather te gebruiken." # MT
+        what: "Wie zich aanmeldt, krijgt herinneringen en updates over maaltijden waarvoor hij zich heeft aangemeld of waarvoor hij kookt, herinneringen aan zijn werkdiensten, berichten wanneer het rekeningoverzicht van het huishouden klaarstaat of er een betaling openstaat, en mededelingen aan groepen waar hij lid van is." # MT
+        broadcasts: "Groepsmededelingen gaan maar één kant op, en een beheerder van de gemeenschap bepaalt welke groepen ze mogen versturen." # MT
+        never_marketing: "De sms'jes zijn nooit reclame, en antwoorden worden niet gelezen." # MT
+        frequency: "Hoe vaak er berichten komen, verschilt. Er kunnen kosten voor berichten en data gelden." # MT
+        help_stop: "Antwoord HELP op een sms voor hulp, of STOP om geen sms'jes meer te krijgen. Bewoners kunnen sms'jes ook op elk moment uitzetten in Gather." # MT
+        sharing: "Mobiele nummers worden nooit met derden gedeeld voor marketing." # MT
+        signing_up: "Zo ziet aanmelden eruit" # MT
+        signing_up_explanation: "Bewoners melden zich aan in Gather, op pagina's die alleen ingelogde bewoners van %{community} kunnen zien. Deze schermafbeeldingen tonen elke stap." # MT
+        # Captions for the opt-in screenshots (Messaging::OptInScreenshots::STEPS), also their alt text.
+        screenshots:
+          find: "In hun meldingsinstellingen kiest een bewoner ervoor sms'jes te ontvangen. Niemand krijgt sms'jes zonder zich aan te melden." # MT
+          agree: "Ze lezen waarvoor ze zich aanmelden, bevestigen hun mobiele nummer en vinken het vakje aan om akkoord te gaan." # MT
+          verify: "Gather stuurt een code per sms naar dat nummer, en ze vullen die in om te laten zien dat het nummer van hen is." # MT
+          preferences: "Terug in hun meldingsinstellingen kunnen ze elk soort sms aan- of uitzetten, of sms'jes helemaal uitzetten." # MT
+        contact: "Contact" # MT
+        contact_website_html: "De website van %{community} is %{link}." # MT
+        contact_gather_html: "Je bereikt Gather via %{email}." # MT
+        privacy: "Privacy" # MT
+        privacy_policy_html: "Voor sms'jes geldt het %{link} van Gather. Dat is hetzelfde beleid dat geldt voor iedereen die Gather gebruikt." # MT
+        privacy_policy_link: "privacybeleid" # MT
+    settings:
+      # The progress bar at the top of the settings page (_progress.html.erb).
+      progress:
+        label: "Voortgang van de instelling" # MT
+        steps:
+          payment:
+            name: "Betaling" # MT
+            # Only shown while a bank payment clears: a card payment settles at once.
+            wait: "Tot 4 werkdagen" # MT
+            done_on: "Betaald op %{date}" # MT
+          brand:
+            name: "Controle van de organisatie" # MT
+            wait: "Meestal een paar minuten, tot 2 dagen" # MT
+            done_on: "Gecontroleerd op %{date}" # MT
+          campaign:
+            name: "Beoordeling door de providers" # MT
+            wait: "Meestal 1 tot 3 weken" # MT
+            done_on: "Goedgekeurd op %{date}" # MT
+          number:
+            name: "Telefoonnummer" # MT
+            wait: "Meestal een paar minuten" # MT
+            done_on: "Klaar sinds %{date}" # MT
+        # For screen readers, after each step's name.
+        states:
+          done: "Klaar" # MT
+          current: "Huidige stap" # MT
+          failed: "Niet gelukt" # MT
+          upcoming: "Nog niet begonnen" # MT
+      show:
+        title: "Sms" # MT
+        status: "Status" # MT
+        failure_reason: "Reden" # MT
+        address: "Adres" # MT
+        texting_number: "Sms-nummer" # MT
+        requested_area_code: "Gewenst netnummer" # MT
+        balance: "Berichtentegoed" # MT
+        not_set_up: "Met sms kan je gemeenschap groepsberichten en herinneringen voor maaltijden, taken en facturering per sms versturen. Het is nog niet ingesteld." # MT
+        set_up: "Sms instellen" # MT
+        unsupported: "Sms is voorlopig alleen beschikbaar voor gemeenschappen in de VS." # MT
+        no_subscription_html: "Om sms in te stellen heeft je gemeenschap een actief Gather-abonnement met een betaalmethode nodig. Ga naar de %{link} om er een toe te voegen." # MT
+        topup_exists_html: "Je gemeenschap heeft al een maandelijks berichtenpakket. Verwijder het op de %{link} voordat je sms instelt, en kies tijdens het instellen een nieuw pakket." # MT
+        subscription_page: "abonnementspagina" # MT
+    setups:
+      new:
+        title: "Sms instellen" # MT
+        intro: "Amerikaanse providers eisen dat elke organisatie die sms'jes verstuurt zich eerst registreert. Gather registreert je gemeenschap voor je met de gegevens hieronder en brengt de kosten van de providers en je eerste maand sms in rekening bij je Gather-betaalmethode." # MT
+        costs: "Wat het kost" # MT
+        setup_fee: "Instelkosten (eenmalig)" # MT
+        costs_hint: "Dit zijn de kosten van de providers en van onze sms-dienst, die we tegen kostprijs doorberekenen. De instelkosten worden niet terugbetaald, ook niet als de providers je registratie niet goedkeuren." # MT
+        package_hint_html: "Je pakket wordt elke maand in rekening gebracht en bij je berichtentegoed opgeteld. Elke maand gaat er <strong>%{fixed} aan vaste kosten</strong> af, en de rest betaalt de sms'jes. Elke persoon die een sms krijgt, telt als één sms, dus een sms aan een groep van 20 gebruikt er 20. Lange sms'jes tellen als twee of meer." # MT
+        package_option:
+          one: "%{amount}/maand (ongeveer %{count} sms, elke ontvanger telt mee)" # MT
+          other: "%{amount}/maand (ongeveer %{count} sms'jes, elke ontvanger telt mee)" # MT
+        organization: "Je organisatie" # MT
+        organization_hint: "De providers controleren deze gegevens aan de hand van de gegevens van de IRS (de Amerikaanse belastingdienst), dus vul ze precies zo in als ze in de belastingdocumenten van je gemeenschap staan." # MT
+        campaign: "Wat we registreren" # MT
+        campaign_hint: "Dit is het sms-programma dat we voor je gemeenschap registreren, in de bewoording die de providers beoordelen. Gather schrijft het, dus je hoeft het niet aan te passen." # MT
+        website_hint: "Een openbare pagina over het sms-programma van je gemeenschap, gemaakt door Gather, zodat de beoordelaars van de providers kunnen zien wie de sms'jes stuurt en hoe het programma werkt. Door sms in te stellen, ga je ermee akkoord dat deze pagina openbaar is. Gather linkt er nergens openbaar naar en vraagt zoekmachines om haar niet op te nemen." # MT
+        opens_in_new_tab: "Opent in een nieuw tabblad" # MT
+        campaign_description: "Beschrijving" # MT
+        message_flow: "Hoe leden zich aanmelden" # MT
+        sample: "Voorbeeldbericht %{number}" # MT
+        help_reply: "Antwoord op HELP" # MT
+        opt_out_reply: "Antwoord op STOP" # MT
+        payment_summary: "We brengen vandaag %{setup_fee} voor het instellen plus het pakket van je eerste maand in rekening bij je Gather-betaalmethode, en daarna elke maand je pakket." # MT
+        payment_summary_package: "We brengen vandaag %{total} in rekening bij je Gather-betaalmethode (%{setup_fee} voor het instellen plus %{package} voor je eerste maand), en daarna elke maand %{package}." # MT
+        accept_fees: "Ik begrijp dat de instelkosten van %{setup_fee} niet worden terugbetaald, ook niet als de providers de registratie niet goedkeuren." # MT
+        choose_package: "Kies een pakket om het totaal te zien." # MT
+        submit: "Instellen en betalen" # MT
+      create:
+        success: "Bedankt! We registreren je gemeenschap bij de providers. Op deze pagina zie je hoe het ervoor staat." # MT

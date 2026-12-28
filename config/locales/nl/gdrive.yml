@@ -372,7 +372,9 @@ nl:
         # Shared by the dashboard pages.
         title: "Migratie Google Drive" # MT
         synopsis:
-          not_begun_contact: "Het scannen van bestanden is niet begonnen. Neem contact op met de ondersteuning van Gather." # MT
+          not_begun_contact_html: "Het scannen van bestanden is niet begonnen. Neem contact op met de %{support}." # MT
+          # The link text in not_begun_contact_html.
+          support_link: "ondersteuning van Gather" # MT
           not_begun_wait: "Het scannen van bestanden is niet begonnen. Wacht even en vernieuw dan de pagina." # MT
           in_progress: "Bestanden worden gescand. Tot nu toe %{count} bestanden gescand." # MT
           complete: "Het scannen van bestanden is klaar. Er wordt op wijzigingen gelet." # MT

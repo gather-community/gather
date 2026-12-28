@@ -13,6 +13,25 @@
 fr:
   activemodel:
     attributes:
+      messaging/registration:
+        package_cents: "Forfait mensuel" # MT
+        legal_name: "Raison sociale" # MT
+        display_name: "Nom usuel" # MT
+        community_website: "Site web de la communauté" # MT
+        entity_type: "Type d'organisation" # MT
+        ein: "EIN" # MT
+        street: "Adresse" # MT
+        city: "Ville" # MT
+        state: "État" # MT
+        postal_code: "Code postal (ZIP)" # MT
+        email: "E-mail de contact" # MT
+        phone: "Téléphone de contact" # MT
+        message_prefix: "Préfixe des messages" # MT
+        area_code: "Indicatif régional" # MT
+        website: "Site web" # MT
+        accept_fees: "Frais de mise en service" # MT
+        setup_fee: "Mise en place" # MT
+        total_due: "Total dû aujourd'hui" # MT
       feature_flag:
         name: "Nom" # MT
         mode: "État" # MT
@@ -43,6 +62,20 @@ fr:
         repeat_count: "Nombre de fois" # MT
     errors:
       models:
+        messaging/registration:
+          attributes:
+            base:
+              payment_failed: "Votre paiement n'a pas abouti : %{reason}" # MT
+            message_prefix:
+              special_characters: "ne peut contenir que des lettres, des chiffres et la ponctuation courante. Les emoji et les lettres comme ë rendent chaque SMS plus cher." # MT
+            ein:
+              invalid: "doit comporter 9 chiffres, par exemple 12-3456789" # MT
+            postal_code:
+              invalid: "doit être un code postal (ZIP) à 5 chiffres" # MT
+            community_website:
+              invalid: "doit être une adresse web, comme https://sunnyhill.org" # MT
+            area_code:
+              invalid: "doit être un indicatif régional américain à 3 chiffres, comme 734" # MT
         feature_flag:
           attributes:
             name:

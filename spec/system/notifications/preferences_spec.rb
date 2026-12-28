@@ -56,10 +56,9 @@ describe "notification preferences", js: true do
   context "as admin" do
     let(:actor) { create(:admin) }
 
-    scenario "shows the inactivity warning as essential" do
+    scenario "shows admin updates as essential" do
       visit(notification_preferences_path)
-      expect(page).to have_checked_field("Warnings that my community may be deleted for inactivity",
-        disabled: true)
+      expect(page).to have_checked_field("Important updates for Gather Admins", disabled: true)
     end
   end
 end

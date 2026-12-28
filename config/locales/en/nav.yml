@@ -63,6 +63,9 @@ en:
         announcements: "Announcements"
       domains: "Domains"
       flags: "Flags"
+    messaging:
+      _self: "Texting"
+      settings: "Settings"
     billing:
       _self: "Billing"
       accounts: "Accounts"

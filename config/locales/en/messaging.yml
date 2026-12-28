@@ -1,0 +1,142 @@
+en:
+  messaging:
+    registration_statuses:
+      draft: "Not paid"
+      awaiting_payment: "Waiting for payment"
+      submitting: "Submitting"
+      brand_pending: "Verifying your organization"
+      campaign_pending: "Under carrier review"
+      number_pending: "Getting your number"
+      approved: "Approved"
+      failed: "Rejected"
+    registration_explanations:
+      draft: "Your setup payment didn't go through. Try setting up texting again."
+      awaiting_payment: "We'll register your community with the carriers as soon as your payment comes through."
+      submitting: "Your payment went through, and we're sending your registration to the carriers."
+      brand_pending: "We've registered your organization with the carriers, and they're verifying it. This usually takes a few minutes, but can take a day or two."
+      campaign_pending: "The carriers are reviewing your texting program. This usually takes 1 to 3 weeks. We'll email you when they're done."
+      number_pending: "The carriers have approved your texting program. We're getting your community's texting number ready, which usually takes a few minutes."
+      approved: "The carriers have approved your texting program, and your community's texting number is ready."
+      failed_html: "The carriers didn't approve your registration. Please contact %{support} so we can sort it out."
+      # The link text in failed_html.
+      support_link: "Gather support"
+    registration_mailer:
+      approved:
+        subject: "Texting is ready for %{community}"
+        intro: "The carriers have approved texting for %{community}, and your community's texting number is ready."
+        number: "Your texting number: %{number}"
+        settings: "See your texting settings:"
+      failed:
+        subject: "Texting setup for %{community} wasn't approved"
+        intro: "The carriers didn't approve the texting registration for %{community}."
+        reason: "The reason they gave: %{reason}"
+        support: "Please get in touch with Gather support so we can sort it out: %{url}"
+        settings: "See your texting settings:"
+    programs:
+      show:
+        title: "%{community} Texts"
+        intro: "%{community} uses Gather to send text messages to residents who ask for them. This page explains how the texting program works."
+        about_gather: "About Gather"
+        gather: "Gather is a community management platform for cohousing and other residential communities. %{community} uses it to organize shared meals, work shifts, groups and more."
+        private: "Gather sites are private. Apart from this page, everything on %{community}'s Gather site can only be seen by people who sign in. This page is public so that anyone can see how the texting program works."
+        about_community: "About %{community}"
+        community_about: "%{community} is an intentional community %{in_country}. Its residents share common spaces and run the community together."
+        website_html: "To learn more about %{community}, visit %{link}."
+        # "In" a country, for community_about. Countries need their own phrase where the preposition or
+        # article differs ("aux États-Unis"); others use in_country_default.
+        in_country_default: "in %{country}"
+        in_country:
+          US: "in the United States"
+        how_it_works: "How the Texting Program Works"
+        who: "Only residents of %{community} with a Gather account can sign up, from their notification settings in Gather. Signing up is optional, and isn't needed to use Gather."
+        what: "Residents who sign up get reminders and updates about meals they've signed up for or are cooking, reminders about their work shifts, notices when their household's account statement is ready or payment is due, and announcements broadcast to groups they belong to."
+        broadcasts: "Group broadcasts are one-way, and a community admin decides which groups can send them."
+        never_marketing: "The texts are never marketing, and replies aren't read."
+        frequency: "Message frequency varies. Message and data rates may apply."
+        help_stop: "Reply HELP to any text for help, or STOP to stop getting texts. Residents can also turn texts off in Gather at any time."
+        sharing: "Mobile numbers are never shared with third parties for marketing."
+        signing_up: "What Signing Up Looks Like"
+        signing_up_explanation: "Residents sign up in Gather, on pages that only signed-in residents of %{community} can see. These screenshots show each step."
+        # Captions for the opt-in screenshots (Messaging::OptInScreenshots::STEPS), also their alt text.
+        screenshots:
+          find: "In their notification settings, a resident chooses to get text messages. Nobody gets texts until they sign up."
+          agree: "They read what they're signing up for, confirm their mobile number, and check the box to agree."
+          verify: "Gather texts a code to that number, and they enter it to show the number is theirs."
+          preferences: "Back in their notification settings, they can turn each kind of text on or off, or turn texting off altogether."
+        contact: "Contact"
+        contact_website_html: "%{community}'s website is %{link}."
+        contact_gather_html: "To reach Gather, email %{email}."
+        privacy: "Privacy"
+        privacy_policy_html: "Texting is covered by Gather's %{link}. It's the same policy that applies to everyone who uses Gather."
+        privacy_policy_link: "Privacy Policy"
+    settings:
+      # The progress bar at the top of the settings page (_progress.html.erb).
+      progress:
+        label: "Setup progress"
+        steps:
+          payment:
+            name: "Payment"
+            # Only shown while a bank payment clears: a card payment settles at once.
+            wait: "Up to 4 business days"
+            done_on: "Paid %{date}"
+          brand:
+            name: "Organization Verification"
+            wait: "Usually minutes, up to 2 days"
+            done_on: "Verified %{date}"
+          campaign:
+            name: "Carrier Review"
+            wait: "Usually 1 to 3 weeks"
+            done_on: "Approved %{date}"
+          number:
+            name: "Phone Number"
+            wait: "Usually a few minutes"
+            done_on: "Ready %{date}"
+        # For screen readers, after each step's name.
+        states:
+          done: "Done"
+          current: "Current step"
+          failed: "Didn't go through"
+          upcoming: "Not started"
+      show:
+        title: "Texting"
+        status: "Status"
+        failure_reason: "Reason"
+        address: "Address"
+        texting_number: "Texting Number"
+        requested_area_code: "Requested Area Code"
+        balance: "Messaging Balance"
+        not_set_up: "Texting lets your community send group broadcasts and reminders for meals, jobs, and billing via text message. It isn't set up yet."
+        set_up: "Set Up Texting"
+        unsupported: "Texting is only available to communities in the US for now."
+        no_subscription_html: "To set up texting, your community needs an active Gather subscription with a payment method. Visit the %{link} to add one."
+        topup_exists_html: "Your community already has a monthly messaging package. Remove it on the %{link} before setting up texting, and choose a new one during setup."
+        subscription_page: "Subscription page"
+    setups:
+      new:
+        title: "Set Up Texting"
+        intro: "US carriers require every organization that sends texts to register first. Gather registers your community for you, using the details below, and charges your Gather payment method for the carriers' fees and your first month of texting."
+        costs: "What It Costs"
+        setup_fee: "Setup fee (one time)"
+        costs_hint: "These are the carriers' and our texting provider's fees, passed on at cost. The setup fee isn't refundable, even if the carriers don't approve your registration."
+        package_hint_html: "Your package is charged every month and added to your messaging balance. <strong>Fixed costs of %{fixed}</strong> come out of it each month, and the rest pays for texts. Each person a text goes to counts as one text, so a text to a group of 20 uses 20. Long texts count as two or more."
+        package_option:
+          one: "%{amount}/month (about %{count} text, counting each recipient)"
+          other: "%{amount}/month (about %{count} texts, counting each recipient)"
+        organization: "Your Organization"
+        organization_hint: "The carriers check these details against IRS records, so enter them exactly as they appear on your community's tax documents."
+        campaign: "What We'll Register"
+        campaign_hint: "This is the texting program we'll register for your community, in the words carriers will review. Gather writes it, so it doesn't need changing."
+        website_hint: "A public page about your community's texting program, made by Gather, so carrier reviewers can see who sends the texts and how the program works. By setting up texting, you agree to this page being public. Gather doesn't link to it anywhere public, and asks search engines not to list it."
+        opens_in_new_tab: "Opens in a new tab"
+        campaign_description: "Description"
+        message_flow: "How members sign up"
+        sample: "Sample message %{number}"
+        help_reply: "Reply to HELP"
+        opt_out_reply: "Reply to STOP"
+        payment_summary: "We'll charge your Gather payment method %{setup_fee} for setup plus your first month's package today, then your package every month."
+        payment_summary_package: "We'll charge your Gather payment method %{total} today (%{setup_fee} for setup plus %{package} for your first month), then %{package} every month."
+        accept_fees: "I understand the %{setup_fee} setup fee isn't refundable, even if the carriers don't approve the registration."
+        choose_package: "Choose a package to see the total."
+        submit: "Set Up and Pay"
+      create:
+        success: "Thanks! We're registering your community with the carriers. This page shows how it's going."

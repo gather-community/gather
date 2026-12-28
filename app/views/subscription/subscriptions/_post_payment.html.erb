@@ -12,9 +12,9 @@
   </table>
 </p>
 
-<%# Hidden until the rest of messaging is ready to ship. Passing the user lets the flag be flipped to
-    the "user" interface and enabled for individual users. %>
-<% if FeatureFlag.lookup("messaging").on?(current_user) %>
+<%# Hidden until the rest of messaging is ready to ship, and in countries we can't text. Passing the
+    user lets the flag be flipped to the "user" interface and enabled for individual users. %>
+<% if FeatureFlag.lookup("messaging").on?(current_user) && current_community.messaging_supported? %>
   <%= render("messaging", subscription: subscription,
         topup: @messaging_topup&.decorate, account: @messaging_account) %>
 <% end %>

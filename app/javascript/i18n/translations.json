@@ -281,13 +281,14 @@
       "topup_notices": {
         "calculating": "Wird berechnet …",
         "cancel": "Deine monatliche Aufladung wird zum Ende des aktuellen Abrechnungsmonats beendet. Es gibt keine weiteren Abbuchungen, und dein Guthaben bleibt erhalten.",
-        "error": "%{reason} (Versuch um %{time}.) Wenn das wieder passiert, wende dich bitte mit dieser Uhrzeit an den Gather-Support.",
+        "error": "%{reason} (Versuch um %{time}.) Wenn das wieder passiert, wende dich bitte mit dieser Uhrzeit an den %{support}.",
         "error_default": "Etwas ist schiefgelaufen, und deine Aufladung wurde nicht geändert.",
-        "error_with_reference": "%{reason} Referenz: %{reference}. (Versuch um %{time}.) Wenn das wieder passiert, wende dich bitte mit dieser Referenz und Uhrzeit an den Gather-Support.",
+        "error_with_reference": "%{reason} Referenz: %{reference}. (Versuch um %{time}.) Wenn das wieder passiert, wende dich bitte mit dieser Referenz und Uhrzeit an den %{support}.",
         "first_charge": "Deine hinterlegte Zahlungsmethode wird heute mit %{amount} für einen vollen Monat belastet, danach jeden Monat an diesem Tag mit %{amount}.",
         "next_month": "Ab dem nächsten Abrechnungsmonat werden dir %{amount} pro Monat berechnet.",
         "prorated_charge": "Deine hinterlegte Zahlungsmethode wird heute mit etwa %{charge} belastet (anteilig), danach %{amount} pro Monat ab %{date}.",
-        "prorated_credit": "Du bekommst jetzt eine Gutschrift von %{credit} auf deine nächste Rechnung, danach %{amount} pro Monat ab %{date}."
+        "prorated_credit": "Du bekommst jetzt eine Gutschrift von %{credit} auf deine nächste Rechnung, danach %{amount} pro Monat ab %{date}.",
+        "support_link": "Gather-Support"
       }
     },
     "timepicker": {
@@ -602,13 +603,14 @@
       "topup_notices": {
         "calculating": "Calculating…",
         "cancel": "Your monthly topup will be canceled at the end of the current billing month. No further charges, and your existing balance stays.",
-        "error": "%{reason} (Attempted %{time}.) If this keeps happening, please contact Gather support with that reference and time.",
+        "error": "%{reason} (Attempted %{time}.) If this keeps happening, please contact %{support} with that time.",
         "error_default": "Something went wrong and your topup was not changed.",
-        "error_with_reference": "%{reason} Reference: %{reference}. (Attempted %{time}.) If this keeps happening, please contact Gather support with that reference and time.",
+        "error_with_reference": "%{reason} Reference: %{reference}. (Attempted %{time}.) If this keeps happening, please contact %{support} with that reference and time.",
         "first_charge": "Your payment method on file will be charged %{amount} today for a full month, then %{amount} on this day each month.",
         "next_month": "Starting next billing month you'll be charged %{amount} per month.",
         "prorated_charge": "Now your payment method on file will be charged about %{charge} today (prorated), then %{amount} per month from %{date}.",
-        "prorated_credit": "Now you'll receive a credit of %{credit} toward your next invoice, then %{amount} per month from %{date}."
+        "prorated_credit": "Now you'll receive a credit of %{credit} toward your next invoice, then %{amount} per month from %{date}.",
+        "support_link": "Gather support"
       }
     },
     "timepicker": {
@@ -923,13 +925,14 @@
       "topup_notices": {
         "calculating": "Calculando…",
         "cancel": "Tu recarga mensual se cancelará al final del mes de facturación actual. No habrá más cargos y conservarás tu saldo actual.",
-        "error": "%{reason} (Intento a las %{time}). Si vuelve a ocurrir, contacta con el soporte de Gather indicando esa hora.",
+        "error": "%{reason} (Intento a las %{time}). Si vuelve a ocurrir, contacta con el %{support} indicando esa hora.",
         "error_default": "Algo salió mal y tu recarga no se modificó.",
-        "error_with_reference": "%{reason} Referencia: %{reference}. (Intento a las %{time}). Si vuelve a ocurrir, contacta con el soporte de Gather indicando esa referencia y esa hora.",
+        "error_with_reference": "%{reason} Referencia: %{reference}. (Intento a las %{time}). Si vuelve a ocurrir, contacta con el %{support} indicando esa referencia y esa hora.",
         "first_charge": "Hoy se cargarán %{amount} a tu método de pago registrado por un mes completo, y luego %{amount} en este mismo día cada mes.",
         "next_month": "A partir del próximo mes de facturación se te cobrarán %{amount} al mes.",
         "prorated_charge": "Hoy se cargarán unos %{charge} a tu método de pago registrado (prorrateado), y luego %{amount} al mes a partir del %{date}.",
-        "prorated_credit": "Ahora recibirás un abono de %{credit} en tu próxima factura, y luego %{amount} al mes a partir del %{date}."
+        "prorated_credit": "Ahora recibirás un abono de %{credit} en tu próxima factura, y luego %{amount} al mes a partir del %{date}.",
+        "support_link": "soporte de Gather"
       }
     },
     "timepicker": {
@@ -1244,13 +1247,14 @@
       "topup_notices": {
         "calculating": "Lasketaan …",
         "cancel": "Kuukausittainen täydennys perutaan nykyisen laskutuskuukauden lopussa. Uusia veloituksia ei tule, ja nykyinen saldosi säilyy.",
-        "error": "%{reason} (Yritetty: %{time}.) Jos tämä toistuu, ota yhteyttä Gatherin tukeen ja kerro viite ja aika.",
+        "error": "%{reason} (Yritetty: %{time}.) Jos tämä toistuu, ota yhteyttä %{support} ja kerro aika.",
         "error_default": "Jokin meni vikaan, eikä täydennystäsi muutettu.",
-        "error_with_reference": "%{reason} Viite: %{reference}. (Yritetty: %{time}.) Jos tämä toistuu, ota yhteyttä Gatherin tukeen ja kerro viite ja aika.",
+        "error_with_reference": "%{reason} Viite: %{reference}. (Yritetty: %{time}.) Jos tämä toistuu, ota yhteyttä %{support} ja kerro viite ja aika.",
         "first_charge": "Tallennettua maksutapaasi veloitetaan tänään %{amount} täydestä kuukaudesta ja sen jälkeen %{amount} tänä päivänä joka kuukausi.",
         "next_month": "Seuraavasta laskutuskuukaudesta alkaen sinua veloitetaan %{amount} kuukaudessa.",
         "prorated_charge": "Tallennettua maksutapaasi veloitetaan nyt tänään noin %{charge} (suhteutettuna) ja sen jälkeen %{amount} kuukaudessa alkaen %{date}.",
-        "prorated_credit": "Saat nyt %{credit} hyvitystä seuraavaan laskuusi ja sen jälkeen veloitus on %{amount} kuukaudessa alkaen %{date}."
+        "prorated_credit": "Saat nyt %{credit} hyvitystä seuraavaan laskuusi ja sen jälkeen veloitus on %{amount} kuukaudessa alkaen %{date}.",
+        "support_link": "Gatherin tukeen"
       }
     },
     "timepicker": {
@@ -1565,13 +1569,14 @@
       "topup_notices": {
         "calculating": "Calcul en cours…",
         "cancel": "Votre recharge mensuelle sera annulée à la fin du mois de facturation en cours. Aucun autre prélèvement, et votre solde actuel est conservé.",
-        "error": "%{reason} (Tentative à %{time}.) Si cela se reproduit, contactez l'assistance Gather en indiquant cette heure.",
+        "error": "%{reason} (Tentative à %{time}.) Si cela se reproduit, contactez l'%{support} en indiquant cette heure.",
         "error_default": "Un problème est survenu et votre recharge n'a pas été modifiée.",
-        "error_with_reference": "%{reason} Référence : %{reference}. (Tentative à %{time}.) Si cela se reproduit, contactez l'assistance Gather en indiquant cette référence et cette heure.",
+        "error_with_reference": "%{reason} Référence : %{reference}. (Tentative à %{time}.) Si cela se reproduit, contactez l'%{support} en indiquant cette référence et cette heure.",
         "first_charge": "Votre moyen de paiement enregistré sera débité de %{amount} aujourd'hui pour un mois complet, puis de %{amount} à cette date chaque mois.",
         "next_month": "À partir du prochain mois de facturation, vous serez débité de %{amount} par mois.",
         "prorated_charge": "Votre moyen de paiement enregistré sera débité d'environ %{charge} aujourd'hui (au prorata), puis de %{amount} par mois à partir du %{date}.",
-        "prorated_credit": "Vous recevrez maintenant un crédit de %{credit} sur votre prochaine facture, puis %{amount} par mois à partir du %{date}."
+        "prorated_credit": "Vous recevrez maintenant un crédit de %{credit} sur votre prochaine facture, puis %{amount} par mois à partir du %{date}.",
+        "support_link": "assistance Gather"
       }
     },
     "timepicker": {
@@ -1976,13 +1981,14 @@
       "topup_notices": {
         "calculating": "Calcolo in corso…",
         "cancel": "La tua ricarica mensile verrà annullata alla fine del mese di fatturazione in corso. Non ci saranno altri addebiti e il saldo attuale resta.",
-        "error": "%{reason} (Tentativo: %{time}.) Se continua a succedere, contatta l'assistenza di Gather indicando questo riferimento e l'ora.",
+        "error": "%{reason} (Tentativo: %{time}.) Se continua a succedere, contatta l'%{support} indicando l'ora.",
         "error_default": "Qualcosa è andato storto e la tua ricarica non è stata modificata.",
-        "error_with_reference": "%{reason} Riferimento: %{reference}. (Tentativo: %{time}.) Se continua a succedere, contatta l'assistenza di Gather indicando questo riferimento e l'ora.",
+        "error_with_reference": "%{reason} Riferimento: %{reference}. (Tentativo: %{time}.) Se continua a succedere, contatta l'%{support} indicando questo riferimento e l'ora.",
         "first_charge": "Oggi sul metodo di pagamento registrato verranno addebitati %{amount} per un mese intero, poi %{amount} in questo giorno di ogni mese.",
         "next_month": "Dal prossimo mese di fatturazione ti verranno addebitati %{amount} al mese.",
         "prorated_charge": "Ora sul metodo di pagamento registrato verranno addebitati oggi circa %{charge} (in proporzione), poi %{amount} al mese dal giorno %{date}.",
-        "prorated_credit": "Ora riceverai un accredito di %{credit} sulla prossima fattura, poi %{amount} al mese dal giorno %{date}."
+        "prorated_credit": "Ora riceverai un accredito di %{credit} sulla prossima fattura, poi %{amount} al mese dal giorno %{date}.",
+        "support_link": "assistenza di Gather"
       }
     },
     "timepicker": {
@@ -2297,13 +2303,14 @@
       "topup_notices": {
         "calculating": "Beregner …",
         "cancel": "Den månedlige påfyllingen avsluttes ved slutten av inneværende faktureringsmåned. Du blir ikke belastet mer, og saldoen din blir stående.",
-        "error": "%{reason} (Forsøkt %{time}.) Hvis dette fortsetter å skje, kontakt Gather-brukerstøtten og oppgi tidspunktet.",
+        "error": "%{reason} (Forsøkt %{time}.) Hvis dette fortsetter å skje, kontakt %{support} og oppgi tidspunktet.",
         "error_default": "Noe gikk galt, og påfyllingen din ble ikke endret.",
-        "error_with_reference": "%{reason} Referanse: %{reference}. (Forsøkt %{time}.) Hvis dette fortsetter å skje, kontakt Gather-brukerstøtten og oppgi referansen og tidspunktet.",
+        "error_with_reference": "%{reason} Referanse: %{reference}. (Forsøkt %{time}.) Hvis dette fortsetter å skje, kontakt %{support} og oppgi referansen og tidspunktet.",
         "first_charge": "Den lagrede betalingsmåten din blir belastet %{amount} i dag for en hel måned, og deretter %{amount} på denne datoen hver måned.",
         "next_month": "Fra og med neste faktureringsmåned blir du belastet %{amount} per måned.",
         "prorated_charge": "Nå blir den lagrede betalingsmåten din belastet omtrent %{charge} i dag (forholdsmessig), og deretter %{amount} per måned fra og med %{date}.",
-        "prorated_credit": "Nå får du en kreditering på %{credit} på neste faktura, og deretter %{amount} per måned fra og med %{date}."
+        "prorated_credit": "Nå får du en kreditering på %{credit} på neste faktura, og deretter %{amount} per måned fra og med %{date}.",
+        "support_link": "Gather-brukerstøtten"
       }
     },
     "timepicker": {
@@ -2618,13 +2625,14 @@
       "topup_notices": {
         "calculating": "Berekenen …",
         "cancel": "Je maandelijkse opwaardering wordt aan het einde van de huidige factuurmaand stopgezet. Er worden geen kosten meer in rekening gebracht en je huidige tegoed blijft staan.",
-        "error": "%{reason} (Geprobeerd: %{time}.) Blijft dit gebeuren, neem dan contact op met de ondersteuning van Gather en vermeld die referentie en dat tijdstip.",
+        "error": "%{reason} (Geprobeerd: %{time}.) Blijft dit gebeuren, neem dan contact op met de %{support} en vermeld dat tijdstip.",
         "error_default": "Er is iets misgegaan en je opwaardering is niet gewijzigd.",
-        "error_with_reference": "%{reason} Referentie: %{reference}. (Geprobeerd: %{time}.) Blijft dit gebeuren, neem dan contact op met de ondersteuning van Gather en vermeld die referentie en dat tijdstip.",
+        "error_with_reference": "%{reason} Referentie: %{reference}. (Geprobeerd: %{time}.) Blijft dit gebeuren, neem dan contact op met de %{support} en vermeld die referentie en dat tijdstip.",
         "first_charge": "Vandaag wordt %{amount} voor een volledige maand van je opgeslagen betaalmethode afgeschreven, daarna elke maand op deze dag %{amount}.",
         "next_month": "Vanaf de volgende factuurmaand betaal je %{amount} per maand.",
         "prorated_charge": "Vandaag wordt ongeveer %{charge} (naar rato) van je opgeslagen betaalmethode afgeschreven, daarna vanaf %{date} %{amount} per maand.",
-        "prorated_credit": "Je krijgt nu een tegoed van %{credit} op je volgende factuur, daarna betaal je vanaf %{date} %{amount} per maand."
+        "prorated_credit": "Je krijgt nu een tegoed van %{credit} op je volgende factuur, daarna betaal je vanaf %{date} %{amount} per maand.",
+        "support_link": "ondersteuning van Gather"
       }
     },
     "timepicker": {
@@ -2939,13 +2947,14 @@
       "topup_notices": {
         "calculating": "Beräknar …",
         "cancel": "Din månatliga påfyllning upphör i slutet av den aktuella faktureringsmånaden. Inga fler debiteringar görs, och ditt saldo finns kvar.",
-        "error": "%{reason} (Försök kl. %{time}.) Om det händer igen, kontakta Gathers support med den här tiden.",
+        "error": "%{reason} (Försök kl. %{time}.) Om det händer igen, kontakta %{support} med den här tiden.",
         "error_default": "Något gick fel, och din påfyllning ändrades inte.",
-        "error_with_reference": "%{reason} Referens: %{reference}. (Försök kl. %{time}.) Om det händer igen, kontakta Gathers support med den här referensen och tiden.",
+        "error_with_reference": "%{reason} Referens: %{reference}. (Försök kl. %{time}.) Om det händer igen, kontakta %{support} med den här referensen och tiden.",
         "first_charge": "Din sparade betalningsmetod debiteras %{amount} i dag för en hel månad, och sedan %{amount} samma dag varje månad.",
         "next_month": "Från och med nästa faktureringsmånad debiteras du %{amount} per månad.",
         "prorated_charge": "Din sparade betalningsmetod debiteras cirka %{charge} i dag (proportionellt), och sedan %{amount} per månad från och med %{date}.",
-        "prorated_credit": "Du får nu en kreditering på %{credit} på din nästa faktura, och sedan %{amount} per månad från och med %{date}."
+        "prorated_credit": "Du får nu en kreditering på %{credit} på din nästa faktura, och sedan %{amount} per månad från och med %{date}.",
+        "support_link": "Gathers support"
       }
     },
     "timepicker": {

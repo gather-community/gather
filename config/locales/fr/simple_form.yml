@@ -83,6 +83,14 @@ fr:
       wiki_page:
         comment: "Un commentaire sur cette modification." # MT
     hints:
+      messaging_registration:
+        legal_name: "Exactement comme enregistré auprès de l'IRS." # MT
+        display_name: "Le nom sous lequel votre communauté est connue, s'il diffère de la raison sociale." # MT
+        community_website: "Le site web public de votre communauté, s'il en a un. Votre page SMS y renvoie, ce qui aide les opérateurs à voir que votre communauté existe vraiment." # MT
+        message_prefix: "Préfixe des SMS qui identifie la communauté. Il apparaîtra au début de chaque message, par exemple « [Twelve Oaks] ». Choisissez quelque chose de court que tout le monde reconnaîtra et associera à votre communauté." # MT
+        area_code: "L'indicatif régional du numéro SMS de votre communauté, que nous obtiendrons une fois l'accord des opérateurs. Choisissez-en un que vos membres reconnaîtront comme local. S'il n'y a plus de numéros libres, nous en choisirons un ailleurs dans votre État." # MT
+        ein: "Le numéro d'identification d'employeur (Employer Identification Number) à 9 chiffres de votre communauté, attribué par l'IRS (le fisc américain)." # MT
+        email: "Les opérateurs peuvent contacter cette adresse au sujet de l'enregistrement." # MT
       feature_flag:
         name: "Le nom que le code consulte, p. ex. messaging pour FeatureFlag.lookup(\"messaging\"). Lettres minuscules, chiffres et tirets bas. Il ne pourra pas être modifié par la suite." # MT
         user_ids: "Seuls ces utilisateurs voient la fonctionnalité. Les modifications prennent effet à l'enregistrement. Enregistrer l'indicateur comme désactivé ou activé pour tout le monde les retire." # MT
@@ -215,6 +223,11 @@ fr:
         unit: "Ce qu'est une unité, par ex. nuit ou kWh. Jusqu'à %{max} lettres. Une transaction dont le type a une unité exige une quantité et un prix unitaire. Laissez vide pour les types facturés en un seul montant." # MT
         manual: "Indique si ce type peut être choisi quand un responsable de la facturation ajoute manuellement une transaction ou un modèle." # MT
     options:
+      messaging_registration:
+        entity_type:
+          NON_PROFIT: "Organisme à but non lucratif (exonéré d'impôt, 501(c)(3) ou équivalent)" # MT
+          PRIVATE_PROFIT: "Société privée (LLC, Inc, coopérative, etc.)" # MT
+          GOVERNMENT: "Administration publique (fédérale, d'État ou locale)" # MT
       feature_flag:
         mode:
           "off": "Désactivé" # MT

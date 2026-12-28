@@ -83,6 +83,14 @@ de:
       wiki_page:
         comment: "Ein Kommentar zu dieser Änderung." # MT
     hints:
+      messaging_registration:
+        legal_name: "Genau so, wie bei der IRS registriert." # MT
+        display_name: "Der Name, unter dem deine Gemeinschaft bekannt ist, falls er vom offiziellen Namen abweicht." # MT
+        community_website: "Die öffentliche Website deiner Gemeinschaft, falls es eine gibt. Deine SMS-Seite verlinkt darauf, und das hilft den Mobilfunkanbietern zu sehen, dass es deine Gemeinschaft wirklich gibt." # MT
+        message_prefix: "SMS-Präfix, der deine Gemeinschaft erkennbar macht. Er steht am Anfang jeder Nachricht, etwa „[Twelve Oaks]“. Wähle etwas Kurzes, das alle erkennen und mit deiner Gemeinschaft verbinden." # MT
+        area_code: "Die Vorwahl für die SMS-Nummer deiner Gemeinschaft, die wir besorgen, sobald die Mobilfunkanbieter zustimmen. Wähle eine, die deine Mitglieder als örtlich erkennen. Wenn dort keine Nummern frei sind, wählen wir eine anderswo in deinem Bundesstaat." # MT
+        ein: "Die 9-stellige Employer Identification Number (Steuernummer) deiner Gemeinschaft, von der IRS (der US-Steuerbehörde)." # MT
+        email: "Die Mobilfunkanbieter melden sich eventuell unter dieser Adresse wegen der Registrierung." # MT
       feature_flag:
         name: "Der Name, den der Code abfragt, z. B. messaging für FeatureFlag.lookup(\"messaging\"). Kleinbuchstaben, Ziffern und Unterstriche. Er kann später nicht geändert werden." # MT
         user_ids: "Nur diese Benutzer sehen die Funktion. Änderungen werden beim Speichern wirksam. Wenn du das Flag als aus oder für alle an speicherst, werden sie entfernt." # MT
@@ -215,6 +223,11 @@ de:
         unit: "Was eine Einheit ist, z. B. Nacht oder kWh. Bis zu %{max} Buchstaben. Eine Buchung, deren Art eine Einheit hat, braucht eine Menge und einen Stückpreis. Leer lassen für Arten, die als ein Betrag berechnet werden." # MT
         manual: "Ob diese Art gewählt werden kann, wenn jemand aus der Abrechnung eine Buchung oder Vorlage manuell hinzufügt." # MT
     options:
+      messaging_registration:
+        entity_type:
+          NON_PROFIT: "Gemeinnützige Organisation (steuerbefreit, 501(c)(3) oder gleichwertig)" # MT
+          PRIVATE_PROFIT: "Privatunternehmen (LLC, Inc, Genossenschaft usw.)" # MT
+          GOVERNMENT: "Behörde (Bundes-, Landes- oder Kommunalbehörde)" # MT
       feature_flag:
         mode:
           "off": "Aus" # MT

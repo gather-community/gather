@@ -11,7 +11,8 @@
      data-messaging-topup-preview-url-value="<%= subscription_messaging_topup_preview_path %>"
      data-messaging-topup-update-url-value="<%= subscription_messaging_topup_path %>"
      data-messaging-topup-current-cents-value="<%= selected_cents || 0 %>"
-     data-messaging-topup-has-topup-value="<%= topup.present? %>">
+     data-messaging-topup-has-topup-value="<%= topup.present? %>"
+     data-messaging-topup-support-url-value="<%= Settings.support_url %>">
   <h2><%= t(".title") %></h2>
   <p>
     <table class="key-value">
@@ -26,6 +27,11 @@
           <% if editable %>
             <%= link_to(selected_cents ? t(".edit") : t(".add"), "#", class: "messaging-topup-edit",
                   data: {action: "messaging-topup#open"}) %>
+          <% end %>
+          <%# Before texting is set up, the first package is chosen as part of setup. %>
+          <% if current_community.messaging_supported? && !current_community.messaging_registration&.paid? &&
+                Messaging::MessagingPolicy.new(current_user, current_community).administer? %>
+            <%= link_to(t(".set_up_texting"), new_messaging_setup_path) %>
           <% end %>
         </td>
       </tr>

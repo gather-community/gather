@@ -47,7 +47,8 @@ module Admin
       failures = []
       recipients.each do |user|
         ActsAsTenant.with_tenant(user.cluster) do
-          # The mailer has an action per kind ("functionality", "legal"), set by the kind enum.
+          # The mailer has an action per kind ("functionality", "legal", "role_updates"), set by the kind
+          # enum.
           AnnouncementMailer.with(recipient: user).public_send(announcement.kind, announcement).deliver_now
         end
       rescue => e

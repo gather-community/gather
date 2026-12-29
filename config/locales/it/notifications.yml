@@ -19,7 +19,6 @@ it:
         meals: "Pasti" # MT
         work: "Lavoro" # MT
         billing: "Fatturazione" # MT
-        community: "Comunità" # MT
         gather: "Gather" # MT
       kinds:
         meal_reminder: "Promemoria per i pasti a cui è iscritto il mio nucleo" # MT
@@ -33,13 +32,15 @@ it:
         meal_message: "Messaggi e avvisi di annullamento dalla squadra di un pasto" # MT
         statement_notice: "Estratti conto" # MT
         gdrive_migration_request: "Richieste di aiuto per spostare i file di Google Drive della mia comunità" # MT
-        admin_updates: "Aggiornamenti importanti per gli amministratori di Gather" # MT
+        role_updates: "Aggiornamenti importanti su uno dei tuoi ruoli in Gather" # MT
         gather_functionality: "Modifiche alle funzionalità di Gather che potrebbero riguardarti" # MT
         gather_legal: "Aggiornamenti all'informativa sulla privacy, ai termini di utilizzo o ad altre questioni legali" # MT
       show:
         title: "Notifiche" # MT
         intro: "Scegli quali email Gather ti invia sulle cose in cui sei coinvolto. Quelle in grigio sono essenziali e non puoi disattivarle." # MT
         essential: "Essenziale, non può essere disattivata" # MT
+        role_updates_html: "Aggiornamenti importanti su uno dei tuoi %{link} in Gather" # MT
+        roles_link: "ruoli" # MT
         email_lists: "Liste email" # MT
         email_lists_hint: "Deseleziona una lista per non ricevere più le sue email. Resterai nel gruppo e potrai comunque scrivere alla lista." # MT
         list_checkbox: "Ricevi le email di %{name}" # MT

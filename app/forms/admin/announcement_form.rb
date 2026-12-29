@@ -31,6 +31,7 @@ module Admin
                               maximum: Announcement::BODY_MAX_LENGTH}, allow_blank: true
     # Test mode sends only to the sender, so the roles don't matter there.
     validates :recipient_roles, presence: true, unless: :test_mode?
+    validate :role_updates_not_to_all_users
 
     # `sender` is only used for a new announcement: whoever writes it sends it.
     def initialize(announcement: nil, sender: nil, params: nil, permitted: [])
@@ -68,6 +69,15 @@ module Admin
       return false unless valid?
       @announcement.save!
       true
+    end
+
+    private
+
+    # A role update is for people because of a role they hold, and its email names those roles, so it has
+    # to go to chosen roles. The admin_announcements_role_updates_roles constraint backs this up.
+    def role_updates_not_to_all_users
+      return unless announcement.kind_role_updates? && all_users?
+      errors.add(:recipient_roles, :all_users_for_role_updates)
     end
   end
 end

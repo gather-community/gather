@@ -18,7 +18,12 @@
               <td class="index-checkbox text-center"><%= f.input_field(field, as: :boolean) %></td>
             <% else %>
               <% id = "notification_preferences_#{kind.key}_email" %>
-              <td><%= label_tag(id, t("notifications.preferences.kinds.#{kind.key}")) %></td>
+              <% if kind.key == :role_updates %>
+                <% label = t(".role_updates_html", link: link_to(t(".roles_link"), roles_path)) %>
+              <% else %>
+                <% label = t("notifications.preferences.kinds.#{kind.key}") %>
+              <% end %>
+              <td><%= label_tag(id, label) %></td>
               <td class="index-checkbox text-center">
                 <%= check_box_tag(id, "1", true, disabled: true, title: t(".essential")) %>
               </td>

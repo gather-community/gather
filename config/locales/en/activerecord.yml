@@ -59,6 +59,11 @@ en:
         repeat_count: "Number of Times"
     errors:
       models:
+        # Admin::AnnouncementForm, which takes Admin::Announcement's model name.
+        admin/announcement:
+          attributes:
+            recipient_roles:
+              all_users_for_role_updates: "can't be All users for a role update. Choose the roles it's for."
         # Messaging::SetupForm, which takes Messaging::Registration's model name.
         messaging/registration:
           attributes:

@@ -31,12 +31,61 @@ describe Admin::Announcement do
     it "says legal notices can't be turned off" do
       announcement.kind = "legal"
       expect(announcement.email_body).to end_with("Notices about our privacy policy, terms of use, and " \
-        "other legal matters can't be turned off.")
+        "other legal matters can't be turned off. We make every effort to send them sparingly.")
+    end
+
+    context "for role updates" do
+      let(:community) { create(:community, name: "Touchstone Cohousing") }
+      let(:user) { create(:user, community: community) }
+
+      before do
+        announcement.kind = "role_updates"
+        announcement.recipient_roles = %w[admin calendar_coordinator biller]
+      end
+
+      it "has placeholders for the roles and community when there's no recipient" do
+        expect(announcement.email_body).to end_with("because you hold [the person's roles] for " \
+          "[their community] on Gather. Important updates related to your Gather roles can't be turned " \
+          "off. We make every effort to send them sparingly.")
+      end
+
+      it "names the chosen roles the recipient holds, and their community" do
+        user.add_role(:calendar_coordinator)
+        user.add_role(:admin)
+        user.add_role(:photographer)
+        expect(announcement.email_body(user)).to end_with("because you hold the Admin and Calendar " \
+          "Coordinator roles for Touchstone Cohousing on Gather. Important updates related to your Gather " \
+          "roles can't be turned off. We make every effort to send them sparingly.")
+      end
+
+      it "names a single role" do
+        user.add_role(:biller)
+        expect(announcement.email_body(user))
+          .to include("because you hold the Biller role for Touchstone Cohousing on Gather.")
+      end
+
+      it "names every role the sender has in test mode, whatever roles were chosen" do
+        announcement.test_mode = true
+        user.add_role(:wikiist)
+        expect(announcement.email_body(user)).to include("because you hold the Wikiist role for")
+      end
+
+      it "raises for a recipient with none of the chosen roles" do
+        expect { announcement.email_body(user) }.to raise_error(ArgumentError, /none of announcement/)
+      end
     end
 
     it "says where the link will go before there's a forum post" do
       expect(announcement.email_body)
         .to include("viewable on the support forum at [link to the forum post, added when sent]")
+    end
+  end
+
+  describe "role updates to all users" do
+    it "are refused by the database" do
+      announcement.update_columns(kind: "role_updates", recipient_roles: %w[admin])
+      expect { announcement.update_columns(recipient_roles: [described_class::ALL_USERS]) }
+        .to raise_error(ActiveRecord::StatementInvalid, /admin_announcements_role_updates_roles/)
     end
   end
 
@@ -52,6 +101,8 @@ describe Admin::Announcement do
       expect(announcement.notification_kind).to eq(:gather_functionality)
       announcement.kind = "legal"
       expect(announcement.notification_kind).to eq(:gather_legal)
+      announcement.kind = "role_updates"
+      expect(announcement.notification_kind).to eq(:role_updates)
     end
   end
 

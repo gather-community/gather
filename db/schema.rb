@@ -130,12 +130,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_120000) do
 
   create_table "calendar_event_overrides", force: :cascade do |t|
     t.bigint "cluster_id", null: false
+    t.datetime "created_at", null: false
+    t.boolean "deleted", default: false, null: false
+    t.datetime "ends_at"
     t.bigint "event_id", null: false
     t.datetime "occurrence_start", null: false
-    t.boolean "deleted", default: false, null: false
     t.datetime "starts_at"
-    t.datetime "ends_at"
-    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["cluster_id"], name: "index_calendar_event_overrides_on_cluster_id"
     t.index ["event_id", "occurrence_start"], name: "index_event_overrides_on_event_and_occurrence", unique: true
@@ -144,12 +144,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_120000) do
 
   create_table "calendar_eventlet_overrides", force: :cascade do |t|
     t.bigint "cluster_id", null: false
+    t.datetime "created_at", null: false
+    t.boolean "deleted", default: false, null: false
+    t.integer "end_offset"
     t.bigint "event_override_id", null: false
     t.bigint "eventlet_id", null: false
-    t.boolean "deleted", default: false, null: false
     t.integer "start_offset"
-    t.integer "end_offset"
-    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["cluster_id"], name: "index_calendar_eventlet_overrides_on_cluster_id"
     t.index ["event_override_id", "eventlet_id"], name: "index_eventlet_overrides_on_override_and_eventlet", unique: true
@@ -187,11 +187,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_120000) do
     t.integer "meal_id"
     t.string "name", limit: 24, null: false
     t.text "note"
+    t.date "recurrence_end_date"
+    t.jsonb "recurrence_rule"
     t.integer "sponsor_id"
     t.datetime "starts_at", precision: nil, null: false
     t.datetime "updated_at", precision: nil, null: false
-    t.jsonb "recurrence_rule"
-    t.date "recurrence_end_date"
     t.index ["calendar_id"], name: "index_calendar_events_on_calendar_id"
     t.index ["cluster_id"], name: "index_calendar_events_on_cluster_id"
     t.index ["creator_id"], name: "index_calendar_events_on_creator_id"
@@ -329,6 +329,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_120000) do
     t.datetime "updated_at", null: false
     t.boolean "want_sample_data", default: false, null: false
     t.string "locale", limit: 10, default: "en", null: false
+    t.string "referral_source", limit: 64
     t.index ["slug"], name: "index_community_signups_on_slug", unique: true
   end
 

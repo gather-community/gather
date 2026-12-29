@@ -77,6 +77,7 @@ en:
         locale: "Default Language"
         sample_data: "Sample Data"
         about: "About"
+        referral_source: "How They Heard About Us"
         approval_message: "Approval Message"
         internal_notes: "Internal Notes"
         denial_reason: "Denial Reason (not sent to user)"

@@ -28,6 +28,7 @@ en:
         time_zone: "Time Zone"
         locale: "Default Language"
         want_sample_data: "Sample Data"
+        referral_source: "How did you hear about Gather?"
       communities_signup_action:
         decision: "Action"
         message: "Message"

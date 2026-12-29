@@ -34,6 +34,7 @@ sv:
         time_zone: "Tidszon" # MT
         locale: "Standardspråk" # MT
         want_sample_data: "Exempeldata" # MT
+        referral_source: "Hur fick du höra om Gather?" # MT
       communities_signup_action:
         decision: "Åtgärd" # MT
         message: "Meddelande" # MT

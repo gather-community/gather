@@ -15,6 +15,7 @@
 #  locale              :string(10)       not null, default("en")
 #  introduction        :text             not null
 #  want_sample_data    :boolean          not null, default(false)
+#  referral_source     :string(64)
 #  status              :string           not null, default("pending")
 #  message             :text
 #  reviewed_at         :datetime
@@ -32,6 +33,7 @@ module Communities
     SLUG_MAX_LENGTH = 20
     INTRODUCTION_MAX_LENGTH = 5000
     MESSAGE_MAX_LENGTH = 5000
+    REFERRAL_SOURCE_MAX_LENGTH = 64
     WANT_SAMPLE_DATA_OPTIONS = %i[true false].freeze
 
     # "creating" means approved, with the community being set up in the background.

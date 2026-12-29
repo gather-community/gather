@@ -49,4 +49,16 @@ describe Notifications::Catalog do
       expect(legal).to be_required
     end
   end
+
+  describe "role updates" do
+    let(:kind) { described_class.find(:role_updates) }
+
+    it "are required, in the Gather section, and shown only to people with a role" do
+      expect(kind).to be_required
+      expect(kind.section).to eq(:gather)
+      expect(kind.visible_to?(create(:user))).to be(false)
+      expect(kind.visible_to?(create(:admin))).to be(true)
+      expect(kind.visible_to?(create(:biller))).to be(true)
+    end
+  end
 end

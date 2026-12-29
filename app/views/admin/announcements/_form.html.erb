@@ -5,6 +5,9 @@
   <%= gather_form_for(form, url: form.persisted? ? admin_announcement_path(form) : admin_announcements_path,
         width: :full) do |f| %>
     <%= f.hidden_field :test_mode unless form.persisted? %>
+    <%= f.input :kind, as: :radio_buttons, include_blank: false,
+          collection: form.announcement.decorate.kind_options,
+          input_html: {data: {action: "change->admin--announcement-form#showFooter"}} %>
     <% if form.test_mode? %>
       <%= f.input :recipient_roles do %>
         <p class="form-control-static announcement-to">
@@ -20,9 +23,6 @@
             input_html: {data: {admin__announcement_form_target: "role",
                                 action: "change->admin--announcement-form#toggleRole"}} %>
     <% end %>
-    <%= f.input :kind, as: :radio_buttons, include_blank: false,
-          collection: form.announcement.decorate.kind_options,
-          input_html: {data: {action: "change->admin--announcement-form#showFooter"}} %>
     <% if form.test_mode? %>
       <%# The prefix isn't part of the subject that's saved: Admin::Announcement#full_subject adds it. %>
       <%= f.input :subject do %>

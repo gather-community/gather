@@ -20,7 +20,7 @@ module Notifications
   # Labels live in notifications.yml under notifications.preferences.kinds.
   class Catalog
     TYPES = %i[configurable required internal].freeze
-    SECTIONS = %i[account meals work billing community gather].freeze
+    SECTIONS = %i[account meals work billing gather].freeze
     CHANNELS = %i[email].freeze
 
     INCLUDE_INACTIVE_OPTIONS = %i[never if_no_active always].freeze
@@ -79,22 +79,23 @@ module Notifications
         include_inactive: :if_no_active,
         mailer_actions: %w[AccountMailer#statement_reminder]),
 
-      Kind.new(key: :gdrive_migration_request, type: :required, section: :community,
-        include_inactive: :always,
-        mailer_actions: %w[GDrive::Migration::Mailer#migration_request],
-        audience: ->(user) { FeatureFlag.lookup("gdrive").on?(user) }),
-      # Everything Gather tells a community's admins about the community's own account. One kind, so
-      # the preferences page has one line for admins rather than one per feature.
-      Kind.new(key: :admin_updates, type: :required, section: :community,
-        mailer_actions: %w[Communities::InactivityMailer#warning
-          Messaging::RegistrationMailer#approved Messaging::RegistrationMailer#failed],
-        audience: ->(user) { user.global_role?(:admin) }),
-
-      # Announcements from the Gather team (Admin::Announcement), to everyone or to chosen roles.
+      # Announcements from the Gather team (Admin::Announcement), to everyone or to chosen roles. Role
+      # updates below are announcements too.
       Kind.new(key: :gather_functionality, type: :configurable, section: :gather,
         mailer_actions: %w[Admin::AnnouncementMailer#functionality]),
       Kind.new(key: :gather_legal, type: :required, section: :gather,
         mailer_actions: %w[Admin::AnnouncementMailer#legal]),
+      # Everything Gather tells people because of a role they have: notices to a community's admins about
+      # the community's own account, and announcements to chosen roles. One kind, so the preferences page
+      # has one line for it rather than one per feature. Listed for anyone with a role.
+      Kind.new(key: :role_updates, type: :required, section: :gather,
+        mailer_actions: %w[Admin::AnnouncementMailer#role_updates Communities::InactivityMailer#warning
+          Messaging::RegistrationMailer#approved Messaging::RegistrationMailer#failed],
+        audience: ->(user) { User::ROLES.any? { |role| user.global_role?(role) } }),
+      Kind.new(key: :gdrive_migration_request, type: :required, section: :gather,
+        include_inactive: :always,
+        mailer_actions: %w[GDrive::Migration::Mailer#migration_request],
+        audience: ->(user) { FeatureFlag.lookup("gdrive").on?(user) }),
 
       Kind.new(key: :community_signup, type: :internal,
         mailer_actions: %w[Communities::SignupMailer#notify_approvers

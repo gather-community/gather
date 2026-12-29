@@ -65,6 +65,7 @@ ignore_missing:
   # Operator pages (AdminController) always render in English, so their strings are English-only.
   - "admin.{communities,signups,feature_flags,domains,announcements}.*"
   - "activemodel.attributes.admin/announcement.*"
+  - "activemodel.errors.models.admin/announcement.*"
   - "simple_form.hints.admin_announcement.*"
   - "action_labels.admin/announcement.*"
   - "nav_links.admin.{communities,domains,flags}"

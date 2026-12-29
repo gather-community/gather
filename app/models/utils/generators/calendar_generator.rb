@@ -21,6 +21,7 @@ module Utils
         create_reservation_calendars
         create_shared_guidelines_and_associate
         create_calendar_protocols_and_associate
+        create_guest_room_rate
       end
 
       def calendars
@@ -92,6 +93,17 @@ module Utils
           protocol = create(:calendar_protocol, row.except("id").merge(community: community))
           protocol.calendars = calendars_with_protocol_id(row["id"])
         end
+      end
+
+      # The multipurpose room hosts overnight guests, so it charges per night. Before the events are made, so
+      # theirs are booked under it.
+      def create_guest_room_rate
+        calendar = calendar_data.detect { |r| r["key"] == "multipurpose_room" }&.dig(:obj)
+        return if calendar.nil?
+        type = Billing::TransactionType.create!(community: community, effect: :increase, manual: true,
+          **sample_text(:transaction_types, :guest_stay, :code, :label, :unit))
+        Calendars::Rate.create!(calendar: calendar, type: type, charge_per: :night, rate: 15,
+          created_by: User.in_community(community).active.adults.first, created_at: community.created_at)
       end
 
       def calendar_photo(id)

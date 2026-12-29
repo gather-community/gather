@@ -4,9 +4,10 @@ module Billing
   # A transaction type a community defines for itself, alongside the built-in ones
   # (Billing::BuiltInTransactionType, which has the same interface).
   #
-  # Once any transaction or template uses a type, its code, label, effect and unit are fixed: transactions
-  # already on statements were described with them. A type in use can't be deleted either, but it can be
-  # deactivated, which keeps it off the forms for new transactions and templates.
+  # Once any transaction, template or calendar rate uses a type, its code, label, effect and unit are fixed:
+  # transactions already on statements were described with them, and a calendar charges with it. A type in use
+  # can't be deleted either, but it can be deactivated, which keeps it off the forms for new transactions,
+  # templates and calendar rates.
   class TransactionType < ApplicationRecord
     include Deactivatable
 
@@ -31,6 +32,7 @@ module Billing
     has_many :transactions, class_name: "Billing::Transaction", foreign_key: :type_id,
       inverse_of: :custom_type
     has_many :templates, class_name: "Billing::Template", foreign_key: :type_id, inverse_of: :custom_type
+    has_many :calendar_rates, class_name: "Calendars::Rate", foreign_key: :type_id, inverse_of: :type
 
     scope :in_community, ->(c) { where(community: c) }
     scope :by_label, -> { alpha_order(:label) }
@@ -71,7 +73,7 @@ module Billing
 
     def in_use?
       return false if new_record?
-      transactions.exists? || templates.exists?
+      transactions.exists? || templates.exists? || calendar_rates.exists?
     end
 
     def select_value

@@ -223,6 +223,11 @@ fr:
         unit: "Ce qu'est une unité, par ex. nuit ou kWh. Jusqu'à %{max} lettres. Une transaction dont le type a une unité exige une quantité et un prix unitaire. Laissez vide pour les types facturés en un seul montant." # MT
         manual: "Indique si ce type peut être choisi quand un responsable de la facturation ajoute manuellement une transaction ou un modèle." # MT
     options:
+      calendars_rate:
+        charge_per:
+          hour: "Heure" # MT
+          night: "Nuit" # MT
+          booking: "Réservation" # MT
       messaging_registration:
         entity_type:
           NON_PROFIT: "Organisme à but non lucratif (exonéré d'impôt, 501(c)(3) ou équivalent)" # MT

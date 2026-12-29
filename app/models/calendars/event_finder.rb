@@ -5,7 +5,8 @@ module Calendars
   class EventFinder
     include ActiveModel::Model
 
-    attr_accessor :range, :user, :calendars, :own_only
+    # all_users: find every event, not just those `user` may see. For jobs, which have no user.
+    attr_accessor :range, :user, :calendars, :own_only, :all_users
 
     def events
       # Note: the `events` path does not expand recurring occurrences; it is being superseded by
@@ -36,7 +37,7 @@ module Calendars
     end
 
     def non_recurring_eventlets
-      scope = EventletPolicy::Scope.new(user, Eventlet).resolve
+      scope = eventlet_base_scope
         .between(range)
         .joins(:event)
         .where(calendar_events: {recurrence_rule: nil})
@@ -127,7 +128,7 @@ module Calendars
     end
 
     def recurring_eventlet_scope
-      scope = EventletPolicy::Scope.new(user, Eventlet).resolve
+      scope = eventlet_base_scope
         .joins(:event)
         .where.not(calendar_events: {recurrence_rule: nil})
         .where(calendar: non_system_calendars)
@@ -141,6 +142,10 @@ module Calendars
         .includes(:calendar, event: :eventlets)
       # Same as non_recurring_eventlets: the user's own events, not their groups'.
       own_only ? scope.where(calendar_events: {creator: user, group: nil}) : scope
+    end
+
+    def eventlet_base_scope
+      all_users ? Eventlet.all : EventletPolicy::Scope.new(user, Eventlet).resolve
     end
 
     def system_eventlets

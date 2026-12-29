@@ -229,7 +229,7 @@ Rails.application.routes.draw do
     put "exports/reset_token", to: "exports#reset_token"
   end
 
-  resources :calendars, except: :show, controller: "calendars/calendars" do
+  resources :calendars, controller: "calendars/calendars" do
     member do
       put :activate
       put :deactivate

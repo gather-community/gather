@@ -236,6 +236,28 @@ module Calendars
         .map(&:to_time).find { |t| deleted.exclude?(t) }
     end
 
+    # Whether the event repeats, or will once saved.
+    def repeats?
+      series_edit? || repeat_frequency.present?
+    end
+
+    # The rate the Cost field shows (see Calendars::Rate), or nil if this booking isn't charged. A new booking
+    # or a repeating one uses the calendar's current rate. One that doesn't repeat keeps the rate it was made
+    # under.
+    def charge_rate
+      return nil if event.meal?
+      return calendar&.charging_rate if repeats? || event.new_record?
+      primary_eventlet&.calendar_rate&.then { |r| r.charging? ? r : nil }
+    end
+
+    # The booking's start and end as it will be charged: an all-day booking runs from midnight to the end of
+    # its last day, as Event saves it. Nil if the times aren't filled in.
+    def charge_times
+      return nil if starts_at.blank? || ends_at.blank?
+      s, e = all_day? ? [starts_at.midnight, ends_at.midnight + 1.day - 1.second] : [starts_at, ends_at]
+      (e > s) ? [s, e] : nil
+    end
+
     # The weekdays shown ticked: those chosen, and always the start's, which can't be unticked.
     def repeat_weekdays_shown
       return [] unless starts_at

@@ -229,6 +229,11 @@ fi:
         unit: "Mikä yksi yksikkö on, esim. yö tai kWh. Enintään %{max} kirjainta. Tapahtuma, jonka tyypillä on yksikkö, vaatii määrän ja yksikköhinnan. Jätä tyhjäksi, jos tyyppi veloitetaan yhtenä summana." # MT
         manual: "Voiko tyypin valita, kun laskutusvastaava lisää tapahtuman tai pohjan käsin." # MT
     options:
+      calendars_rate:
+        charge_per:
+          hour: "Tunti" # MT
+          night: "Yö" # MT
+          booking: "Varaus" # MT
       messaging_registration:
         entity_type:
           NON_PROFIT: "Voittoa tavoittelematon yhteisö (verovapaa, 501(c)(3) tai vastaava)" # MT

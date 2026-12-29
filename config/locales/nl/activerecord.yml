@@ -42,6 +42,7 @@ nl:
         starts_at: "Begintijd" # MT
         ends_at: "Eindtijd" # MT
       calendars/event:
+        cost: "Kosten" # MT
         calendar: "Agenda" # MT
         pre_notice: "Mededeling" # MT
         name: "Naam van de afspraak" # MT
@@ -145,6 +146,10 @@ nl:
       feature_flag: "Featureflag" # MT
       meals/meal: "Maaltijd" # MT
     attributes:
+      calendars/rate:
+        type_id: "Afschrijvingssoort" # MT
+        charge_per: "Berekenen per" # MT
+        rate: "Tarief" # MT
       user:
         first_name: "Voornaam" # MT
         last_name: "Achternaam" # MT

@@ -78,6 +78,9 @@ module Notifications
       Kind.new(key: :statement_reminder, type: :configurable, section: :billing,
         include_inactive: :if_no_active,
         mailer_actions: %w[AccountMailer#statement_reminder]),
+      # Required: it's about money the member has already committed to with a repeating booking.
+      Kind.new(key: :calendar_rate_change, type: :required, section: :billing,
+        mailer_actions: %w[Calendars::RateMailer#rate_change]),
 
       Kind.new(key: :gdrive_migration_request, type: :required, section: :community,
         include_inactive: :always,

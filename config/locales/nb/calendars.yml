@@ -12,6 +12,21 @@
 # ======================================================================================================
 nb:
   calendars:
+    rate_mailer:
+      rate_change:
+        subject: "Prisen for %{calendar} er endret" # MT
+        changed: "Prisen for bookinger i %{calendar} er endret fra %{old} til %{new}." # MT
+        started: "Bookinger i %{calendar} koster nå %{new}." # MT
+        stopped: "Bookinger i %{calendar} koster ikke lenger noe." # MT
+        affected:
+          one: "Dette gjelder den gjentakende bookingen din:" # MT
+          other: "Dette gjelder de gjentakende bookingene dine:" # MT
+        explanation: "Hver forekomst av en gjentakende booking belastes med prisen som gjelder når den starter, så den nye prisen gjelder for forekomster fra nå av. Forekomster som allerede har startet, beholder prisen de ble belastet med." # MT
+    charges:
+      description: "%{calendar}: %{name} (%{date})" # MT
+    rates:
+      description: "%{price} per %{unit} (%{type})" # MT
+      no_charge: "Gratis" # MT
     all_day: "Hele dagen" # MT
     # Names of the built-in system calendars and legacy export feeds.
     my_meals: "Mine måltider" # MT
@@ -62,6 +77,18 @@ nb:
       sponsor_required: "Du må ha en kontaktperson fra %{community}" # MT
       fixed_time: "Må være %{time}" # MT
     calendars:
+      show:
+        events: "Hendelser" # MT
+        current_rate: "Gjeldende pris" # MT
+        rate_history: "Prishistorikk" # MT
+        no_rates: "Denne kalenderen har aldri tatt betalt for bookinger." # MT
+        changed_at: "Endret" # MT
+        changed_by: "Endret av" # MT
+        charging_off: "Belastninger slått av" # MT
+      form:
+        charges: "Belastninger" # MT
+        charges_hint: "Velg en belastningstype for å belaste husstanden til den som gjør hver booking, når den er over. En booking som ikke gjentas, belastes med prisen som gjaldt da den ble gjort. Hver forekomst av en gjentakende booking belastes med prisen som gjelder når den starter, og de som har gjentakende bookinger, får e-post når prisen endres." # MT
+        no_charge: "Gratis" # MT
       index:
         title: "Kalendere" # MT
         create_group: "Opprett gruppe" # MT
@@ -126,6 +153,10 @@ nb:
         week_view: "Ukevisning" # MT
         month_view: "Månedsvisning" # MT
     events:
+      cost:
+        cost: "%{amount} (%{quantity} × %{price} per %{unit})" # MT
+        rate: "%{price} per %{unit}" # MT
+        repeating_hint: "Kostnaden for hver forekomst. Hvis kalenderens pris endres, belastes senere forekomster med den nye prisen." # MT
       index:
         title: "Hendelser og bookinger" # MT
         edit_calendar: "Rediger kalender" # MT

@@ -229,6 +229,11 @@ nl:
         unit: "Wat één eenheid is, bijv. nacht of kWh. Maximaal %{max} letters. Een transactie waarvan het type een eenheid heeft, vereist een aantal en een stukprijs. Laat leeg voor types die als één bedrag worden afgeschreven." # MT
         manual: "Of dit type kan worden gekozen wanneer een facturatiebeheerder handmatig een transactie of sjabloon toevoegt." # MT
     options:
+      calendars_rate:
+        charge_per:
+          hour: "Uur" # MT
+          night: "Nacht" # MT
+          booking: "Reservering" # MT
       messaging_registration:
         entity_type:
           NON_PROFIT: "Non-profitorganisatie (belastingvrijgesteld, 501(c)(3) of gelijkwaardig)" # MT

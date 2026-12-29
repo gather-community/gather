@@ -42,6 +42,7 @@ fi:
         starts_at: "Alkamisaika" # MT
         ends_at: "Päättymisaika" # MT
       calendars/event:
+        cost: "Hinta" # MT
         calendar: "Kalenteri" # MT
         pre_notice: "Ilmoitus" # MT
         name: "Tapahtuman nimi" # MT
@@ -145,6 +146,10 @@ fi:
       feature_flag: "Ominaisuuslippu" # MT
       meals/meal: "Ateria" # MT
     attributes:
+      calendars/rate:
+        type_id: "Veloitustyyppi" # MT
+        charge_per: "Veloitusperuste" # MT
+        rate: "Hinta" # MT
       user:
         first_name: "Etunimi" # MT
         last_name: "Sukunimi" # MT

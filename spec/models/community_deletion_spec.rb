@@ -91,6 +91,12 @@ describe Community, :without_tenant do
         eventlet: recurring_event.eventlets.first, deleted: true)
       create(:calendar_protocol)
       create(:calendar_protocoling)
+      # A rate with a booking made under it and charged, so deletion has to clear the booking and charge
+      # before the rate, and the rate before its type.
+      calendar_rate = create(:calendar_rate)
+      charged_eventlet = create(:eventlet, calendar: calendar_rate.calendar)
+      expect(charged_eventlet.calendar_rate).to eq(calendar_rate)
+      create(:calendar_eventlet_charge, eventlet: charged_eventlet)
 
       # ── GDrive ────────────────────────────────────────────────────────────
       # shared_gdrive_config already created above

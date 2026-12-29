@@ -28,6 +28,24 @@ en:
     event_created: "Event created successfully."
     event_updated: "Event updated successfully."
     event_deleted: "Event deleted successfully."
+    # A calendar's rate (Calendars::Rate), e.g. "$15.00 per night (Guest Room)". %{unit} and %{type} are the
+    # transaction type's unit and label.
+    rates:
+      description: "%{price} per %{unit} (%{type})"
+      no_charge: "No charge"
+    charges:
+      # The description of the transaction charging for a booking, e.g. "Guest Room: Visit from Mom (Jan 5 2027)".
+      description: "%{calendar}: %{name} (%{date})"
+    rate_mailer:
+      rate_change:
+        subject: "The rate for %{calendar} has changed"
+        changed: "The rate for bookings on %{calendar} has changed from %{old} to %{new}."
+        started: "Bookings on %{calendar} are now charged at %{new}."
+        stopped: "Bookings on %{calendar} are no longer charged."
+        affected:
+          one: "This affects your repeating booking:"
+          other: "This affects your repeating bookings:"
+        explanation: "Each occurrence of a repeating booking is charged at the rate in effect when it starts, so the new rate applies to occurrences from now on. Occurrences that have already started keep the rate they were charged at."
     token_reset: "Token reset successfully."
     residents_only: "Only %{community} residents may reserve this calendar."
     # Appended to IceCube's own (localized) description of a recurrence rule, e.g.
@@ -62,6 +80,18 @@ en:
         title: "Create Calendar"
       edit:
         title: "Edit Calendar: %{name}"
+      form:
+        charges: "Charges"
+        charges_hint: "Choose a charge type to charge the household of whoever makes each booking, once it ends. A booking that doesn't repeat is charged at the rate in effect when it was made. Each occurrence of a repeating booking is charged at the rate in effect when it starts, and changing the rate emails the people with repeating bookings."
+        no_charge: "No charge"
+      show:
+        events: "Events"
+        current_rate: "Current Rate"
+        rate_history: "Rate History"
+        no_rates: "This calendar has never charged for bookings."
+        changed_at: "Changed"
+        changed_by: "Changed By"
+        charging_off: "Charges turned off"
     groups:
       new:
         title: "Create Calendar Group"
@@ -139,6 +169,12 @@ en:
         title: "Edit Event: %{name}"
       form:
         agree_to_guidelines: "I agree to the above guidelines"
+      # The Cost field, when the calendar charges for bookings.
+      cost:
+        # e.g. "$30.00 (2 × $15.00 per night)"
+        cost: "%{amount} (%{quantity} × %{price} per %{unit})"
+        rate: "%{price} per %{unit}"
+        repeating_hint: "The cost of each occurrence. If the calendar's rate changes, later occurrences are charged at the new rate."
       series_notice:
         applies_from: "Any changes made below apply only from %{date} onward."
         edit_earlier_html: "To affect all future occurrences, edit the %{link} occurrence."

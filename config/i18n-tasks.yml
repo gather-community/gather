@@ -98,7 +98,7 @@ ignore_unused:
   - "calendars/protocol.durations.*"
   - "roles.index.descriptions.*"  # roles/index.html.erb, by role
   - "subscription.messaging_transactions.*"  # Messaging::Transaction#display_description, by kind
-  - "sample_data.{calendars,shared_guidelines,groups,meals}.*"  # Utils::Generators::Generator#sample_text
+  - "sample_data.{calendars,shared_guidelines,groups,meals,transaction_types}.*"  # Utils::Generators::Generator#sample_text
   - "messaging.{registration_statuses,registration_explanations}.*"  # by registration status
   - "messaging.programs.show.screenshots.*"  # by opt-in step, Messaging::OptInScreenshots::STEPS
   - "messaging.programs.show.in_country.*"  # by community country, messaging/programs/show

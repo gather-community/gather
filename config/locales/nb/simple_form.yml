@@ -229,6 +229,11 @@ nb:
         unit: "Hva én enhet er, f.eks. natt eller kWh. Opptil %{max} bokstaver. En transaksjon med en type som har enhet, krever antall og stykkpris. La stå tomt for typer som belastes som ett beløp." # MT
         manual: "Om typen kan velges når en faktureringsansvarlig legger til en transaksjon eller mal manuelt." # MT
     options:
+      calendars_rate:
+        charge_per:
+          hour: "Time" # MT
+          night: "Natt" # MT
+          booking: "Booking" # MT
       messaging_registration:
         entity_type:
           NON_PROFIT: "Ideell organisasjon (skattefri, 501(c)(3) eller tilsvarende)" # MT

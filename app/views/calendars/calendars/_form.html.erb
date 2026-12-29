@@ -29,6 +29,18 @@
       <%= f.input :allow_overlap, as: :boolean unless calendar.system? %>
       <%= f.input :selected_by_default, as: :boolean %>
 
+      <% unless calendar.system? %>
+        <h2><%= t(".charges") %></h2>
+        <p class="hint"><%= t(".charges_hint") %></p>
+        <%= f.simple_fields_for(:rate, @rate_form) do |rf| %>
+          <%= rf.input(:type_id, collection: @rate_form.type_options, label_method: :label, value_method: :id,
+                                 include_blank: t(".no_charge")) %>
+          <%= rf.input(:charge_per, include_blank: false, collection: Calendars::Rate::CHARGE_PERS.map { |c|
+                                   [t("simple_form.options.calendars_rate.charge_per.#{c}"), c] }) %>
+          <%= rf.input(:rate, input_html: {value: unit_price_field_value(@rate_form.rate)}) %>
+        <% end %>
+      <% end %>
+
       <%= form_actions do %>
         <%= f.button :primary %>
       <% end %>

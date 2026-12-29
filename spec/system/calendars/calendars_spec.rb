@@ -83,6 +83,8 @@ describe "calendars", js: true do
       expect(page).to have_content(/Group.+  Cal2.+  Cal3.+Cal1.+Cal4.+Cal5.+Foo Bar/m)
 
       click_link("Foo Bar")
+      expect(page).to have_title("Foo Bar")
+      click_link("Edit")
       expect(page).to have_title("Calendar: Foo Bar")
       expect_image_upload(state: :existing, path: /cooper/)
       drop_in_dropzone(fixture_file_path("chomsky.jpg"))
@@ -119,11 +121,12 @@ describe "calendars", js: true do
       click_on("Deactivate")
       click_modal_button
       expect_success
-      click_on("#{calendars.first.name} (Inactive)")
+      expect(page).to have_title("#{calendars.first.name} (Inactive)")
       click_on("reactivate it")
       expect_success
+      expect(page).to have_title(calendars.first.name)
       expect(page).not_to have_content("#{calendars.first.name} (Inactive)")
-      click_on(calendars.first.name)
+      click_on("Edit")
       click_on("Delete")
       click_modal_button
       expect_success
@@ -156,18 +159,68 @@ describe "calendars", js: true do
       expect(page).to have_content(/Cal2.+Cal1.+Cal3.+Cal4.+Cal5.+Group2.1/m)
     end
 
+    context "with charge types" do
+      let!(:guest_type) { create(:transaction_type, :with_unit, label: "Guest Stay") }
+      let!(:credit_type) { create(:transaction_type, :with_unit, :credit, label: "Refund") }
+      let(:calendar) { calendars.first }
+
+      scenario "set, change and turn off a calendar's rate, and see its history" do
+        visit(calendar_path(calendar))
+        expect(page).to have_content("This calendar has never charged for bookings.")
+        click_on("Edit")
+
+        expect(page).to have_select("Charge Type", options: ["No charge", "Guest Stay"])
+        select("Guest Stay", from: "Charge Type")
+        select("Night", from: "Charge Per")
+        fill_in("Rate", with: "15.123456")
+        click_button("Save")
+        expect_validation_error
+        expect(page).to have_content("can have at most 4 decimal places")
+
+        fill_in("Rate", with: "15")
+        click_button("Save")
+        expect_success
+        click_on(calendar.name)
+        expect(page).to have_content("$15.00 per night (Guest Stay)")
+        within("table.rate-history") do
+          expect(page).to have_content(/Guest Stay\s+Night\s+\$15\.00\s+#{actor.name}/)
+        end
+
+        click_on("Edit")
+        expect(page).to have_field("Rate", with: "15.00")
+        fill_in("Rate", with: "17.5")
+        click_button("Save")
+        expect_success
+
+        click_on(calendar.name)
+        click_on("Edit")
+        select("No charge", from: "Charge Type")
+        click_button("Save")
+        expect_success
+
+        click_on(calendar.name)
+        expect(page).to have_content(/Current Rate\s+No charge/)
+        expect(page).to have_css("table.rate-history tr", count: 4) # Header plus 3 rows
+        expect(page).to have_content(/Charges turned off.+\$17\.50.+\$15\.00/m)
+      end
+    end
+
     context "with system calendar" do
       let!(:calendar) { create(:community_meals_calendar, name: "Cmty Meals") }
 
       scenario "edit system calendar" do
         visit(calendars_path)
         click_on("Cmty Meals")
+        expect(page).not_to have_content("Rate History")
+        click_on("Edit")
+        expect(page).not_to have_content("Charge Type")
         fill_in("Name", with: "Cmty Mealz")
         drop_in_dropzone(fixture_file_path("chomsky.jpg"))
         click_on("Save")
 
         expect_success
         click_on("Cmty Mealz")
+        click_on("Edit")
         expect_image_upload(state: :existing, path: /chomsky/)
 
         click_on("Deactivate")

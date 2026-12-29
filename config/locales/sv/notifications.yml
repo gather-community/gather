@@ -22,6 +22,7 @@ sv:
         community: "Gemenskap" # MT
         gather: "Gather" # MT
       kinds:
+        calendar_rate_change: "Prisändringar för mina återkommande bokningar" # MT
         meal_reminder: "Påminnelser om måltider som mitt hushåll har anmält sig till" # MT
         meal_role_reminder: "Påminnelser om mina måltidspass" # MT
         cook_menu_reminder: "Påminnelser till huvudkocken om att lägga upp menyn" # MT

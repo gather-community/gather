@@ -42,6 +42,7 @@ nb:
         starts_at: "Starttid" # MT
         ends_at: "Sluttid" # MT
       calendars/event:
+        cost: "Kostnad" # MT
         calendar: "Kalender" # MT
         pre_notice: "Merknad" # MT
         name: "Navn på hendelsen" # MT
@@ -145,6 +146,10 @@ nb:
       feature_flag: "Funksjonsflagg" # MT
       meals/meal: "Måltid" # MT
     attributes:
+      calendars/rate:
+        type_id: "Belastningstype" # MT
+        charge_per: "Belast per" # MT
+        rate: "Pris" # MT
       user:
         first_name: "Fornavn" # MT
         last_name: "Etternavn" # MT

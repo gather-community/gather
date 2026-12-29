@@ -12,6 +12,21 @@
 # ======================================================================================================
 de:
   calendars:
+    rate_mailer:
+      rate_change:
+        subject: "Der Preis für %{calendar} hat sich geändert" # MT
+        changed: "Der Preis für Buchungen im Kalender %{calendar} hat sich von %{old} auf %{new} geändert." # MT
+        started: "Buchungen im Kalender %{calendar} kosten jetzt %{new}." # MT
+        stopped: "Buchungen im Kalender %{calendar} sind nicht mehr kostenpflichtig." # MT
+        affected:
+          one: "Das betrifft deine wiederkehrende Buchung:" # MT
+          other: "Das betrifft deine wiederkehrenden Buchungen:" # MT
+        explanation: "Jeder Termin einer wiederkehrenden Buchung wird zum Preis berechnet, der bei seinem Beginn gilt. Der neue Preis gilt also für die Termine ab jetzt. Termine, die schon begonnen haben, behalten den Preis, zu dem sie berechnet wurden." # MT
+    charges:
+      description: "%{calendar}: %{name} (%{date})" # MT
+    rates:
+      description: "%{price} pro %{unit} (%{type})" # MT
+      no_charge: "Kostenlos" # MT
     all_day: "Ganztägig" # MT
     # Names of the built-in system calendars and legacy export feeds.
     my_meals: "Meine Mahlzeiten" # MT
@@ -62,6 +77,18 @@ de:
       sponsor_required: "Du brauchst eine Patenschaft aus %{community}" # MT
       fixed_time: "Muss %{time} sein" # MT
     calendars:
+      show:
+        events: "Termine" # MT
+        current_rate: "Aktueller Preis" # MT
+        rate_history: "Preisverlauf" # MT
+        no_rates: "Für diesen Kalender wurden noch nie Buchungen berechnet." # MT
+        changed_at: "Geändert am" # MT
+        changed_by: "Geändert von" # MT
+        charging_off: "Belastungen ausgeschaltet" # MT
+      form:
+        charges: "Belastungen" # MT
+        charges_hint: "Wähle eine Belastungsart, um dem Haushalt der Person, die eine Buchung macht, die Buchung nach ihrem Ende zu berechnen. Eine einmalige Buchung wird zum Preis berechnet, der bei der Buchung galt. Jeder Termin einer wiederkehrenden Buchung wird zum Preis berechnet, der bei seinem Beginn gilt. Bei einer Preisänderung bekommen alle mit wiederkehrenden Buchungen eine E-Mail." # MT
+        no_charge: "Kostenlos" # MT
       index:
         title: "Kalender" # MT
         create_group: "Gruppe erstellen" # MT
@@ -126,6 +153,10 @@ de:
         week_view: "Wochenansicht" # MT
         month_view: "Monatsansicht" # MT
     events:
+      cost:
+        cost: "%{amount} (%{quantity} × %{price} pro %{unit})" # MT
+        rate: "%{price} pro %{unit}" # MT
+        repeating_hint: "Die Kosten pro Termin. Ändert sich der Preis des Kalenders, werden spätere Termine zum neuen Preis berechnet." # MT
       index:
         title: "Termine und Buchungen" # MT
         edit_calendar: "Kalender bearbeiten" # MT

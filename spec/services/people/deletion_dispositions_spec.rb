@@ -44,12 +44,16 @@ describe "deletion dispositions", :without_tenant do
     "Calendars::Event" => {creator_id: :anonymize, sponsor_id: :nullify},
     "Calendars::EventOverride" => :none,
     "Calendars::Eventlet" => :none,
+    # Its transaction_id is nullified by the DB when a household's transactions go.
+    "Calendars::EventletCharge" => :none,
     "Calendars::EventletOverride" => :none,
     "Calendars::Group" => :none,
     "Calendars::GuidelineInclusion" => :none,
     "Calendars::Node" => :none,
     "Calendars::Protocol" => :none,
     "Calendars::Protocoling" => :none,
+    # The rate history keeps who changed each rate.
+    "Calendars::Rate" => {created_by_id: :anonymize},
     "Calendars::SharedGuidelines" => :none,
     "Calendars::System::BirthdaysCalendar" => :none,
     "Calendars::System::CommunityMealsCalendar" => :none,

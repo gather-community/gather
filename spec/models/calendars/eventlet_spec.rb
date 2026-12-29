@@ -153,4 +153,40 @@ describe Calendars::Eventlet do
       end
     end
   end
+
+  describe "calendar rate" do
+    let(:calendar) { create(:calendar, allow_overlap: true) }
+    let(:other_calendar) { create(:calendar) }
+
+    it "is the calendar's rate when the booking is made, and stays when the rate changes" do
+      rate = create(:calendar_rate, calendar: calendar)
+      event = create(:event, calendar: calendar)
+      eventlet = event.eventlets.first
+      expect(eventlet.calendar_rate).to eq(rate)
+      create(:calendar_rate, calendar: calendar, rate: 25)
+      event.update!(name: "Changed")
+      expect(eventlet.reload.calendar_rate).to eq(rate)
+    end
+
+    it "is nil if the calendar doesn't charge, or charging was turned off" do
+      expect(create(:event, calendar: calendar).eventlets.first.calendar_rate).to be_nil
+      create(:calendar_rate, calendar: calendar)
+      create(:calendar_rate, :off, calendar: calendar)
+      expect(create(:event, calendar: calendar).eventlets.first.calendar_rate).to be_nil
+    end
+
+    it "is nil for a repeating booking, whose occurrences are charged at the rate when each starts" do
+      create(:calendar_rate, calendar: calendar)
+      event = create(:event, calendar: calendar, recurrence_rule: IceCube::Rule.weekly.to_hash)
+      expect(event.eventlets.first.calendar_rate).to be_nil
+    end
+
+    it "is the new calendar's when the booking moves to another calendar" do
+      create(:calendar_rate, calendar: calendar)
+      other_rate = create(:calendar_rate, calendar: other_calendar)
+      eventlet = create(:event, calendar: calendar).eventlets.first
+      eventlet.update!(calendar: other_calendar)
+      expect(eventlet.calendar_rate).to eq(other_rate)
+    end
+  end
 end

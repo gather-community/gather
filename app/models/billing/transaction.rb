@@ -45,6 +45,9 @@ module Billing
     belongs_to :account
     belongs_to :statement
     belongs_to :statementable, polymorphic: true
+    # The calendar booking this charges for, if any. The DB nullifies its transaction_id on delete.
+    has_one :calendar_eventlet_charge, class_name: "Calendars::EventletCharge",
+      inverse_of: :charge_transaction
 
     scope :in_community, ->(c) { joins(:account).merge(Billing::Account.in_community(c)) }
     scope :for_household, ->(h) { joins(account: :household).where("households.id = ?", h.id) }

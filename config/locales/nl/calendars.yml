@@ -12,6 +12,21 @@
 # ======================================================================================================
 nl:
   calendars:
+    rate_mailer:
+      rate_change:
+        subject: "Het tarief voor %{calendar} is gewijzigd" # MT
+        changed: "Het tarief voor reserveringen in %{calendar} is gewijzigd van %{old} naar %{new}." # MT
+        started: "Reserveringen in %{calendar} kosten nu %{new}." # MT
+        stopped: "Reserveringen in %{calendar} kosten niets meer." # MT
+        affected:
+          one: "Dit geldt voor je terugkerende reservering:" # MT
+          other: "Dit geldt voor je terugkerende reserveringen:" # MT
+        explanation: "Elke keer van een terugkerende reservering wordt berekend tegen het tarief dat geldt wanneer die begint, dus het nieuwe tarief geldt vanaf nu. Keren die al begonnen zijn, houden het tarief waartegen ze zijn berekend." # MT
+    charges:
+      description: "%{calendar}: %{name} (%{date})" # MT
+    rates:
+      description: "%{price} per %{unit} (%{type})" # MT
+      no_charge: "Gratis" # MT
     all_day: "Hele dag" # MT
     # Names of the built-in system calendars and legacy export feeds.
     my_meals: "Mijn maaltijden" # MT
@@ -62,6 +77,18 @@ nl:
       sponsor_required: "Je moet een sponsor hebben uit %{community}" # MT
       fixed_time: "Moet %{time} zijn" # MT
     calendars:
+      show:
+        events: "Afspraken" # MT
+        current_rate: "Huidig tarief" # MT
+        rate_history: "Tariefgeschiedenis" # MT
+        no_rates: "Voor deze agenda zijn nooit kosten voor reserveringen berekend." # MT
+        changed_at: "Gewijzigd op" # MT
+        changed_by: "Gewijzigd door" # MT
+        charging_off: "Afschrijvingen uitgeschakeld" # MT
+      form:
+        charges: "Afschrijvingen" # MT
+        charges_hint: "Kies een afschrijvingssoort om het huishouden van wie elke reservering maakt kosten in rekening te brengen, zodra die afgelopen is. Een reservering die niet terugkeert, wordt berekend tegen het tarief dat gold toen ze werd gemaakt. Elke keer van een terugkerende reservering wordt berekend tegen het tarief dat geldt wanneer die begint, en wie terugkerende reserveringen heeft, krijgt een e-mail als het tarief verandert." # MT
+        no_charge: "Gratis" # MT
       index:
         title: "Agenda’s" # MT
         create_group: "Groep aanmaken" # MT
@@ -126,6 +153,10 @@ nl:
         week_view: "Weekweergave" # MT
         month_view: "Maandweergave" # MT
     events:
+      cost:
+        cost: "%{amount} (%{quantity} × %{price} per %{unit})" # MT
+        rate: "%{price} per %{unit}" # MT
+        repeating_hint: "De kosten per keer. Als het tarief van de agenda verandert, worden latere keren tegen het nieuwe tarief berekend." # MT
       index:
         title: "Afspraken en reserveringen" # MT
         edit_calendar: "Agenda bewerken" # MT

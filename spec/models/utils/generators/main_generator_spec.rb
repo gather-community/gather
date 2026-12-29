@@ -12,6 +12,7 @@ describe Utils::Generators::MainGenerator, :without_tenant, :perform_jobs do
     Billing::TemplateMemberType
     Communities::Signup
     Calendars::System::OtherCommunitiesMealsCalendar
+    Calendars::EventletCharge
     Domain
     DomainOwnership
     DomainMail::Check

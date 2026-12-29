@@ -25,9 +25,9 @@ interface PickerChange {
  * - keeps the start date's weekday ticked and locked among the weekly repeat days, moving it when the
  *   start date changes;
  * - opens an empty repeat end date picker on one month after the start, rather than on today;
- * - sends timesChanged when the start or end changes, which the form-refresh controller answers by
- *   re-rendering what depends on them, such as the monthly repeat choices. The pickers' changes don't
- *   fire the browser change event that other fields' do;
+ * - sends timesChanged when the start, end or all-day setting changes, which the form-refresh controller
+ *   answers by re-rendering what depends on them, such as the monthly repeat choices and the cost. The
+ *   pickers' changes don't fire the browser change event that other fields' do;
  * - keeps disabled pickers from opening (EventForm#start_editable?);
  * - starts the shared Backbone helpers the form uses: the searchable pickers for the creator and
  *   sponsor, and the unsaved-changes check. Those are used across many forms, so they're started
@@ -103,6 +103,15 @@ export default class extends Controller<HTMLFormElement> {
    * Removes the time part of the start and end pickers' format (everything from " h:") while all-day is
    * ticked. Other pickers, such as the repeat end date's, are dates only and keep their own format.
    */
+  /*
+   * The checkbox's action. An all-day booking's times change, and with them what depends on them, such
+   * as the cost. Not called on connect, so loading the page doesn't send a refresh.
+   */
+  allDayToggled() {
+    this.allDayChanged();
+    this.dispatch("timesChanged");
+  }
+
   allDayChanged() {
     if (this.dateFormat === null) {
       return;

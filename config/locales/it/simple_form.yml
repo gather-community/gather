@@ -229,6 +229,11 @@ it:
         unit: "Cos'è un'unità, ad es. notte o kWh. Fino a %{max} lettere. Un movimento il cui tipo ha un'unità richiede quantità e prezzo unitario. Lascia vuoto per i tipi addebitati come un solo importo." # MT
         manual: "Se questo tipo si può scegliere quando un responsabile fatturazione aggiunge a mano un movimento o un modello." # MT
     options:
+      calendars_rate:
+        charge_per:
+          hour: "Ora" # MT
+          night: "Notte" # MT
+          booking: "Prenotazione" # MT
       messaging_registration:
         entity_type:
           NON_PROFIT: "Ente non profit (esente da imposte, 501(c)(3) o equivalente)" # MT

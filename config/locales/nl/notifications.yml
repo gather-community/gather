@@ -22,6 +22,7 @@ nl:
         community: "Gemeenschap" # MT
         gather: "Gather" # MT
       kinds:
+        calendar_rate_change: "Tariefwijzigingen voor mijn terugkerende reserveringen" # MT
         meal_reminder: "Herinneringen voor maaltijden waarvoor mijn huishouden zich heeft aangemeld" # MT
         meal_role_reminder: "Herinneringen voor mijn maaltijddiensten" # MT
         cook_menu_reminder: "Herinneringen voor de hoofdkok om het menu te plaatsen" # MT

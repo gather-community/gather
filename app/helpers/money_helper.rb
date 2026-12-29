@@ -30,4 +30,11 @@ module MoneyHelper
     # by format_money and `extra` is only digits, so the result is safe.
     base.sub(/(\d)(\D*)\z/) { "#{Regexp.last_match(1)}#{extra}#{Regexp.last_match(2)}" }.html_safe # rubocop:disable Rails/OutputSafety
   end
+
+  # A unit price as a form field shows it: in the locale's style with at least two decimal places ("0,1372"
+  # in French), or what the person typed if the form is being shown again after an error.
+  def unit_price_field_value(amount)
+    return amount if amount.nil? || amount.is_a?(String)
+    number_with_precision(amount, precision: Billing::Transaction.unit_price_decimals(amount), delimiter: "")
+  end
 end

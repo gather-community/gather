@@ -223,6 +223,11 @@ es:
         unit: "Qué es una unidad, p. ej. noche o kWh. Hasta %{max} letras. Un movimiento cuyo tipo tiene unidad requiere cantidad y precio unitario. Déjalo en blanco para los tipos que se cobran como un solo importe." # MT
         manual: "Si este tipo se puede elegir cuando un responsable de facturación añade a mano un movimiento o una plantilla." # MT
     options:
+      calendars_rate:
+        charge_per:
+          hour: "Hora" # MT
+          night: "Noche" # MT
+          booking: "Reserva" # MT
       messaging_registration:
         entity_type:
           NON_PROFIT: "Sin ánimo de lucro (exenta de impuestos, 501(c)(3) o equivalente)" # MT

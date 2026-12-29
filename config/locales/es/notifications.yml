@@ -22,6 +22,7 @@ es:
         community: "Comunidad" # MT
         gather: "Gather" # MT
       kinds:
+        calendar_rate_change: "Cambios de tarifa en mis reservas periódicas" # MT
         meal_reminder: "Recordatorios de las comidas en las que se inscribió mi hogar" # MT
         meal_role_reminder: "Recordatorios de mis turnos en comidas" # MT
         cook_menu_reminder: "Recordatorios al jefe de cocina para publicar el menú" # MT

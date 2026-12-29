@@ -47,4 +47,19 @@ describe Admin::AnnouncementMailer do
       expect(mail.header["List-Unsubscribe"]).to be_nil
     end
   end
+
+  context "for a role updates announcement" do
+    subject(:mail) { described_class.with(recipient: recipient).role_updates(announcement).deliver_now }
+
+    before { announcement.update!(kind: "role_updates") }
+
+    it "says which of the recipient's roles it's for, and is required, so it has no unsubscribe" do
+      body = mail.body.encoded
+      expect(body).to include("because you hold the Admin role for #{recipient.community.name} on Gather.")
+      expect(body).to include("Important updates related to your Gather roles can't be turned off. We " \
+        "make every effort to send them sparingly.")
+      expect(body).to include("Gather notification settings: ")
+      expect(mail.header["List-Unsubscribe"]).to be_nil
+    end
+  end
 end

@@ -21,9 +21,12 @@ describe "notification preferences", js: true do
     expect(page).to have_checked_field("Reminders when a payment is due")
     expect(page).to have_checked_field("Messages and cancellation notices from a meal team", disabled: true)
     expect(page).not_to have_content("Warnings that my community may be deleted")
-    # Announcements from the Gather team, in their own section after Community: everyone gets them, and
-    # only the functionality ones can be turned off.
+    # Announcements from the Gather team, in their own section: everyone gets them, and only the
+    # functionality ones can be turned off. There's no Community section, and role updates are only for
+    # people with a role.
     expect(page).to have_css("h3", text: "Gather")
+    expect(page).not_to have_css("h3", text: "Community")
+    expect(page).not_to have_content("Important updates related to one of your Gather roles")
     expect(page).to have_checked_field("Changes in Gather functionality that might affect you")
     expect(page).to have_checked_field("Updates to privacy policy, terms of use, or other legal matters",
       disabled: true)
@@ -78,9 +81,11 @@ describe "notification preferences", js: true do
   context "as admin" do
     let(:actor) { create(:admin) }
 
-    scenario "shows admin updates as essential" do
+    scenario "shows role updates as essential, linking to the Roles page" do
       visit(notification_preferences_path)
-      expect(page).to have_checked_field("Important updates for Gather Admins", disabled: true)
+      expect(page).to have_checked_field("Important updates related to one of your Gather roles",
+        disabled: true)
+      expect(page).to have_link("roles", href: roles_path)
     end
   end
 end

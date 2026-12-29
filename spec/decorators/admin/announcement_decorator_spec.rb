@@ -35,6 +35,16 @@ describe Admin::AnnouncementDecorator do
     end
   end
 
+  describe "#kind_options" do
+    it "says for each kind whether people can opt out" do
+      expect(build(:admin_announcement, sender: sender).decorate.kind_options).to eq([
+        ["Changes in Gather functionality that might affect you (users can opt out)", "functionality"],
+        ["Updates to privacy policy, terms of use, or other legal matters (users can't opt out)", "legal"],
+        ["Important updates related to one of your Gather roles (users can't opt out)", "role_updates"]
+      ])
+    end
+  end
+
   describe "#footer_preview" do
     it "shows what the email adds for each kind, without changing the announcement" do
       announcement = build(:admin_announcement, sender: sender)

@@ -83,7 +83,7 @@ module Communities
         Communities::InactivityMailer.warning(community, warning_count, last_login_at, []).deliver_now
         return
       end
-      recipient_locale_groups(admins, kind: :admin_updates).each_value do |group|
+      recipient_locale_groups(admins, kind: :role_updates).each_value do |group|
         Communities::InactivityMailer.with(recipient: group)
           .warning(community, warning_count, last_login_at, group).deliver_now
       end

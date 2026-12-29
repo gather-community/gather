@@ -29,6 +29,9 @@ module Admin
   # Kinds, which decide the notification kind the email belongs to:
   # - functionality: changes in how Gather works. People can turn these off.
   # - legal: changes to the privacy policy, terms of use or other legal matters. These can't be turned off.
+  # - role_updates: important matters for people with the chosen roles, e.g. for admins. These can't be
+  #   turned off either. They can't go to all users (admin_announcements_role_updates_roles constraint),
+  #   since the email names the roles the person holds.
   #
   # Statuses:
   # - draft: written and previewed, but not sent.
@@ -54,10 +57,14 @@ module Admin
     DEFAULT_RECIPIENT_ROLES = User::ADMIN_ROLES.map(&:to_s).freeze
 
     # The notification kind (see Notifications::Catalog) and mailer action for each kind of announcement.
-    NOTIFICATION_KINDS = {"functionality" => :gather_functionality, "legal" => :gather_legal}.freeze
+    NOTIFICATION_KINDS = {
+      "functionality" => :gather_functionality,
+      "legal" => :gather_legal,
+      "role_updates" => :role_updates
+    }.freeze
 
     enum :status, {draft: "draft", pending: "pending", sent: "sent", error: "error"}
-    enum :kind, {functionality: "functionality", legal: "legal"}, prefix: true
+    enum :kind, {functionality: "functionality", legal: "legal", role_updates: "role_updates"}, prefix: true
 
     belongs_to :sender, class_name: "User", optional: true
 
@@ -114,9 +121,9 @@ module Admin
       test_mode? ? email_t("test_subject", subject: subject) : subject
     end
 
-    # The email's full text: the body, then email_footer.
-    def email_body
-      [body.rstrip, email_footer].join("\n\n")
+    # The email's full text: the body, then email_footer. See email_footer for `recipient`.
+    def email_body(recipient = nil)
+      [body.rstrip, email_footer(recipient)].join("\n\n")
     end
 
     # What's added below the body in the email: the signature, then after a "-- " line (the usual mark
@@ -124,9 +131,12 @@ module Admin
     # Before it's sent there's no post yet, so it says where the link will go. The mailer layout adds a
     # link to the person's notification settings after this, without a "-- " of its own (see
     # AnnouncementMailer).
-    def email_footer
+    #
+    # For role updates, the why note names the recipient's roles and community. With no recipient (the
+    # form and the preview), it has placeholders for them.
+    def email_footer(recipient = nil)
       link = forum_post_url || email_t("forum_link_placeholder")
-      footnotes = [email_t("forum_link", url: link), email_t("why.#{kind}")].join("\n\n")
+      footnotes = [email_t("forum_link", url: link), why_note(recipient)].join("\n\n")
       "#{signature_line}\n\n-- \n\n#{footnotes}"
     end
 
@@ -143,6 +153,27 @@ module Admin
     end
 
     private
+
+    def why_note(recipient)
+      return email_t("why.#{kind}") unless kind_role_updates?
+      if recipient.nil?
+        return email_t("why.role_updates", roles: email_t("why.roles_placeholder"),
+          community: email_t("why.community_placeholder"))
+      end
+      roles = recipient_roles_held_by(recipient)
+      # Recipients are found by the chosen roles, so this means the wrong person is getting it.
+      raise ArgumentError, "User #{recipient.id} has none of announcement #{id}'s roles" if roles.empty?
+      names = roles.map { |role| I18n.t("roles.#{role}", locale: :en) }.to_sentence(locale: :en)
+      email_t("why.role_updates", roles: email_t("why.roles", count: roles.size, roles: names),
+        community: recipient.community.name)
+    end
+
+    # The chosen roles the user has, in User::ROLES order. In test mode the sender gets it whatever
+    # roles were chosen, so it's every role they have.
+    def recipient_roles_held_by(user)
+      chosen = test_mode? ? User::ROLES : recipient_roles.map(&:to_sym)
+      User::ROLES.select { |role| chosen.include?(role) && user.global_role?(role) }
+    end
 
     def signature_line
       email_t("signature", name: signature)

@@ -6,7 +6,7 @@
 #
 #  id           :bigint           not null, primary key
 #  cluster_id   :bigint           not null
-#  code         :string(16)       not null
+#  built_in_type_id :string(16)
 #  community_id :bigint           not null
 #  created_at   :datetime         not null
 #  description  :string(255)      not null
@@ -43,7 +43,7 @@ describe Billing::Template do
     let!(:household1) { create(:household) }
     let!(:household2) { create(:household) }
     let!(:household3) { create(:household) }
-    let(:template) { create(:billing_template, description: "Foo", code: "othchg", value: 2.55) }
+    let(:template) { create(:billing_template, description: "Foo", built_in_type_id: "othchg", value: 2.55) }
 
     before do
       allow(template).to receive(:households).and_return([household1, household2])
@@ -94,6 +94,14 @@ describe Billing::Template do
         template.destroy
         expect { member_type }.not_to raise_error
       end
+    end
+  end
+
+  describe "validation" do
+    it "rejects a type that's priced per unit" do
+      template = build(:billing_template, built_in_type_id: "meal")
+      expect(template).not_to be_valid
+      expect(template.errors.details[:type_key]).to include(error: :has_unit)
     end
   end
 end

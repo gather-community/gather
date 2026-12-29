@@ -83,6 +83,9 @@ it:
 
   errors:
     messages:
+      too_many_decimals:
+        one: "può avere al massimo %{count} cifra decimale" # MT
+        other: "può avere al massimo %{count} cifre decimali" # MT
       invalid_yaml: "YAML non valido" # MT
       invalid_custom_field_spec: "Questa specifica non è valida. Contatta l'assistenza di Gather per un aiuto." # MT
       no_semicolons: "Il punto e virgola non è ammesso" # MT
@@ -157,6 +160,9 @@ it:
       destroy: "Vuoi davvero eliminare il periodo «%{name}»? L'azione non può essere annullata." # MT
     work/shift:
       unsignup: "Vuoi davvero togliere il tuo nome da questo incarico?" # MT
+    billing/transaction_type:
+      destroy: "Vuoi davvero eliminare il tipo di movimento «%{label}»? L'azione non si può annullare." # MT
+      deactivate: "Vuoi davvero disattivare il tipo di movimento «%{label}»? Non sarà più proposto per nuovi movimenti o modelli." # MT
 
   activatables:
     community:
@@ -189,6 +195,10 @@ it:
       three: "riattivarlo" # MT
     meals/type:
       one_html: "Questo tipo è stato contrassegnato come non attivo il %{time}." # MT
+      two_html: "Puoi %{link}." # MT
+      three: "riattivarlo" # MT
+    billing/transaction_type:
+      one_html: "Questo tipo è stato segnato come inattivo il %{time}." # MT
       two_html: "Puoi %{link}." # MT
       three: "riattivarlo" # MT
 
@@ -276,6 +286,11 @@ it:
     work/period:
       success:
         destroy: "Periodo eliminato." # MT
+    billing/transaction_type:
+      success:
+        activate: "Tipo di movimento attivato." # MT
+        deactivate: "Tipo di movimento disattivato." # MT
+        destroy: "Tipo di movimento eliminato." # MT
 
   cocoon:
     add_links:
@@ -376,6 +391,8 @@ it:
         account_id: "ID conto" # MT
         statement_id: "ID estratto conto" # MT
         meal_id: "ID pasto" # MT
+        type_label: "Nome del tipo" # MT
+        unit: "Unità" # MT
       meals/meal:
         served_at: "Data/ora" # MT
         calendars: "Luoghi" # MT

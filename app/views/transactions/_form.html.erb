@@ -1,8 +1,8 @@
-<%= gather_form_for([account, transaction], url: account_transactions_path(account)) do |f| %>
+<%= gather_form_for(@form, url: account_transactions_path(account)) do |f| %>
   <%= hidden_field_tag :account_id, account.id %>
   <%= f.input(:household_name) { transaction.household_name } %>
   <%= f.input :incurred_on, as: :date_picker %>
-  <%= render("core_fields", f: f) %>
+  <%= render("core_fields", f: f, transactable: transaction, community: account.community, allow_unit: true) %>
 
   <%= form_actions do %>
     <%= link_to(t(".cancel"), accounts_path, class: "btn btn-default") %>

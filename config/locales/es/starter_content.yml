@@ -69,3 +69,7 @@ es:
       name: "Toda la comunidad" # MT
       description: "Grupo general con todos los miembros de pleno derecho de la comunidad." # MT
     allergens: "Lácteos, Mariscos, Soja, Frutos secos" # MT
+    transaction_types:
+      dues:
+        code: "cuota" # MT
+        label: "Cuotas de socio" # MT

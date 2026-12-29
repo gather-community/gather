@@ -118,7 +118,7 @@ it:
       billing_transaction:
         incurred_on: "Questa data comparirà come data del movimento negli estratti conto. Con il movimento verrà salvata anche la data di oggi." # MT
         description: "La descrizione verrà mostrata all'utente nell'estratto conto. Una descrizione dettagliata può aiutare a risolvere eventuali discrepanze in futuro." # MT
-        code_html: "<i class='fa fa-arrow-up'></i> Aumenta l'importo dovuto dall'utente &nbsp;&nbsp;&nbsp; <i class='fa fa-arrow-down'></i> Diminuisce l'importo dovuto dall'utente" # MT
+        type_key: "Gli addebiti aumentano quanto deve il nucleo. Gli accrediti lo riducono." # MT
         value: "L'importo deve essere positivo. Il tipo di movimento (sopra) determina se l'importo aumenta o diminuisce il conto." # MT
       billing_template:
         member_type_ids: "Seleziona i tipi di membro a cui si applica questo modello." # MT
@@ -223,6 +223,11 @@ it:
         workers_per_round: "Quante persone devono scegliere gli incarichi in ogni turno di scelta? Più persone significano una scelta più caotica. Meno persone significano più turni, quindi l'evento di scelta dura di più." # MT
         round_duration: "Quanto deve durare ogni turno di scelta? Il tempo deve bastare perché una persona media possa scegliere con calma." # MT
         job_copy_source_id: "Se vuoi, scegli un periodo da cui copiare gli incarichi quando crei il periodo. Gli incarichi dei pasti non verranno copiati e vanno invece sincronizzati (vedi sotto)." # MT
+      billing_transaction_type:
+        code: "Compare nelle esportazioni CSV. Fino a %{max} lettere minuscole e numeri, ad es. cameraospiti." # MT
+        label: "Compare negli estratti conto e negli elenchi. Fino a %{max} caratteri." # MT
+        unit: "Cos'è un'unità, ad es. notte o kWh. Fino a %{max} lettere. Un movimento il cui tipo ha un'unità richiede quantità e prezzo unitario. Lascia vuoto per i tipi addebitati come un solo importo." # MT
+        manual: "Se questo tipo si può scegliere quando un responsabile fatturazione aggiunge a mano un movimento o un modello." # MT
     options:
       messaging_registration:
         entity_type:
@@ -427,6 +432,10 @@ it:
           all: "Passati e futuri" # MT
           curftr: "Attuali e futuri" # MT
           past: "Solo passati" # MT
+      billing_transaction_type:
+        effect:
+          increase: "Addebito (aumenta quanto deve il nucleo)" # MT
+          decrease: "Accredito (riduce quanto deve il nucleo)" # MT
 
     prompts:
       user:

@@ -1,6 +1,13 @@
 # frozen_string_literal: true
 
 module AccountsHelper
+  # A quantity with no trailing zeros, in the locale's style: "2", "1.5", "1,5" in French.
+  def format_quantity(quantity)
+    return if quantity.nil?
+    number_with_precision(quantity, precision: Billing::Transaction::QUANTITY_DECIMALS,
+      strip_insignificant_zeros: true)
+  end
+
   def statement_amount(statement)
     return t("accounts.not_applicable") if statement.nil?
     link_to(currency_with_cr(statement.total_due), statement_path(statement))

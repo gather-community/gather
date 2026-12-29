@@ -11,6 +11,7 @@ NOT_SEARCHABLE_MODELS = [
   "Billing::Statement",
   "Billing::Template",
   "Billing::TemplateMemberType",
+  "Billing::TransactionType",
   "Calendars::EventOverride",
   "Calendars::Eventlet",
   "Calendars::EventletOverride",

@@ -64,4 +64,34 @@ describe MoneyHelper do
       expect(format(1, :en)).to be_html_safe
     end
   end
+
+  describe "#format_unit_price" do
+    let(:community) { create(:community, country_code: "CA") }
+
+    before do
+      cmty = community
+      helper.define_singleton_method(:current_community) { cmty }
+    end
+
+    def unit_price(amount, locale)
+      I18n.with_locale(locale) { helper.format_unit_price(amount.nil? ? nil : BigDecimal(amount)) }
+    end
+
+    it "keeps places beyond cents, wherever the locale puts the symbol" do
+      expect(unit_price("0.1372", :en)).to eq("$0.1372")
+      expect(unit_price("0.137", :en)).to eq("$0.137")
+      expect(unit_price("1234.5678", :fr)).to eq("1 234,5678 $")
+    end
+
+    it "shows prices with no more than cents as format_money does" do
+      expect(unit_price("15", :en)).to eq("$15.00")
+      expect(unit_price("0.5", :en)).to eq("$0.50")
+      expect(unit_price("15.1000", :fr)).to eq("15,10 $")
+    end
+
+    it "returns nil for nil and an HTML-safe string otherwise" do
+      expect(unit_price(nil, :en)).to be_nil
+      expect(unit_price("0.1372", :en)).to be_html_safe
+    end
+  end
 end

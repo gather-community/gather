@@ -69,3 +69,7 @@ it:
       name: "Tutta la comunità" # MT
       description: "Gruppo generale con tutti i membri effettivi della comunità." # MT
     allergens: "Latticini, Crostacei, Soia, Frutta a guscio" # MT
+    transaction_types:
+      dues:
+        code: "quota" # MT
+        label: "Quote associative" # MT

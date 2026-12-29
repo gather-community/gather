@@ -6,10 +6,11 @@
 #
 #  id           :bigint           not null, primary key
 #  cluster_id   :bigint           not null
-#  code         :string(16)       not null
+#  built_in_type_id :string(16)
 #  community_id :bigint           not null
 #  created_at   :datetime         not null
 #  description  :string(255)      not null
+#  type_id      :bigint
 #  updated_at   :datetime         not null
 #  value        :decimal(10, 2)   not null
 #
@@ -28,7 +29,10 @@ module Billing
     scope :in_community, ->(c) { where(community: c) }
     scope :by_description, -> { alpha_order(:description) }
 
-    normalize_attributes :code, :description
+    normalize_attributes :description
+
+    # Templates hold a single amount, so they can't use a type that's priced per unit.
+    validate :type_has_no_unit
 
     def households
       member_types.map(&:households).flatten.uniq.sort_by(&:name)
@@ -39,11 +43,21 @@ module Billing
         account = Billing::AccountManager.instance.account_for(household_id: household.id,
                                                                community_id: community.id)
         Billing::Transaction.create!(account: account,
-                                     code: code,
+                                     type: type,
                                      value: value,
                                      description: description,
                                      incurred_on: Time.zone.today)
       end
+    end
+
+    private
+
+    def transactable_community_id
+      community_id
+    end
+
+    def type_has_no_unit
+      errors.add(:type_key, :has_unit) if type&.unit?
     end
   end
 end

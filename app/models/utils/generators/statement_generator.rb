@@ -9,6 +9,18 @@ module Utils
         self.community = community
       end
 
+      # Membership Dues isn't built in, since not every community charges dues, but most do, so every
+      # community starts with it.
+      def generate_seed_data
+        Billing::TransactionType.create!(
+          community: community,
+          code: I18n.t("starter_content.transaction_types.dues.code"),
+          label: I18n.t("starter_content.transaction_types.dues.label"),
+          effect: :increase,
+          manual: true
+        )
+      end
+
       def generate_samples
         make_statements
         pay_bills
@@ -27,7 +39,7 @@ module Utils
           Timecop.freeze(rand(20).days) do
             acct.transactions.create!(
               value: acct.balance_due,
-              code: "payment",
+              built_in_type_id: "payment",
               incurred_on: Time.zone.today,
               description: I18n.t("sample_data.payment_description", number: rand(10_000)),
               created_at: community.created_at,

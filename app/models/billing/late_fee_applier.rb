@@ -26,7 +26,7 @@ module Billing
       late_accounts.each do |account|
         account.transactions.create!(
           incurred_on: Time.zone.today,
-          code: "late",
+          built_in_type_id: "late",
           description: description,
           value: amount_for(account.balance_due)
         )

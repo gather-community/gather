@@ -6,7 +6,9 @@ describe Billing::TransactionSearchSerializer do
   let(:community) { Defaults.community }
   let(:household) { create(:household, community: community) }
   let(:account) { household.accounts[0] }
-  let(:transaction) { create(:transaction, account: account, description: "Monthly dues", code: "dues") }
+  let(:transaction) do
+    create(:transaction, account: account, description: "Monthly dues", built_in_type_id: "othchg")
+  end
 
   subject(:data) { described_class.new(transaction).as_json }
 

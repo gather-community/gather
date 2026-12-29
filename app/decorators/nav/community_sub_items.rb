@@ -215,6 +215,12 @@ module Nav
           path: h.billing_templates_path,
           permitted: h.policy(sample_account).index?,
           icon: "copy"
+        }, {
+          name: :transaction_types,
+          parents: :billing,
+          path: h.billing_transaction_types_path,
+          permitted: h.policy(Billing::TransactionType.new(community: community)).index?,
+          icon: "tags"
         }
       ]
     end

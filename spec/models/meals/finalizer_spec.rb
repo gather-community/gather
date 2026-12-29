@@ -35,7 +35,7 @@ describe Meals::Finalizer do
       finalizer.finalize!
       expect(txns_by_household.size).to eq(3)
       expect(txns_by_household[households[0].id]).to have_attributes(
-        code: "meal",
+        built_in_type_id: "meal",
         description: "#{meal.title}: Adult",
         incurred_on: meal.served_at.to_date,
         quantity: 2,
@@ -43,7 +43,7 @@ describe Meals::Finalizer do
         statementable: meal
       )
       expect(txns_by_household[households[1].id]).to have_attributes(
-        code: "meal",
+        built_in_type_id: "meal",
         description: "#{meal.title}: Teen",
         incurred_on: meal.served_at.to_date,
         quantity: 1,
@@ -51,7 +51,7 @@ describe Meals::Finalizer do
         statementable: meal
       )
       expect(txns_by_household[reimbursee.household_id]).to have_attributes(
-        code: "reimb",
+        built_in_type_id: "reimb",
         description: "#{meal.title}: Grocery Reimbursement",
         incurred_on: meal.served_at.to_date,
         value: 25.34,

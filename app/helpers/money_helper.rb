@@ -13,4 +13,21 @@ module MoneyHelper
     raise ArgumentError, "format_money needs a current_community or an explicit currency" if currency.nil?
     ERB::Util.html_escape(Money.from_amount(amount, currency).format(sign_before_symbol: true))
   end
+
+  # Formats a unit price, which can have more decimal places than the currency (an electricity rate of
+  # $0.1372), without rounding them away: "$0.1372" in English, "0,1372 $" in French. A price with no more
+  # places than the currency's shows as format_money shows it.
+  def format_unit_price(amount, currency: nil)
+    return if amount.nil?
+    currency = Money::Currency.wrap(currency || current_community&.currency)
+    places = Billing::Transaction.unit_price_decimals(amount)
+    if currency.nil? || currency.decimal_places.zero? || places <= currency.decimal_places
+      return format_money(amount, currency: currency)
+    end
+    extra = format("%.#{places}f", amount.abs.to_d.frac)[(2 + currency.decimal_places)..]
+    base = format_money(amount.to_d.truncate(currency.decimal_places), currency: currency).to_str
+    # The extra digits go right after the last digit, wherever the locale puts the symbol. `base` was escaped
+    # by format_money and `extra` is only digits, so the result is safe.
+    base.sub(/(\d)(\D*)\z/) { "#{Regexp.last_match(1)}#{extra}#{Regexp.last_match(2)}" }.html_safe # rubocop:disable Rails/OutputSafety
+  end
 end

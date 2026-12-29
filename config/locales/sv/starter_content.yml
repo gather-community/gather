@@ -69,3 +69,7 @@ sv:
       name: "Hela gemenskapen" # MT
       description: "Allmän grupp med alla fullvärdiga medlemmar i gemenskapen." # MT
     allergens: "Mejeriprodukter, Skaldjur, Soja, Nötter" # MT
+    transaction_types:
+      dues:
+        code: "avgift" # MT
+        label: "Medlemsavgift" # MT

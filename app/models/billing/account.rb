@@ -99,11 +99,15 @@ module Billing
     end
 
     def recalculate!
-      increase_codes = Billing::Transaction::TYPES.select { |t| t.effect == :increase }.map(&:code)
-      increase_codes = increase_codes.map { |c| "'#{c}'" }.join(",")
-      new_amounts = Billing::Transaction.select("
-        SUM(CASE WHEN code IN (#{increase_codes}) THEN value ELSE 0 END) AS new_charges,
-        SUM(CASE WHEN code NOT IN (#{increase_codes}) THEN value ELSE 0 END) AS new_credits")
+      # A transaction is a charge if its built-in type or its custom type increases the balance.
+      increase = Billing::Transaction.sanitize_sql_array([
+        "(transactions.built_in_type_id IN (?) OR billing_transaction_types.effect = 'increase')",
+        Billing::BuiltInTransactionType.increase_codes
+      ])
+      new_amounts = Billing::Transaction
+        .left_joins(:custom_type)
+        .select("SUM(CASE WHEN #{increase} THEN value ELSE 0 END) AS new_charges,
+          SUM(CASE WHEN #{increase} THEN 0 ELSE value END) AS new_credits")
         .where(account_id: id)
         .where(statement_id: nil).to_a.first
 

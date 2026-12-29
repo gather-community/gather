@@ -1,0 +1,25 @@
+<% content_for(:title, t(".title")) %>
+<% content_for(:action_links) do %>
+  <% if policy(sample_transaction_type).create? %>
+    <%= link_to(icon_tag("plus") << " " << t(".create"), new_billing_transaction_type_path,
+          class: "btn btn-primary") %>
+  <% end %>
+<% end %>
+
+<p class="subtitle">
+  <%= icon_tag("info-circle") %>
+  <%= t(".intro") %>
+</p>
+
+<h2><%= t(".custom_heading") %></h2>
+<% if transaction_types.empty? %>
+  <div class="center-notice">
+    <%= t(".none_found") %>
+  </div>
+<% else %>
+  <%= render("table", types: transaction_types, link: true) %>
+<% end %>
+
+<h2><%= t(".built_in_heading") %></h2>
+<p class="hint"><%= t(".built_in_hint") %></p>
+<%= render("table", types: @built_in_types, link: false) %>

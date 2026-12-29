@@ -1,0 +1,29 @@
+<%# locals: types (custom TransactionTypes, decorated, or BuiltInTransactionTypes), link (whether labels link to edit) %>
+<table class="index part-width transaction-types">
+  <thead>
+    <tr>
+      <th><%= t(".label") %></th>
+      <th><%= t(".code") %></th>
+      <th><%= t(".effect") %></th>
+      <th><%= t(".unit") %></th>
+      <th><%= t(".manual") %></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% types.each do |type| %>
+      <tr class="<%= type.active? ? "" : "inactive" %>">
+        <td class="name">
+          <% if link %>
+            <%= link_to(type.label_with_suffix, edit_billing_transaction_type_path(type)) %>
+          <% else %>
+            <%= type.label %>
+          <% end %>
+        </td>
+        <td class="code"><%= type.display_code %></td>
+        <td class="effect"><%= t("billing.transaction_types.effects.#{type.effect}") %></td>
+        <td class="unit"><%= type.unit %></td>
+        <td class="manual"><%= icon_tag("check") if type.manual %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

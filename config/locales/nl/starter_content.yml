@@ -69,3 +69,7 @@ nl:
       name: "Hele gemeenschap" # MT
       description: "Algemene groep met alle volwaardige leden van de gemeenschap." # MT
     allergens: "Zuivel, Schaaldieren, Soja, Noten" # MT
+    transaction_types:
+      dues:
+        code: "contributie" # MT
+        label: "Contributie" # MT

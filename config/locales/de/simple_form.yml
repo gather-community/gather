@@ -112,7 +112,7 @@ de:
       billing_transaction:
         incurred_on: "Dieses Datum erscheint auf den Kontoauszügen als Buchungsdatum. Das heutige Datum wird ebenfalls mit der Buchung gespeichert." # MT
         description: "Die Beschreibung erscheint auf dem Kontoauszug. Eine genaue Beschreibung hilft, spätere Unstimmigkeiten zu klären." # MT
-        code_html: "<i class='fa fa-arrow-up'></i> Erhöht den geschuldeten Betrag &nbsp;&nbsp;&nbsp; <i class='fa fa-arrow-down'></i> Verringert den geschuldeten Betrag" # MT
+        type_key: "Belastungen erhöhen, was der Haushalt schuldet. Gutschriften verringern es." # MT
         value: "Der Betrag muss positiv sein. Die Buchungsart (oben) bestimmt, ob der Betrag das Konto erhöht oder verringert." # MT
       billing_template:
         member_type_ids: "Wähle die Mitgliedsart(en), für die diese Vorlage gilt." # MT
@@ -217,6 +217,11 @@ de:
         workers_per_round: "Wie viele Personen sollen pro Runde wählen? Mehr Personen bedeuten eine hektischere Wahl. Weniger Personen bedeuten mehr Runden, die Aufgabenwahl dauert also länger." # MT
         round_duration: "Wie lange soll jede Runde dauern? Die Zeit sollte gerade reichen, damit eine durchschnittliche Person in Ruhe wählen kann." # MT
         job_copy_source_id: "Wähle bei Bedarf einen Zeitraum, aus dem beim Anlegen Aufgaben kopiert werden. Mahlzeit-Aufgaben werden nicht kopiert, sondern abgeglichen (siehe unten)." # MT
+      billing_transaction_type:
+        code: "Erscheint in CSV-Exporten. Bis zu %{max} Kleinbuchstaben und Ziffern, z. B. gaestezimmer." # MT
+        label: "Erscheint auf Kontoauszügen und in Listen. Bis zu %{max} Zeichen." # MT
+        unit: "Was eine Einheit ist, z. B. Nacht oder kWh. Bis zu %{max} Buchstaben. Eine Buchung, deren Art eine Einheit hat, braucht eine Menge und einen Stückpreis. Leer lassen für Arten, die als ein Betrag berechnet werden." # MT
+        manual: "Ob diese Art gewählt werden kann, wenn jemand aus der Abrechnung eine Buchung oder Vorlage manuell hinzufügt." # MT
     options:
       messaging_registration:
         entity_type:
@@ -421,6 +426,10 @@ de:
           all: "Vergangene und künftige" # MT
           curftr: "Aktuelle und künftige" # MT
           past: "Nur vergangene" # MT
+      billing_transaction_type:
+        effect:
+          increase: "Belastung (erhöht, was der Haushalt schuldet)" # MT
+          decrease: "Gutschrift (verringert, was der Haushalt schuldet)" # MT
 
     prompts:
       user:

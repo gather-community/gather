@@ -62,3 +62,7 @@ en:
       description: "General group containing all full users in the community."
     # The meals settings' allergen list, a comma-separated list that admins can edit.
     allergens: "Dairy, Shellfish, Soy, Nuts"
+    transaction_types:
+      dues:
+        code: "dues"
+        label: "Membership Dues"

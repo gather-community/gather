@@ -38,6 +38,8 @@
 
   <h3 class="form-section-header"><%= t(".final_steps") %></h3>
 
+  <%= f.input :referral_source, maxlength: Communities::Signup::REFERRAL_SOURCE_MAX_LENGTH %>
+
   <%= f.input :hcaptcha_verified, label: t(".verification"), required: true do %>
     <%= hcaptcha_tags %>
   <% end %>

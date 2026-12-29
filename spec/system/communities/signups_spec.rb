@@ -30,6 +30,7 @@ describe "community signups", js: true do
       select("United States", from: "Country")
       select("Eastern Time (US & Canada)", from: "Time Zone")
       fill_in("About Your Community", with: "We are a cohousing community. https://sunrise.example.com")
+      fill_in("How did you hear about Gather?", with: "A friend at Riverside Commons")
 
       emails = email_sent_by do
         click_button("Submit Application")
@@ -38,6 +39,7 @@ describe "community signups", js: true do
 
       expect(page).to have_content("alice@example.com")
       expect(Communities::Signup.last.community_name).to eq("Sunrise Cohousing")
+      expect(Communities::Signup.last.referral_source).to eq("A friend at Riverside Commons")
     end
 
     scenario "shows validation errors for missing fields" do
@@ -159,6 +161,13 @@ describe "community signups", js: true do
         expect(community).to be_present
         expect(community.slug).to eq(signup.slug)
       end
+    end
+
+    scenario "shows how the applicant heard about Gather" do
+      signup.update!(referral_source: "A friend at Riverside Commons")
+      visit(review_admin_signup_path(signup))
+      expect(page).to have_content("How They Heard About Us")
+      expect(page).to have_content("A friend at Riverside Commons")
     end
 
     scenario "deny application" do

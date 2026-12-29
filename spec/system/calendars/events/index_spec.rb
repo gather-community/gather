@@ -344,6 +344,23 @@ describe "event calendar", js: true do
       expect_active_gridcell(".fc-agendaWeek-view .fc-day[data-date][tabindex='0']")
     end
 
+    # A person's key press has a pause between keydown and the keypress/keyup that clicks the
+    # button. Focus used to move into the grid on keydown, so the rest of the key press went to
+    # the grid and the view never changed.
+    scenario "view buttons work when the key press is slow" do
+      visit(calendar_events_path(calendar))
+      expect(page).to have_css(".fc-agendaWeek-view .fc-time-grid")
+      wait_for_calendar_events
+
+      press_key_slowly(".fc-agendaDay-button", :enter)
+      expect(page).to have_css(".fc-agendaDay-view .fc-time-grid")
+      expect_active_gridcell(".fc-agendaDay-view .fc-day[data-date][tabindex='0']")
+
+      press_key_slowly(".fc-month-button", :space)
+      expect(page).to have_css(".fc-month-view .fc-bg .fc-day[data-date]")
+      expect_active_gridcell(".fc-month-view .fc-day[data-date][tabindex='0']")
+    end
+
     scenario "tab reviews current week events from an empty all-day cell",
       browser_timezone: true do
       date = Date.new(2026, 9, 1)
@@ -1159,6 +1176,24 @@ describe "event calendar", js: true do
 
   def expect_active_gridcell(selector)
     expect(page).to have_css("#{selector}:focus")
+  end
+
+  # Presses Enter or Space on the element with a pause before the event that activates it
+  # (keypress for Enter, keyup for Space), as a person's key press has. send_keys sends the
+  # events back to back.
+  def press_key_slowly(selector, key)
+    find(selector).execute_script("this.focus()")
+    expect(page).to have_css("#{selector}:focus")
+    props, steps = {
+      enter: [{key: "Enter", code: "Enter", windowsVirtualKeyCode: 13},
+        [{type: "rawKeyDown"}, :pause, {type: "char", text: "\r"}, {type: "keyUp"}]],
+      space: [{key: " ", code: "Space", windowsVirtualKeyCode: 32},
+        [{type: "keyDown", text: " "}, :pause, {type: "keyUp"}]]
+    }.fetch(key)
+    steps.each do |step|
+      next sleep(0.05) if step == :pause
+      page.driver.browser.execute_cdp("Input.dispatchKeyEvent", **props, **step)
+    end
   end
 
   def expect_sidebar_calendar_list_landmark

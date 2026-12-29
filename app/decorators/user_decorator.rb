@@ -175,7 +175,7 @@ class UserDecorator < ApplicationDecorator
   private
 
   def gdrive_set_up?
-    community.gdrive_config.present? && FeatureFlag.lookup("gdrive").on?(h.current_user)
+    community.gdrive_config.present?
   end
 
   # POSTs straight to Google sign-in on the apex domain, like the landing page's button. The params go in

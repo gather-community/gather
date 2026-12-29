@@ -92,10 +92,11 @@ module Notifications
         mailer_actions: %w[Admin::AnnouncementMailer#role_updates Communities::InactivityMailer#warning
           Messaging::RegistrationMailer#approved Messaging::RegistrationMailer#failed],
         audience: ->(user) { User::ROLES.any? { |role| user.global_role?(role) } }),
+      # Requests only go out during a community's Drive migration, so only list it in those communities.
       Kind.new(key: :gdrive_migration_request, type: :required, section: :gather,
         include_inactive: :always,
         mailer_actions: %w[GDrive::Migration::Mailer#migration_request],
-        audience: ->(user) { FeatureFlag.lookup("gdrive").on?(user) }),
+        audience: ->(user) { user.community.gdrive_migration_operation.present? }),
 
       Kind.new(key: :community_signup, type: :internal,
         mailer_actions: %w[Communities::SignupMailer#notify_approvers

@@ -61,4 +61,16 @@ describe Notifications::Catalog do
       expect(kind.visible_to?(create(:biller))).to be(true)
     end
   end
+
+  describe "Drive migration requests" do
+    let(:kind) { described_class.find(:gdrive_migration_request) }
+    let(:migrating) { create(:community) }
+
+    it "are required and shown only in communities with a Drive migration" do
+      create(:gdrive_migration_operation, community: migrating)
+      expect(kind).to be_required
+      expect(kind.visible_to?(create(:user, community: migrating))).to be(true)
+      expect(kind.visible_to?(create(:user))).to be(false)
+    end
+  end
 end

@@ -460,7 +460,6 @@ describe "user form", js: true, perform_jobs: true do
       context "with Google Drive set up" do
         before do
           create(:gdrive_config, community: google_user.community)
-          create(:feature_flag, name: "gdrive", status: true)
         end
 
         scenario "mentions Google Drive" do

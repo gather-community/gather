@@ -565,10 +565,11 @@ Write PR descriptions for a reviewer who knows Gather but hasn't followed this w
 3. **What was wrong:** one heading per problem. For each, what the user saw, using the running example, and the cause.
 4. **What happens now:** the new behavior, grouped by what the user does (each choice, each flow), not by file. Say why each rule is the way it is.
 5. **How it works:** one subsection per significant piece (new class, callback, form change, JS). Explain the reasoning for anything a reviewer should look at closely: why it lives where it does, why it raises, ordering constraints, alternatives considered.
-6. **Tests:** grouped by spec file, in plain language. Note any test you confirmed fails without the fix (by temporarily removing the fix).
-7. **Screenshots** (for UI changes): see [Screenshotting UI Changes](#screenshotting-ui-changes).
-8. **Not in this PR:** related work deliberately left out, and where it's planned.
-9. **Privacy Policy / Terms of Use:** the flag described in [Flagging Privacy Policy and Terms of Use Impact](#flagging-privacy-policy-and-terms-of-use-impact), or "No impact" with a one-line reason.
+6. **Migrations** (required whenever the PR adds a migration, however small): one entry per migration saying what it does to the schema and data (tables, columns, indexes, constraints, backfills) and why it's safe to run in production. Cover what applies: whether existing rows can violate a new constraint or `null: false`, how long it locks a large table, whether it can be rolled back (and what a rollback loses), and whether code from the previous deploy still works against the new schema while the deploy is in progress.
+7. **Tests:** grouped by spec file, in plain language. Note any test you confirmed fails without the fix (by temporarily removing the fix).
+8. **Screenshots** (for UI changes): see [Screenshotting UI Changes](#screenshotting-ui-changes).
+9. **Not in this PR:** related work deliberately left out, and where it's planned.
+10. **Privacy Policy / Terms of Use:** the flag described in [Flagging Privacy Policy and Terms of Use Impact](#flagging-privacy-policy-and-terms-of-use-impact), or "No impact" with a one-line reason.
 
 Link files with repo-relative markdown links. End with the attribution line. Dependabot batch PRs keep their own required content (see [Handling Dependabot Batches](#handling-dependabot-batches)), written in the same plain style.
 

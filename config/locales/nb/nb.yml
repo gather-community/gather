@@ -158,6 +158,8 @@ nb:
       destroy: "Er du sikker på at du vil slette oppgaven «%{title}»? Dette kan ikke angres." # MT
     work/period:
       destroy: "Er du sikker på at du vil slette perioden «%{name}»? Dette kan ikke angres." # MT
+      destroy_with_jobs: "Er du sikker på at du vil slette perioden «%{name}»? Alle oppgavene, vaktene og påmeldingene i den blir også slettet (oppgaver: %{job_count}, påmeldinger: %{assignment_count}). Dette kan ikke angres." # MT
+      destroy_archived_with_jobs: "Er du sikker på at du vil slette perioden «%{name}»? Den er arkivert, så den viser hvem som gjorde hvilke oppgaver. Sletting fjerner denne oversikten: alle oppgavene, vaktene og påmeldingene i den (oppgaver: %{job_count}, påmeldinger: %{assignment_count}). Dette kan ikke angres." # MT
     work/shift:
       unsignup: "Er du sikker på at du vil fjerne navnet ditt fra denne oppgaven?" # MT
     billing/transaction_type:

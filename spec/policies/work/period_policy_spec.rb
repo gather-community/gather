@@ -20,6 +20,13 @@ describe Work::PeriodPolicy do
       it_behaves_like "permits admins or special role but not regular users", :work_coordinator
     end
 
+    permissions :destroy? do
+      context "when the period has jobs" do
+        before { create(:work_job, period: period) }
+        it_behaves_like "permits admins or special role but not regular users", :work_coordinator
+      end
+    end
+
     permissions :report_wrapper? do
       it_behaves_like "permits users in community only"
     end

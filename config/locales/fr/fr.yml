@@ -154,6 +154,8 @@ fr:
       destroy: "Voulez-vous vraiment supprimer la tâche « %{title} » ? Cette action est irréversible." # MT
     work/period:
       destroy: "Voulez-vous vraiment supprimer la période « %{name} » ? Cette action est irréversible." # MT
+      destroy_with_jobs: "Voulez-vous vraiment supprimer la période « %{name} » ? Toutes ses tâches, tous ses créneaux et toutes les inscriptions seront aussi supprimés (tâches : %{job_count}, inscriptions : %{assignment_count}). Cette action est irréversible." # MT
+      destroy_archived_with_jobs: "Voulez-vous vraiment supprimer la période « %{name} » ? Elle est archivée et garde donc la trace de qui a fait quelles tâches. La supprimer efface cette trace : toutes ses tâches, tous ses créneaux et toutes les inscriptions (tâches : %{job_count}, inscriptions : %{assignment_count}). Cette action est irréversible." # MT
     work/shift:
       unsignup: "Voulez-vous vraiment retirer votre nom de cette tâche ?" # MT
     billing/transaction_type:

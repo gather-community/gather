@@ -38,8 +38,10 @@ module Work
       index?
     end
 
+    # A period can be deleted even if it has jobs, which are deleted with it. The confirmation
+    # says how many jobs and signups will go too.
     def destroy?
-      index? && !period.jobs?
+      index?
     end
 
     def review_notices?

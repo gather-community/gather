@@ -137,6 +137,19 @@ describe "periods", js: true do
     expect(page).to have_content("deleted successfully")
   end
 
+  scenario "destroy archived period with jobs warns that it erases the record" do
+    create(:work_job, period: period1, title: "Old Job")
+    visit(edit_work_period_path(period1))
+    click_on("Delete")
+    with_top_level_scope do
+      expect(page).to have_css(modal_selector, text: "It's archived, so it holds the record")
+      expect(page).to have_css(modal_selector, text: "(jobs: 1, signups: 0)")
+    end
+    click_modal_button("Delete")
+    expect(page).to have_content("deleted successfully")
+    expect(Work::Period.where(id: period1.id)).to be_empty
+  end
+
   context "with period with shares and jobs" do
     let!(:users) { create_list(:user, 5) }
     let!(:period4) do
@@ -148,6 +161,25 @@ describe "periods", js: true do
     let!(:job) do
       create(:work_job, period: period4, title: "Frungler", time_type: "date_only", hours: 2,
         shift_starts: ["2020-02-03"], shift_ends: ["2020-02-03"])
+    end
+
+    scenario "destroy deletes its jobs and signups too" do
+      create(:work_assignment, shift: job.shifts.first, user: users[0])
+      create(:work_assignment, shift: job.shifts.first, user: users[1])
+
+      visit(work_periods_path)
+      click_on("Charlie")
+      click_on("Edit")
+      click_on("Delete")
+      with_top_level_scope do
+        expect(page).to have_css(modal_selector, text: "(jobs: 1, signups: 2)")
+        expect(page).not_to have_css(modal_selector, text: "archived")
+      end
+      click_modal_button("Delete")
+      expect(page).to have_content("deleted successfully")
+      expect(page).not_to have_content("Charlie")
+      expect(Work::Job.where(id: job.id)).to be_empty
+      expect(Work::Assignment.where(shift_id: job.shift_ids)).to be_empty
     end
 
     scenario "clone" do

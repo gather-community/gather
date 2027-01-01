@@ -15,8 +15,10 @@ describe "accounts", js: true do
     let!(:account3) { create(:account, :no_activity) }
     let!(:txn_description) { account1.transactions[0].description }
     let!(:stmt_amt) { account1.statements.order(created_at: :desc)[0].total_due }
+    # Incurred two years back, so it's never in the same year as the other transactions (from the last
+    # few days), not even on January 1 or 2. It's recorded today.
     let!(:late_recorded_txn) do
-      create(:transaction, account: account1, incurred_on: Time.zone.today - 1.year,
+      create(:transaction, account: account1, incurred_on: Time.zone.today - 2.years,
         description: "Ye olde transaction")
     end
 

@@ -154,6 +154,8 @@ es:
       destroy: "¿Seguro que quieres eliminar la tarea «%{title}»? Esta acción no se puede deshacer." # MT
     work/period:
       destroy: "¿Seguro que quieres eliminar el período «%{name}»? Esta acción no se puede deshacer." # MT
+      destroy_with_jobs: "¿Seguro que quieres eliminar el período «%{name}»? También se eliminarán todas sus tareas (%{job_count}), turnos (%{shift_count}) e inscripciones (%{assignment_count}). Esta acción no se puede deshacer." # MT
+      destroy_archived_with_jobs: "¿Seguro que quieres eliminar el período «%{name}»? Está archivado, así que guarda el registro de quién hizo cada tarea. Al eliminarlo se borra ese registro: todas sus tareas (%{job_count}), turnos (%{shift_count}) e inscripciones (%{assignment_count}). Esta acción no se puede deshacer." # MT
     work/shift:
       unsignup: "¿Seguro que quieres quitar tu nombre de esta tarea?" # MT
     billing/transaction_type:

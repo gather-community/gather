@@ -2,10 +2,10 @@
 
 class ActionLink < ApplicationDecorator
   attr_accessor :object, :action, :icon, :method, :path, :confirm, :confirm_args,
-    :btn_class, :permitted, :label_symbol, :extra_data, :extra_html
+    :btn_class, :permitted, :label_symbol, :confirm_key, :extra_data, :extra_html
 
   def initialize(object, action, icon:, path:, btn_class: :default, label_symbol: action,
-    method: :get, permitted: nil, confirm: false, data: {}, html: {})
+    method: :get, permitted: nil, confirm: false, confirm_key: action, data: {}, html: {})
     self.object = object
     self.action = action
     self.icon = icon
@@ -13,6 +13,7 @@ class ActionLink < ApplicationDecorator
     self.method = method
     self.confirm_args = confirm.is_a?(Hash) ? confirm : {}
     self.confirm = confirm != false
+    self.confirm_key = confirm_key
     self.btn_class = btn_class
     self.label_symbol = label_symbol
     self.permitted = permitted
@@ -64,6 +65,6 @@ class ActionLink < ApplicationDecorator
   def confirm_msg
     return @confirm_msg if defined?(@confirm_msg)
     return @confirm_msg = nil unless confirm
-    @confirm_msg = I18n.t("confirmations.#{object.model_name.i18n_key}.#{action}", **confirm_args)
+    @confirm_msg = I18n.t("confirmations.#{object.model_name.i18n_key}.#{confirm_key}", **confirm_args)
   end
 end

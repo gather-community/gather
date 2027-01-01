@@ -46,11 +46,29 @@ module Work
     def edit_action_link_set
       ActionLinkSet.new(
         ActionLink.new(object, :destroy, icon: "trash", path: h.work_period_path(object),
-                                         method: :delete, confirm: {name: name})
+          method: :delete, **destroy_confirmation)
       )
     end
 
     private
+
+    # Deleting a period also deletes its jobs and everyone's signups for them, so when it has any,
+    # the confirmation says how many and the confirm button is a red "Delete" rather than "OK".
+    def destroy_confirmation
+      job_count = jobs.count
+      return {confirm: {name: name}} if job_count.zero?
+      shift_count = Work::Shift.joins(:job).where(work_jobs: {period_id: id}).count
+      assignment_count = Work::Assignment.joins(shift: :job).where(work_jobs: {period_id: id}).count
+      {
+        confirm: {name: name, job_count: job_count, shift_count: shift_count,
+                  assignment_count: assignment_count},
+        # An archived period is usually a real one that ran, so the message says that deleting it
+        # also erases who did which jobs, which archiving alone keeps.
+        confirm_key: archived? ? :destroy_archived_with_jobs : :destroy_with_jobs,
+        data: {confirm_confirm_variant_value: "danger",
+               confirm_confirm_label_value: t("action_labels.common.destroy")}
+      }
+    end
 
     def full_months?
       starts_on == starts_on.beginning_of_month && ends_on == ends_on.end_of_month

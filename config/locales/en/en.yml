@@ -147,6 +147,8 @@ en:
       destroy: "Are you sure you want to delete the job '%{title}'? This action cannot be undone."
     work/period:
       destroy: "Are you sure you want to delete the period '%{name}'? This action cannot be undone."
+      destroy_with_jobs: "Are you sure you want to delete the period '%{name}'? All of its jobs (%{job_count}), shifts (%{shift_count}), and signups (%{assignment_count}) will be deleted too. This action cannot be undone."
+      destroy_archived_with_jobs: "Are you sure you want to delete the period '%{name}'? It's archived, so it holds the record of who did which jobs. Deleting it erases that record: all of its jobs (%{job_count}), shifts (%{shift_count}), and signups (%{assignment_count}). This action cannot be undone."
     work/shift:
       unsignup: "Are you sure you want to remove your name from this job?"
     billing/transaction_type:

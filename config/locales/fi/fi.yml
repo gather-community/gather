@@ -158,6 +158,8 @@ fi:
       destroy: "Haluatko varmasti poistaa tehtävän ”%{title}”? Tätä ei voi kumota." # MT
     work/period:
       destroy: "Haluatko varmasti poistaa jakson ”%{name}”? Tätä ei voi kumota." # MT
+      destroy_with_jobs: "Haluatko varmasti poistaa jakson ”%{name}”? Myös kaikki sen tehtävät (%{job_count}), vuorot (%{shift_count}) ja ilmoittautumiset (%{assignment_count}) poistetaan. Tätä ei voi kumota." # MT
+      destroy_archived_with_jobs: "Haluatko varmasti poistaa jakson ”%{name}”? Se on arkistoitu, joten siihen on tallennettu, kuka teki mitkäkin tehtävät. Poistaminen hävittää nämä tiedot: kaikki sen tehtävät (%{job_count}), vuorot (%{shift_count}) ja ilmoittautumiset (%{assignment_count}). Tätä ei voi kumota." # MT
     work/shift:
       unsignup: "Haluatko varmasti poistaa nimesi tästä tehtävästä?" # MT
     billing/transaction_type:

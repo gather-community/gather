@@ -20,6 +20,7 @@ end
 # A backstop: Telnyx's status webhooks start each texting setup step as soon as the last one finishes.
 every 1.hour do
   enqueue("Messaging::AdvanceRegistrationsJob")
+  enqueue("Calendars::EventChargeJob")
 end
 
 every 1.day, at: "2:30 am" do

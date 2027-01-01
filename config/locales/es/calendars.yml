@@ -12,6 +12,21 @@
 # ======================================================================================================
 es:
   calendars:
+    rate_mailer:
+      rate_change:
+        subject: "La tarifa de %{calendar} ha cambiado" # MT
+        changed: "La tarifa de las reservas en %{calendar} ha cambiado de %{old} a %{new}." # MT
+        started: "Las reservas en %{calendar} ahora se cobran a %{new}." # MT
+        stopped: "Las reservas en %{calendar} ya no se cobran." # MT
+        affected:
+          one: "Esto afecta a tu reserva periódica:" # MT
+          other: "Esto afecta a tus reservas periódicas:" # MT
+        explanation: "Cada repetición de una reserva periódica se cobra a la tarifa vigente cuando empieza, así que la nueva tarifa se aplica a las repeticiones a partir de ahora. Las que ya han empezado mantienen la tarifa con la que se cobraron." # MT
+    charges:
+      description: "%{calendar}: %{name} (%{date})" # MT
+    rates:
+      description: "%{price} por %{unit} (%{type})" # MT
+      no_charge: "Gratis" # MT
     exports:
       index:
         title: "Exportar calendarios" # MT
@@ -91,6 +106,18 @@ es:
       sponsor_required: "Debes tener un patrocinador de %{community}" # MT
       fixed_time: "Debe ser %{time}" # MT
     calendars:
+      show:
+        events: "Eventos" # MT
+        current_rate: "Tarifa actual" # MT
+        rate_history: "Historial de tarifas" # MT
+        no_rates: "Este calendario nunca ha cobrado por las reservas." # MT
+        changed_at: "Cambiado el" # MT
+        changed_by: "Cambiado por" # MT
+        charging_off: "Cargos desactivados" # MT
+      form:
+        charges: "Cargos" # MT
+        charges_hint: "Elige un tipo de cargo para cobrar al hogar de quien hace cada reserva, cuando termine. Una reserva que no se repite se cobra a la tarifa vigente cuando se hizo. Cada repetición de una reserva periódica se cobra a la tarifa vigente cuando empieza, y al cambiar la tarifa se avisa por correo a quienes tienen reservas periódicas." # MT
+        no_charge: "Gratis" # MT
       index:
         title: "Calendarios" # MT
         create_group: "Crear grupo" # MT
@@ -153,6 +180,10 @@ es:
         week_view: "Vista de semana" # MT
         month_view: "Vista de mes" # MT
     events:
+      cost:
+        cost: "%{amount} (%{quantity} × %{price} por %{unit})" # MT
+        rate: "%{price} por %{unit}" # MT
+        repeating_hint: "El coste de cada repetición. Si la tarifa del calendario cambia, las repeticiones siguientes se cobran a la nueva tarifa." # MT
       index:
         title: "Eventos y reservas" # MT
         edit_calendar: "Editar calendario" # MT

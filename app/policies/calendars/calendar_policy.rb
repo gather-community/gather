@@ -50,5 +50,10 @@ module Calendars
       base.concat(%i[meal_hostable guidelines allow_overlap]) unless calendar.system?
       base
     end
+
+    # The charge fields, which go to Calendars::RateForm. System calendars don't charge.
+    def permitted_rate_attributes
+      calendar.system? ? [] : %i[type_id charge_per rate]
+    end
   end
 end

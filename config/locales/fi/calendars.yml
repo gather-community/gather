@@ -12,6 +12,21 @@
 # ======================================================================================================
 fi:
   calendars:
+    rate_mailer:
+      rate_change:
+        subject: "Kalenterin %{calendar} hinta on muuttunut" # MT
+        changed: "Kalenterin %{calendar} varausten hinta on muuttunut: ennen %{old}, nyt %{new}." # MT
+        started: "Kalenterin %{calendar} varauksista veloitetaan nyt %{new}." # MT
+        stopped: "Kalenterin %{calendar} varauksista ei enää veloiteta." # MT
+        affected:
+          one: "Tämä koskee toistuvaa varaustasi:" # MT
+          other: "Tämä koskee toistuvia varauksiasi:" # MT
+        explanation: "Toistuvan varauksen jokaisesta kerrasta veloitetaan sen alkaessa voimassa oleva hinta, joten uusi hinta koskee tästä eteenpäin alkavia kertoja. Jo alkaneet kerrat säilyttävät hinnan, jolla ne veloitettiin." # MT
+    charges:
+      description: "%{calendar}: %{name} (%{date})" # MT
+    rates:
+      description: "%{price} / %{unit} (%{type})" # MT
+      no_charge: "Maksuton" # MT
     all_day: "Koko päivä" # MT
     # Names of the built-in system calendars and legacy export feeds.
     my_meals: "Omat ateriat" # MT
@@ -62,6 +77,18 @@ fi:
       sponsor_required: "Tarvitset vastuuhenkilön, joka on jäsen yhteisössä %{community}" # MT
       fixed_time: "Täytyy olla %{time}" # MT
     calendars:
+      show:
+        events: "Tapahtumat" # MT
+        current_rate: "Nykyinen hinta" # MT
+        rate_history: "Hintahistoria" # MT
+        no_rates: "Tämän kalenterin varauksista ei ole koskaan veloitettu." # MT
+        changed_at: "Muutettu" # MT
+        changed_by: "Muuttaja" # MT
+        charging_off: "Veloitukset poistettu käytöstä" # MT
+      form:
+        charges: "Veloitukset" # MT
+        charges_hint: "Valitse veloitustyyppi, niin varauksen tehneen henkilön kotitaloutta veloitetaan, kun varaus päättyy. Kertavarauksesta veloitetaan varaushetkellä voimassa ollut hinta. Toistuvan varauksen jokaisesta kerrasta veloitetaan sen alkaessa voimassa oleva hinta, ja hinnan muutoksesta lähetetään sähköposti niille, joilla on toistuvia varauksia." # MT
+        no_charge: "Maksuton" # MT
       index:
         title: "Kalenterit" # MT
         create_group: "Luo ryhmä" # MT
@@ -126,6 +153,10 @@ fi:
         week_view: "Viikkonäkymä" # MT
         month_view: "Kuukausinäkymä" # MT
     events:
+      cost:
+        cost: "%{amount} (%{quantity} × %{price} / %{unit})" # MT
+        rate: "%{price} / %{unit}" # MT
+        repeating_hint: "Yhden kerran hinta. Jos kalenterin hinta muuttuu, myöhemmistä kerroista veloitetaan uusi hinta." # MT
       index:
         title: "Tapahtumat ja varaukset" # MT
         edit_calendar: "Muokkaa kalenteria" # MT

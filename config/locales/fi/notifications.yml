@@ -21,6 +21,7 @@ fi:
         billing: "Laskutus" # MT
         gather: "Gather" # MT
       kinds:
+        calendar_rate_change: "Toistuvien varausteni hinnanmuutokset" # MT
         meal_reminder: "Muistutukset aterioista, joille kotitalouteni on ilmoittautunut" # MT
         meal_role_reminder: "Muistutukset ateriavuoroistani" # MT
         cook_menu_reminder: "Pääkokin muistutukset ruokalistan julkaisemisesta" # MT

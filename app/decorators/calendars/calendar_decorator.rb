@@ -39,6 +39,12 @@ module Calendars
       end
     end
 
+    def show_action_link_set
+      ActionLinkSet.new(
+        ActionLink.new(object, :edit, icon: "pencil", path: h.edit_calendar_path(object))
+      )
+    end
+
     def edit_action_link_set
       ActionLinkSet.new(
         ActionLink.new(object, :deactivate, icon: "times-circle", method: :put, confirm: {name: name},

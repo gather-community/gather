@@ -40,6 +40,10 @@ module Calendars
 
     belongs_to :event, class_name: "Calendars::Event", inverse_of: :eventlets
     belongs_to :calendar, class_name: "Calendars::Calendar", inverse_of: :eventlets
+    # The rate a booking that doesn't repeat was made under (see Calendars::Rate). Nil if the calendar didn't
+    # charge then. A recurring booking's occurrences are charged at the rate in effect when each starts.
+    belongs_to :calendar_rate, class_name: "Calendars::Rate", inverse_of: :eventlets
+    has_many :charges, class_name: "Calendars::EventletCharge", inverse_of: :eventlet, dependent: :delete_all
     has_many :eventlet_overrides, class_name: "Calendars::EventletOverride", inverse_of: :eventlet,
       dependent: :destroy
 
@@ -49,6 +53,7 @@ module Calendars
     # eventlet_start/end_offset_within_bounds); EventletForm#offsets_within_range gives the friendly
     # message on the drag path before the constraint is ever reached.
     before_save :assert_start_before_end
+    before_save :set_calendar_rate
     before_save :assert_calendar_allows_recurrence
 
     delegate :name, :kind, :meal?, :meal_id, :creator, :creator_id, :group, :note, to: :event
@@ -177,6 +182,14 @@ module Calendars
     end
 
     private
+
+    # A booking is made under the calendar's rate at the time, and keeps it (see Calendars::Rate). Moving it
+    # to another calendar is a new booking there. Repeating bookings don't use it: each occurrence is
+    # charged at the rate in effect when it starts.
+    def set_calendar_rate
+      return unless new_record? || will_save_change_to_calendar_id?
+      self.calendar_rate = (calendar&.charging_rate unless event&.recurring? || event&.meal_id.present?)
+    end
 
     # Adding a calendar to a repeating event needs that calendar to allow them. See
     # Event#assert_calendars_allow_recurrence for why this raises.

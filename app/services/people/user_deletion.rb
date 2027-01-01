@@ -57,6 +57,7 @@ module People
       reassign(Meals::Meal.where(creator: user), :creator_id, &:community)
       reassign(Meals::Message.where(sender: user), :sender_id, &:community)
       reassign(Calendars::Event.where(creator: user), :creator_id, &:community)
+      reassign(Calendars::Rate.where(created_by: user), :created_by_id) { |r| r.calendar.community }
       reassign(Meals::Import.where(user: user), :user_id, &:community)
       reassign(Wiki::Page.where(creator: user), :creator_id, &:community)
       reassign(Wiki::Page.where(updater: user), :updater_id, &:community)

@@ -42,6 +42,7 @@ sv:
         starts_at: "Starttid" # MT
         ends_at: "Sluttid" # MT
       calendars/event:
+        cost: "Kostnad" # MT
         calendar: "Kalender" # MT
         pre_notice: "Meddelande" # MT
         name: "Händelsens namn" # MT
@@ -145,6 +146,10 @@ sv:
       feature_flag: "Funktionsflagga" # MT
       meals/meal: "Måltid" # MT
     attributes:
+      calendars/rate:
+        type_id: "Debiteringstyp" # MT
+        charge_per: "Debitera per" # MT
+        rate: "Pris" # MT
       user:
         first_name: "Förnamn" # MT
         last_name: "Efternamn" # MT

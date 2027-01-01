@@ -42,6 +42,8 @@ module Calendars
     has_many :protocolings, class_name: "Calendars::Protocoling", inverse_of: :calendar,
                             foreign_key: "calendar_id", dependent: :destroy
     has_many :protocols, through: :protocolings
+    # After events, so their bookings are gone before the rates they were booked under.
+    has_many :rates, class_name: "Calendars::Rate", inverse_of: :calendar, dependent: :destroy
 
     has_one_attached :photo
     accepts_attachment_via_form :photo
@@ -124,6 +126,21 @@ module Calendars
     def upcoming_recurring_events?
       persisted? && Event.recurring_through(Time.zone.today)
         .exists?(id: Eventlet.where(calendar_id: id).select(:event_id))
+    end
+
+    # The newest entry in the rate history, or nil if the calendar has never charged.
+    def current_rate
+      rates.newest_first.first
+    end
+
+    # The rate a booking made now is charged at, or nil if the calendar doesn't charge.
+    def charging_rate
+      current_rate&.then { |r| r.charging? ? r : nil }
+    end
+
+    # The rate in effect when an occurrence starting at the given time starts, or nil if none charges.
+    def charging_rate_at(time)
+      rates.in_effect_at(time).first&.then { |r| r.charging? ? r : nil }
     end
 
     def in_group?

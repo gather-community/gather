@@ -40,6 +40,7 @@ fr:
         starts_at: "Heure de début" # MT
         ends_at: "Heure de fin" # MT
       calendars/event:
+        cost: "Coût" # MT
         calendar: "Calendrier" # MT
         pre_notice: "Avis" # MT
         name: "Nom de l'événement" # MT
@@ -140,6 +141,10 @@ fr:
       feature_flag: "Indicateur de fonctionnalité" # MT
       meals/meal: "Repas" # MT
     attributes:
+      calendars/rate:
+        type_id: "Type de frais" # MT
+        charge_per: "Facturer par" # MT
+        rate: "Tarif" # MT
       user:
         first_name: "Prénom" # MT
         last_name: "Nom" # MT

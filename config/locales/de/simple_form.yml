@@ -224,6 +224,11 @@ de:
         unit: "Was eine Einheit ist, z. B. Nacht oder kWh. Bis zu %{max} Buchstaben. Eine Buchung, deren Art eine Einheit hat, braucht eine Menge und einen Stückpreis. Leer lassen für Arten, die als ein Betrag berechnet werden." # MT
         manual: "Ob diese Art gewählt werden kann, wenn jemand aus der Abrechnung eine Buchung oder Vorlage manuell hinzufügt." # MT
     options:
+      calendars_rate:
+        charge_per:
+          hour: "Stunde" # MT
+          night: "Nacht" # MT
+          booking: "Buchung" # MT
       messaging_registration:
         entity_type:
           NON_PROFIT: "Gemeinnützige Organisation (steuerbefreit, 501(c)(3) oder gleichwertig)" # MT

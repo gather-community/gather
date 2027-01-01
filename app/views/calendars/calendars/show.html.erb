@@ -1,0 +1,50 @@
+<% content_for(:flashes, inactive_notice(calendar)) if calendar.inactive? %>
+<% content_for(:title, calendar.name_with_inactive) %>
+<% content_for(:action_links, calendar.action_links(:show)) %>
+
+<table class="key-value">
+  <tr>
+    <td><%= Calendars::Calendar.human_attribute_name(:group_id) %></td>
+    <td><%= calendar.group&.name || t("common.none_bracketed") %></td>
+  </tr>
+  <tr>
+    <td><%= t(".events") %></td>
+    <td><%= number_with_delimiter(calendar.event_count) %></td>
+  </tr>
+  <% unless calendar.system? %>
+    <tr>
+      <td><%= t(".current_rate") %></td>
+      <td><%= rate_description(calendar.charging_rate) %></td>
+    </tr>
+  <% end %>
+</table>
+
+<% unless calendar.system? %>
+  <h2><%= t(".rate_history") %></h2>
+  <% if @rates.empty? %>
+    <div class="center-notice"><%= t(".no_rates") %></div>
+  <% else %>
+    <table class="index part-width rate-history">
+      <tr>
+        <th><%= t(".changed_at") %></th>
+        <th><%= Calendars::Rate.human_attribute_name(:type_id) %></th>
+        <th><%= Calendars::Rate.human_attribute_name(:charge_per) %></th>
+        <th><%= Calendars::Rate.human_attribute_name(:rate) %></th>
+        <th><%= t(".changed_by") %></th>
+      </tr>
+      <% @rates.each do |rate| %>
+        <tr>
+          <td><%= l(rate.created_at, format: :no_wday) %></td>
+          <% if rate.charging? %>
+            <td><%= rate.type.label %></td>
+            <td><%= t("simple_form.options.calendars_rate.charge_per.#{rate.charge_per}") %></td>
+            <td><%= format_unit_price(rate.rate) %></td>
+          <% else %>
+            <td colspan="3"><%= t(".charging_off") %></td>
+          <% end %>
+          <td><%= rate.created_by.decorate.full_name %></td>
+        </tr>
+      <% end %>
+    </table>
+  <% end %>
+<% end %>

@@ -348,6 +348,11 @@ en:
         default_calendar_view:
           week: "Week"
           month: "Month"
+      calendars_rate:
+        charge_per:
+          hour: "Hour"
+          night: "Night"
+          booking: "Booking"
       gdrive_migration:
         owner:
           any: "Any Owner"

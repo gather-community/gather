@@ -1,0 +1,17 @@
+# ======================================================================================================
+# MACHINE TRANSLATIONS
+#
+# A line ending in "# MT" was translated automatically and hasn't been checked by a person yet.
+#
+# - If you check a line and it's right, or you correct it, delete the "# MT" from the end of the line.
+# - If the English for a key changes, its translation here gets rewritten and marked "# MT" again.
+# - For a multi-line value, the "# MT" is on the line with the key, after the "|-".
+#
+# To see how much of a language is left to check: grep -c "# MT" config/locales/<locale>/*.yml
+# See "Translations" in CLAUDE.md for the rest.
+# ======================================================================================================
+fr-CA:
+  calendars:
+    calendars:
+      form:
+        charges_hint: "Choisissez un type de frais pour facturer le foyer de la personne qui fait chaque réservation, une fois celle-ci terminée. Une réservation non récurrente est facturée au tarif en vigueur au moment où elle a été faite. Chaque occurrence d'une réservation récurrente est facturée au tarif en vigueur à son début, et un changement de tarif est signalé par courriel aux personnes ayant des réservations récurrentes." # MT

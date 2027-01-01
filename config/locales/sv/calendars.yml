@@ -12,6 +12,21 @@
 # ======================================================================================================
 sv:
   calendars:
+    rate_mailer:
+      rate_change:
+        subject: "Priset för %{calendar} har ändrats" # MT
+        changed: "Priset för bokningar i %{calendar} har ändrats från %{old} till %{new}." # MT
+        started: "Bokningar i %{calendar} kostar nu %{new}." # MT
+        stopped: "Bokningar i %{calendar} kostar inte längre något." # MT
+        affected:
+          one: "Det här gäller din återkommande bokning:" # MT
+          other: "Det här gäller dina återkommande bokningar:" # MT
+        explanation: "Varje tillfälle av en återkommande bokning debiteras med priset som gäller när det börjar, så det nya priset gäller för tillfällen från och med nu. Tillfällen som redan har börjat behåller priset de debiterades med." # MT
+    charges:
+      description: "%{calendar}: %{name} (%{date})" # MT
+    rates:
+      description: "%{price} per %{unit} (%{type})" # MT
+      no_charge: "Kostnadsfritt" # MT
     all_day: "Heldag" # MT
     # Names of the built-in system calendars and legacy export feeds.
     my_meals: "Mina måltider" # MT
@@ -62,6 +77,18 @@ sv:
       sponsor_required: "Du måste ha en kontaktperson från %{community}" # MT
       fixed_time: "Måste vara %{time}" # MT
     calendars:
+      show:
+        events: "Händelser" # MT
+        current_rate: "Aktuellt pris" # MT
+        rate_history: "Prishistorik" # MT
+        no_rates: "Den här kalendern har aldrig tagit betalt för bokningar." # MT
+        changed_at: "Ändrad" # MT
+        changed_by: "Ändrad av" # MT
+        charging_off: "Debiteringar avstängda" # MT
+      form:
+        charges: "Debiteringar" # MT
+        charges_hint: "Välj en debiteringstyp för att debitera hushållet för den som gör varje bokning när den är slut. En bokning som inte återkommer debiteras med priset som gällde när den gjordes. Varje tillfälle av en återkommande bokning debiteras med priset som gäller när det börjar, och de som har återkommande bokningar får e-post när priset ändras." # MT
+        no_charge: "Kostnadsfritt" # MT
       index:
         title: "Kalendrar" # MT
         create_group: "Skapa grupp" # MT
@@ -126,6 +153,10 @@ sv:
         week_view: "Veckovy" # MT
         month_view: "Månadsvy" # MT
     events:
+      cost:
+        cost: "%{amount} (%{quantity} × %{price} per %{unit})" # MT
+        rate: "%{price} per %{unit}" # MT
+        repeating_hint: "Kostnaden för varje tillfälle. Om kalenderns pris ändras debiteras senare tillfällen med det nya priset." # MT
       index:
         title: "Händelser och bokningar" # MT
         edit_calendar: "Redigera kalender" # MT

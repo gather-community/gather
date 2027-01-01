@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_29_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_29_130000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -142,6 +142,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_120000) do
     t.index ["event_id"], name: "index_calendar_event_overrides_on_event_id"
   end
 
+  create_table "calendar_eventlet_charges", force: :cascade do |t|
+    t.bigint "cluster_id", null: false
+    t.bigint "eventlet_id", null: false
+    t.datetime "occurrence_start"
+    t.bigint "transaction_id"
+    t.datetime "created_at", null: false
+    t.index ["cluster_id"], name: "index_calendar_eventlet_charges_on_cluster_id"
+    t.index ["eventlet_id", "occurrence_start"], name: "index_calendar_eventlet_charges_on_occurrence", unique: true, where: "(occurrence_start IS NOT NULL)"
+    t.index ["eventlet_id"], name: "index_calendar_eventlet_charges_on_single", unique: true, where: "(occurrence_start IS NULL)"
+    t.index ["transaction_id"], name: "index_calendar_eventlet_charges_on_transaction_id"
+  end
+
   create_table "calendar_eventlet_overrides", force: :cascade do |t|
     t.bigint "cluster_id", null: false
     t.datetime "created_at", null: false
@@ -167,7 +179,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_120000) do
     t.bigint "event_id", null: false
     t.integer "start_offset", default: 0, null: false
     t.datetime "updated_at", null: false
+    t.bigint "calendar_rate_id"
     t.index ["calendar_id"], name: "index_calendar_eventlets_on_calendar_id"
+    t.index ["calendar_rate_id"], name: "index_calendar_eventlets_on_calendar_rate_id"
     t.index ["cluster_id"], name: "index_calendar_eventlets_on_cluster_id"
     t.index ["event_id", "calendar_id"], name: "index_calendar_eventlets_on_event_id_and_calendar_id", unique: true
     t.index ["event_id"], name: "index_calendar_eventlets_on_event_id"
@@ -267,6 +281,23 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_120000) do
     t.datetime "updated_at", precision: nil, null: false
     t.index ["cluster_id"], name: "index_calendar_protocols_on_cluster_id"
     t.index ["community_id"], name: "index_calendar_protocols_on_community_id"
+  end
+
+  create_table "calendar_rates", force: :cascade do |t|
+    t.bigint "cluster_id", null: false
+    t.bigint "calendar_id", null: false
+    t.bigint "type_id"
+    t.string "charge_per", limit: 8
+    t.decimal "rate", precision: 10, scale: 4
+    t.bigint "created_by_id", null: false
+    t.datetime "created_at", null: false
+    t.index ["calendar_id", "created_at"], name: "index_calendar_rates_on_calendar_id_and_created_at"
+    t.index ["cluster_id"], name: "index_calendar_rates_on_cluster_id"
+    t.index ["created_by_id"], name: "index_calendar_rates_on_created_by_id"
+    t.index ["type_id"], name: "index_calendar_rates_on_type_id"
+    t.check_constraint "charge_per::text = ANY (ARRAY['hour'::character varying, 'night'::character varying, 'booking'::character varying]::text[])", name: "calendar_rates_charge_per"
+    t.check_constraint "num_nonnulls(type_id, charge_per, rate) = ANY (ARRAY[0, 3])", name: "calendar_rates_all_or_none"
+    t.check_constraint "rate > 0::numeric", name: "calendar_rates_rate_positive"
   end
 
   create_table "calendar_shared_guidelines", id: :serial, force: :cascade do |t|
@@ -1518,11 +1549,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_120000) do
   add_foreign_key "billing_transaction_types", "communities"
   add_foreign_key "calendar_event_overrides", "calendar_events", column: "event_id"
   add_foreign_key "calendar_event_overrides", "clusters"
+  add_foreign_key "calendar_eventlet_charges", "calendar_eventlets", column: "eventlet_id", on_delete: :cascade
+  add_foreign_key "calendar_eventlet_charges", "clusters"
+  add_foreign_key "calendar_eventlet_charges", "transactions", on_delete: :nullify
   add_foreign_key "calendar_eventlet_overrides", "calendar_event_overrides", column: "event_override_id"
   add_foreign_key "calendar_eventlet_overrides", "calendar_eventlets", column: "eventlet_id"
   add_foreign_key "calendar_eventlet_overrides", "clusters"
   add_foreign_key "calendar_eventlets", "calendar_events", column: "event_id"
   add_foreign_key "calendar_eventlets", "calendar_nodes", column: "calendar_id"
+  add_foreign_key "calendar_eventlets", "calendar_rates", on_delete: :nullify
   add_foreign_key "calendar_eventlets", "clusters"
   add_foreign_key "calendar_events", "calendar_nodes", column: "calendar_id"
   add_foreign_key "calendar_events", "clusters"
@@ -1541,6 +1576,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_120000) do
   add_foreign_key "calendar_protocolings", "clusters"
   add_foreign_key "calendar_protocols", "clusters"
   add_foreign_key "calendar_protocols", "communities"
+  add_foreign_key "calendar_rates", "billing_transaction_types", column: "type_id", on_delete: :restrict
+  add_foreign_key "calendar_rates", "calendar_nodes", column: "calendar_id", on_delete: :cascade
+  add_foreign_key "calendar_rates", "clusters"
+  add_foreign_key "calendar_rates", "users", column: "created_by_id"
   add_foreign_key "calendar_shared_guidelines", "clusters"
   add_foreign_key "calendar_shared_guidelines", "communities"
   add_foreign_key "communities", "clusters"

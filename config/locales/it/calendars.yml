@@ -12,6 +12,21 @@
 # ======================================================================================================
 it:
   calendars:
+    rate_mailer:
+      rate_change:
+        subject: "La tariffa di %{calendar} è cambiata" # MT
+        changed: "La tariffa delle prenotazioni su %{calendar} è passata da %{old} a %{new}." # MT
+        started: "Le prenotazioni su %{calendar} ora costano %{new}." # MT
+        stopped: "Le prenotazioni su %{calendar} non sono più a pagamento." # MT
+        affected:
+          one: "Questo riguarda la tua prenotazione ricorrente:" # MT
+          other: "Questo riguarda le tue prenotazioni ricorrenti:" # MT
+        explanation: "Ogni occorrenza di una prenotazione ricorrente viene addebitata alla tariffa in vigore quando inizia, quindi la nuova tariffa vale per le occorrenze da ora in poi. Quelle già iniziate mantengono la tariffa con cui sono state addebitate." # MT
+    charges:
+      description: "%{calendar}: %{name} (%{date})" # MT
+    rates:
+      description: "%{price} per %{unit} (%{type})" # MT
+      no_charge: "Gratuito" # MT
     all_day: "Tutto il giorno" # MT
     # Names of the built-in system calendars and legacy export feeds.
     my_meals: "I miei pasti" # MT
@@ -62,6 +77,18 @@ it:
       sponsor_required: "Ti serve un referente di %{community}" # MT
       fixed_time: "deve essere alle ore %{time}" # MT
     calendars:
+      show:
+        events: "Eventi" # MT
+        current_rate: "Tariffa attuale" # MT
+        rate_history: "Storico delle tariffe" # MT
+        no_rates: "Questo calendario non ha mai addebitato le prenotazioni." # MT
+        changed_at: "Modificato il" # MT
+        changed_by: "Modificato da" # MT
+        charging_off: "Addebiti disattivati" # MT
+      form:
+        charges: "Addebiti" # MT
+        charges_hint: "Scegli un tipo di addebito per addebitare al nucleo di chi fa ogni prenotazione, una volta terminata. Una prenotazione che non si ripete viene addebitata alla tariffa in vigore quando è stata fatta. Ogni occorrenza di una prenotazione ricorrente viene addebitata alla tariffa in vigore quando inizia, e chi ha prenotazioni ricorrenti riceve un'email quando la tariffa cambia." # MT
+        no_charge: "Gratuito" # MT
       index:
         title: "Calendari" # MT
         create_group: "Crea gruppo" # MT
@@ -126,6 +153,10 @@ it:
         week_view: "Vista settimana" # MT
         month_view: "Vista mese" # MT
     events:
+      cost:
+        cost: "%{amount} (%{quantity} × %{price} per %{unit})" # MT
+        rate: "%{price} per %{unit}" # MT
+        repeating_hint: "Il costo di ogni occorrenza. Se la tariffa del calendario cambia, le occorrenze successive vengono addebitate alla nuova tariffa." # MT
       index:
         title: "Eventi e prenotazioni" # MT
         edit_calendar: "Modifica calendario" # MT

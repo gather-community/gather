@@ -189,6 +189,12 @@ en:
       personal: "Personal"
       special: "Special"
     weekly_event: "Weekly gathering"
+    # A custom transaction type the sample guest room charges with. The code is lowercase letters and digits.
+    transaction_types:
+      guest_stay:
+        code: "guest"
+        label: "Guest Stay"
+        unit: "night"
     groups:
       meals_committee:
         name: "Meals Committee"

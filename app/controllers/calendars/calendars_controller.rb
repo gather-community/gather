@@ -14,6 +14,12 @@ module Calendars
       prep_calendar_table
     end
 
+    def show
+      @calendar = Calendar.find(params[:id])
+      authorize(@calendar)
+      @rates = @calendar.rates.newest_first.includes(:type, :created_by)
+    end
+
     def new
       @calendar = sample_calendar
       authorize(@calendar)
@@ -30,7 +36,8 @@ module Calendars
       @calendar = sample_calendar
       @calendar.assign_attributes(calendar_params)
       authorize(@calendar)
-      if @calendar.save
+      @rate_form = RateForm.new(calendar: @calendar, params: rate_params)
+      if save_calendar_and_rate
         flash[:success] = t("calendars.created")
         redirect_to(calendars_path)
       else
@@ -42,7 +49,9 @@ module Calendars
     def update
       @calendar = Calendar.find(params[:id])
       authorize(@calendar)
-      if @calendar.update(calendar_params)
+      @calendar.assign_attributes(calendar_params)
+      @rate_form = RateForm.new(calendar: @calendar, params: rate_params)
+      if save_calendar_and_rate
         flash[:success] = t("calendars.updated")
         redirect_to(calendars_path)
       else
@@ -86,7 +95,24 @@ module Calendars
                                         color: least_used_colors.first)
     end
 
+    # Both are validated before either is saved, so the form shows all the errors at once.
+    def save_calendar_and_rate
+      calendar_valid = @calendar.valid?
+      rate_valid = @rate_form.valid?
+      # So the box at the top of the form counts the charge fields' errors too. They're shown under
+      # those fields, which belong to the rate form.
+      @rate_form.errors.each { |e| @calendar.errors.import(e, attribute: :"rate_#{e.attribute}") }
+      return false unless calendar_valid && rate_valid
+      Calendar.transaction do
+        @calendar.save!
+        @rate_form.save!(created_by: current_user)
+      end
+      RateChangeNoticeJob.perform_later(@rate_form.saved_rate.id) if @rate_form.saved_rate
+      true
+    end
+
     def prep_form_vars
+      @rate_form ||= RateForm.new(calendar: @calendar)
       @max_photo_size = Calendar.validators_on(:photo).detect { |v| v.is_a?(FileSizeValidator) }.options[:max]
       @group_options = policy_scope(Group).in_community(current_community).by_rank
       least_used_colors
@@ -99,6 +125,13 @@ module Calendars
     # Pundit built-in helper doesn't work due to namespacing
     def calendar_params
       params.require(:calendars_calendar).permit(policy(@calendar).permitted_attributes)
+    end
+
+    # Nil, leaving the rate as it is, if the request has no charge fields (as for a system calendar).
+    def rate_params
+      rate = params.require(:calendars_calendar)[:rate]
+      return nil if rate.nil? || @calendar.system?
+      rate.permit(policy(@calendar).permitted_rate_attributes)
     end
   end
 end

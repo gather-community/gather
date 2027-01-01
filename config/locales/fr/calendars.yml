@@ -12,6 +12,21 @@
 # ======================================================================================================
 fr:
   calendars:
+    rate_mailer:
+      rate_change:
+        subject: "Le tarif de %{calendar} a changé" # MT
+        changed: "Le tarif des réservations sur %{calendar} est passé de %{old} à %{new}." # MT
+        started: "Les réservations sur %{calendar} sont désormais facturées %{new}." # MT
+        stopped: "Les réservations sur %{calendar} ne sont plus facturées." # MT
+        affected:
+          one: "Cela concerne votre réservation récurrente :" # MT
+          other: "Cela concerne vos réservations récurrentes :" # MT
+        explanation: "Chaque occurrence d'une réservation récurrente est facturée au tarif en vigueur à son début : le nouveau tarif s'applique donc aux occurrences à venir. Celles qui ont déjà commencé gardent le tarif auquel elles ont été facturées." # MT
+    charges:
+      description: "%{calendar} : %{name} (%{date})" # MT
+    rates:
+      description: "%{price} par %{unit} (%{type})" # MT
+      no_charge: "Gratuit" # MT
     exports:
       index:
         title: "Exportation de calendriers" # MT
@@ -91,6 +106,18 @@ fr:
       sponsor_required: "Vous devez avoir un parrain de %{community}" # MT
       fixed_time: "Doit être à %{time}" # MT
     calendars:
+      show:
+        events: "Événements" # MT
+        current_rate: "Tarif actuel" # MT
+        rate_history: "Historique des tarifs" # MT
+        no_rates: "Ce calendrier n'a jamais facturé de réservations." # MT
+        changed_at: "Modifié le" # MT
+        changed_by: "Modifié par" # MT
+        charging_off: "Frais désactivés" # MT
+      form:
+        charges: "Frais" # MT
+        charges_hint: "Choisissez un type de frais pour facturer le foyer de la personne qui fait chaque réservation, une fois celle-ci terminée. Une réservation non récurrente est facturée au tarif en vigueur au moment où elle a été faite. Chaque occurrence d'une réservation récurrente est facturée au tarif en vigueur à son début, et un changement de tarif est signalé par e-mail aux personnes ayant des réservations récurrentes." # MT
+        no_charge: "Gratuit" # MT
       index:
         title: "Calendriers" # MT
         create_group: "Créer un groupe" # MT
@@ -153,6 +180,10 @@ fr:
         week_view: "Vue par semaine" # MT
         month_view: "Vue par mois" # MT
     events:
+      cost:
+        cost: "%{amount} (%{quantity} × %{price} par %{unit})" # MT
+        rate: "%{price} par %{unit}" # MT
+        repeating_hint: "Le coût de chaque occurrence. Si le tarif du calendrier change, les occurrences suivantes sont facturées au nouveau tarif." # MT
       index:
         title: "Événements et réservations" # MT
         edit_calendar: "Modifier le calendrier" # MT

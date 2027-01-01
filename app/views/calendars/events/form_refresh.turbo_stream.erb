@@ -6,3 +6,8 @@
     <% end %>
   <% end %>
 <% end %>
+<%= simple_fields_for(:calendars_event, @form) do |f| %>
+  <%= turbo_stream.replace("calendars_event_cost_field", method: :morph) do %>
+    <%= render("cost", f: f) %>
+  <% end %>
+<% end %>

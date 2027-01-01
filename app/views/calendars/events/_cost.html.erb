@@ -1,0 +1,22 @@
+<%# What the booking will cost, if its calendar charges (EventForm#charge_rate). Re-rendered by form-refresh
+    as the times change. Always rendered, even empty, so the refresh has something to replace. %>
+<div id="calendars_event_cost_field">
+  <% rate = @form.charge_rate %>
+  <% times = @form.charge_times %>
+  <% if rate %>
+    <%= f.input :cost do %>
+      <p class="form-control-static">
+        <% if times %>
+          <%= t(".cost", amount: format_money(rate.amount_for(*times)),
+                         quantity: format_quantity(rate.quantity_for(*times)),
+                         price: format_unit_price(rate.rate), unit: rate.type.unit) %>
+        <% else %>
+          <%= t(".rate", price: format_unit_price(rate.rate), unit: rate.type.unit) %>
+        <% end %>
+      </p>
+      <% if @form.repeats? %>
+        <p class="hint"><%= t(".repeating_hint") %></p>
+      <% end %>
+    <% end %>
+  <% end %>
+</div>

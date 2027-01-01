@@ -18,6 +18,11 @@ fi:
   # Calendar names (with the starter content's) can be at most 24 characters and must all differ, and
   # calendar abbreviations at most 6. Event names can be at most 24 characters.
   sample_data:
+    transaction_types:
+      guest_stay:
+        code: "vieras" # MT
+        label: "Vierasyöpyminen" # MT
+        unit: "yö" # MT
     calendars:
       media_room:
         name: "Mediahuone" # MT

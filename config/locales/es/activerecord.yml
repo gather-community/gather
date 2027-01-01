@@ -40,6 +40,7 @@ es:
         starts_at: "Hora de inicio" # MT
         ends_at: "Hora de fin" # MT
       calendars/event:
+        cost: "Coste" # MT
         calendar: "Calendario" # MT
         pre_notice: "Aviso" # MT
         name: "Nombre del evento" # MT
@@ -140,6 +141,10 @@ es:
       feature_flag: "Indicador de funcionalidad" # MT
       meals/meal: "Comida" # MT
     attributes:
+      calendars/rate:
+        type_id: "Tipo de cargo" # MT
+        charge_per: "Cobrar por" # MT
+        rate: "Tarifa" # MT
       user:
         first_name: "Nombre" # MT
         last_name: "Apellidos" # MT

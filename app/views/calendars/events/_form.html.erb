@@ -35,7 +35,7 @@
 
   <% unless @rule_set.timed_events_only? %>
     <%= f.input :all_day, as: :boolean,
-      input_html: {data: {"calendars--event-form-target": "allDay", action: "calendars--event-form#allDayChanged"}} %>
+      input_html: {data: {"calendars--event-form-target": "allDay", action: "calendars--event-form#allDayToggled"}} %>
   <% end %>
 
   <% unless event.meal? %>
@@ -87,6 +87,8 @@
       </label>
     <% end %>
   <% end %>
+
+  <%= render("cost", f: f) %>
 
   </fieldset>
 

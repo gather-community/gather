@@ -1,0 +1,17 @@
+<% if @rate.charging? && @previous -%>
+<%= t(".changed", calendar: @calendar.name, old: rate_description(@previous), new: rate_description(@rate)) %>
+<% elsif @rate.charging? -%>
+<%= t(".started", calendar: @calendar.name, new: rate_description(@rate)) %>
+<% else -%>
+<%= t(".stopped", calendar: @calendar.name) %>
+<% end -%>
+
+<%= t(".affected", count: @events.size) %>
+
+<% @events.each do |event| -%>
+- <%= event.name %>
+<% end -%>
+
+<% if @rate.charging? -%>
+<%= t(".explanation") %>
+<% end -%>

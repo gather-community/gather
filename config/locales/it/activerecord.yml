@@ -42,6 +42,7 @@ it:
         starts_at: "Ora di inizio" # MT
         ends_at: "Ora di fine" # MT
       calendars/event:
+        cost: "Costo" # MT
         calendar: "Calendario" # MT
         pre_notice: "Avviso" # MT
         name: "Nome dell'evento" # MT
@@ -145,6 +146,10 @@ it:
       feature_flag: "Feature flag" # MT
       meals/meal: "Pasto" # MT
     attributes:
+      calendars/rate:
+        type_id: "Tipo di addebito" # MT
+        charge_per: "Addebita per" # MT
+        rate: "Tariffa" # MT
       user:
         first_name: "Nome" # MT
         last_name: "Cognome" # MT

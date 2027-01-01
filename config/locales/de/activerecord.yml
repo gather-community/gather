@@ -42,6 +42,7 @@ de:
         starts_at: "Startzeit" # MT
         ends_at: "Endzeit" # MT
       calendars/event:
+        cost: "Kosten" # MT
         calendar: "Kalender" # MT
         pre_notice: "Hinweis" # MT
         name: "Name des Termins" # MT
@@ -145,6 +146,10 @@ de:
       feature_flag: "Feature-Flag" # MT
       meals/meal: "Mahlzeit" # MT
     attributes:
+      calendars/rate:
+        type_id: "Belastungsart" # MT
+        charge_per: "Berechnen pro" # MT
+        rate: "Preis" # MT
       user:
         first_name: "Vorname" # MT
         last_name: "Nachname" # MT

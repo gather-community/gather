@@ -19,6 +19,7 @@ en:
         account_access: "Password resets, email confirmations, sign-in invitations, and Google ID changes"
         meal_message: "Messages and cancellation notices from a meal team"
         statement_notice: "Account statements"
+        calendar_rate_change: "Changes to the rate for my repeating calendar bookings"
         gdrive_migration_request: "Requests to help move my community's Google Drive files"
         role_updates: "Important updates related to one of your Gather roles"
         gather_functionality: "Changes in Gather functionality that might affect you"

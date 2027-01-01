@@ -21,6 +21,7 @@ fr:
         billing: "Facturation" # MT
         gather: "Gather" # MT
       kinds:
+        calendar_rate_change: "Changements de tarif pour mes réservations récurrentes" # MT
         meal_reminder: "Rappels pour les repas auxquels mon foyer est inscrit" # MT
         meal_role_reminder: "Rappels pour mes créneaux de repas" # MT
         cook_menu_reminder: "Rappels au chef cuisinier pour publier le menu" # MT

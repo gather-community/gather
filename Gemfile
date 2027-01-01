@@ -102,7 +102,7 @@ group :development, :test do
   gem "erb_lint", "~> 0.9", require: false
   gem "i18n-tasks", "~> 1.3", require: false
   gem "launchy", "~> 3.1" # For opening screenshots
-  gem "parallel_tests", "~> 5.10"
+  gem "parallel_tests", "~> 5.11"
   gem "pry-nav", "~> 1.0"
   gem "pry-rails", "~> 0.3"
   gem "pry", "~> 0.14"

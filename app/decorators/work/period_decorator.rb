@@ -57,9 +57,11 @@ module Work
     def destroy_confirmation
       job_count = jobs.count
       return {confirm: {name: name}} if job_count.zero?
+      shift_count = Work::Shift.joins(:job).where(work_jobs: {period_id: id}).count
       assignment_count = Work::Assignment.joins(shift: :job).where(work_jobs: {period_id: id}).count
       {
-        confirm: {name: name, job_count: job_count, assignment_count: assignment_count},
+        confirm: {name: name, job_count: job_count, shift_count: shift_count,
+                  assignment_count: assignment_count},
         # An archived period is usually a real one that ran, so the message says that deleting it
         # also erases who did which jobs, which archiving alone keeps.
         confirm_key: archived? ? :destroy_archived_with_jobs : :destroy_with_jobs,

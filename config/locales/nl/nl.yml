@@ -158,8 +158,8 @@ nl:
       destroy: "Weet je zeker dat je de taak “%{title}” wilt verwijderen? Dit kan niet ongedaan worden gemaakt." # MT
     work/period:
       destroy: "Weet je zeker dat je de periode “%{name}” wilt verwijderen? Dit kan niet ongedaan worden gemaakt." # MT
-      destroy_with_jobs: "Weet je zeker dat je de periode “%{name}” wilt verwijderen? Alle taken, diensten en aanmeldingen ervan worden ook verwijderd (taken: %{job_count}, aanmeldingen: %{assignment_count}). Dit kan niet ongedaan worden gemaakt." # MT
-      destroy_archived_with_jobs: "Weet je zeker dat je de periode “%{name}” wilt verwijderen? Ze is gearchiveerd en houdt dus bij wie welke taken heeft gedaan. Verwijderen wist dat overzicht: alle taken, diensten en aanmeldingen ervan (taken: %{job_count}, aanmeldingen: %{assignment_count}). Dit kan niet ongedaan worden gemaakt." # MT
+      destroy_with_jobs: "Weet je zeker dat je de periode “%{name}” wilt verwijderen? Alle taken (%{job_count}), diensten (%{shift_count}) en aanmeldingen (%{assignment_count}) ervan worden ook verwijderd. Dit kan niet ongedaan worden gemaakt." # MT
+      destroy_archived_with_jobs: "Weet je zeker dat je de periode “%{name}” wilt verwijderen? Ze is gearchiveerd en houdt dus bij wie welke taken heeft gedaan. Verwijderen wist dat overzicht: alle taken (%{job_count}), diensten (%{shift_count}) en aanmeldingen (%{assignment_count}) ervan. Dit kan niet ongedaan worden gemaakt." # MT
     work/shift:
       unsignup: "Weet je zeker dat je je naam van deze taak wilt halen?" # MT
     billing/transaction_type:

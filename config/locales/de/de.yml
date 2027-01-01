@@ -158,8 +158,8 @@ de:
       destroy: "Möchtest du die Aufgabe „%{title}“ wirklich löschen? Das kann nicht rückgängig gemacht werden." # MT
     work/period:
       destroy: "Möchtest du den Zeitraum „%{name}“ wirklich löschen? Das kann nicht rückgängig gemacht werden." # MT
-      destroy_with_jobs: "Möchtest du den Zeitraum „%{name}“ wirklich löschen? Alle seine Aufgaben, Schichten und Anmeldungen werden ebenfalls gelöscht (Aufgaben: %{job_count}, Anmeldungen: %{assignment_count}). Das kann nicht rückgängig gemacht werden." # MT
-      destroy_archived_with_jobs: "Möchtest du den Zeitraum „%{name}“ wirklich löschen? Er ist archiviert und hält fest, wer welche Aufgaben erledigt hat. Beim Löschen geht das verloren: alle seine Aufgaben, Schichten und Anmeldungen (Aufgaben: %{job_count}, Anmeldungen: %{assignment_count}). Das kann nicht rückgängig gemacht werden." # MT
+      destroy_with_jobs: "Möchtest du den Zeitraum „%{name}“ wirklich löschen? Alle seine Aufgaben (%{job_count}), Schichten (%{shift_count}) und Anmeldungen (%{assignment_count}) werden ebenfalls gelöscht. Das kann nicht rückgängig gemacht werden." # MT
+      destroy_archived_with_jobs: "Möchtest du den Zeitraum „%{name}“ wirklich löschen? Er ist archiviert und hält fest, wer welche Aufgaben erledigt hat. Beim Löschen geht das verloren: alle seine Aufgaben (%{job_count}), Schichten (%{shift_count}) und Anmeldungen (%{assignment_count}). Das kann nicht rückgängig gemacht werden." # MT
     work/shift:
       unsignup: "Möchtest du dich wirklich von dieser Aufgabe abmelden?" # MT
     billing/transaction_type:

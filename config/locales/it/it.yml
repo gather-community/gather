@@ -158,8 +158,8 @@ it:
       destroy: "Vuoi davvero eliminare l'incarico «%{title}»? L'azione non può essere annullata." # MT
     work/period:
       destroy: "Vuoi davvero eliminare il periodo «%{name}»? L'azione non può essere annullata." # MT
-      destroy_with_jobs: "Vuoi davvero eliminare il periodo «%{name}»? Verranno eliminati anche tutti i suoi incarichi, turni e iscrizioni (incarichi: %{job_count}, iscrizioni: %{assignment_count}). L'azione non può essere annullata." # MT
-      destroy_archived_with_jobs: "Vuoi davvero eliminare il periodo «%{name}»? È archiviato, quindi conserva la traccia di chi ha svolto quali incarichi. Eliminarlo cancella questa traccia: tutti i suoi incarichi, turni e iscrizioni (incarichi: %{job_count}, iscrizioni: %{assignment_count}). L'azione non può essere annullata." # MT
+      destroy_with_jobs: "Vuoi davvero eliminare il periodo «%{name}»? Verranno eliminati anche tutti i suoi incarichi (%{job_count}), turni (%{shift_count}) e iscrizioni (%{assignment_count}). L'azione non può essere annullata." # MT
+      destroy_archived_with_jobs: "Vuoi davvero eliminare il periodo «%{name}»? È archiviato, quindi conserva la traccia di chi ha svolto quali incarichi. Eliminarlo cancella questa traccia: tutti i suoi incarichi (%{job_count}), turni (%{shift_count}) e iscrizioni (%{assignment_count}). L'azione non può essere annullata." # MT
     work/shift:
       unsignup: "Vuoi davvero togliere il tuo nome da questo incarico?" # MT
     billing/transaction_type:

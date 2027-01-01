@@ -158,8 +158,8 @@ sv:
       destroy: "Vill du verkligen radera uppgiften ”%{title}”? Det går inte att ångra." # MT
     work/period:
       destroy: "Vill du verkligen radera perioden ”%{name}”? Det går inte att ångra." # MT
-      destroy_with_jobs: "Vill du verkligen radera perioden ”%{name}”? Alla dess uppgifter, pass och anmälningar raderas också (uppgifter: %{job_count}, anmälningar: %{assignment_count}). Det går inte att ångra." # MT
-      destroy_archived_with_jobs: "Vill du verkligen radera perioden ”%{name}”? Den är arkiverad och visar alltså vem som gjorde vilka uppgifter. Om du raderar den försvinner det: alla dess uppgifter, pass och anmälningar (uppgifter: %{job_count}, anmälningar: %{assignment_count}). Det går inte att ångra." # MT
+      destroy_with_jobs: "Vill du verkligen radera perioden ”%{name}”? Alla dess uppgifter (%{job_count}), pass (%{shift_count}) och anmälningar (%{assignment_count}) raderas också. Det går inte att ångra." # MT
+      destroy_archived_with_jobs: "Vill du verkligen radera perioden ”%{name}”? Den är arkiverad och visar alltså vem som gjorde vilka uppgifter. Om du raderar den försvinner det: alla dess uppgifter (%{job_count}), pass (%{shift_count}) och anmälningar (%{assignment_count}). Det går inte att ångra." # MT
     work/shift:
       unsignup: "Vill du verkligen ta bort ditt namn från uppgiften?" # MT
     billing/transaction_type:

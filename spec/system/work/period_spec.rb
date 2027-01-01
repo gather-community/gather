@@ -143,7 +143,7 @@ describe "periods", js: true do
     click_on("Delete")
     with_top_level_scope do
       expect(page).to have_css(modal_selector, text: "It's archived, so it holds the record")
-      expect(page).to have_css(modal_selector, text: "(jobs: 1, signups: 0)")
+      expect(page).to have_css(modal_selector, text: "jobs (1), shifts (1), and signups (0)")
     end
     click_modal_button("Delete")
     expect(page).to have_content("deleted successfully")
@@ -172,7 +172,7 @@ describe "periods", js: true do
       click_on("Edit")
       click_on("Delete")
       with_top_level_scope do
-        expect(page).to have_css(modal_selector, text: "(jobs: 1, signups: 2)")
+        expect(page).to have_css(modal_selector, text: "jobs (1), shifts (1), and signups (2)")
         expect(page).not_to have_css(modal_selector, text: "archived")
       end
       click_modal_button("Delete")

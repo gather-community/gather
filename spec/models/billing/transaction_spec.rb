@@ -72,4 +72,29 @@ describe Billing::Transaction do
       expect(transaction.chg_crd).to eq("charge")
     end
   end
+
+  describe ".recorded_between" do
+    let(:account) { create(:account) }
+    let(:zone) { "America/Halifax" }
+
+    def recorded_at(time)
+      create(:transaction, account: account, created_at: Time.find_zone(zone).parse(time))
+    end
+
+    it "includes the whole of the first and last days, in the current time zone" do
+      before_start = recorded_at("2025-12-31 23:59")
+      first_day = recorded_at("2026-01-01 00:00")
+      last_day = recorded_at("2026-12-31 23:30")
+      after_end = recorded_at("2027-01-01 00:00")
+
+      Time.use_zone(zone) do
+        expect(described_class.recorded_between("20260101", "20261231"))
+          .to contain_exactly(first_day, last_day)
+        expect(described_class.recorded_between(Date.new(2026, 1, 1), Date.new(2026, 12, 31)))
+          .to contain_exactly(first_day, last_day)
+      end
+      expect(before_start).to be_persisted
+      expect(after_end).to be_persisted
+    end
+  end
 end

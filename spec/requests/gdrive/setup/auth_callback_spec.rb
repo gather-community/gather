@@ -22,7 +22,6 @@ describe "gdrive auth callback" do
 
   before do
     sign_in(actor)
-    create(:feature_flag, name: "gdrive", status: true)
   end
 
   context "when authenticated google ID matches stored config" do

@@ -9,7 +9,6 @@ describe "gdrive auth index", js: true do
   let(:url) { "http://gatherdev.org:#{Settings.url.port}/gdrive/auth?community_id=#{Defaults.community.id}" }
 
   before do
-    create(:feature_flag, name: "gdrive", status: true)
     use_user_subdomain(actor)
     login_as(actor, scope: :user)
   end

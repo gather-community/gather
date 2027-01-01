@@ -63,6 +63,12 @@
         <td><%= t(".about") %></td>
         <td style="white-space: pre-wrap"><%= @signup.introduction %></td>
       </tr>
+      <% if @signup.referral_source.present? %>
+        <tr>
+          <td><%= t(".referral_source") %></td>
+          <td><%= @signup.referral_source %></td>
+        </tr>
+      <% end %>
       <% if @signup.message.present? %>
         <tr>
           <td><%= @signup.denied? ? t(".internal_notes") : t(".approval_message") %></td>

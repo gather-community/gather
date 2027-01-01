@@ -40,6 +40,7 @@ nl:
         time_zone: "Tijdzone" # MT
         locale: "Standaardtaal" # MT
         want_sample_data: "Voorbeeldgegevens" # MT
+        referral_source: "Hoe heb je over Gather gehoord?" # MT
       communities_signup_action:
         decision: "Actie" # MT
         message: "Bericht" # MT

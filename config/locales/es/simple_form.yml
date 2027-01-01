@@ -34,6 +34,7 @@ es:
         time_zone: "Zona horaria" # MT
         locale: "Idioma predeterminado" # MT
         want_sample_data: "Datos de ejemplo" # MT
+        referral_source: "¿Cómo te enteraste de Gather?" # MT
       communities_signup_action:
         decision: "Acción" # MT
         message: "Mensaje" # MT

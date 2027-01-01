@@ -33,10 +33,14 @@ describe "admin announcements" do
     expect(page).to have_content("The gray text is added below the body in the email.")
 
     # The gray box shows what the email adds for the chosen type, and switches with it.
-    expect(page).to have_checked_field("Changes in Gather functionality that might affect you")
+    # Each type says whether people can turn it off.
+    expect(page).to have_checked_field("Changes in Gather functionality that might affect you " \
+      "(users can opt out)")
+    expect(page).to have_unchecked_field("Important updates related to one of your Gather roles " \
+      "(users can't opt out)")
     expect(page).to have_css(".announcement-footer-preview", visible: true,
       text: "turn them off in your notification settings")
-    choose("Updates to privacy policy, terms of use, or other legal matters")
+    choose("Updates to privacy policy, terms of use, or other legal matters (users can't opt out)")
     expect(page).to have_css(".announcement-footer-preview", visible: true, text: "can't be turned off")
     expect(page).not_to have_css(".announcement-footer-preview", visible: true,
       text: "turn them off in your notification settings")
@@ -132,6 +136,13 @@ describe "admin announcements" do
     check("All users (3)")
     fill_in("Subject", with: "News for everyone")
     fill_in("Body", with: "Gather has a new look this week.")
+
+    # A role update has to go to chosen roles.
+    choose("Important updates related to one of your Gather roles (users can't opt out)")
+    click_button("Preview Message")
+    expect(page).to have_content("can't be All users for a role update. Choose the roles it's for.")
+    choose("Changes in Gather functionality that might affect you (users can opt out)")
+
     click_button("Preview Message")
     expect(page).to have_content("3 people (All users)")
     expect(Admin::Announcement.last.recipient_roles).to eq(%w[all_users])

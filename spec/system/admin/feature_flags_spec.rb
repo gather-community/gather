@@ -6,7 +6,7 @@ describe "admin feature flags dashboard" do
   # Fixed name and email so a random Faker name can't match the user searches below.
   let!(:actor) { create(:super_admin, first_name: "Ada", last_name: "Admin", email: "ada@admin.test") }
   let!(:messaging) { create(:feature_flag, name: "messaging", interface: "basic", status: false) }
-  let!(:gdrive) { create(:feature_flag, name: "gdrive", interface: "basic", status: true) }
+  let!(:restrictions) { create(:feature_flag, name: "restrictions", interface: "basic", status: true) }
   let!(:jane) { create(:user, first_name: "Jane", last_name: "Doe", email: "jane@example.com") }
   let!(:bob) { create(:user, first_name: "Bob", last_name: "Smith", email: "bob@example.com") }
   let!(:other_cluster) { create(:cluster, name: "Other Cluster") }
@@ -26,7 +26,7 @@ describe "admin feature flags dashboard" do
     visit(admin_feature_flags_path)
 
     expect(page).to have_content("Feature Flags")
-    expect(find("tr", text: "gdrive")).to have_content("Everyone")
+    expect(find("tr", text: "restrictions")).to have_content("Everyone")
     expect(find("tr", text: "messaging")).to have_content("Off")
 
     click_link("messaging")

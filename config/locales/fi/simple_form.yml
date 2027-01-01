@@ -40,6 +40,7 @@ fi:
         time_zone: "Aikavyöhyke" # MT
         locale: "Oletuskieli" # MT
         want_sample_data: "Esimerkkiaineisto" # MT
+        referral_source: "Mistä kuulit Gatherista?" # MT
       communities_signup_action:
         decision: "Toiminto" # MT
         message: "Viesti" # MT

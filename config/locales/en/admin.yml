@@ -77,6 +77,7 @@ en:
         locale: "Default Language"
         sample_data: "Sample Data"
         about: "About"
+        referral_source: "How They Heard About Us"
         approval_message: "Approval Message"
         internal_notes: "Internal Notes"
         denial_reason: "Denial Reason (not sent to user)"
@@ -237,7 +238,15 @@ en:
         # Why the person is getting the email, by kind of announcement.
         why:
           functionality: "You are receiving this message because you have a Gather account. To stop receiving announcements about changes in Gather functionality, turn them off in your notification settings."
-          legal: "You are receiving this message because you have a Gather account. Notices about our privacy policy, terms of use, and other legal matters can't be turned off."
+          legal: "You are receiving this message because you have a Gather account. Notices about our privacy policy, terms of use, and other legal matters can't be turned off. We make every effort to send them sparingly."
+          # E.g. "...because you hold the Admin and Biller roles for Touchstone Cohousing on Gather."
+          role_updates: "You are receiving this message because you hold %{roles} for %{community} on Gather. Important updates related to your Gather roles can't be turned off. We make every effort to send them sparingly."
+          roles:
+            one: "the %{roles} role"
+            other: "the %{roles} roles"
+          # Stand in for the recipient's roles and community in the form and preview.
+          roles_placeholder: "[the person's roles]"
+          community_placeholder: "[their community]"
         # Stands in for the settings link in previews, since each person gets their own.
         settings_link_placeholder: "[each person's own link]"
       errors:
@@ -247,7 +256,11 @@ en:
           other: "%{count} of %{total} emails failed. The first, to %{email}: %{error}"
         forum: "Forum post failed: %{error}"
       form:
-        intro_html: "Announcements are emailed to the active Gather users with the roles you choose below, and posted to the support forum %{link} under your username. Use them only for important matters. People can turn off announcements about changes in Gather functionality, but not ones about legal matters."
+        intro_html: "Announcements are emailed to the active Gather users with the roles you choose below, and posted to the support forum %{link} under your username. Use them only for important matters. People can turn off announcements about changes in Gather functionality, but not the other types."
+        # A Type radio button: the type, and whether people can turn it off.
+        kind_option:
+          opt_out: "%{kind} (users can opt out)"
+          no_opt_out: "%{kind} (users can't opt out)"
         # A To checkbox, e.g. "Admin (12)": how many users have the role, before opt-outs.
         role_option: "%{role} (%{count})"
         announcements_category: "Announcements category"

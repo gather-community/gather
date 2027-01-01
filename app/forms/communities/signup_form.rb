@@ -9,10 +9,10 @@ module Communities
 
     delegate :contact_first_name, :contact_last_name, :contact_email,
       :community_name, :slug, :country_code, :time_zone, :locale,
-      :introduction, :want_sample_data, :contact_name, to: :@signup
+      :introduction, :want_sample_data, :referral_source, :contact_name, to: :@signup
 
     delegate :contact_first_name=, :contact_last_name=, :contact_email=,
-      :community_name=, :slug=, :introduction=, to: :@signup
+      :community_name=, :slug=, :introduction=, :referral_source=, to: :@signup
 
     attr_reader :signup
     attr_accessor :hcaptcha_verified
@@ -25,7 +25,8 @@ module Communities
       self.class.model_name
     end
 
-    normalize_attributes :contact_first_name, :contact_last_name, :community_name, :introduction
+    normalize_attributes :contact_first_name, :contact_last_name, :community_name, :introduction,
+      :referral_source
     normalize_attributes :contact_email, with: :email
     normalize_attributes :slug, with: %i[strip blank downcase]
 
@@ -36,6 +37,8 @@ module Communities
     validates :contact_email, length: {maximum: Communities::Signup::CONTACT_EMAIL_MAX_LENGTH},
       format: {with: Devise.email_regexp}, allow_blank: true
     validates :introduction, length: {maximum: Communities::Signup::INTRODUCTION_MAX_LENGTH}, allow_blank: true
+    validates :referral_source, length: {maximum: Communities::Signup::REFERRAL_SOURCE_MAX_LENGTH},
+      allow_blank: true
     validates :community_name, length: {maximum: Communities::Signup::COMMUNITY_NAME_MAX_LENGTH},
       allow_blank: true
     validates :slug, length: {maximum: Communities::Signup::SLUG_MAX_LENGTH},
@@ -55,7 +58,11 @@ module Communities
         unless params.is_a?(ActionController::Parameters)
           params = ActionController::Parameters.new(params)
         end
-        @signup.assign_attributes(params.permit(Communities::SignupPolicy.permitted_attributes))
+        # Assign through our own writers where we have them, so normalize_attributes applies.
+        params.permit(Communities::SignupPolicy.permitted_attributes).each do |attr, value|
+          target = respond_to?(:"#{attr}=") ? self : @signup
+          target.public_send(:"#{attr}=", value)
+        end
       end
       # The language only becomes a choice once other languages are turned on for everyone.
       @signup.locale = I18n.default_locale.to_s unless Gather::Locales.enabled?(nil)

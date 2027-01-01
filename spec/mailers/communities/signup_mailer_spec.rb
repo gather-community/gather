@@ -25,6 +25,22 @@ describe Communities::SignupMailer do
     end
   end
 
+  describe "notify_approvers" do
+    let(:signup) { create(:communities_signup) }
+    let!(:approver) { create(:user).tap { |u| u.add_role(:new_community_approver) } }
+
+    subject(:mail) { described_class.notify_approvers(signup).deliver_now }
+
+    it "includes how the applicant heard about Gather" do
+      signup.update!(referral_source: "A friend at Riverside Commons")
+      expect(mail.body.encoded).to include("How They Heard About Us: A friend at Riverside Commons")
+    end
+
+    it "leaves the line out when the applicant didn't answer" do
+      expect(mail.body.encoded).not_to include("How They Heard About Us")
+    end
+  end
+
   describe "approval_failed" do
     let(:signup) do
       create(:communities_signup, :creating, reviewed_by: reviewer, failure_message: "Something went wrong")

@@ -6,7 +6,7 @@ module Admin
   # notification, which carries a one-click unsubscribe link for its one recipient.
   #
   # There's an action per kind of announcement, since each is its own kind of notification in
-  # Notifications::Catalog. Both use the same template.
+  # Notifications::Catalog. They all use the same template.
   #
   # Rendered in English whatever the recipient's language: the sender writes the body in English, and the
   # signature and footer around it should match it.
@@ -19,10 +19,15 @@ module Admin
       announce(announcement)
     end
 
+    def role_updates(announcement)
+      announce(announcement)
+    end
+
     private
 
     def announce(announcement)
       @announcement = announcement
+      @recipient = recipient
       @community = recipient.community
       # The announcement's own footer already starts with a "-- " line, so the layout doesn't add another.
       @footer_started = true

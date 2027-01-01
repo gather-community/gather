@@ -6,5 +6,8 @@ Slug: <%= @signup.slug %>
 Country: <%= @signup.country_code %>
 Time Zone: <%= @signup.time_zone %>
 Sample Data: <%= @signup.want_sample_data? ? "Yes" : "No" %>
+<% if @signup.referral_source.present? -%>
+How They Heard About Us: <%= @signup.referral_source %>
+<% end -%>
 
 Review Application: <%= @review_url %>

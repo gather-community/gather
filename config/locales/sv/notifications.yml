@@ -19,7 +19,6 @@ sv:
         meals: "Måltider" # MT
         work: "Arbete" # MT
         billing: "Fakturering" # MT
-        community: "Gemenskap" # MT
         gather: "Gather" # MT
       kinds:
         calendar_rate_change: "Prisändringar för mina återkommande bokningar" # MT
@@ -34,13 +33,15 @@ sv:
         meal_message: "Meddelanden och inställningsbesked från ett måltidsteam" # MT
         statement_notice: "Kontoutdrag" # MT
         gdrive_migration_request: "Förfrågningar om att hjälpa till att flytta min gemenskaps filer i Google Drive" # MT
-        admin_updates: "Viktiga meddelanden till Gather-administratörer" # MT
+        role_updates: "Viktiga meddelanden om en av dina roller i Gather" # MT
         gather_functionality: "Ändringar i Gathers funktioner som kan påverka dig" # MT
         gather_legal: "Ändringar i integritetspolicyn, användarvillkoren eller andra juridiska frågor" # MT
       show:
         title: "Aviseringar" # MT
         intro: "Välj vilka mejl Gather skickar dig om saker du är involverad i. Gråmarkerade är nödvändiga och går inte att välja bort." # MT
         essential: "Nödvändig och går inte att välja bort" # MT
+        role_updates_html: "Viktiga meddelanden om en av dina %{link} i Gather" # MT
+        roles_link: "roller" # MT
         email_lists: "E-postlistor" # MT
         email_lists_hint: "Avmarkera en lista för att sluta få e-post från den. Du är fortfarande med i gruppen och kan fortfarande skicka till listan." # MT
         list_checkbox: "Få e-post från %{name}" # MT

@@ -40,6 +40,7 @@ it:
         time_zone: "Fuso orario" # MT
         locale: "Lingua predefinita" # MT
         want_sample_data: "Dati di esempio" # MT
+        referral_source: "Come hai saputo di Gather?" # MT
       communities_signup_action:
         decision: "Azione" # MT
         message: "Messaggio" # MT

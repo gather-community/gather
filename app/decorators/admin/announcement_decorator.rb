@@ -44,9 +44,17 @@ module Admin
       end
     end
 
-    # [label, value] pairs for the Type radio buttons.
+    # [label, value] pairs for the Type radio buttons, each saying whether people can opt out of it,
+    # e.g. "Changes in Gather functionality that might affect you (users can opt out)".
     def kind_options
-      Announcement.kinds.keys.map { |kind| [self.class.kind_label(kind), kind] }
+      Announcement.kinds.keys.map do |kind|
+        label = self.class.kind_label(kind)
+        if Notifications::Catalog.find(Announcement::NOTIFICATION_KINDS.fetch(kind)).configurable?
+          [h.t("admin.announcements.form.kind_option.opt_out", kind: label), kind]
+        else
+          [h.t("admin.announcements.form.kind_option.no_opt_out", kind: label), kind]
+        end
+      end
     end
 
     # Everything the email adds below the body if the announcement were of the given kind, for the form.

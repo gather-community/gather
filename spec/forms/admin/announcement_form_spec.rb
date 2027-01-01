@@ -81,5 +81,14 @@ describe Admin::AnnouncementForm do
       saved, = save_with(recipient_roles: [""], test_mode: "1")
       expect(saved).to be(true)
     end
+
+    it "won't send a role update to all users" do
+      saved, form = save_with(recipient_roles: ["all_users"], kind: "role_updates")
+      expect(saved).to be(false)
+      expect(form.errors[:recipient_roles])
+        .to include("can't be All users for a role update. Choose the roles it's for.")
+      saved, = save_with(recipient_roles: ["admin", "biller"], kind: "role_updates")
+      expect(saved).to be(true)
+    end
   end
 end

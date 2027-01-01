@@ -33,7 +33,7 @@ class Communities::SignupPolicy < ApplicationPolicy
   # since the signup form is public and there is no current_user to pass to the constructor.
   def self.permitted_attributes
     %i[contact_first_name contact_last_name contact_email community_name slug country_code time_zone locale
-      introduction want_sample_data]
+      introduction want_sample_data referral_source]
   end
 
   def permitted_attributes

@@ -49,4 +49,28 @@ describe Notifications::Catalog do
       expect(legal).to be_required
     end
   end
+
+  describe "role updates" do
+    let(:kind) { described_class.find(:role_updates) }
+
+    it "are required, in the Gather section, and shown only to people with a role" do
+      expect(kind).to be_required
+      expect(kind.section).to eq(:gather)
+      expect(kind.visible_to?(create(:user))).to be(false)
+      expect(kind.visible_to?(create(:admin))).to be(true)
+      expect(kind.visible_to?(create(:biller))).to be(true)
+    end
+  end
+
+  describe "Drive migration requests" do
+    let(:kind) { described_class.find(:gdrive_migration_request) }
+    let(:migrating) { create(:community) }
+
+    it "are required and shown only in communities with a Drive migration" do
+      create(:gdrive_migration_operation, community: migrating)
+      expect(kind).to be_required
+      expect(kind.visible_to?(create(:user, community: migrating))).to be(true)
+      expect(kind.visible_to?(create(:user))).to be(false)
+    end
+  end
 end

@@ -40,6 +40,7 @@ nb:
         time_zone: "Tidssone" # MT
         locale: "Standardspråk" # MT
         want_sample_data: "Eksempeldata" # MT
+        referral_source: "Hvordan hørte du om Gather?" # MT
       communities_signup_action:
         decision: "Handling" # MT
         message: "Melding" # MT

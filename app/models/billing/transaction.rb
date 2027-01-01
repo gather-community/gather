@@ -54,8 +54,12 @@ module Billing
     scope :for_community_or_household,
       ->(c, h) { joins(:account).merge(Billing::Account.for_community_or_household(c, h)) }
     scope :incurred_between, ->(a, b) { where("incurred_on >= ? AND incurred_on <= ?", a, b) }
-    scope :recorded_between,
-      ->(a, b) { where("transactions.created_at >= ? AND transactions.created_at <= ?", a, b) }
+    # Takes the first and last days of the range, as Dates or "YYYYMMDD" strings, and includes
+    # everything recorded on the last day. Comparing created_at to the bare date would stop at the
+    # midnight that starts it. Days are in the current time zone, the community's in a request.
+    scope :recorded_between, lambda { |a, b|
+      where(created_at: a.to_date.in_time_zone.beginning_of_day..b.to_date.in_time_zone.end_of_day)
+    }
     scope :no_statement, -> { where(statement_id: nil) }
     scope :newest_first, -> { order(incurred_on: :desc, created_at: :desc) }
     scope :oldest_first, -> { order(:incurred_on, :created_at) }

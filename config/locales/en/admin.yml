@@ -256,7 +256,7 @@ en:
           other: "%{count} of %{total} emails failed. The first, to %{email}: %{error}"
         forum: "Forum post failed: %{error}"
       form:
-        intro_html: "Announcements are emailed to the active Gather users with the roles you choose below, and posted to the support forum %{link} under your username. Use them only for important matters. People can turn off announcements about changes in Gather functionality, but not the other types."
+        intro_html: "Announcements are emailed to the active Gather users with the roles you choose below, except in deactivated communities, and posted to the support forum %{link} under your username. Use them only for important matters. People can turn off announcements about changes in Gather functionality, but not the other types."
         # A Type radio button: the type, and whether people can turn it off.
         kind_option:
           opt_out: "%{kind} (users can opt out)"

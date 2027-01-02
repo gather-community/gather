@@ -71,10 +71,12 @@ module Admin
     scope :newest_first, -> { order(Arel.sql("COALESCE(sent_at, created_at) DESC"), id: :desc) }
 
     # The users with any of the given roles in any cluster, or every user for ALL_USERS. Only active, real
-    # people: no fake users and no "Deleted Member" placeholders.
+    # people: no fake users and no "Deleted Member" placeholders. Nobody in a deactivated community, whatever
+    # the kind of announcement, even though deactivating a community leaves its users active.
     def self.users_with_roles(roles)
       roles = Array.wrap(roles).map(&:to_s)
       base = User.active.real.non_placeholder
+        .where(household_id: Household.where(community_id: Community.active.select(:id)).select(:id))
       return base if roles.include?(ALL_USERS)
       base.where(id: User.joins(:roles).where(roles: {name: roles}))
     end

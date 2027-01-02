@@ -167,6 +167,25 @@ describe Admin::Announcement do
       expect(announcement.recipients).to include(admin)
     end
 
+    context "with a deactivated community" do
+      let(:deactivated_cmty) { create(:community, deactivated_at: Time.current) }
+      let!(:deactivated_cmty_admin) { create(:admin, community: deactivated_cmty) }
+      let!(:deactivated_cmty_member) { create(:user, community: deactivated_cmty) }
+
+      it "leaves out its users, for every kind of announcement" do
+        described_class.kinds.each_key do |kind|
+          announcement.kind = kind
+          expect(announcement.recipients).not_to include(deactivated_cmty_admin), kind
+        end
+        announcement.recipient_roles = [described_class::ALL_USERS]
+        expect(announcement.recipients).not_to include(deactivated_cmty_member)
+      end
+
+      it "leaves them out of the counts" do
+        expect(described_class.recipient_role_counts["admin"]).to eq(2) # admin and other_cluster_admin
+      end
+    end
+
     it "is only the sender in test mode" do
       announcement.test_mode = true
       expect(announcement.recipients).to eq([sender])
